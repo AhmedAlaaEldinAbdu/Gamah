@@ -1,0 +1,88 @@
+﻿using GradeX.Domain.Entities.UserManagement;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Storage;
+using Rega.GradeX.Application.Common.Interfaces;
+
+namespace GradeX.Infrastructure.Data;
+
+public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, string,
+    IdentityUserClaim<string>, ApplicationUserRole, IdentityUserLogin<string>,
+    IdentityRoleClaim<string>, IdentityUserToken<string>>, IGradeXDbContext
+{
+    public GradeXDbContext(DbContextOptions<GradeXDbContext> options) :
+        base(options) {
+        this.ChangeTracker.LazyLoadingEnabled = false;
+    }
+
+    #region User Mangement 
+
+    public DbSet<Permission> Permissions { get; set; }
+    public DbSet<RolePermission> RolePermissions { get; set; }
+
+    #endregion
+
+
+
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        return await base.SaveChangesAsync(cancellationToken);
+    }
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+
+        builder.ApplyConfigurationsFromAssembly(typeof(GradeXDbContext).Assembly);
+
+        base.OnModelCreating(builder);
+ 
+        builder.Entity<ApplicationUserRole>()
+            .HasKey(ur => new { ur.UserId, ur.RoleId });
+
+        builder.Entity<ApplicationUserRole>()
+            .HasOne(ur => ur.User)
+            .WithMany(u => u.UserRoles)
+            .HasForeignKey(ur => ur.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<ApplicationUserRole>()
+            .HasOne(ur => ur.Role)
+            .WithMany(r => r.UserRoles)
+            .HasForeignKey(ur => ur.RoleId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
+
+
+    public Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)
+    {
+        return this.Database.BeginTransactionAsync(cancellationToken);
+    }
+
+    public IDbContextTransaction BeginTransaction()
+    {
+        return this.Database.BeginTransaction();
+    }
+
+    public bool AllMigrationsApplied()
+    {
+        var applied = this.GetService<IHistoryRepository>()
+            .GetAppliedMigrations()
+            .Select(m => m.MigrationId);
+
+        var total = this.GetService<IMigrationsAssembly>()
+            .Migrations
+            .Select(m => m.Key);
+
+        return !total.Except(applied).Any();
+    }
+    public void Migrate()
+    {
+        this.Database.Migrate();
+    }
+    public DbSet<T> Set<T>(IGradeXDbContext dbContext) where T : class
+    {
+        return (dbContext as GradeXDbContext).Set<T>();
+    }
+}

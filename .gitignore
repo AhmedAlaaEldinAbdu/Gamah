@@ -1,0 +1,11 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/GradeX/obj
+/GradeX.Application/bin/Debug/net9.0
+/GradeX.Application/obj
+/GradeX.Domain/bin/Debug/net9.0
+/GradeX.Domain/obj
+/GradeX.Infrastrucure/obj

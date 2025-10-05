@@ -1,0 +1,6 @@
+@GradeX_HostAddress = http://localhost:5178
+
+GET {{GradeX_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
