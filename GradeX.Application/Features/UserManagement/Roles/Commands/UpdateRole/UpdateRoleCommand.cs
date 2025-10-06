@@ -37,12 +37,12 @@ public class UpdateRoleCommandHandler(RoleManager<ApplicationRole> roleManager, 
                 throw new NotFoundException($"Role '{request.RoleName}' already exists.");
 
             role.Name = request.RoleName;
-            role.Description = request.Description;
-            var updateResult = await roleManager.UpdateAsync(role);
-            if (!updateResult.Succeeded)
-                throw new Exception($"Failed to update role: {string.Join(", ", updateResult.Errors.Select(e => e.Description))}");
+ 
         }
-
+        role.Description = request.Description;
+        var updateResult = await roleManager.UpdateAsync(role);
+        if (!updateResult.Succeeded)
+            throw new Exception($"Failed to update role: {string.Join(", ", updateResult.Errors.Select(e => e.Description))}");
         // 🔹 Update Role Permissions
         if (request.Permissions.Any())
         {

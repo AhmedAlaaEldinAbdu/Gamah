@@ -21,8 +21,7 @@ namespace GradeX.Application.Features.UserManagement.Permission.Commands.DeleteP
         {
             var permission = await context.Permissions.FindAsync(request.Id);
             if (permission == null) throw new Exception("Permission_Not_Found");
-            permission.IsDeleted = true;
-            context.Permissions.Update(permission);
+            context.Permissions.Remove(permission);
             await context.SaveChangesAsync(cancellationToken);
 
             return true;

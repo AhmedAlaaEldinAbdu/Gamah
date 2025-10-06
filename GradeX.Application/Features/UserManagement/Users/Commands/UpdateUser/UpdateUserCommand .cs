@@ -12,6 +12,8 @@ public class UpdateUserCommand : IRequest<bool>
     public string FullName { get; set; }
     public string Email { get; set; }
     public string RoleId { get; set; }
+    public string PhoneNumber { get; set; }
+
 }
 
 public class UpdateUserCommandHandler(UserManager<ApplicationUser> userManager, RoleManager<ApplicationRole> roleManager)
@@ -28,6 +30,8 @@ public class UpdateUserCommandHandler(UserManager<ApplicationUser> userManager, 
         user.FullName = request.FullName;
         user.Email = request.Email;
         user.UserName = request.Email;
+        user.PhoneNumber = request.PhoneNumber;
+        
 
         var updateResult = await userManager.UpdateAsync(user);
         if (!updateResult.Succeeded)

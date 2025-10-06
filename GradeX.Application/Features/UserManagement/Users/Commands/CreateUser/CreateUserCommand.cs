@@ -10,6 +10,7 @@ public class CreateUserCommand : IRequest<string>
     public string FullName { get; set; }
     public string Email { get; set; }
     public string RoleId { get; set; }
+    public string PhoneNumber { get; set; }
 }
 public class CreateUserCommandHandler(UserManager<ApplicationUser> userManager, RoleManager<ApplicationRole> roleManager) : IRequestHandler<CreateUserCommand, string>
 {
@@ -19,7 +20,12 @@ public class CreateUserCommandHandler(UserManager<ApplicationUser> userManager, 
         {
             UserName = request.Email,
             Email = request.Email,
-            FullName = request.FullName
+            FullName = request.FullName,
+            PhoneNumber=request.PhoneNumber,
+            EmailConfirmed = true,
+            PhoneNumberConfirmed = true,
+
+
         };
         var userResult = await userManager.CreateAsync(user, AppConstant.DefaultPassword);
         var role = await roleManager.FindByIdAsync(request.RoleId);

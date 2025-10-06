@@ -13,7 +13,7 @@ public class CreateRoleCommand : IRequest<bool>
 {
     public string RoleName { get; set; }
     public string Description { get; set; }
-    public List<string> Permissions { get; set; } // Ensure Permissions are stored as Guid IDs
+    public List<Guid> Permissions { get; set; } // Ensure Permissions are stored as Guid IDs
 }
 
 public class CreateRoleCommandHandler(RoleManager<ApplicationRole> roleManager, IGradeXDbContext context)
@@ -41,7 +41,7 @@ public class CreateRoleCommandHandler(RoleManager<ApplicationRole> roleManager, 
         if (request.Permissions != null && request.Permissions.Any())
         {
             var permissions = await context.Permissions
-                .Where(p => request.Permissions.Contains(p.Id.ToString()))
+                .Where(p => request.Permissions.Contains(p.Id))
                 .ToListAsync(cancellationToken);
 
             if (permissions.Count != request.Permissions.Count)

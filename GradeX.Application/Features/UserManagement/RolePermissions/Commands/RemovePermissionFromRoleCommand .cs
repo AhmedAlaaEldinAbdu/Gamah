@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.UserManagement.RolePermissions.Commands;
 public class RemovePermissionFromRoleCommand : IRequest<bool>
 {
     public string RoleId { get; set; }
-    public string PermissionId { get; set; }
+    public Guid PermissionId { get; set; }
 }
 
 public class RemovePermissionFromRoleCommandHandler(IGradeXDbContext context) : IRequestHandler<RemovePermissionFromRoleCommand, bool>

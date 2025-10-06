@@ -7,6 +7,7 @@ using GradeX.Application.Features.UserManagement.Users.Queries;
 using GradeX.Domain.Constants;
 using GradeX.Application.Features.UserManagement.Users.Commands.UpdateUser;
 using GradeX.Application.Common.Interfaces;
+using GradeX.Application.Features.UserManagement.Users.Commands.DeleteUser;
 
 namespace GradeX.Api.Controllers;
 [Route("api/users")]
@@ -35,13 +36,19 @@ public class UsersController : BaseController
     {
         return Ok(await Mediator.Send(command));
     }
+    [HasPermission(PermissionConstants.User.Delete)]
+    [HttpDelete("Delete")]
+    public async Task<IActionResult> DeleteUser([FromBody] DeleteUserCommand command)
+    {
+        return Ok(await Mediator.Send(command));
+    }
 
-    //[HasPermission(PermissionConstants.User.AssignRole)]
-    //[HttpPost("assignRole")]
-    //public async Task<IActionResult> AssignRoleToUser([FromBody] AssignRoleToUserCommand command)
-    //{
-    //    return Ok(await Mediator.Send(command));
-    //}
+    [HasPermission(PermissionConstants.User.AssignRole)]
+    [HttpPost("assignRole")]
+    public async Task<IActionResult> AssignRoleToUser([FromBody] AssignRoleToUserCommand command)
+    {
+        return Ok(await Mediator.Send(command));
+    }
 
     [HasPermission(PermissionConstants.User.View)]
     [HttpGet("{id}")]

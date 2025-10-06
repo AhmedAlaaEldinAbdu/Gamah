@@ -43,7 +43,7 @@ public class PermissionsController : BaseController
 
     [HasPermission(PermissionConstants.PermissionTable.View)]
     [HttpGet("{id}")]
-    public async Task<IActionResult> GetPermissionById(int id)
+    public async Task<IActionResult> GetPermissionById(Guid id)
     {
         return Ok(await Mediator.Send(new GetPermissionByIdQuery { Id = id }));
     }
