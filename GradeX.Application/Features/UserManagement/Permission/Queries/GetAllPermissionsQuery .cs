@@ -27,7 +27,7 @@ public class GetAllPermissionsQueryHandler(IGradeXDbContext context, IMapper map
             .Select(g => new PermissionGroupDto
             {
                 Module = g.Key.ToString(),
-                Permissions =  g.Select(p => new PermissionDto {Name = p.Name ,Id = p.Id}).ToList()
+                Permissions =  g.Select(p => new PermissionDto {Name = p.Name ,Id = p.Id ,Category =p.Category.ToString()} ).ToList()
             })
             .ToListAsync(cancellationToken);
 

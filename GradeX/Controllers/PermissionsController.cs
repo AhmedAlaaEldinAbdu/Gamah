@@ -1,4 +1,7 @@
-﻿using GradeX.Application.Features.UserManagement.Permission.Queries;
+﻿using GradeX.Application.Features.UserManagement.Permission.Commands.CreatePermission;
+using GradeX.Application.Features.UserManagement.Permission.Commands.DeletePermission;
+using GradeX.Application.Features.UserManagement.Permission.Commands.UpdatePermission;
+using GradeX.Application.Features.UserManagement.Permission.Queries;
 using GradeX.Domain.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -17,20 +20,26 @@ public class PermissionsController : BaseController
         return Ok(await Mediator.Send(new GetAllPermissionsQuery()));
     }
 
-    //[HasPermission(PermissionConstants.PermissionTable.Create)]
-    //[HttpPost("create")]
-    //public async Task<IActionResult> CreatePermission([FromBody] CreatePermissionCommand command)
-    //{
-    //    return Ok(await Mediator.Send(command));
-    //}
+    [HasPermission(PermissionConstants.PermissionTable.Create)]
+    [HttpPost("create")]
+    public async Task<IActionResult> CreatePermission([FromBody] CreatePermissionCommand command)
+    {
+        return Ok(await Mediator.Send(command));
+    }
 
-    //[HasPermission(PermissionConstants.PermissionTable.Edit)]
-    //[HttpPut("update/{id}")]
-    //public async Task<IActionResult> UpdatePermission(Guid id, [FromBody] UpdatePermissionCommand command)
-    //{
-    //    command.Id = id;
-    //    return Ok(await Mediator.Send(command));
-    //}
+    [HasPermission(PermissionConstants.PermissionTable.Edit)]
+    [HttpPut("update/{id}")]
+    public async Task<IActionResult> UpdatePermission(Guid id, [FromBody] UpdatePermissionCommand command)
+    {
+        command.Id = id;
+        return Ok(await Mediator.Send(command));
+    }
+    [HasPermission(PermissionConstants.PermissionTable.Delete)]
+    [HttpDelete("Delete")]
+    public async Task<IActionResult> DeletePermission(Guid id)
+    {
+        return Ok(await Mediator.Send(new DeletePermissionCommand { Id =id}));
+    }
 
     [HasPermission(PermissionConstants.PermissionTable.View)]
     [HttpGet("{id}")]

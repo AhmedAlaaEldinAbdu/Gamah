@@ -1,11 +1,23 @@
 ﻿################################################################################
-# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+# Clean .gitignore for .NET / Visual Studio projects
 ################################################################################
 
-/.vs
-/GradeX/obj
-/GradeX.Application/bin/Debug/net9.0
-/GradeX.Application/obj
-/GradeX.Domain/bin/Debug/net9.0
-/GradeX.Domain/obj
-/GradeX.Infrastrucure/obj
+# Ignore Visual Studio settings folder
+.vs/
+
+# Ignore all build output folders (for all projects)
+bin/
+obj/
+
+# Ignore user-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Optional: ignore publish folders
+publish/
+
+# Optional: ignore logs/temp
+*.log
+*.tmp

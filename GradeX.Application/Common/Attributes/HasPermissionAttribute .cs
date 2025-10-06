@@ -20,6 +20,11 @@ public class HasPermissionAttribute(string permission) : AuthorizeAttribute, IAu
             context.Result = new ForbidResult();
             return;
         }
+        if (currentUser.Roles.Contains("SuperAdmin"))
+        {
+            // مفيش Forbid => يعني يدخل عادي
+            return;
+        }
 
         if (currentUser.PermissionsList == null || !currentUser.PermissionsList.Contains(_permission))
         {

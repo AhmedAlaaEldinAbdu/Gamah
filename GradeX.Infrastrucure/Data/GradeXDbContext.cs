@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.UserManagement;
+﻿using GradeX.Domain.Common;
+using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage;
 using Rega.GradeX.Application.Common.Interfaces;
+using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Infrastructure.Data;
 
@@ -13,6 +15,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     IdentityUserClaim<string>, ApplicationUserRole, IdentityUserLogin<string>,
     IdentityRoleClaim<string>, IdentityUserToken<string>>, IGradeXDbContext
 {
+
     public GradeXDbContext(DbContextOptions<GradeXDbContext> options) :
         base(options) {
         this.ChangeTracker.LazyLoadingEnabled = false;
@@ -23,12 +26,15 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Permission> Permissions { get; set; }
     public DbSet<RolePermission> RolePermissions { get; set; }
 
+
     #endregion
 
 
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
+       
+
         return await base.SaveChangesAsync(cancellationToken);
     }
     protected override void OnModelCreating(ModelBuilder builder)

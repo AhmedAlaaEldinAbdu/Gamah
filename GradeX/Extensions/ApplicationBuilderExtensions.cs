@@ -4,15 +4,15 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using Rega.Common;
-using Rega.Common.Minio;
-using Rega.Common.Notification.Interfaces;
-using Rega.Common.RegaLogger;
+//using Rega.Common;
+//using Rega.Common.Minio;
+//using Rega.Common.Notification.Interfaces;
+//using Rega.Common.RegaLogger;
 using GradeX.Api.Middlewares;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data;
 using GradeX.Infrastructure.Identity.Authorization;
-using Rega.Redis;
+//using Rega.Redis;
 using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Api.Extensions;
@@ -56,7 +56,7 @@ public static class ApplicationBuilderExtensions
 
         services.AddScoped<UserManager<ApplicationUser>>();
         services.AddScoped<RoleManager<ApplicationRole>>();
-        services.AddScoped<INotificationService, NotificationService>();
+      //  services.AddScoped<INotificationService, NotificationService>();
     }
 
     /// <summary>
@@ -64,21 +64,21 @@ public static class ApplicationBuilderExtensions
     /// </summary>
     /// <param name="services">The service collection.</param>
     /// <param name="configuration">The application configuration.</param>
-    private static void ConfigureAuthentication(IServiceCollection services, IConfiguration configuration)
-    {
-        var domain = "https://authentik.rega.gov.sa/application/o/registerlicense/";
-        var audience = "zMHHLsX0IOBph8Zhg4cp3MhvgU7KGEuvzzAssnVE";
+    //private static void ConfigureAuthentication(IServiceCollection services, IConfiguration configuration)
+    //{
+    //    var domain = "https://authentik.rega.gov.sa/application/o/registerlicense/";
+    //    var audience = "zMHHLsX0IOBph8Zhg4cp3MhvgU7KGEuvzzAssnVE";
 
-        services.AddAuthentication(options =>
-        {
-            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-        }).AddJwtBearer(options =>
-        {
-            options.Authority = domain;
-            options.Audience = audience;
-        });
-    }
+    //    services.AddAuthentication(options =>
+    //    {
+    //        options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    //        options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+    //    }).AddJwtBearer(options =>
+    //    {
+    //        options.Authority = domain;
+    //        options.Audience = audience;
+    //    });
+    //}
 
     /// <summary>
     /// Configures application logging.
@@ -87,7 +87,7 @@ public static class ApplicationBuilderExtensions
     /// <param name="configuration">The application configuration.</param>
     private static void ConfigureLogging(ConfigureHostBuilder hostBuilder, IConfiguration configuration)
     {
-        hostBuilder.UseLogging(configuration, "Your Application Name");
+       // hostBuilder.UseLogging(configuration, "Your Application Name");
     }
 
     /// <summary>
@@ -135,9 +135,9 @@ public static class ApplicationBuilderExtensions
     /// <param name="configuration">The application configuration.</param>
     private static void ConfigureAdditionalServices(IServiceCollection services, IConfiguration configuration)
     {
-        services.AddRegaRedisCache(configuration);
-        services.AddMinioFileService(configuration);
-        services.AddSingleton<IRegaLogger, RegaLogger>();
+       // services.AddRegaRedisCache(configuration);
+       // services.AddMinioFileService(configuration);
+      //  services.AddSingleton<IRegaLogger, RegaLogger>();
         services.AddSingleton<IConfiguration>(configuration);
         services.AddValidatorsFromAssemblies([typeof(IGradeXDbContext).Assembly]);
     }
@@ -150,12 +150,12 @@ public static class ApplicationBuilderExtensions
     {
         ConfigureMvcAndValidation(builder.Services);
         ConfigureIdentityServices(builder.Services);
-        ConfigureAuthentication(builder.Services, builder.Configuration);
+     //   ConfigureAuthentication(builder.Services, builder.Configuration);
         ConfigureLogging(builder.Host, builder.Configuration);
         ConfigureSwagger(builder.Services);
         ConfigureAdditionalServices(builder.Services, builder.Configuration);
     }
-    public static void ApplyAutoMigration(this WebApplication app)
+    public static async Task ApplyAutoMigrationAsync(this WebApplication app)
     {
         using (var serviceScope = app.Services.CreateScope())
         {
@@ -165,7 +165,7 @@ public static class ApplicationBuilderExtensions
             {
                 serviceScope.ServiceProvider.GetService<GradeXDbContext>().Migrate();
             }
-
+            await GradeXDbContextSeeding.SeedSuperAdminAsync(dbContext);
         }
     }
 }

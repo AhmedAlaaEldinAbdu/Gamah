@@ -12,6 +12,7 @@ namespace Rega.GradeX.Application.Common.Interfaces
         DbSet<RolePermission> RolePermissions { get; set; }
 
 
+
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 
         DbSet<T> Set<T>(IGradeXDbContext dbContext) where T : class;
