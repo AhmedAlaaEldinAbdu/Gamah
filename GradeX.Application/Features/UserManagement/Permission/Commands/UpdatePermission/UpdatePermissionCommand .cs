@@ -1,6 +1,5 @@
-﻿using MediatR;
-using GradeX.Domain.Enums;
-using Rega.GradeX.Application.Common.Interfaces;
+﻿using GradeX.Domain.Enums;
+using MediatR;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Commands.UpdatePermission;
 
@@ -17,10 +16,11 @@ public class UpdatePermissionCommandHandler(IGradeXDbContext context)
     public async Task<bool> Handle(UpdatePermissionCommand request, CancellationToken cancellationToken)
     {
         var permission = await context.Permissions.FindAsync(request.Id);
-        if (permission == null) throw new Exception("Permission not found");
+        if (permission == null) throw new Exception("Permission_Not_Found");
 
         permission.Name = request.Name;
         permission.Category = request.Category;
+        context.Permissions.Update(permission);
         await context.SaveChangesAsync(cancellationToken);
 
         return true;

@@ -1,7 +1,6 @@
-﻿using MediatR;
+﻿using GradeX.Domain.Entities.UserManagement;
+using MediatR;
 using Microsoft.AspNetCore.Identity;
-using GradeX.Domain.Entities.UserManagement;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.UserManagement.RolePermissions.Commands;
 

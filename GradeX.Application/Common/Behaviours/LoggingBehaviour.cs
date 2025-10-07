@@ -1,6 +1,5 @@
 ﻿using MediatR.Pipeline;
 using Microsoft.Extensions.Logging;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace Rega.GradeX.Application.Common.Behaviours;
 

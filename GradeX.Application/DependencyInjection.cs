@@ -1,12 +1,9 @@
 ﻿using FluentValidation;
 using MediatR;
-using Microsoft.Extensions.Hosting;
-using GradeX.Application.Services;
-using Rega.GradeX.Application.Common.Behaviours;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
-using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
-using GradeX.Application.Common.Interfaces;
+using Microsoft.Extensions.Hosting;
+using Rega.GradeX.Application.Common.Behaviours;
+using System.Reflection;
 
 
 namespace GradeX.Application
@@ -27,6 +24,7 @@ namespace GradeX.Application
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehaviour<,>));
             });
+            builder.Services.AddHttpContextAccessor();
 
             builder.Services.AddScoped<ICurrentUser, CurrentUser>();
            

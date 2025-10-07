@@ -21,8 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GradeX.Application\GradeX.Application.csproj" />
-    <ProjectReference Include="..\GradeX.Domain\GradeX.Domain.csproj" />
-    <ProjectReference Include="..\GradeX.Infrastructure\GradeX.Infrastructure.csproj" />
+    <ProjectReference Include="..\GradeX.Infrastrucure\GradeX.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

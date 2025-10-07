@@ -1,6 +1,8 @@
-﻿namespace GradeX.Domain.Entities.UserManagement;
+﻿using GradeX.Domain.Common;
 
-public class RolePermission
+namespace GradeX.Domain.Entities.UserManagement;
+
+public class RolePermission : BaseAuditableEntity
 {
     public Guid Id { get; set; }
     public string RoleId { get; set; }

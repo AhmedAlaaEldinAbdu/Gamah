@@ -1,16 +1,15 @@
 ﻿using AutoMapper;
-using MediatR;
 using GradeX.Application.Features.UserManagement.Permission.Dtos;
-using Rega.GradeX.Application.Common.Interfaces;
+using MediatR;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Queries;
 
 public class GetPermissionByIdQuery : IRequest<PermissionDto>
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 }
 
-public class GetPermissionByIdQueryHandler(IGradeXDbContext context, IMapper mapper) : IRequestHandler<GetPermissionByIdQuery, PermissionDto>
+public class GetPermissionByIdQueryHandler(IGradeXDbContext context, IMapper mapper ) : IRequestHandler<GetPermissionByIdQuery, PermissionDto>
 {
 
 

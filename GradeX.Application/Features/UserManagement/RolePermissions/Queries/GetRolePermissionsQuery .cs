@@ -1,10 +1,8 @@
-﻿using AutoMapper.QueryableExtensions;
+﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using GradeX.Application.Features.UserManagement.Permission.Dtos;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using GradeX.Application.Features.UserManagement.Permission.Dtos;
-using Rega.GradeX.Application.Common.Interfaces;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
 namespace GradeX.Application.Features.UserManagement.RolePermissions.Queries;
 
 public class GetRolePermissionsQuery : IRequest<List<PermissionDto>>
