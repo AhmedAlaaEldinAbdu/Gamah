@@ -12,7 +12,7 @@ public class CreatePermissionCommand : IRequest<PermissionDto>
     [Required(ErrorMessage = "Name_Is_Required")]
     public string Name { get; set; }
     [Required(ErrorMessage = "Permission_Category_Is_Required")]
-    public PermissionCategory Category { get; set; }
+    public Enums Category { get; set; }
 
 }
 

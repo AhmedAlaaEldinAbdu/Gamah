@@ -1,0 +1,21 @@
+﻿namespace GradeX.Domain.Entities.School
+{
+    public class SchoolBranches : BaseAuditableEntity
+    {
+        public int LKCountryId { get; set; }
+        public virtual LookUps.LKCountries LKCountry { get; set; }
+        public string City { get; set; }
+        public string Neighborhood { get; set; }
+        public string Region { get; set; }
+        public string Street { get; set; }
+        public string buildingNumber { get; set; }
+        public string ZipCode { get; set; }
+        public int BuildingCount { get; set; }
+        public int ClassCount { get; set; }
+        public double SchoolSpace { get; set; }
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
+        public Guid SchoolId { get; set; }
+        public virtual School School { get; set; }
+    }
+}

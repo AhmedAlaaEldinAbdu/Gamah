@@ -7,7 +7,7 @@ public class UpdatePermissionCommand : IRequest<bool>
 {
     public Guid Id { get; set; }
     public string Name { get; set; }
-    public PermissionCategory Category { get; set; }
+    public Enums Category { get; set; }
 }
 
 public class UpdatePermissionCommandHandler(IGradeXDbContext context)

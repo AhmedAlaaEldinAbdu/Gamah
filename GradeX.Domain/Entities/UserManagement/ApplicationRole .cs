@@ -1,9 +1,8 @@
-﻿using GradeX.Domain.Common;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Domain.Entities.UserManagement;
 
-public class ApplicationRole : IdentityRole 
+public class ApplicationRole : IdentityRole
 {
     public string Description { get; set; }
     public DateTime Created { get; set; }

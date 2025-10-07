@@ -26,6 +26,24 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     #endregion
 
+    #region School
+    public DbSet<GradeX.Domain.Entities.School.School> Schools { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.LicensesAttachment> LicensesAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.Facilities> Facilities { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.SchoolBranches> SchoolBranches { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.FinancialData> FinancialDatas { get; set; }
+    #endregion
+    #region LookUps
+    public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKApplicationFeatures> LKApplicationFeatures { get; set; }
+    #endregion
+    #region Education
+    public DbSet<GradeX.Domain.Entities.Education.AcademicSystem> AcademicSystems { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.AcademicSubSystem> AcademicSubSystems { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.AcademicSystemCountry> AcademicSystemCountries { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.Grade> Grades { get; set; }
+    #endregion
+
 
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
