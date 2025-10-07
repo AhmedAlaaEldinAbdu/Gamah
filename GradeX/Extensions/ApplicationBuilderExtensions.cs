@@ -161,7 +161,17 @@ public static class ApplicationBuilderExtensions
             {
                 serviceScope.ServiceProvider.GetService<GradeXDbContext>().Migrate();
             }
-            await GradeXDbContextSeeding.SeedSuperAdminAsync(dbContext);
+            var configuration = serviceScope.ServiceProvider.GetRequiredService<IConfiguration>();
+            var logger = serviceScope.ServiceProvider.GetRequiredService<ILogger<GradeXDbContextSeeding>>();
+            var env = serviceScope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
+
+
+            await GradeXDbContextSeeding.SeedData(
+                dbContext,
+                env.ContentRootPath,
+                configuration,
+                logger
+            );
         }
     }
 }

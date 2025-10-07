@@ -182,12 +182,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsSeed")
                         .HasColumnType("bit");
 
-                    b.Property<string>("NameAr")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("NameEn")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
 
                     b.ToTable("LKApplicationFeatures");
@@ -216,12 +210,6 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<bool>("IsSeed")
                         .HasColumnType("bit");
-
-                    b.Property<string>("NameAr")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("NameEn")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("flag")
                         .HasColumnType("nvarchar(max)");

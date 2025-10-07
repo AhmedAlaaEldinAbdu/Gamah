@@ -9,9 +9,10 @@ namespace GradeX.Infrastructure.UnitOfWorks
     {
         IGRepository<TEntity> Repository<TEntity>() where TEntity : BaseAuditableEntity;
 
+        IGRepository<TEntity> LKRepository<TEntity>() where TEntity : BaseLookupEntity;
 
         #region Transaction
-        void BeginTransaction();
+void BeginTransaction();
         void Commit();
         void Rollback();
         Task BeginTransactionAsync();

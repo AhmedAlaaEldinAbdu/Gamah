@@ -1,30 +1,38 @@
 ﻿using AutoMapper;
+using GradeX.Application.Common.Models;
+using GradeX.Application.Features.UserManagement.Lookup.LKCountries.Dto;
 using GradeX.Application.Features.UserManagement.Permission.Dtos;
 using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Queries;
 
-public class GetPermissionByIdQuery : IRequest<PermissionDto>
+public class GetPermissionByIdQuery : IRequest<Result< PermissionDto>>
 {
     public Guid Id { get; set; }
 }
 
-public class GetPermissionByIdQueryHandler(IGradeXDbContext context, IMapper mapper ) : IRequestHandler<GetPermissionByIdQuery, PermissionDto>
+public class GetPermissionByIdQueryHandler(IGradeXDbContext context, IMapper mapper ) : IRequestHandler<GetPermissionByIdQuery, Result<PermissionDto>>
 {
 
 
-    public async Task<PermissionDto> Handle(GetPermissionByIdQuery request, CancellationToken cancellationToken)
+    public async Task<Result<PermissionDto>> Handle(GetPermissionByIdQuery request, CancellationToken cancellationToken)
     {
         var permission = await context.Permissions.FindAsync(request.Id, cancellationToken);
-        if (permission == null) throw new Exception("Permission not found");
+        if (permission == null)
+            return Result.Failure<PermissionDto>(Error.NotFound("No permission found."));
 
 
-        return new PermissionDto
+
+
+        var newpermission = new PermissionDto
         {
             Id = permission.Id,
             Name = permission.Name,
             Category = permission.Category.ToString()
 
         };
+        return Result.Success(newpermission);
+
     }
 }

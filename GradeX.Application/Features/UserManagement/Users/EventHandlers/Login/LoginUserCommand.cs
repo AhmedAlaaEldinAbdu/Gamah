@@ -48,19 +48,19 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
             var user = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == request.PhoneNumber, cancellationToken);
 
             if (user == null)
-                return new LoginResultDto { Success = false, Message = "رقم الجوال غير مسجل." };
+                return new LoginResultDto { Success = false, Message = "The phone number is not registered." };
 
             var result = await _signInManager.PasswordSignInAsync(user, request.Password, false, false);
 
             if (!result.Succeeded)
-                return new LoginResultDto { Success = false, Message = "كلمة المرور غير صحيحة." };
+                return new LoginResultDto { Success = false, Message = "The password is incorrect." };
 
             var token = await GenerateJwtTokenAsync(user);
 
             return new LoginResultDto
             {
                 Success = true,
-                Message = "تم تسجيل الدخول بنجاح.",
+                Message = "Login successful.",
                 Token = token
             };
         }
