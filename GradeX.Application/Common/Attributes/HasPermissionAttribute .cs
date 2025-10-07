@@ -1,12 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using MediatR;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using IAuthorizationFilter = Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.AspNetCore.Http;
-using GradeX.Application.Services;
 
 
 public class HasPermissionAttribute(string permission) : AuthorizeAttribute, IAuthorizationFilter

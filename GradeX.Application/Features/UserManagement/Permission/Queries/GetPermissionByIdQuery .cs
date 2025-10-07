@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
-using MediatR;
 using GradeX.Application.Features.UserManagement.Permission.Dtos;
-using Rega.GradeX.Application.Common.Interfaces;
+using MediatR;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Queries;
 

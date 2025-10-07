@@ -1,8 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using GradeX.Domain.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using GradeX.Domain.Common;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Infrastructure.Data.Interceptors;
 

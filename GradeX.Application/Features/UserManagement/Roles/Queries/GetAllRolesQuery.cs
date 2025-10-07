@@ -1,10 +1,8 @@
 ﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
 using GradeX.Domain.Entities.UserManagement;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.UserManagement.Roles.Queries;
 

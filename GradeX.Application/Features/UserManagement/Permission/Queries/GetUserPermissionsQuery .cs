@@ -1,8 +1,6 @@
-﻿using MediatR;
+﻿using GradeX.Application.Features.UserManagement.Permission.Dtos;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
-using GradeX.Application.Features.UserManagement.Permission.Dtos;
-using GradeX.Domain.Enums;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Queries;
 

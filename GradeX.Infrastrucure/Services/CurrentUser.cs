@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Claims;
-using System.IdentityModel.Tokens.Jwt;
-using Microsoft.AspNetCore.Http;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
+﻿
 
-namespace GradeX.Application.Services
-{
-    public class CurrentUser : ICurrentUser
+using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
+
+public class CurrentUser : ICurrentUser
     {
         private readonly IHttpContextAccessor _httpContextAccessor;
         public CurrentUser(IHttpContextAccessor httpContextAccessor)
@@ -49,4 +44,4 @@ namespace GradeX.Application.Services
             set { }
         }
     }
-}
+

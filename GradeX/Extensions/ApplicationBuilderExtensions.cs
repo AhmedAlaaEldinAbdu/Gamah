@@ -1,9 +1,4 @@
 ﻿using FluentValidation;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
 //using Rega.Common;
 //using Rega.Common.Minio;
 //using Rega.Common.Notification.Interfaces;
@@ -12,8 +7,9 @@ using GradeX.Api.Middlewares;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data;
 using GradeX.Infrastructure.Identity.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 //using Rega.Redis;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Api.Extensions;
 

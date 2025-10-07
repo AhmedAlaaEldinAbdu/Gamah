@@ -1,6 +1,5 @@
 ﻿
-namespace Rega.Rega.GradeX.Application.Common.Interfaces
-{
+
     public interface ICurrentUser
     {
         public Guid Id { get; set; }
@@ -9,4 +8,4 @@ namespace Rega.Rega.GradeX.Application.Common.Interfaces
         public List<string> PermissionsList { get; set; }
         public List<string> Roles { get; set; }
     }
-}
+

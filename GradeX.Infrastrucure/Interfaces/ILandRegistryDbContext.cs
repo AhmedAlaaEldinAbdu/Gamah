@@ -2,8 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
-namespace Rega.GradeX.Application.Common.Interfaces
-{
+
     public interface IGradeXDbContext
     {
         DbSet<ApplicationUser> Users { get; set; }
@@ -21,4 +20,4 @@ namespace Rega.GradeX.Application.Common.Interfaces
 
         IDbContextTransaction BeginTransaction();
     }
-}
+

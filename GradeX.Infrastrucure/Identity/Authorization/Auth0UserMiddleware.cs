@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 using System.IdentityModel.Tokens.Jwt;
 
 

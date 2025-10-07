@@ -1,13 +1,10 @@
-﻿using GradeX.Domain.Common;
-using GradeX.Domain.Entities.UserManagement;
+﻿using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage;
-using Rega.GradeX.Application.Common.Interfaces;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Infrastructure.Data;
 

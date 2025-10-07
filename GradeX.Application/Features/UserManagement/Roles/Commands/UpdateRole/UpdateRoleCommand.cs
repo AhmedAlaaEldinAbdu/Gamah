@@ -1,9 +1,8 @@
-﻿using MediatR;
+﻿using GradeX.Application.Common.Exceptions;
+using GradeX.Domain.Entities.UserManagement;
+using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using GradeX.Application.Common.Exceptions;
-using GradeX.Domain.Entities.UserManagement;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.UserManagement.Roles.Commands.UpdateRole;
 

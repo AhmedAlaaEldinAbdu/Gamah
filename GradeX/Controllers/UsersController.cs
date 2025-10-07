@@ -1,13 +1,12 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using GradeX.Application.Features.UserManagement.Permission.Queries;
+﻿using GradeX.Application.Features.UserManagement.Permission.Queries;
 using GradeX.Application.Features.UserManagement.UserRoles.Commands;
 using GradeX.Application.Features.UserManagement.Users.Commands.CreateUser;
+using GradeX.Application.Features.UserManagement.Users.Commands.DeleteUser;
+using GradeX.Application.Features.UserManagement.Users.Commands.UpdateUser;
 using GradeX.Application.Features.UserManagement.Users.Queries;
 using GradeX.Domain.Constants;
-using GradeX.Application.Features.UserManagement.Users.Commands.UpdateUser;
-using GradeX.Application.Common.Interfaces;
-using GradeX.Application.Features.UserManagement.Users.Commands.DeleteUser;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Api.Controllers;
 [Route("api/users")]

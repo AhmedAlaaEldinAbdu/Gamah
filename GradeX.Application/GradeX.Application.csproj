@@ -39,6 +39,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GradeX.Domain\GradeX.Domain.csproj" />
+    <ProjectReference Include="..\GradeX.Infrastrucure\GradeX.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -53,6 +54,7 @@
     <Folder Include="Features\UserManagement\Users\Commands\CreateUser\" />
     <Folder Include="Features\UserManagement\Users\Commands\DeleteUser\" />
     <Folder Include="Features\UserManagement\Users\Commands\UpdateUser\" />
+    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>

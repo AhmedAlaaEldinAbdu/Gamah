@@ -1,12 +1,9 @@
 ﻿using FluentValidation;
 using MediatR;
-using Microsoft.Extensions.Hosting;
-using GradeX.Application.Services;
-using Rega.GradeX.Application.Common.Behaviours;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
-using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
-using GradeX.Application.Common.Interfaces;
+using Microsoft.Extensions.Hosting;
+using Rega.GradeX.Application.Common.Behaviours;
+using System.Reflection;
 
 
 namespace GradeX.Application

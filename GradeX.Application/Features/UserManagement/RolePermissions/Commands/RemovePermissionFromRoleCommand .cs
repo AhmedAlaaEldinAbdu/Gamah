@@ -1,5 +1,4 @@
 ﻿using MediatR;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.UserManagement.RolePermissions.Commands;
 

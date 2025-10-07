@@ -1,13 +1,10 @@
 ﻿using GradeX.Api.Extensions;
 using GradeX.Application;
 using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
-using GradeX.Application.Services;
 using GradeX.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);

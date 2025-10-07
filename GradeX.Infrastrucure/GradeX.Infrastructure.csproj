@@ -27,12 +27,12 @@
 
 
 	<ItemGroup>
-	  <ProjectReference Include="..\GradeX.Application\GradeX.Application.csproj" />
+	  <Folder Include="Data\Configurations\" />
 	</ItemGroup>
 
 
 	<ItemGroup>
-	  <Folder Include="Data\Configurations\" />
+	  <ProjectReference Include="..\GradeX.Domain\GradeX.Domain.csproj" />
 	</ItemGroup>
 
 </Project>

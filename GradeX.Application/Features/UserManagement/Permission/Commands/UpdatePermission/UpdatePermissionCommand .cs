@@ -1,6 +1,5 @@
-﻿using MediatR;
-using GradeX.Domain.Enums;
-using Rega.GradeX.Application.Common.Interfaces;
+﻿using GradeX.Domain.Enums;
+using MediatR;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Commands.UpdatePermission;
 

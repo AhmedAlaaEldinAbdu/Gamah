@@ -1,12 +1,4 @@
-﻿using GradeX.Application.Features.UserManagement.Permission.Commands.UpdatePermission;
-using GradeX.Domain.Enums;
-using MediatR;
-using Rega.GradeX.Application.Common.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MediatR;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Commands.DeletePermission
 {
