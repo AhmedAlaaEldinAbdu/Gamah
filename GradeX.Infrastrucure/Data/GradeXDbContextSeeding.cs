@@ -4,20 +4,23 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using System.Linq.Expressions;
+using System.Threading.Tasks;
 
+using Newtonsoft.Json;
 
 namespace GradeX.Infrastructure.Data;
 
 public class GradeXDbContextSeeding
 {
 
-    public static async Task SeedData(GradeXDbContext GradeXDbContext, string contentRootPath, IConfiguration configuration,
+    public static async Task SeedData(GradeXDbContext _GradeXDbContext, string contentRootPath, IConfiguration configuration,
                                         ILogger<GradeXDbContextSeeding> logger, int? retry = 0)
     {
         int retryForAvaiability = retry.Value;
         try
         {
-
+            await SeedCountriesAsync(_GradeXDbContext);
+            await SeedSuperAdminAsync(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -28,7 +31,32 @@ public class GradeXDbContextSeeding
 
                 logger.LogError(ex, "EXCEPTION ERROR while migrating {DbContextName}", nameof(GradeXDbContext));
 
-                await SeedData(GradeXDbContext, contentRootPath, configuration, logger, retryForAvaiability);
+                await SeedData(_GradeXDbContext, contentRootPath, configuration, logger, retryForAvaiability);
+            }
+        }
+    }
+    private static async Task SeedCountriesAsync(GradeXDbContext _GradeXDbContext)
+    {
+        string countriesSeedDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "CountrySeedData.json")
+        );
+
+        var countries = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKCountries>>(countriesSeedDataAsJson);
+
+        if (countries != null && countries.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                if (!_GradeXDbContext.LKCountries.Any())
+                {
+                    _GradeXDbContext.AddRange(countries);
+                    await _GradeXDbContext.SaveChangesAsync();
+                }
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
             }
         }
     }

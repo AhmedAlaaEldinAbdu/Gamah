@@ -1,10 +1,11 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Text.Json.Serialization;
 
 namespace GradeX.Application.Common.Models;
 
 public class Result
 {
+    [JsonConstructor]
     public Result(bool isSuccess, Error error)
     {
         if (isSuccess && error != Error.None)
@@ -21,7 +22,10 @@ public class Result
         Error = error;
     }
 
+    [JsonPropertyName("succeeded")]
     public bool IsSuccess { get; }
+
+    [JsonPropertyName("error")]
     public Error Error { get; }
 
     public static Result Success() => new(true, Error.None);
@@ -46,18 +50,24 @@ public class Result
 
 public class Result<TValue> : Result
 {
-    private readonly TValue _data;
+    private readonly TValue? _data;
 
-    public Result(TValue data, bool isSuccess, Error error)
+    [JsonConstructor]
+    public Result(TValue? data, bool isSuccess, Error error)
         : base(isSuccess, error)
     {
         _data = data;
     }
 
     [NotNull]
+    [JsonIgnore] // أهم تغيير: تجاهل هذه الproperty في التسلسل
     public TValue Data => IsSuccess
         ? _data!
         : throw new InvalidOperationException("The value of a failure result cannot be accessed.");
+
+    // إضافة property جديدة آمنة للتسلسل
+    [JsonPropertyName("data")]
+    public TValue? SafeData => IsSuccess ? _data : default;
 
     public static implicit operator Result<TValue>(TValue data) => Create(data);
 }

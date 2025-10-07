@@ -34,6 +34,18 @@ namespace GradeX.Infrastructure.UnitOfWorks
 
 
         }
+        public IGRepository<TEntity> LKRepository<TEntity>() where TEntity : BaseLookupEntity
+        {
+            var key = typeof(TEntity).Name;
+            if (!repoistories.ContainsKey(key))
+            {
+                var repository = new GRepository<TEntity>(_context);
+                repoistories.Add(key, repository);
+            }
+            return repoistories[key] as IGRepository<TEntity>;
+
+
+        }
 
         #region Transaction
         public void BeginTransaction() => _transaction = _context.Database.BeginTransaction();

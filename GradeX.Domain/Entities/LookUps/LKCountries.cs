@@ -2,8 +2,7 @@
 {
     public class LKCountries : BaseLookupEntity
     {
-        public string NameAr { get; set; }
-        public string NameEn { get; set; }
+
         public string CountryCode { get; set; }
         public string AreaCode { get; set; }
         public string flag { get; set; }
