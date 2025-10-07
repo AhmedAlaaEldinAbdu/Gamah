@@ -9,6 +9,7 @@ using System.Security.Claims;
 using System.Text;
 
 using Microsoft.EntityFrameworkCore;
+using GradeX.Infrastructure.UnitOfWorks;
 
 
 namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.Login
@@ -23,17 +24,23 @@ namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.Login
 public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResultDto>
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly RoleManager<ApplicationRole> _roleManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly JwtSettings _jwtSettings;
 
         public LoginCommandHandler(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
-            IOptions<JwtSettings> jwtSettings)
+            IOptions<JwtSettings> jwtSettings,
+            RoleManager<ApplicationRole> roleManager,
+            IUnitOfWork unitOfWork)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _jwtSettings = jwtSettings.Value;
+            _roleManager=roleManager;
+            _unitOfWork=unitOfWork;
         }
 
         public async Task<LoginResultDto> Handle(LoginUserCommand request, CancellationToken cancellationToken)
@@ -70,7 +77,29 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
 
             var roles = await _userManager.GetRolesAsync(user);
             claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
+            var permissions = new List<string>();
 
+            foreach (var roleName in roles)
+            {
+                var role = await _roleManager.FindByNameAsync(roleName);
+                if (role != null)
+                {
+                    var rolePermissions = await _unitOfWork.Repository<RolePermission>()
+                        .GetAllAsTracking()
+                        .Where(rp => rp.RoleId == role.Id)
+                        .Include(rp => rp.Permission)
+                        .Select(rp => rp.Permission.Name)
+                        .ToListAsync();
+
+                    permissions.AddRange(rolePermissions);
+                }
+            }
+
+            // إزالة التكرار
+            permissions = permissions.Distinct().ToList();
+
+            // إضافتها داخل التوكن
+            claims.AddRange(permissions.Select(p => new Claim("Permission", p)));
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
