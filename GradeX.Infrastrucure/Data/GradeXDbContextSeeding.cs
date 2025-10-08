@@ -21,7 +21,7 @@ public class GradeXDbContextSeeding
         {
             await SeedCountriesAsync(_GradeXDbContext);
             await SeedSuperAdminAsync(_GradeXDbContext);
-        //    await SeedAcademicSystemsAsync(_GradeXDbContext);
+            await SeedAcademicSystemsAsync(_GradeXDbContext);
 
         }
         catch (Exception ex)
