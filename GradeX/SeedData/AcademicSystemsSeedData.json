@@ -1,0 +1,566 @@
+﻿[
+  {
+    "NameEn": "American System",
+    "NameAr": "النظام الأمريكي",
+    "IsSeed": true,
+    "Grades": [
+      {
+        "Age": 3,
+        "NameEn": "Pre-K (Preschool)(kg1)",
+        "NameAr": "ما قبل الروضة (KG1)"
+      },
+      {
+        "Age": 4,
+        "NameEn": "Pre-K / Pre-K2 (kg2)",
+        "NameAr": "ما قبل الروضة الثانية (KG2)"
+      },
+      {
+        "Age": 5,
+        "NameEn": "Kindergarten (K) (kg3)",
+        "NameAr": "الروضة (KG3)"
+      },
+      {
+        "Age": 6,
+        "NameEn": "Grade 1",
+        "NameAr": "الصف الأول الابتدائي"
+      },
+      {
+        "Age": 7,
+        "NameEn": "Grade 2",
+        "NameAr": "الصف الثاني الابتدائي"
+      },
+      {
+        "Age": 8,
+        "NameEn": "Grade 3",
+        "NameAr": "الصف الثالث الابتدائي"
+      },
+      {
+        "Age": 9,
+        "NameEn": "Grade 4",
+        "NameAr": "الصف الرابع الابتدائي"
+      },
+      {
+        "Age": 10,
+        "NameEn": "Grade 5",
+        "NameAr": "الصف الخامس الابتدائي"
+      },
+      {
+        "Age": 11,
+        "NameEn": "Grade 6 (Middle School)",
+        "NameAr": "الصف السادس (المرحلة المتوسطة)"
+      },
+      {
+        "Age": 12,
+        "NameEn": "Grade 7",
+        "NameAr": "الصف السابع"
+      },
+      {
+        "Age": 13,
+        "NameEn": "Grade 8",
+        "NameAr": "الصف الثامن"
+      },
+      {
+        "Age": 14,
+        "NameEn": "Grade 9 (High School)",
+        "NameAr": "الصف التاسع (الثانوي)"
+      },
+      {
+        "Age": 15,
+        "NameEn": "Grade 10",
+        "NameAr": "الصف العاشر"
+      },
+      {
+        "Age": 16,
+        "NameEn": "Grade 11",
+        "NameAr": "الصف الحادي عشر"
+      },
+      {
+        "Age": 17,
+        "NameEn": "Grade 12 (High School Diploma)",
+        "NameAr": "الصف الثاني عشر (شهادة الثانوية)"
+      }
+    ]
+  },
+  {
+    "NameEn": "British System",
+    "NameAr": "النظام البريطاني",
+    "IsSeed": true,
+    "Grades": [
+      {
+        "Age": 3,
+        "NameEn": "Nursery (Foundation 1)",
+        "NameAr": "الحضانة (المرحلة التمهيدية 1)"
+      },
+      {
+        "Age": 4,
+        "NameEn": "Reception (Foundation 2)",
+        "NameAr": "الاستقبال (المرحلة التمهيدية 2)"
+      },
+      {
+        "Age": 5,
+        "NameEn": "Year 1",
+        "NameAr": "السنة الأولى"
+      },
+      {
+        "Age": 6,
+        "NameEn": "Year 2",
+        "NameAr": "السنة الثانية"
+      },
+      {
+        "Age": 7,
+        "NameEn": "Year 3",
+        "NameAr": "السنة الثالثة"
+      },
+      {
+        "Age": 8,
+        "NameEn": "Year 4",
+        "NameAr": "السنة الرابعة"
+      },
+      {
+        "Age": 9,
+        "NameEn": "Year 5",
+        "NameAr": "السنة الخامسة"
+      },
+      {
+        "Age": 10,
+        "NameEn": "Year 6 (End of Primary)",
+        "NameAr": "السنة السادسة (نهاية المرحلة الابتدائية)"
+      },
+      {
+        "Age": 11,
+        "NameEn": "Year 7 (Start of Secondary)",
+        "NameAr": "السنة السابعة (بداية المرحلة الثانوية)"
+      },
+      {
+        "Age": 12,
+        "NameEn": "Year 8",
+        "NameAr": "السنة الثامنة"
+      },
+      {
+        "Age": 13,
+        "NameEn": "Year 9 (Preparatory IGCSE)",
+        "NameAr": "السنة التاسعة (تحضيرية IGCSE)"
+      },
+      {
+        "Age": 14,
+        "NameEn": "Year 10 (IGCSE)",
+        "NameAr": "السنة العاشرة (IGCSE)"
+      },
+      {
+        "Age": 15,
+        "NameEn": "Year 11 (IGCSE Exams)",
+        "NameAr": "السنة الحادية عشرة (امتحانات IGCSE)"
+      },
+      {
+        "Age": 16,
+        "NameEn": "Year 12 (AS Level)",
+        "NameAr": "السنة الثانية عشرة (مستوى AS)"
+      },
+      {
+        "Age": 17,
+        "NameEn": "Year 13 (A2 Level / A-Level)",
+        "NameAr": "السنة الثالثة عشرة (مستوى A2 / A-Level)"
+      }
+    ]
+  },
+  {
+    "NameEn": "Language System",
+    "NameAr": " اللغات ",
+    "IsSeed": true,
+    "Grades": [
+      {
+        "Age": 3,
+        "NameEn": "KG1",
+        "NameAr": "التمهيدي الأول (KG1)"
+      },
+      {
+        "Age": 4,
+        "NameEn": "KG2",
+        "NameAr": "التمهيدي الثاني (KG2)"
+      },
+      {
+        "Age": 5,
+        "NameEn": "KG3",
+        "NameAr": "التمهيدي الثالث (KG3)"
+      },
+      {
+        "Age": 6,
+        "NameEn": "Grade 1",
+        "NameAr": "الصف الأول الابتدائي"
+      },
+      {
+        "Age": 7,
+        "NameEn": "Grade 2",
+        "NameAr": "الصف الثاني الابتدائي"
+      },
+      {
+        "Age": 8,
+        "NameEn": "Grade 3",
+        "NameAr": "الصف الثالث الابتدائي"
+      },
+      {
+        "Age": 9,
+        "NameEn": "Grade 4",
+        "NameAr": "الصف الرابع الابتدائي"
+      },
+      {
+        "Age": 10,
+        "NameEn": "Grade 5",
+        "NameAr": "الصف الخامس الابتدائي"
+      },
+      {
+        "Age": 11,
+        "NameEn": "Grade 6 (Primary)",
+        "NameAr": "الصف السادس الابتدائي"
+      },
+      {
+        "Age": 12,
+        "NameEn": "Prep 1",
+        "NameAr": "الصف الأول الإعدادي"
+      },
+      {
+        "Age": 13,
+        "NameEn": "Prep 2",
+        "NameAr": "الصف الثاني الإعدادي"
+      },
+      {
+        "Age": 14,
+        "NameEn": "Prep 3",
+        "NameAr": "الصف الثالث الإعدادي"
+      },
+      {
+        "Age": 15,
+        "NameEn": "Secondary 1",
+        "NameAr": "الصف الأول الثانوي"
+      },
+      {
+        "Age": 16,
+        "NameEn": "Secondary 2",
+        "NameAr": "الصف الثاني الثانوي"
+      },
+      {
+        "Age": 17,
+        "NameEn": "Secondary 3",
+        "NameAr": "الصف الثالث الثانوي (ثانوية عامة )"
+      }
+    ]
+  },
+  {
+    "NameEn": " Azhar System",
+    "NameAr": " الأزهري",
+    "IsSeed": true,
+    "Grades": [
+      {
+        "Age": 3,
+        "NameEn": "KG1",
+        "NameAr": "التمهيدي الأول (KG1)"
+      },
+      {
+        "Age": 4,
+        "NameEn": "KG2",
+        "NameAr": "التمهيدي الثاني (KG2)"
+      },
+      {
+        "Age": 5,
+        "NameEn": "KG3",
+        "NameAr": "التمهيدي الثالث (KG3)"
+      },
+      {
+        "Age": 6,
+        "NameEn": "Grade 1",
+        "NameAr": "الصف الأول الابتدائي"
+      },
+      {
+        "Age": 7,
+        "NameEn": "Grade 2",
+        "NameAr": "الصف الثاني الابتدائي"
+      },
+      {
+        "Age": 8,
+        "NameEn": "Grade 3",
+        "NameAr": "الصف الثالث الابتدائي"
+      },
+      {
+        "Age": 9,
+        "NameEn": "Grade 4",
+        "NameAr": "الصف الرابع الابتدائي"
+      },
+      {
+        "Age": 10,
+        "NameEn": "Grade 5",
+        "NameAr": "الصف الخامس الابتدائي"
+      },
+      {
+        "Age": 11,
+        "NameEn": "Grade 6 (Primary)",
+        "NameAr": "الصف السادس الابتدائي"
+      },
+      {
+        "Age": 12,
+        "NameEn": "Prep 1",
+        "NameAr": "الصف الأول الإعدادي"
+      },
+      {
+        "Age": 13,
+        "NameEn": "Prep 2",
+        "NameAr": "الصف الثاني الإعدادي"
+      },
+      {
+        "Age": 14,
+        "NameEn": "Prep 3",
+        "NameAr": "الصف الثالث الإعدادي"
+      },
+      {
+        "Age": 15,
+        "NameEn": "Secondary 1",
+        "NameAr": "الصف الأول الثانوي"
+      },
+      {
+        "Age": 16,
+        "NameEn": "Secondary 2",
+        "NameAr": "الصف الثاني الثانوي"
+      },
+      {
+        "Age": 17,
+        "NameEn": "Secondary 3",
+        "NameAr": "الصف الثالث الثانوي (أزهرية)"
+      }
+    ]
+  },
+  {
+    "NameEn": "Arabic System",
+    "NameAr": "النظام العربي",
+    "IsSeed": true,
+    "Grades": [
+      {
+        "Age": 3,
+        "NameEn": "KG1",
+        "NameAr": "التمهيدي الأول (KG1)"
+      },
+      {
+        "Age": 4,
+        "NameEn": "KG2",
+        "NameAr": "التمهيدي الثاني (KG2)"
+      },
+      {
+        "Age": 5,
+        "NameEn": "KG3",
+        "NameAr": "التمهيدي الثالث (KG3)"
+      },
+      {
+        "Age": 6,
+        "NameEn": "Grade 1",
+        "NameAr": "الصف الأول الابتدائي"
+      },
+      {
+        "Age": 7,
+        "NameEn": "Grade 2",
+        "NameAr": "الصف الثاني الابتدائي"
+      },
+      {
+        "Age": 8,
+        "NameEn": "Grade 3",
+        "NameAr": "الصف الثالث الابتدائي"
+      },
+      {
+        "Age": 9,
+        "NameEn": "Grade 4",
+        "NameAr": "الصف الرابع الابتدائي"
+      },
+      {
+        "Age": 10,
+        "NameEn": "Grade 5",
+        "NameAr": "الصف الخامس الابتدائي"
+      },
+      {
+        "Age": 11,
+        "NameEn": "Grade 6 (Primary)",
+        "NameAr": "الصف السادس الابتدائي"
+      },
+      {
+        "Age": 12,
+        "NameEn": "Prep 1",
+        "NameAr": "الصف الأول الإعدادي"
+      },
+      {
+        "Age": 13,
+        "NameEn": "Prep 2",
+        "NameAr": "الصف الثاني الإعدادي"
+      },
+      {
+        "Age": 14,
+        "NameEn": "Prep 3",
+        "NameAr": "الصف الثالث الإعدادي"
+      },
+      {
+        "Age": 15,
+        "NameEn": "Secondary 1",
+        "NameAr": "الصف الأول الثانوي"
+      },
+      {
+        "Age": 16,
+        "NameEn": "Secondary 2",
+        "NameAr": "الصف الثاني الثانوي"
+      },
+      {
+        "Age": 17,
+        "NameEn": "Secondary 3",
+        "NameAr": "الصف الثالث الثانوي (ثانوية عامة)"
+      }
+    ]
+  },
+  {
+    "NameEn": "Canadian System",
+    "NameAr": "النظام الكندي",
+    "IsSeed": true,
+    "Grades": [
+      {
+        "Age": 5,
+        "NameEn": "Kindergarten (K)",
+        "NameAr": "الروضة (K)"
+      },
+      {
+        "Age": 6,
+        "NameEn": "Grade 1",
+        "NameAr": "الصف الأول الابتدائي"
+      },
+      {
+        "Age": 7,
+        "NameEn": "Grade 2",
+        "NameAr": "الصف الثاني الابتدائي"
+      },
+      {
+        "Age": 8,
+        "NameEn": "Grade 3",
+        "NameAr": "الصف الثالث الابتدائي"
+      },
+      {
+        "Age": 9,
+        "NameEn": "Grade 4",
+        "NameAr": "الصف الرابع الابتدائي"
+      },
+      {
+        "Age": 10,
+        "NameEn": "Grade 5",
+        "NameAr": "الصف الخامس الابتدائي"
+      },
+      {
+        "Age": 11,
+        "NameEn": "Grade 6 (Middle School)",
+        "NameAr": "الصف السادس (المرحلة المتوسطة)"
+      },
+      {
+        "Age": 12,
+        "NameEn": "Grade 7",
+        "NameAr": "الصف السابع"
+      },
+      {
+        "Age": 13,
+        "NameEn": "Grade 8",
+        "NameAr": "الصف الثامن"
+      },
+      {
+        "Age": 14,
+        "NameEn": "Grade 9 (High School)",
+        "NameAr": "الصف التاسع (الثانوي)"
+      },
+      {
+        "Age": 15,
+        "NameEn": "Grade 10",
+        "NameAr": "الصف العاشر"
+      },
+      {
+        "Age": 16,
+        "NameEn": "Grade 11",
+        "NameAr": "الصف الحادي عشر"
+      },
+      {
+        "Age": 17,
+        "NameEn": "Grade 12 (High School Diploma)",
+        "NameAr": "الصف الثاني عشر (شهادة الثانوية)"
+      }
+    ]
+  },
+  {
+    "NameEn": "French System",
+    "NameAr": "النظام الفرنسي",
+    "IsSeed": true,
+    "Grades": [
+      {
+        "Age": 3,
+        "NameEn": "maternelle",
+        "NameAr": "المرحلة التمهيدية "
+      },
+      {
+        "Age": 4,
+        "NameEn": "maternelle",
+        "NameAr": "المرحلة التمهيدية "
+      },
+      {
+        "Age": 5,
+        "NameEn": "maternelle",
+        "NameAr": "المرحلة التمهيدية "
+      },
+      {
+        "Age": 6,
+        "NameEn": "Grade 1 (ecole primaire)",
+        "NameAr": "الصف الأول (المدرسة الابتدائية)"
+      },
+      {
+        "Age": 7,
+        "NameEn": "Grade 2 (ecole primaire)",
+        "NameAr": "الصف الثاني (المدرسة الابتدائية)"
+      },
+      {
+        "Age": 8,
+        "NameEn": "Grade 3 (ecole primaire)",
+        "NameAr": "الصف الثالث (المدرسة الابتدائية)"
+      },
+      {
+        "Age": 9,
+        "NameEn": "Grade 4 (ecole primaire)",
+        "NameAr": "الصف الرابع (المدرسة الابتدائية)"
+      },
+      {
+        "Age": 10,
+        "NameEn": "Grade 5 (ecole primaire)",
+        "NameAr": "الصف الخامس (المدرسة الابتدائية)"
+      },
+      {
+        "Age": 11,
+        "NameEn": "Grade 6 (college)",
+        "NameAr": "الصف السادس (المرحلة المتوسطة)"
+      },
+      {
+        "Age": 12,
+        "NameEn": "Grade 7 (college)",
+        "NameAr": "الصف السابع (المرحلة المتوسطة)"
+      },
+      {
+        "Age": 13,
+        "NameEn": "Grade 8 (college)",
+        "NameAr": "الصف الثامن (المرحلة المتوسطة)"
+      },
+      {
+        "Age": 14,
+        "NameEn": "Grade 9 (college)",
+        "NameAr": "الصف التاسع (المرحلة المتوسطة)"
+      },
+      {
+        "Age": 15,
+        "NameEn": "Grade 10 (Lycee)",
+        "NameAr": "الصف العاشر (المرحلة الثانوية)"
+      },
+      {
+        "Age": 16,
+        "NameEn": "Grade 11 (Lycee)",
+        "NameAr": "الصف الحادي عشر (المرحلة الثانوية)"
+      },
+      {
+        "Age": 17,
+        "NameEn": "Grade 12 (Baccalaureat)",
+        "NameAr": "الصف الثاني عشر (البكالوريا)"
+      }
+    ]
+  }
+]

@@ -1,10 +1,8 @@
 ﻿using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
 
 namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
 {
-    public class UpdateGradeCommand : IRequest<GradeDto>
+    public class UpdateGradeCommand : IRequest<Ardalis.Result.Result<GradeDto>>
     {
         public Guid Id { get; set; }
         public string NameAr { get; set; }
@@ -13,7 +11,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
         public Guid AcademicSubSystemId { get; set; }
     }
 
-    public class UpdateGradeCommandHandler : IRequestHandler<UpdateGradeCommand, GradeDto>
+    public class UpdateGradeCommandHandler : IRequestHandler<UpdateGradeCommand, Ardalis.Result.Result<GradeDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -22,13 +20,10 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<GradeDto> Handle(UpdateGradeCommand request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GradeDto>> Handle(UpdateGradeCommand request, CancellationToken cancellationToken)
         {
             var gradeRepo = _unitOfWork.Repository<Domain.Entities.Education.Grade>();
             var grade = await gradeRepo.GetByIdAsync(request.Id);
-
-            if (grade == null)
-                throw new KeyNotFoundException("Grade not found");
 
             grade.NameAr = request.NameAr;
             grade.NameEn = request.NameEn;
@@ -38,7 +33,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
             await gradeRepo.UpdateAsync(grade);
             await _unitOfWork.SaveChangesAsync();
 
-            return new GradeDto
+            var response = new GradeDto
             {
                 Id = grade.Id,
                 NameAr = grade.NameAr,
@@ -46,6 +41,9 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
                 age = grade.age,
                 AcademicSubSystemId = grade.AcademicSubSystemId
             };
+            return Ardalis.Result.Result.Success(response, "UPDATED_SUCCESSFULY");
+
         }
+
     }
 }

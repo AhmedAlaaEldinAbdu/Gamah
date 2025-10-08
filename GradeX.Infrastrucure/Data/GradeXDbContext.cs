@@ -1,10 +1,14 @@
-﻿using GradeX.Domain.Entities.UserManagement;
+﻿using GradeX.Domain.Entities.Education;
+using GradeX.Domain.Entities.LookUps;
+using GradeX.Domain.Entities.UserManagement;
+using GradeX.Infrastructure.Data.Configurations.Education;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage;
+using System.Reflection.Emit;
 
 namespace GradeX.Infrastructure.Data;
 
@@ -15,7 +19,8 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public GradeXDbContext(DbContextOptions<GradeXDbContext> options) :
         base(options) {
-        this.ChangeTracker.LazyLoadingEnabled = false;
+        //this.ChangeTracker.LazyLoadingEnabled = false;
+
     }
 
     #region User Mangement 
@@ -48,7 +53,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
-       
+
 
         return await base.SaveChangesAsync(cancellationToken);
     }
@@ -58,7 +63,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
         builder.ApplyConfigurationsFromAssembly(typeof(GradeXDbContext).Assembly);
 
         base.OnModelCreating(builder);
- 
+
         builder.Entity<ApplicationUserRole>()
             .HasKey(ur => new { ur.UserId, ur.RoleId });
 
@@ -73,7 +78,17 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
             .WithMany(r => r.UserRoles)
             .HasForeignKey(ur => ur.RoleId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.ApplyConfiguration(new AcademicSystemConfiguration());
+        builder.ApplyConfiguration(new AcademicSubSystemConfiguration());
+        builder.ApplyConfiguration(new AcademicSystemCountryConfiguration());
+        builder.ApplyConfiguration(new AcademicsystemSubSystemConfiguration());
+        builder.ApplyConfiguration(new LKCountriesConfiguration());
+
     }
+
+
+
 
 
     public Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)

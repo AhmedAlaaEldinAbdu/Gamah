@@ -8,6 +8,7 @@ namespace GradeX.Application.Features.UserManagement.Lookup.LKCountries.Dto
 {
     public class LKCountriesDto
     {
+        public Guid Id { get; set; }
         public string ArabicName { get; set; }
         public string EnglishName { get; set; }
         public string CountryCode { get; set; }

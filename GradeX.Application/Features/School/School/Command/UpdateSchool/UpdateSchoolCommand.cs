@@ -45,7 +45,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             school.NumberOfStudents = request.SchoolDto.NumberOfStudents;
             school.NumberOfTeachers = request.SchoolDto.NumberOfTeachers;
             school.IsCurrentSystem = request.SchoolDto.IsCurrentSystem;
-            school.ApplicationFeaturesId = request.SchoolDto.ApplicationFeaturesId;
+            school.LKApplicationFeaturesId = request.SchoolDto.ApplicationFeaturesId;
             school.Email = request.SchoolDto.Email;
             school.WebSite = request.SchoolDto.WebSite;
             school.PhoneNumber = request.SchoolDto.PhoneNumber;

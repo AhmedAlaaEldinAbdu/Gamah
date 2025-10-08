@@ -10,8 +10,8 @@ namespace GradeX.Application.Features.School.School.Dtos
         public DateTime FoundingDate { get; set; }
         public string About { get; set; }
         public string Services { get; set; }
-        public string? NumberOfStudents { get; set; }
-        public string? NumberOfTeachers { get; set; }
+        public int? NumberOfStudents { get; set; }
+        public int? NumberOfTeachers { get; set; }
         public bool IsCurrentSystem { get; set; }
         public virtual ICollection<CreateLicensesAttachmentDto> LicensesAttachments { get; set; } = new List<CreateLicensesAttachmentDto>();
         public Guid ApplicationFeaturesId { get; set; }
@@ -32,21 +32,18 @@ namespace GradeX.Application.Features.School.School.Dtos
     {
         public IFormFile AttachmentFile { get; set; }
         public string AttachmentName { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class CreateFinancialDataDto
     {
         public string BankName { get; set; }
         public string IBAN { get; set; }
         public string AccountNumber { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class CreateFacilitiesDto
     {
         public string Name { get; set; }
         public string? Description { get; set; }
         public string? ImageUrl { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class CreateSchoolBranchesDto
     {
@@ -62,6 +59,5 @@ namespace GradeX.Application.Features.School.School.Dtos
         public double SchoolSpace { get; set; }
         public double Latitude { get; set; }
         public double Longitude { get; set; }
-        public Guid SchoolId { get; set; }
     }
 }

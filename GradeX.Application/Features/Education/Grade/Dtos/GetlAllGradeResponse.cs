@@ -4,6 +4,6 @@ namespace GradeX.Application.Features.Education.Grade.Dtos
 {
     public class GetlAllGradeResponse : PaginationResultDto
     {
-        public List<GradeDto> gradeDtos = new List<GradeDto>();
+        public List<GradeDto> gradeDtos { get; set; } = new List<GradeDto>();
     }
 }

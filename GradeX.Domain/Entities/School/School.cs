@@ -8,11 +8,11 @@
         public DateTime FoundingDate { get; set; }
         public string About { get; set; }
         public string Services { get; set; }
-        public string? NumberOfStudents { get; set; }
-        public string? NumberOfTeachers { get; set; }
+        public int? NumberOfStudents { get; set; }
+        public int? NumberOfTeachers { get; set; }
         public bool IsCurrentSystem { get; set; }
-        public virtual ICollection<LicensesAttachment> LicensesAttachments { get; set; } = new List<LicensesAttachment>();
-        public Guid ApplicationFeaturesId { get; set; }
+        public virtual ICollection<LicensesAttachment> LicensesAttachments { get; set; } = new HashSet<LicensesAttachment>();
+        public Guid LKApplicationFeaturesId { get; set; }
         public virtual LKApplicationFeatures LKApplicationFeatures { get; set; }
         public virtual FinancialData FinancialData { get; set; }
         public string Email { get; set; }
@@ -24,7 +24,7 @@
         public string Region { get; set; }
         public SchoolStatus SchoolStatus { get; set; }
         public bool OtherBranches { get; set; }
-        public virtual ICollection<SchoolBranches> SchoolBranches { get; set; } = new List<SchoolBranches>();
-        public virtual ICollection<Facilities> Facilities { get; set; } = new List<Facilities>();
+        public virtual ICollection<SchoolBranches> SchoolBranches { get; set; } = new HashSet<SchoolBranches>();
+        public virtual ICollection<Facilities> Facilities { get; set; } = new HashSet<Facilities>();
     }
 }

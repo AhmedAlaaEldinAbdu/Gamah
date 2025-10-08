@@ -9,8 +9,11 @@
 
   <ItemGroup>
     <Compile Remove="Features\UserManagement\Permission\Dto\**" />
+    <Compile Remove="Services\**" />
     <EmbeddedResource Remove="Features\UserManagement\Permission\Dto\**" />
+    <EmbeddedResource Remove="Services\**" />
     <None Remove="Features\UserManagement\Permission\Dto\**" />
+    <None Remove="Services\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -57,7 +60,6 @@
     <Folder Include="Features\UserManagement\Users\Commands\CreateUser\" />
     <Folder Include="Features\UserManagement\Users\Commands\DeleteUser\" />
     <Folder Include="Features\UserManagement\Users\Commands\UpdateUser\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>

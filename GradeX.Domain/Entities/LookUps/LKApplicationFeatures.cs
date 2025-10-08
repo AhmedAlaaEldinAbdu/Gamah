@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Common;
-
-namespace GradeX.Domain.Entities.LookUps
+﻿namespace GradeX.Domain.Entities.LookUps
 {
     public class LKApplicationFeatures : BaseLookupEntity
     {

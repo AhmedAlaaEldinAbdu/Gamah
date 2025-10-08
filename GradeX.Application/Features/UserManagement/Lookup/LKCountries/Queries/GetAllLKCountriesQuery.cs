@@ -14,6 +14,7 @@
                 var countries = unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>().GetAllNoTracking()
                     .Select(X => new LKCountriesDto
                     {
+                        Id = X.Id,
                         ArabicName = X.ArabicName,
                         EnglishName = X.EnglishName,
                         AreaCode = X.AreaCode,
