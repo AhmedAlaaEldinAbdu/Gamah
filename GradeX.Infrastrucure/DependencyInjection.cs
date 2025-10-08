@@ -27,7 +27,7 @@ public static class DependencyInjection
             options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
             options.UseSqlServer(connectionString);
             options.EnableSensitiveDataLogging(true);
-            options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+            options.UseLazyLoadingProxies();
         });
 
 

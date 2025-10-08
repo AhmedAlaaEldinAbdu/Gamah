@@ -2,7 +2,7 @@
 {
     public class SchoolBranches : BaseAuditableEntity
     {
-        public int LKCountryId { get; set; }
+        public Guid LKCountryId { get; set; }
         public virtual LookUps.LKCountries LKCountry { get; set; }
         public string City { get; set; }
         public string Neighborhood { get; set; }

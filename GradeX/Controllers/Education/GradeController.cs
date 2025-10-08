@@ -1,12 +1,13 @@
-﻿using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
-using GradeX.Application.Features.Education.Grade.Command.UpdateGrade;
+﻿using GradeX.Api.Controllers;
+using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
 using GradeX.Application.Features.Education.Grade.Command.DeleteGrade;
+using GradeX.Application.Features.Education.Grade.Command.UpdateGrade;
+using GradeX.Application.Features.Education.Grade.Dtos;
 using GradeX.Application.Features.Education.Grade.Queries.GetAllGrades;
 using GradeX.Application.Features.Education.Grade.Queries.GetGradeById;
+using GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSystemId;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using GradeX.Api.Controllers;
-using GradeX.Application.Features.Education.Grade.Dtos;
 
 namespace GradeX.API.Controllers.Education
 {
@@ -25,13 +26,18 @@ namespace GradeX.API.Controllers.Education
             });
             return Ok(result);
         }
+        [HttpGet("GetGradeBySubSystemId")]
+        public async Task<IActionResult> GetGradeBySubSystemId([FromQuery] GetGradeBySubSystemIdQuery query)
+        {
+            var result = await Mediator.Send(query);
+            return Ok(result);
+        }
 
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             var result = await Mediator.Send(new GetGradeByIdQuery { Id = id });
-            if (result == null)
-                return NotFound();
+          
             return Ok(result);
         }
 
@@ -42,27 +48,19 @@ namespace GradeX.API.Controllers.Education
             return Ok(result);
         }
 
-        [HttpPut("{id:guid}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] UpdateGradeCommand command)
+        [HttpPut]
+        public async Task<IActionResult> Update( [FromBody] UpdateGradeCommand command)
         {
-            if (id != command.Id)
-                return BadRequest("ID mismatch");
+           
 
-            var result = await Mediator.Send(command);
-            if (result == null)
-                return NotFound();
-
-            return Ok(result);
+            return Ok(await Mediator.Send(command));
         }
 
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             var success = await Mediator.Send(new DeleteGradeCommand { Id = id });
-            if (!success)
-                return NotFound();
-
-            return NoContent();
+                    return Ok(success);
         }
     }
 }

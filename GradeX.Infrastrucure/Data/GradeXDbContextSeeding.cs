@@ -21,6 +21,7 @@ public class GradeXDbContextSeeding
         {
             await SeedCountriesAsync(_GradeXDbContext);
             await SeedSuperAdminAsync(_GradeXDbContext);
+        //    await SeedAcademicSystemsAsync(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -51,6 +52,32 @@ public class GradeXDbContextSeeding
                 if (!_GradeXDbContext.LKCountries.Any())
                 {
                     _GradeXDbContext.AddRange(countries);
+                    await _GradeXDbContext.SaveChangesAsync();
+                }
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+
+    private static async Task SeedAcademicSystemsAsync(GradeXDbContext _GradeXDbContext)
+    {
+        string countriesSeedDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "AcademicSystemsSeedData.json")
+        );
+
+        var academicSubSystems = JsonConvert.DeserializeObject<List<Domain.Entities.Education.AcademicSubSystem>>(countriesSeedDataAsJson);
+
+        if (academicSubSystems != null && academicSubSystems.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                if (!_GradeXDbContext.AcademicSubSystems.Any())
+                {
+                    _GradeXDbContext.AddRange(academicSubSystems);
                     await _GradeXDbContext.SaveChangesAsync();
                 }
             }
@@ -119,4 +146,5 @@ public class GradeXDbContextSeeding
     
         }
     }
+
 }
