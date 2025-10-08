@@ -1,4 +1,5 @@
-﻿using GradeX.Application.Features.Education.Grade.Dtos;
+﻿using Ardalis.Result;
+using GradeX.Application.Features.Education.Grade.Dtos;
 using GradeX.Infrastructure.UnitOfWorks;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -6,12 +7,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
 {
-    public class CreateGradeCommand : IRequest<List<GradeDto>>
+    public class CreateGradeCommand : IRequest<Ardalis.Result.Result<List<GradeDto>>>
     {
         public List<CreateGradeDto> createGradeDtos { get; set; } = new();
     }
 
-    public class CreateGradeCommandHandler : IRequestHandler<CreateGradeCommand, List<GradeDto>>
+    public class CreateGradeCommandHandler : IRequestHandler<CreateGradeCommand, Result<List<GradeDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -20,10 +21,10 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<List<GradeDto>> Handle(CreateGradeCommand request, CancellationToken cancellationToken)
+        public async Task<Result<List<GradeDto>>> Handle(CreateGradeCommand request, CancellationToken cancellationToken)
         {
             if (request.createGradeDtos == null || !request.createGradeDtos.Any())
-                throw new ArgumentException("No grades provided");
+                return Ardalis.Result.Result.Error("No grades provided");
 
             var subSystemIds = request.createGradeDtos
                 .Select(x => x.AcademicSubSystemId)
@@ -39,9 +40,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
             var missingIds = subSystemIds.Except(existingIds).ToList();
 
             if (missingIds.Any())
-            {
-                throw new ArgumentException($"Some AcademicSubSystemIds do not exist: {string.Join(", ", missingIds)}");
-            }
+                return Ardalis.Result.Result.Error($"Some AcademicSubSystemIds do not exist: {string.Join(", ", missingIds)}");
 
             var grades = request.createGradeDtos.Select(dto => new Domain.Entities.Education.Grade
             {
@@ -63,7 +62,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
                 AcademicSubSystemId = g.AcademicSubSystemId
             }).ToList();
 
-            return resultDtos;
+            return Ardalis.Result.Result.Success(resultDtos,"su");
         }
     }
 }
