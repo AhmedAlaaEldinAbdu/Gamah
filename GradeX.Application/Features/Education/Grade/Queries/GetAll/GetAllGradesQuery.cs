@@ -1,17 +1,19 @@
-﻿using GradeX.Application.Features.Education.Grade.Dtos;
+﻿using Ardalis.Result;
+using GradeX.Application.Features.Education.Grade.Dtos;
 using GradeX.Infrastructure.Repostories;
 using GradeX.Infrastructure.UnitOfWorks;
 using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
 {
-    public class GetAllGradesQuery : IRequest<GetlAllGradeResponse>
+    public class GetAllGradesQuery : IRequest<Result<GetlAllGradeResponse>>
     {
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
     }
 
-    public class GetAllGradesQueryHandler : IRequestHandler<GetAllGradesQuery, GetlAllGradeResponse>
+    public class GetAllGradesQueryHandler : IRequestHandler<GetAllGradesQuery, Result<GetlAllGradeResponse>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -20,13 +22,19 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<GetlAllGradeResponse> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
+        public async Task<Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
         {
             var paginationInfo = new PaginationResultDto();
 
             var grades = _unitOfWork
                 .Repository<Domain.Entities.Education.Grade>()
                 .GetAllAsNoTracking(request.PageIndex, request.PageSize, ref paginationInfo);
+            if(grades == null|| !grades.Any())
+            {
+                return Result.Error("NOT_FOUND");
+
+
+            }
 
             var gradeDtos = grades.Select(g => new GradeDto
             {
@@ -46,7 +54,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                 PageSize = paginationInfo.PageSize
             };
 
-            return response;
+            return Result.Success(response, "RETRIEVED_SUCCESSFULY");
         }
     }
 }
