@@ -1,6 +1,6 @@
 ﻿namespace GradeX.Infrastructure.Repostories
 {
-    public abstract class PaginationResultDto
+    public  class PaginationResultDto
     {
         public int PageIndex { get; set; }
         public int TotalPages { get; set; }

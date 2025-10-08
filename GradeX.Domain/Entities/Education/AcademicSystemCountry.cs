@@ -5,7 +5,7 @@
         public Guid AcademicSystemId { get; set; }
         public AcademicSystem AcademicSystem { get; set; }
 
-        public int LKCountryId { get; set; }
+        public Guid LKCountryId { get; set; }
         public LKCountries lKCountries { get; set; }
     }
 }

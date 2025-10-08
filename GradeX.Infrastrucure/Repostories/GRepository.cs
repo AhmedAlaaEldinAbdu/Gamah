@@ -26,10 +26,11 @@ namespace GradeX.Infrastructure.Repostories
 
         #region Actions
 
-        //public virtual async Task<T> GetByIdAsync<T, TKey>(TKey id) where T : class
-        //{
-        //    return await _dbContext.Set<T>().FindAsync(id);
-        //}
+        public virtual async Task<T> GetByIdAsync<TKey>(TKey id)
+        {
+            return await _dbContext.Set<T>().FindAsync(id);
+        }
+
 
 
         public virtual IQueryable<T> GetAllNoTracking()
