@@ -1,10 +1,4 @@
-﻿using AutoMapper;
-using GradeX.Application.Common.Models;
-using GradeX.Application.Features.UserManagement.Lookup.LKCountries.Dto;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-
-namespace GradeX.Application.Features.UserManagement.Lookup.LKCountries.Queries
+﻿namespace GradeX.Application.Features.UserManagement.Lookup.LKCountries.Queries
 {
     public class GetAllLKCountriesQuery : IRequest<Result<List<LKCountriesDto>>>
     {
@@ -33,7 +27,7 @@ namespace GradeX.Application.Features.UserManagement.Lookup.LKCountries.Queries
 
                 return Result.Success(countries);
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
                 return Result.Failure<List<LKCountriesDto>>(Error.InternalServerError(ex.Message));
 

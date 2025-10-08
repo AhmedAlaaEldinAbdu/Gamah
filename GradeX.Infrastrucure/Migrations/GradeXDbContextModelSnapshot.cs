@@ -377,11 +377,11 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("About")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("AcademicSubSystemId")
+                    b.Property<Guid>("AcademicSystemId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("ApplicationFeaturesId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("ApplicationFeaturesId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CommunicationOfficer")
                         .HasColumnType("nvarchar(max)");
@@ -391,6 +391,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("FoundingDate")
                         .HasColumnType("datetime2");
@@ -428,6 +431,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("OtherBranches")
                         .HasColumnType("bit");
 
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Region")
                         .HasColumnType("nvarchar(max)");
 
@@ -440,15 +446,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("WebSite")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("email")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("phoneNumber")
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("AcademicSubSystemId");
+                    b.HasIndex("AcademicSystemId");
 
                     b.HasIndex("LKApplicationFeaturesId");
 
@@ -479,10 +479,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<int>("LKCountryId")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("LKCountryId1")
+                    b.Property<Guid>("LKCountryId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("LastModified")
@@ -520,7 +517,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LKCountryId1");
+                    b.HasIndex("LKCountryId");
 
                     b.HasIndex("SchoolId");
 
@@ -929,9 +926,9 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.School", b =>
                 {
-                    b.HasOne("GradeX.Domain.Entities.Education.AcademicSubSystem", "AcademicSubSystem")
+                    b.HasOne("GradeX.Domain.Entities.Education.AcademicSystem", "AcademicSystem")
                         .WithMany()
-                        .HasForeignKey("AcademicSubSystemId")
+                        .HasForeignKey("AcademicSystemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -939,7 +936,7 @@ namespace GradeX.Infrastructure.Migrations
                         .WithMany("Schools")
                         .HasForeignKey("LKApplicationFeaturesId");
 
-                    b.Navigation("AcademicSubSystem");
+                    b.Navigation("AcademicSystem");
 
                     b.Navigation("LKApplicationFeatures");
                 });
@@ -948,7 +945,9 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "LKCountry")
                         .WithMany("SchoolBranches")
-                        .HasForeignKey("LKCountryId1");
+                        .HasForeignKey("LKCountryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.School", "School")
                         .WithMany("SchoolBranches")

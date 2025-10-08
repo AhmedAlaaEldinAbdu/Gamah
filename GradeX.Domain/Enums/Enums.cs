@@ -17,6 +17,6 @@ public enum SchoolStatus
 {
     Accept = 1,
     Reject = 2,
-    pending = 3,
+    Pending = 3,
     Deleted = 4
 }

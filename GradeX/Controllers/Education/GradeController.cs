@@ -1,12 +1,11 @@
-﻿using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
-using GradeX.Application.Features.Education.Grade.Command.UpdateGrade;
+﻿using GradeX.Api.Controllers;
+using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
 using GradeX.Application.Features.Education.Grade.Command.DeleteGrade;
+using GradeX.Application.Features.Education.Grade.Command.UpdateGrade;
+using GradeX.Application.Features.Education.Grade.Dtos;
 using GradeX.Application.Features.Education.Grade.Queries.GetAllGrades;
 using GradeX.Application.Features.Education.Grade.Queries.GetGradeById;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using GradeX.Api.Controllers;
-using GradeX.Application.Features.Education.Grade.Dtos;
 
 namespace GradeX.API.Controllers.Education
 {
@@ -38,7 +37,7 @@ namespace GradeX.API.Controllers.Education
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] List<CreateGradeDto> command)
         {
-            var result = await Mediator.Send(new CreateGradeCommand { createGradeDtos =command});
+            var result = await Mediator.Send(new CreateGradeCommand { createGradeDtos =command });
             return Ok(result);
         }
 
