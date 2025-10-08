@@ -6,6 +6,7 @@ namespace GradeX.Domain.Entities.Education
     {
         public string NameAr { get; set; }
         public string NameEn { get; set; }
+        public int? age { get; set; }
         public Guid AcademicSubSystemId { get; set; }
         public virtual AcademicSubSystem AcademicSubSystem { get; set; }
 

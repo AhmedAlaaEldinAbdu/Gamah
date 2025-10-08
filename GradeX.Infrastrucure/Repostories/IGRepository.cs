@@ -7,7 +7,7 @@ namespace GradeX.Infrastructure.Repostories
     public interface IGRepository<T> where T : class
     {
         Task DeleteRangeAsync(ICollection<T> entities);
-      //  Task<T> GetByIdAsync<T, TKey>(TKey id);
+        Task<T> GetByIdAsync<TKey>(TKey id);
         Task AddAsync(T entity);
         Task AddRangeAsync(ICollection<T> entities);
         Task UpdateAsync(T entity);

@@ -24,7 +24,7 @@ public static class ApplicationBuilderExtensions
         app.UseMiddleware<ExceptionHandlingMiddleware>();
         app.UseMiddleware<Auth0UserMiddleware>(); 
         //app.UseMiddleware<AllowSpecificOriginsMiddleware>();
-        app.UseMiddleware<ResultWrapperMiddleware>();
+   //     app.UseMiddleware<ResultWrapperMiddleware>();
     }
 
     /// <summary>
