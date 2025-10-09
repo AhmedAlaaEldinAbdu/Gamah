@@ -2,7 +2,7 @@
 using GradeX.Application.Features.UserManagement.Lookup.LKCountries.Queries;
 using Microsoft.AspNetCore.Mvc;
 
-namespace GradeX.Controllers
+namespace GradeX.Controllers.LookUps.LKCountries
 {
     [Route("api/[controller]")]
     [ApiController]

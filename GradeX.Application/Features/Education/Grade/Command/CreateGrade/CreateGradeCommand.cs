@@ -1,8 +1,4 @@
-﻿using Ardalis.Result;
-using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
+﻿using GradeX.Application.Features.Education.Grade.Dtos;
 
 
 namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
@@ -12,7 +8,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
         public List<CreateGradeDto> createGradeDtos { get; set; } = new();
     }
 
-    public class CreateGradeCommandHandler : IRequestHandler<CreateGradeCommand, Result<List<GradeDto>>>
+    public class CreateGradeCommandHandler : IRequestHandler<CreateGradeCommand, Ardalis.Result.Result<List<GradeDto>>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -21,7 +17,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Result<List<GradeDto>>> Handle(CreateGradeCommand request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<List<GradeDto>>> Handle(CreateGradeCommand request, CancellationToken cancellationToken)
         {
 
             var grades = request.createGradeDtos.Select(dto => new Domain.Entities.Education.Grade
@@ -44,7 +40,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
                 AcademicSubSystemId = g.AcademicSubSystemId
             }).ToList();
 
-            return Result.Success(resultDtos, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(resultDtos, "ADDED_SUCCESSFULY");
         }
     }
 }

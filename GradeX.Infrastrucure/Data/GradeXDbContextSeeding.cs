@@ -22,6 +22,7 @@ public class GradeXDbContextSeeding
             await SeedCountriesAsync(_GradeXDbContext);
             await SeedSuperAdminAsync(_GradeXDbContext);
             await SeedAcademicSystemsAsync(_GradeXDbContext);
+            await SeedApplicationFeatures(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -61,7 +62,6 @@ public class GradeXDbContextSeeding
             }
         }
     }
-
     private static async Task SeedAcademicSystemsAsync(GradeXDbContext _GradeXDbContext)
     {
         string countriesSeedDataAsJson = File.ReadAllText(
@@ -87,7 +87,31 @@ public class GradeXDbContextSeeding
             }
         }
     }
+    private static async Task SeedApplicationFeatures(GradeXDbContext _GradeXDbContext)
+    {
+        string ApplicationFeaturesDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKApplicationFeaturesSeedData.json")
+        );
 
+        var ApplicationFeatures = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKApplicationFeatures>>(ApplicationFeaturesDataAsJson);
+
+        if (ApplicationFeatures != null && ApplicationFeatures.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                if (!_GradeXDbContext.LKApplicationFeatures.Any())
+                {
+                    _GradeXDbContext.AddRange(ApplicationFeatures);
+                    await _GradeXDbContext.SaveChangesAsync();
+                }
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
     public static async Task SeedSuperAdminAsync(GradeXDbContext context)
     {
         try { 

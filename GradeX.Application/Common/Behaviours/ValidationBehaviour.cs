@@ -1,6 +1,5 @@
 ﻿using Ardalis.Result;
 using FluentValidation;
-using MediatR;
 
 public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
     where TRequest : IRequest<TResponse>
@@ -42,9 +41,9 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
 
             // ✅ Result<T> with generic type
             if (typeof(TResponse).IsGenericType &&
-                typeof(TResponse).GetGenericTypeDefinition() == typeof(Result<>))
+                typeof(TResponse).GetGenericTypeDefinition() == typeof(Ardalis.Result.Result<>))
             {
-                var resultType = typeof(Result<>).MakeGenericType(typeof(TResponse).GetGenericArguments()[0]);
+                var resultType = typeof(Ardalis.Result.Result<>).MakeGenericType(typeof(TResponse).GetGenericArguments()[0]);
                 var invalidMethod = resultType.GetMethod("Invalid", new[] { typeof(List<ValidationError>) });
 
                 if (invalidMethod != null)
@@ -55,9 +54,9 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
             }
 
             // ✅ Result بدون Generic
-            if (typeof(TResponse) == typeof(Result))
+            if (typeof(TResponse) == typeof(Ardalis.Result.Result))
             {
-                return (TResponse)(object)Result.Invalid(validationErrors);
+                return (TResponse)(object)Ardalis.Result.Result.Invalid(validationErrors);
             }
 
             throw new ValidationException(failures);

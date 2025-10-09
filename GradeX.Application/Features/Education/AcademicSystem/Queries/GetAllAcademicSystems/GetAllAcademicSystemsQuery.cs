@@ -1,22 +1,16 @@
-﻿using Ardalis.Result;
-using AutoMapper;
-using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
+﻿using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
 using GradeX.Application.Features.Education.AcademicSystem.Dtos;
-using GradeX.Application.Features.UserManagement.Lookup.LKCountries.Dto;
 using GradeX.Infrastructure.Repostories;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAcademicSystems
 {
-    public class GetAllAcademicSystemsQuery : IRequest<Result<GetallAcademicSubSystemResponse>>
+    public class GetAllAcademicSystemsQuery : IRequest<Ardalis.Result.Result<GetallAcademicSubSystemResponse>>
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
     }
 
-    public class GetAllAcademicSystemsQueryHandler : IRequestHandler<GetAllAcademicSystemsQuery, Result<GetallAcademicSubSystemResponse>>
+    public class GetAllAcademicSystemsQueryHandler : IRequestHandler<GetAllAcademicSystemsQuery, Ardalis.Result.Result<GetallAcademicSubSystemResponse>>
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
@@ -27,17 +21,17 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
             _mapper = mapper;
         }
 
-        public async Task<Result<GetallAcademicSubSystemResponse>> Handle(GetAllAcademicSystemsQuery request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GetallAcademicSubSystemResponse>> Handle(GetAllAcademicSystemsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
                 .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
                .Select(academicSystem => new AcademicSubSystemResponse
-            {
-                Id = academicSystem.Id,
-                Type = academicSystem.Type,
-                LKCountriesDto = academicSystem.AcademicSystemCountry
+               {
+                   Id = academicSystem.Id,
+                   Type = academicSystem.Type,
+                   LKCountriesDto = academicSystem.AcademicSystemCountry
                     .Select(c => new LKCountriesDto
                     {
                         Id = c.lKCountries.Id,
@@ -47,19 +41,19 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
                         CountryCode = c.lKCountries.CountryCode,
                         flag = c.lKCountries.flag
                     }).ToList(),
-                AcademicSubSystemDto = academicSystem.AcademicsystemSubSystem
+                   AcademicSubSystemDto = academicSystem.AcademicsystemSubSystem
                     .Select(s => new AcademicSubSystemDto
                     {
                         Id = s.AcademicSubSystem.Id,
                         NameAr = s.AcademicSubSystem.NameAr,
                         NameEn = s.AcademicSubSystem.NameEn
                     }).ToList()
-            }).ToList();
+               }).ToList();
 
 
 
             if (!items.Any())
-                return Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error("NOT_FOUND");
 
 
             var response = new GetallAcademicSubSystemResponse
@@ -71,7 +65,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
                 PageSize = pagination.PageSize
             };
 
-            return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULLY");
         }
     }
 

@@ -1,0 +1,73 @@
+﻿using GradeX.Domain.Entities.School;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace GradeX.Infrastructure.Persistence.Configurations.School
+{
+    public class SchoolBranchesConfiguration : IEntityTypeConfiguration<SchoolBranches>
+    {
+        public void Configure(EntityTypeBuilder<SchoolBranches> builder)
+        {
+            // Table Name
+            builder.ToTable("SchoolBranches");
+
+            // Primary Key
+            builder.HasKey(sb => sb.Id);
+
+            // Properties Configuration
+            builder.Property(sb => sb.City)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            builder.Property(sb => sb.Neighborhood)
+                .HasMaxLength(100);
+
+            builder.Property(sb => sb.Region)
+                .HasMaxLength(100);
+
+            builder.Property(sb => sb.Street)
+                .HasMaxLength(200);
+
+            builder.Property(sb => sb.buildingNumber)
+                .HasMaxLength(20);
+
+            builder.Property(sb => sb.ZipCode)
+                .HasMaxLength(20);
+
+            builder.Property(sb => sb.BuildingCount)
+                .IsRequired();
+
+            builder.Property(sb => sb.ClassCount)
+                .IsRequired();
+
+            builder.Property(sb => sb.SchoolSpace)
+                .IsRequired()
+                .HasColumnType("decimal(10,2)");
+
+            builder.Property(sb => sb.Latitude)
+                .IsRequired()
+                .HasColumnType("decimal(9,6)");
+
+            builder.Property(sb => sb.Longitude)
+                .IsRequired()
+                .HasColumnType("decimal(9,6)");
+
+            // Relationships
+            builder.HasOne(sb => sb.LKCountry)
+                .WithMany(c => c.SchoolBranches)
+                .HasForeignKey(sb => sb.LKCountryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(sb => sb.School)
+                .WithMany(s => s.SchoolBranches)
+                .HasForeignKey(sb => sb.SchoolId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Indexes
+            builder.HasIndex(sb => sb.SchoolId);
+            builder.HasIndex(sb => sb.LKCountryId);
+            builder.HasIndex(sb => sb.City);
+            builder.HasIndex(sb => new { sb.Latitude, sb.Longitude });
+        }
+    }
+}

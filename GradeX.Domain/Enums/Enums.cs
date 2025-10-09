@@ -15,8 +15,8 @@ public enum AcademicSystemType
 
 public enum SchoolStatus
 {
-    Accept = 1,
-    Reject = 2,
-    pending = 3,
-    Deleted = 4
+    Accept = 1, //مقبول
+    Reject = 2, //مرفوض
+    Pending = 3, //قيد المراجعة
+    Deleted = 4 //محذوف
 }

@@ -104,8 +104,8 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     IsSeed = table.Column<bool>(type: "bit", nullable: false),
-                    ArabicName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    EnglishName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ArabicName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    EnglishName = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
@@ -118,8 +118,8 @@ namespace GradeX.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    CountryCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
-                    AreaCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
+                    CountryCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
+                    AreaCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
                     flag = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     IsSeed = table.Column<bool>(type: "bit", nullable: false, defaultValue: false),
                     ArabicName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
@@ -327,23 +327,22 @@ namespace GradeX.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    AcademicSubSystemId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
+                    AcademicSystemId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     FoundingDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    About = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Services = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    NumberOfStudents = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    NumberOfTeachers = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    About = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
+                    Services = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    NumberOfStudents = table.Column<int>(type: "int", maxLength: 50, nullable: true),
+                    NumberOfTeachers = table.Column<int>(type: "int", maxLength: 50, nullable: true),
                     IsCurrentSystem = table.Column<bool>(type: "bit", nullable: false),
-                    ApplicationFeaturesId = table.Column<int>(type: "int", nullable: false),
-                    LKApplicationFeaturesId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    email = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    WebSite = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    phoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    LandlineNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CommunicationOfficer = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Neighborhood = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Region = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    LKApplicationFeaturesId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    WebSite = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
+                    LandlineNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
+                    CommunicationOfficer = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Neighborhood = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Region = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     SchoolStatus = table.Column<int>(type: "int", nullable: false),
                     OtherBranches = table.Column<bool>(type: "bit", nullable: false),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -356,16 +355,17 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     table.PrimaryKey("PK_Schools", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Schools_AcademicSubSystems_AcademicSubSystemId",
-                        column: x => x.AcademicSubSystemId,
-                        principalTable: "AcademicSubSystems",
+                        name: "FK_Schools_AcademicSystems_AcademicSystemId",
+                        column: x => x.AcademicSystemId,
+                        principalTable: "AcademicSystems",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Schools_LKApplicationFeatures_LKApplicationFeaturesId",
                         column: x => x.LKApplicationFeaturesId,
                         principalTable: "LKApplicationFeatures",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -432,9 +432,9 @@ namespace GradeX.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    ImageUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     SchoolId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ArabicName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     EnglishName = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -452,13 +452,13 @@ namespace GradeX.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "FinancialDatas",
+                name: "FinancialData",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    BankName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    IBAN = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    AccountNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    BankName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    IBAN = table.Column<string>(type: "nvarchar(34)", maxLength: 34, nullable: false),
+                    AccountNumber = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     SchoolId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CreatedById = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -468,9 +468,9 @@ namespace GradeX.Infrastructure.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_FinancialDatas", x => x.Id);
+                    table.PrimaryKey("PK_FinancialData", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_FinancialDatas_Schools_SchoolId",
+                        name: "FK_FinancialData_Schools_SchoolId",
                         column: x => x.SchoolId,
                         principalTable: "Schools",
                         principalColumn: "Id",
@@ -482,9 +482,9 @@ namespace GradeX.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    FileName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    FileUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    AttachmentName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    FileName = table.Column<string>(type: "nvarchar(255)", maxLength: 255, nullable: false),
+                    FileUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    AttachmentName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
                     SchoolId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CreatedById = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -510,17 +510,17 @@ namespace GradeX.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     LKCountryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     LKCountryId1 = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    City = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Neighborhood = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Region = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Street = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    buildingNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ZipCode = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    City = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Neighborhood = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Region = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    Street = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    buildingNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
+                    ZipCode = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: true),
                     BuildingCount = table.Column<int>(type: "int", nullable: false),
                     ClassCount = table.Column<int>(type: "int", nullable: false),
-                    SchoolSpace = table.Column<double>(type: "float", nullable: false),
-                    Latitude = table.Column<double>(type: "float", nullable: false),
-                    Longitude = table.Column<double>(type: "float", nullable: false),
+                    SchoolSpace = table.Column<decimal>(type: "decimal(10,2)", nullable: false),
+                    Latitude = table.Column<decimal>(type: "decimal(9,6)", nullable: false),
+                    Longitude = table.Column<decimal>(type: "decimal(9,6)", nullable: false),
                     SchoolId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CreatedById = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -637,13 +637,29 @@ namespace GradeX.Infrastructure.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Facilities_Name",
+                table: "Facilities",
+                column: "Name");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Facilities_SchoolId",
                 table: "Facilities",
                 column: "SchoolId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_FinancialDatas_SchoolId",
-                table: "FinancialDatas",
+                name: "IX_FinancialData_AccountNumber",
+                table: "FinancialData",
+                column: "AccountNumber");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_FinancialData_IBAN",
+                table: "FinancialData",
+                column: "IBAN",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_FinancialData_SchoolId",
+                table: "FinancialData",
                 column: "SchoolId",
                 unique: true);
 
@@ -658,9 +674,26 @@ namespace GradeX.Infrastructure.Migrations
                 column: "AcademicSubSystemId1");
 
             migrationBuilder.CreateIndex(
+                name: "IX_LicensesAttachments_FileName",
+                table: "LicensesAttachments",
+                column: "FileName");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_LicensesAttachments_SchoolId",
                 table: "LicensesAttachments",
                 column: "SchoolId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_LKApplicationFeatures_EnglishName",
+                table: "LKApplicationFeatures",
+                column: "EnglishName",
+                unique: true,
+                filter: "[EnglishName] IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_LKApplicationFeatures_IsSeed",
+                table: "LKApplicationFeatures",
+                column: "IsSeed");
 
             migrationBuilder.CreateIndex(
                 name: "IX_LKCountries_ArabicName",
@@ -670,12 +703,19 @@ namespace GradeX.Infrastructure.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_LKCountries_CountryCode",
                 table: "LKCountries",
-                column: "CountryCode");
+                column: "CountryCode",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_LKCountries_EnglishName",
                 table: "LKCountries",
-                column: "EnglishName");
+                column: "EnglishName",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_LKCountries_IsSeed",
+                table: "LKCountries",
+                column: "IsSeed");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RolePermissions_PermissionId",
@@ -686,6 +726,16 @@ namespace GradeX.Infrastructure.Migrations
                 name: "IX_RolePermissions_RoleId",
                 table: "RolePermissions",
                 column: "RoleId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SchoolBranches_City",
+                table: "SchoolBranches",
+                column: "City");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_SchoolBranches_Latitude_Longitude",
+                table: "SchoolBranches",
+                columns: new[] { "Latitude", "Longitude" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_SchoolBranches_LKCountryId",
@@ -703,14 +753,29 @@ namespace GradeX.Infrastructure.Migrations
                 column: "SchoolId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Schools_AcademicSubSystemId",
+                name: "IX_Schools_AcademicSystemId",
                 table: "Schools",
-                column: "AcademicSubSystemId");
+                column: "AcademicSystemId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Schools_Email",
+                table: "Schools",
+                column: "Email");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Schools_LKApplicationFeaturesId",
                 table: "Schools",
                 column: "LKApplicationFeaturesId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Schools_Name",
+                table: "Schools",
+                column: "Name");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Schools_SchoolStatus",
+                table: "Schools",
+                column: "SchoolStatus");
         }
 
         /// <inheritdoc />
@@ -741,7 +806,7 @@ namespace GradeX.Infrastructure.Migrations
                 name: "Facilities");
 
             migrationBuilder.DropTable(
-                name: "FinancialDatas");
+                name: "FinancialData");
 
             migrationBuilder.DropTable(
                 name: "Grades");
@@ -756,10 +821,10 @@ namespace GradeX.Infrastructure.Migrations
                 name: "SchoolBranches");
 
             migrationBuilder.DropTable(
-                name: "AcademicSystems");
+                name: "AspNetUsers");
 
             migrationBuilder.DropTable(
-                name: "AspNetUsers");
+                name: "AcademicSubSystems");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
@@ -774,7 +839,7 @@ namespace GradeX.Infrastructure.Migrations
                 name: "Schools");
 
             migrationBuilder.DropTable(
-                name: "AcademicSubSystems");
+                name: "AcademicSystems");
 
             migrationBuilder.DropTable(
                 name: "LKApplicationFeatures");

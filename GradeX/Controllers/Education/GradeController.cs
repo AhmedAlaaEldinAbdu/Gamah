@@ -44,7 +44,7 @@ namespace GradeX.API.Controllers.Education
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] List<CreateGradeDto> command)
         {
-            var result = await Mediator.Send(new CreateGradeCommand { createGradeDtos =command});
+            var result = await Mediator.Send(new CreateGradeCommand { createGradeDtos =command });
             return Ok(result);
         }
 

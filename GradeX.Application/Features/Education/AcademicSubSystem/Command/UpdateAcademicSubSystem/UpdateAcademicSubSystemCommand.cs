@@ -1,18 +1,15 @@
-﻿using Ardalis.Result;
-using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
+﻿using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
 
 namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.UpdateAcademicSubSystem
 {
-    public class UpdateAcademicSubSystemCommand : IRequest<Result<AcademicSubSystemDto>>
+    public class UpdateAcademicSubSystemCommand : IRequest<Ardalis.Result.Result<AcademicSubSystemDto>>
     {
         public Guid Id { get; set; }
         public string NameAr { get; set; }
         public string NameEn { get; set; }
     }
 
-    public class UpdateAcademicSubSystemCommandHandler : IRequestHandler<UpdateAcademicSubSystemCommand, Result<AcademicSubSystemDto>>
+    public class UpdateAcademicSubSystemCommandHandler : IRequestHandler<UpdateAcademicSubSystemCommand, Ardalis.Result.Result<AcademicSubSystemDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -21,17 +18,17 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Updat
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Result<AcademicSubSystemDto>> Handle(UpdateAcademicSubSystemCommand request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<AcademicSubSystemDto>> Handle(UpdateAcademicSubSystemCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error("NOT_FOUND");
 
             entity.NameAr = request.NameAr;
             entity.NameEn = request.NameEn;
 
-        await    _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>().UpdateAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();
 
             var dto = new AcademicSubSystemDto
@@ -41,7 +38,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Updat
                 NameEn = entity.NameEn
             };
 
-            return Result.Success(dto, "UPDATED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(dto, "UPDATED_SUCCESSFULLY");
         }
     }
 }

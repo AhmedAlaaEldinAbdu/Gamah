@@ -1,14 +1,9 @@
-﻿using Ardalis.Result;
-using Azure;
-using GradeX.Application.Features.Education.Grade.Dtos;
+﻿using GradeX.Application.Features.Education.Grade.Dtos;
 using GradeX.Infrastructure.Repostories;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSystemId
 {
-    public class GetGradeBySubSystemIdQuery : IRequest<Result<GetlAllGradeResponse>>
+    public class GetGradeBySubSystemIdQuery : IRequest<Ardalis.Result.Result<GetlAllGradeResponse>>
     {
         public Guid AcademicSubSystemId { get; set; }
         public int PageIndex { get; set; }
@@ -16,14 +11,14 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
     }
 
     public class GetGradeBySubSystemIdQueryHandler(IUnitOfWork unitOfWork)
-        : IRequestHandler<GetGradeBySubSystemIdQuery, Result<GetlAllGradeResponse>>
+        : IRequestHandler<GetGradeBySubSystemIdQuery, Ardalis.Result.Result<GetlAllGradeResponse>>
     {
-        public async Task<Result<GetlAllGradeResponse>> Handle(GetGradeBySubSystemIdQuery request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GetlAllGradeResponse>> Handle(GetGradeBySubSystemIdQuery request, CancellationToken cancellationToken)
         {
             var paginationInfo = new PaginationResultDto();
 
             var grades = await unitOfWork.Repository<Domain.Entities.Education.Grade>()
-                .GetAllAsNoTracking(x => x.AcademicSubSystemId == request.AcademicSubSystemId , request.PageIndex, request.PageSize, ref paginationInfo)
+                .GetAllAsNoTracking(x => x.AcademicSubSystemId == request.AcademicSubSystemId, request.PageIndex, request.PageSize, ref paginationInfo)
                 .Select(x => new GradeDto
                 {
                     Id = x.Id,
@@ -35,7 +30,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
                 .ToListAsync(cancellationToken);
 
             if (grades == null || !grades.Any())
-                return Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error("NOT_FOUND");
             var response = new GetlAllGradeResponse
             {
                 gradeDtos = grades,
@@ -45,7 +40,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
                 PageSize = paginationInfo.PageSize
             };
 
-            return Result.Success(response, "RETRIEVED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULY");
         }
     }
 }

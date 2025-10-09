@@ -1,15 +1,11 @@
-﻿using Ardalis.Result;
-using GradeX.Application.Features.Education.AcademicSystem.Dtos;
+﻿using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 using GradeX.Domain.Entities.Education;
 using GradeX.Domain.Enums;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 
 namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem
 {
-    public class UpdateAcademicSystemCommand : IRequest<Result<AcademicSystemDto>>
+    public class UpdateAcademicSystemCommand : IRequest<Ardalis.Result.Result<AcademicSystemDto>>
     {
         [Required(ErrorMessage = "Id_Is_Required")]
         public Guid Id { get; set; }
@@ -22,9 +18,9 @@ namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAc
     }
 
     public class UpdateAcademicSystemCommandHandler(IUnitOfWork unitOfWork)
-        : IRequestHandler<UpdateAcademicSystemCommand, Result<AcademicSystemDto>>
+        : IRequestHandler<UpdateAcademicSystemCommand, Ardalis.Result.Result<AcademicSystemDto>>
     {
-        public async Task<Result<AcademicSystemDto>> Handle(UpdateAcademicSystemCommand request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<AcademicSystemDto>> Handle(UpdateAcademicSystemCommand request, CancellationToken cancellationToken)
         {
             try
             {
@@ -73,11 +69,11 @@ namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAc
                     CountryIds = request.CountryIds
                 };
 
-                return Result.Success(dto, "UPDATED_SUCCESSFULY");
+                return Ardalis.Result.Result.Success(dto, "UPDATED_SUCCESSFULY");
             }
             catch (Exception ex)
             {
-                return Result.Error($"Error updating Academic System: {ex.Message}");
+                return Ardalis.Result.Result.Error($"Error updating Academic System: {ex.Message}");
             }
         }
     }

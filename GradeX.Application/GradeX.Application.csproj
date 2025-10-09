@@ -9,8 +9,11 @@
 
   <ItemGroup>
     <Compile Remove="Features\UserManagement\Permission\Dto\**" />
+    <Compile Remove="Services\**" />
     <EmbeddedResource Remove="Features\UserManagement\Permission\Dto\**" />
+    <EmbeddedResource Remove="Services\**" />
     <None Remove="Features\UserManagement\Permission\Dto\**" />
+    <None Remove="Services\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -45,6 +48,7 @@
 
   <ItemGroup>
     <Folder Include="Common\Attributes\" />
+    <Folder Include="Features\School\School\Queries\GetById\" />
     <Folder Include="Features\UserManagement\Permission\Commands\CreatePermission\" />
     <Folder Include="Features\UserManagement\Permission\Dtos\" />
     <Folder Include="Features\UserManagement\RolePermissions\Queries\" />
@@ -55,7 +59,6 @@
     <Folder Include="Features\UserManagement\Users\Commands\CreateUser\" />
     <Folder Include="Features\UserManagement\Users\Commands\DeleteUser\" />
     <Folder Include="Features\UserManagement\Users\Commands\UpdateUser\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>

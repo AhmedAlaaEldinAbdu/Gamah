@@ -1,19 +1,15 @@
-﻿using Ardalis.Result;
-using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
+﻿using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
 using GradeX.Infrastructure.Repostories;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.Education.AcademicSubSystem.Queries.GetAllAcademicSubSystems
 {
-    public class GetAllAcademicSubSystemsQuery : IRequest<Result<GetAllAcademicSubSystemResponse>>
+    public class GetAllAcademicSubSystemsQuery : IRequest<Ardalis.Result.Result<GetAllAcademicSubSystemResponse>>
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
     }
 
-    public class GetAllAcademicSubSystemsQueryHandler : IRequestHandler<GetAllAcademicSubSystemsQuery, Result<GetAllAcademicSubSystemResponse>>
+    public class GetAllAcademicSubSystemsQueryHandler : IRequestHandler<GetAllAcademicSubSystemsQuery, Ardalis.Result.Result<GetAllAcademicSubSystemResponse>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -22,7 +18,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Queries.GetAll
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Result<GetAllAcademicSubSystemResponse>> Handle(GetAllAcademicSubSystemsQuery request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GetAllAcademicSubSystemResponse>> Handle(GetAllAcademicSubSystemsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
 
@@ -37,7 +33,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Queries.GetAll
 
 
             if (!items.Any())
-                return Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error("NOT_FOUND");
 
 
             var response = new GetAllAcademicSubSystemResponse
@@ -49,7 +45,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULLY");
         }
     }
 }

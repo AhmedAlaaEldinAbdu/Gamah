@@ -7,13 +7,13 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
 {
-    public class GetAllGradesQuery : IRequest<Result<GetlAllGradeResponse>>
+    public class GetAllGradesQuery : IRequest<Ardalis.Result.Result<GetlAllGradeResponse>>
     {
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
     }
 
-    public class GetAllGradesQueryHandler : IRequestHandler<GetAllGradesQuery, Result<GetlAllGradeResponse>>
+    public class GetAllGradesQueryHandler : IRequestHandler<GetAllGradesQuery, Ardalis.Result.Result<GetlAllGradeResponse>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -22,7 +22,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
         {
             var paginationInfo = new PaginationResultDto();
 
@@ -31,9 +31,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                 .GetAllAsNoTracking(request.PageIndex, request.PageSize, ref paginationInfo);
             if(grades == null|| !grades.Any())
             {
-                return Result.Error("NOT_FOUND");
-
-
+                return Ardalis.Result.Result.Error("NOT_FOUND");
             }
 
             var gradeDtos = grades.Select(g => new GradeDto
@@ -54,7 +52,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                 PageSize = paginationInfo.PageSize
             };
 
-            return Result.Success(response, "RETRIEVED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULY");
         }
     }
 }

@@ -2,8 +2,10 @@
 using GradeX.Application;
 using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
 using GradeX.Infrastructure;
+using GradeX.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Http.Json;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -12,6 +14,13 @@ using System.Text.Json;
 var builder = WebApplication.CreateBuilder(args);
 
 // ========== Services Configuration ==========
+
+//Add LazyLoadding Proxies
+builder.Services.AddDbContext<GradeXDbContext>(options =>
+{
+    options.UseLazyLoadingProxies().UseSqlServer(builder.Configuration.GetConnectionString("GradeXDb"));
+    options.EnableSensitiveDataLogging(true);
+});
 
 // Enable CORS
 builder.Services.AddCors(options =>
@@ -94,8 +103,8 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
-        ValidIssuer = jwtSettings.Issuer,       
-        ValidAudience = jwtSettings.Audience, 
+        ValidIssuer = jwtSettings.Issuer,
+        ValidAudience = jwtSettings.Audience,
         IssuerSigningKey = new SymmetricSecurityKey(key)
     };
 });

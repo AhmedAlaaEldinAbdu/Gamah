@@ -1,19 +1,14 @@
-﻿using Ardalis.Result;
-using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
-using GradeX.Application.Features.Education.AcademicSubSystem.Validation;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-using System.Text.Json;
+﻿using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
 
 namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.CreateAcademicSubSystem
 {
-    public class CreateAcademicSubSystemCommand : IRequest<Result<AcademicSubSystemDto>>
+    public class CreateAcademicSubSystemCommand : IRequest<Ardalis.Result.Result<AcademicSubSystemDto>>
     {
         public string NameAr { get; set; }
         public string NameEn { get; set; }
     }
 
-    public class CreateAcademicSubSystemCommandHandler : IRequestHandler<CreateAcademicSubSystemCommand, Result<AcademicSubSystemDto>>
+    public class CreateAcademicSubSystemCommandHandler : IRequestHandler<CreateAcademicSubSystemCommand, Ardalis.Result.Result<AcademicSubSystemDto>>
     {
         private readonly IUnitOfWork _unitOfWork;
 
@@ -22,9 +17,9 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Creat
             _unitOfWork = unitOfWork;
         }
 
-        public async Task<Result<AcademicSubSystemDto>> Handle(CreateAcademicSubSystemCommand request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<AcademicSubSystemDto>> Handle(CreateAcademicSubSystemCommand request, CancellationToken cancellationToken)
         {
-            
+
 
             var entity = new Domain.Entities.Education.AcademicSubSystem
             {
@@ -42,7 +37,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Creat
                 NameEn = entity.NameEn
             };
 
-            return Result.Success(dto, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(dto, "ADDED_SUCCESSFULY");
         }
     }
 }
