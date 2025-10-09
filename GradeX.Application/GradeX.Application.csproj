@@ -48,7 +48,6 @@
 
   <ItemGroup>
     <Folder Include="Common\Attributes\" />
-    <Folder Include="Features\School\School\Queries\GetAll\" />
     <Folder Include="Features\School\School\Queries\GetById\" />
     <Folder Include="Features\UserManagement\Permission\Commands\CreatePermission\" />
     <Folder Include="Features\UserManagement\Permission\Dtos\" />

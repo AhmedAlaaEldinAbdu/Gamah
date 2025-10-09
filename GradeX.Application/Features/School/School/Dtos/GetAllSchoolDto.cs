@@ -3,8 +3,9 @@ using Microsoft.AspNetCore.Http;
 
 namespace GradeX.Application.Features.School.School.Dtos
 {
-    public class CreateSchoolDto
+    public class GetAllSchoolDto
     {
+        public Guid Id { get; set; }
         public string Name { get; set; }
         public Guid AcademicSystemId { get; set; }
         public DateTime FoundingDate { get; set; }
@@ -13,9 +14,9 @@ namespace GradeX.Application.Features.School.School.Dtos
         public int? NumberOfStudents { get; set; }
         public int? NumberOfTeachers { get; set; }
         public bool IsCurrentSystem { get; set; }
-        public virtual ICollection<CreateLicensesAttachmentDto> LicensesAttachments { get; set; } = new List<CreateLicensesAttachmentDto>();
+        public virtual ICollection<GetAllLicensesAttachmentDto> LicensesAttachments { get; set; } = new List<GetAllLicensesAttachmentDto>();
         public Guid ApplicationFeaturesId { get; set; }
-        public virtual CreateFinancialDataDto FinancialData { get; set; }
+        public virtual GetAllFinancialDataDto FinancialData { get; set; }
         public string Email { get; set; }
         public string WebSite { get; set; }
         public string PhoneNumber { get; set; }
@@ -23,30 +24,37 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string CommunicationOfficer { get; set; }
         public string Neighborhood { get; set; }
         public string Region { get; set; }
-        public SchoolStatus SchoolStatus { get; set; } = SchoolStatus.Pending;
+        public SchoolStatus SchoolStatus { get; set; } 
         public bool OtherBranches { get; set; }
-        public virtual ICollection<CreateSchoolBranchesDto> SchoolBranches { get; set; } = new List<CreateSchoolBranchesDto>();
-        public virtual ICollection<CreateFacilitiesDto> Facilities { get; set; } = new List<CreateFacilitiesDto>();
+        public virtual ICollection<GetAllSchoolBranchesDto> SchoolBranches { get; set; } = new List<GetAllSchoolBranchesDto>();
+        public virtual ICollection<GetAllFacilitiesDto> Facilities { get; set; } = new List<GetAllFacilitiesDto>();
     }
-    public class CreateLicensesAttachmentDto
+    public class GetAllLicensesAttachmentDto
     {
-        public IFormFile AttachmentFile { get; set; }
-        public string AttachmentName { get; set; }
+        public Guid Id { get; set; }
+        public string FileName { get; set; }
+        public string FilePath { get; set; }
+        public Guid SchoolId { get; set; }
     }
-    public class CreateFinancialDataDto
+    public class GetAllFinancialDataDto
     {
+        public Guid Id { get; set; }
         public string BankName { get; set; }
         public string IBAN { get; set; }
         public string AccountNumber { get; set; }
+        public Guid SchoolId { get; set; }
     }
-    public class CreateFacilitiesDto
+    public class GetAllFacilitiesDto
     {
+        public Guid Id { get; set; }
         public string Name { get; set; }
         public string? Description { get; set; }
         public string? ImageUrl { get; set; }
+        public Guid SchoolId { get; set; }
     }
-    public class CreateSchoolBranchesDto
+    public class GetAllSchoolBranchesDto
     {
+        public Guid Id { get; set; }
         public Guid LKCountryId { get; set; }
         public string City { get; set; }
         public string Neighborhood { get; set; }
@@ -59,5 +67,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public double SchoolSpace { get; set; }
         public double Latitude { get; set; }
         public double Longitude { get; set; }
+        public Guid SchoolId { get; set; }
     }
 }
