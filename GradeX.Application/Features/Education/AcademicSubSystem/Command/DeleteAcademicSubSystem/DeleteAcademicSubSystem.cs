@@ -23,6 +23,7 @@
 
             await _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
 
             return Ardalis.Result.Result.Success(request.Id, "DELETED_SUCCESSFULLY");
         }

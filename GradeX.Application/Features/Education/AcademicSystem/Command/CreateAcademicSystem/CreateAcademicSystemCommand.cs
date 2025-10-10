@@ -10,7 +10,7 @@ public class CreateAcademicSystemCommand : IRequest<Ardalis.Result.Result<Academ
     public List<Guid> CountryIds { get; set; } = new();
 }
 
-public class CreateAcademicSystemCommandHandler(IUnitOfWork context)
+public class CreateAcademicSystemCommandHandler(IUnitOfWork _unitOfWork)
     : IRequestHandler<CreateAcademicSystemCommand, Ardalis.Result.Result<AcademicSystemDto>>
 {
     public async Task<Ardalis.Result.Result<AcademicSystemDto>> Handle(CreateAcademicSystemCommand request, CancellationToken cancellationToken)
@@ -40,8 +40,9 @@ public class CreateAcademicSystemCommandHandler(IUnitOfWork context)
                 });
             }
 
-            await context.Repository<AcademicSystem>().AddAsync(academicSystem);
-            await context.SaveChangesAsync();
+            await _unitOfWork.Repository<AcademicSystem>().AddAsync(academicSystem);
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
 
             var dto = new AcademicSystemDto
             {

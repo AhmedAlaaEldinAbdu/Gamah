@@ -23,8 +23,9 @@ public class CreatePermissionCommandHandler( IUnitOfWork context)
     {
         var permission = new Domain.Entities.UserManagement.Permission { Name = request.Name  , Category =request.Category};
 
-       await context.Repository<Domain.Entities.UserManagement.Permission>().AddAsync(permission);
+        await context.Repository<Domain.Entities.UserManagement.Permission>().AddAsync(permission);
         await context.SaveChangesAsync();
+        await context.CommitAsync();
 
         return new PermissionDto { Id = permission.Id, Category = permission.Category.ToString(), Name = permission.Name};
     }

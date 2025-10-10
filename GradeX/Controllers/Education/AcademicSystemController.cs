@@ -8,16 +8,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.API.Controllers.Education
 {
-    [Route("api/[controller]")]
-    [ApiController]
+    
     public class AcademicSystemController : BaseController
     {
-        private readonly IMediator _mediator;
-
-        public AcademicSystemController(IMediator mediator)
-        {
-            _mediator = mediator;
-        }
 
         /// <summary>
         /// 🟢 Get all academic systems with pagination and related data (Countries + SubSystems)
@@ -53,8 +46,6 @@ namespace GradeX.API.Controllers.Education
         public async Task<IActionResult> Create([FromBody] CreateAcademicSystemCommand command)
         {
             var result = await _mediator.Send(command);
-
-
             return Ok(result);
         }
 

@@ -23,7 +23,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     return Ardalis.Result.Result.Error("NODATA_PROVIDED");
 
                 var academicSystemExists = await _unitOfWork
-                .Repository<Domain.Entities.Education.AcademicSubSystem>()
+                .Repository<Domain.Entities.Education.AcademicSystem>()
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == request.createSchoolDto.AcademicSystemId && x.IsDeleted == false);
 
@@ -56,7 +56,8 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     CommunicationOfficer = request.createSchoolDto.CommunicationOfficer,
                     Neighborhood = request.createSchoolDto.Neighborhood,
                     Region = request.createSchoolDto.Region,
-                    OtherBranches = request.createSchoolDto.OtherBranches
+                    OtherBranches = request.createSchoolDto.OtherBranches,
+                    SchoolStatus = request.createSchoolDto.SchoolStatus
                 };
 
                 if (request.createSchoolDto.FinancialData != null)
@@ -136,6 +137,8 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
 
                 await _unitOfWork.Repository<Domain.Entities.School.School>().AddAsync(school);
                 await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
                 var resultDtos =  new SchoolDto
                 {
                     Id = school.Id,
