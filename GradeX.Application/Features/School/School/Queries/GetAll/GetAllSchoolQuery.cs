@@ -74,9 +74,17 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         Id = sb.Id,
                         LKCountryId = sb.LKCountryId,
                         City = sb.City,
+                        ZipCode = sb.ZipCode,
+                        Latitude = sb.Latitude,
+                        Longitude = sb.Longitude,
                         Neighborhood = sb.Neighborhood,
                         Region = sb.Region,
-                        Street = sb.Street
+                        Street = sb.Street,
+                        BuildingCount = sb.BuildingCount,
+                        buildingNumber = sb.buildingNumber,
+                        ClassCount = sb.ClassCount,
+                        SchoolSpace = sb.SchoolSpace,
+                        SchoolId = sb.SchoolId
                     }).ToList(),
                     Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
                     {

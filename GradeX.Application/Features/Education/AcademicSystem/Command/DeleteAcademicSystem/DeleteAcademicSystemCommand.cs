@@ -41,8 +41,8 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Command.DeleteAca
                     await _unitOfWork.Repository<AcademicSystemCountry>().DeleteRangeAsync(countryRelations);
 
                 await _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>().DeleteAsync(academicSystem);
-
                 await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();    
 
                 return Ardalis.Result.Result.Success(request.Id, "DELETEDSUCCESSFULY");
             }

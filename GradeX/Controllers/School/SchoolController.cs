@@ -3,27 +3,24 @@ using GradeX.Application.Features.School.School.Command.UpdateSchool;
 using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
+using GradeX.Application.Features.School.School.Queries.GetById;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School
 {
-    [Route("api/[controller]")]
-    [ApiController]
     public class SchoolController : BaseController
     {
         [HttpPost]
         public async Task<IActionResult> Create([FromForm] SchoolDto command)
-            => Ok(await Mediator
-            .Send(new Application.Features.School.School.Command.CreateSchool.CreateSchoolCommand
-            {
-                createSchoolDto = command
-            }));
-
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid Id, [FromForm] SchoolDto Dto)
         {
-            var result = await Mediator.Send(new UpdateSchoolCommand
+            var result = await _mediator.Send(new UpdateSchoolCommand
             {
                 Id = Id,
                 SchoolDto = Dto
@@ -34,7 +31,7 @@ namespace GradeX.Controllers.School
         [HttpPut("{id}/status")]
         public async Task<IActionResult> UpdateStatus(Guid id, [FromQuery] Domain.Enums.SchoolStatus status)
         {
-            var result = await Mediator.Send(new UpdateSchoolStatusCommand
+            var result = await _mediator.Send(new UpdateSchoolStatusCommand
             {
                 SchoolId = id,
                 SchoolStatus = status
@@ -48,13 +45,19 @@ namespace GradeX.Controllers.School
             [FromQuery] int pageSize = 10,
             [FromQuery] SchoolStatus? schoolStatus = null)
         {
-            var result = await Mediator.Send(new GetAllSchoolQuery
+            var result = await _mediator.Send(new GetAllSchoolQuery
             {
                 PageIndex = pageIndex,
                 PageSize = pageSize,
-                SchoolStatus = schoolStatus
+                SchoolStatuses = schoolStatus.HasValue ? new List<SchoolStatus> { schoolStatus.Value } : null
             });
 
+            return Ok(result);
+        }
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetById(Guid id)
+        {
+            var result = await _mediator.Send(new GetSchoolByIdQuery { Id = id });
             return Ok(result);
         }
     }

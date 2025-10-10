@@ -20,12 +20,14 @@
             if (request.SchoolStatus == Domain.Enums.SchoolStatus.Deleted)
             {
                 school.IsDeleted = true;
+                school.SchoolStatus = Domain.Enums.SchoolStatus.Deleted;
             }
 
             school.SchoolStatus = request.SchoolStatus;
 
             await _unitOfWork.Repository<Domain.Entities.School.School>().UpdateAsync(school);
             await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
 
             return Ardalis.Result.Result.Success<string>("UPDATED_SUCCESSFULLY");
         }

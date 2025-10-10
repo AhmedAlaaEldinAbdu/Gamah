@@ -123,24 +123,25 @@ namespace GradeX.Infrastructure.UnitOfWorks
                         if (entry.State == EntityState.Modified)
                         {
                             entry.Entity.LastModifiedById = _user.Id;
-                            entry.Entity.LastModified = DateTime.Now; ;
+                            entry.Entity.LastModified = DateTime.Now;
                         }
                     }
                 }
+
                 if (_context.Database.CurrentTransaction == null)
                     await BeginTransactionAsync();
+
                 await _context.SaveChangesAsync();
-                Commit();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 await RollbackAsync();
-
+                throw; 
             }
-
         }
+
         #endregion
 
-     
+
     }
 }

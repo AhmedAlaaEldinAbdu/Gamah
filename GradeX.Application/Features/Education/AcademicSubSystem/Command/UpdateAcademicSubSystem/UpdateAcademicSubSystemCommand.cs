@@ -30,6 +30,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Updat
 
             await _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
 
             var dto = new AcademicSubSystemDto
             {

@@ -23,7 +23,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             if (school == null)
                 return Ardalis.Result.Result.Error("NOT_FOUND");
 
-            var academicSystemExists = await _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>()
+            var academicSystemExists = await _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == request.SchoolDto.AcademicSystemId, cancellationToken);
 
@@ -152,6 +152,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
             await schoolRepo.UpdateAsync(school);
             await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
 
             var resultDtos = new SchoolDto
             {
