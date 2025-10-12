@@ -334,7 +334,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsSeed")
                         .HasColumnType("bit");
 
-                    b.Property<Guid>("SchoolId")
+                    b.Property<Guid?>("SchoolId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -1074,8 +1074,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.School.School", "School")
                         .WithMany("Facilities")
                         .HasForeignKey("SchoolId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("School");
                 });

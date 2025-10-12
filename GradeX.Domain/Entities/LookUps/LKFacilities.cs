@@ -4,8 +4,8 @@
     {
         public string? Description { get; set; }
         public string? ImageUrl { get; set; }
-        public Guid SchoolId { get; set; }
-        public virtual School.School School { get; set; }
+        public Guid? SchoolId { get; set; }
+        public virtual School.School? School { get; set; }
         public bool IsSeed { get; set; }
     }
 }

@@ -406,7 +406,7 @@ namespace GradeX.Infrastructure.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     ImageUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    SchoolId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    SchoolId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     IsSeed = table.Column<bool>(type: "bit", nullable: false),
                     ArabicName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     EnglishName = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
