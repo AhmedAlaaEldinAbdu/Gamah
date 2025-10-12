@@ -13,8 +13,10 @@
         public int BuildingCount { get; set; }
         public int ClassCount { get; set; }
         public double SchoolSpace { get; set; }
-        public double Latitude { get; set; }
-        public double Longitude { get; set; }
+        //تحديد الموقع على الخريطة
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public string? Address { get; set; } //Full address
         public Guid SchoolId { get; set; }
         public virtual School School { get; set; }
     }

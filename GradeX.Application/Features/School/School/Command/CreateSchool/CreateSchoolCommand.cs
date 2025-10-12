@@ -1,6 +1,5 @@
-﻿using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.Education;
+﻿using GradeX.Application.Helpers.UploadHelper;
+using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
 
@@ -22,28 +21,12 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 if (request == null)
                     return Ardalis.Result.Result.Error("NODATA_PROVIDED");
 
-                var academicSystemExists = await _unitOfWork
-                .Repository<Domain.Entities.Education.AcademicSystem>()
-                .GetAllNoTracking()
-                .AnyAsync(x => x.Id == request.createSchoolDto.AcademicSystemId && x.IsDeleted == false);
-
-                if (!academicSystemExists)
-                    return Ardalis.Result.Result.Error($"AcademicSystemId '{request.createSchoolDto.AcademicSystemId}' NOT_FOUND");
-
-                var ApplicationFeaturesExists = await _unitOfWork
-                    .LKRepository<Domain.Entities.LookUps.LKApplicationFeatures>()
-                    .GetAllNoTracking()
-                    .AnyAsync(x => x.Id == request.createSchoolDto.ApplicationFeaturesId && x.IsDeleted == false);
-
-                if (!ApplicationFeaturesExists)
-                    return Ardalis.Result.Result.Error($"ApplicationFeaturesId '{request.createSchoolDto.ApplicationFeaturesId}' NOT_FOUND");
-
                 var school = new Domain.Entities.School.School
                 {
                     Name = request.createSchoolDto.Name,
                     AcademicSystemId = request.createSchoolDto.AcademicSystemId,
                     FoundingDate = request.createSchoolDto.FoundingDate,
-                    About = request.createSchoolDto.About,
+                    Description = request.createSchoolDto.Description,
                     Services = request.createSchoolDto.Services,
                     NumberOfStudents = request.createSchoolDto.NumberOfStudents,
                     NumberOfTeachers = request.createSchoolDto.NumberOfTeachers,
@@ -97,9 +80,10 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                             ? await Upload.UploadImage(facility.ImageUrl, _hosting, $"Facilities/{facility.ImageUrl.FileName}/Images")
                             : null;
 
-                        school.Facilities.Add(new Facilities
+                        school.Facilities.Add(new LKFacilities
                         {
-                            Name = facility.Name,
+                            ArabicName = facility.ArabicName,
+                            EnglishName = facility.EnglishName,
                             Description = facility.Description,
                             ImageUrl = imagePath
                         });
@@ -107,14 +91,6 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 }
                 if (request.createSchoolDto.SchoolBranches != null && request.createSchoolDto.SchoolBranches.Any())
                 {
-                    var countryIds = request.createSchoolDto.SchoolBranches.Select(b => b.LKCountryId).Distinct();
-                    var countriesExist = await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>()
-                        .GetAllNoTracking()
-                        .Where(c => countryIds.Contains(c.Id))
-                        .CountAsync(cancellationToken);
-
-                    if (countriesExist != countryIds.Count())
-                        return Ardalis.Result.Result.Error("NOT_FOUND");
                     foreach (var branch in request.createSchoolDto.SchoolBranches)
                     {
                         school.SchoolBranches.Add(new SchoolBranches
@@ -139,13 +115,13 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
-                var resultDtos =  new SchoolDto
+                var resultDtos = new SchoolDto
                 {
                     Id = school.Id,
                     Name = school.Name,
                     AcademicSystemId = school.AcademicSystemId,
                     FoundingDate = school.FoundingDate,
-                    About = school.About,
+                    Description = school.Description ?? "",
                     Services = school.Services,
                     NumberOfStudents = school.NumberOfStudents,
                     NumberOfTeachers = school.NumberOfTeachers,
@@ -169,7 +145,8 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     } : null,
                     Facilities = school.Facilities != null && school.Facilities.Any() ? school.Facilities.Select(f => new FacilitiesDto
                     {
-                        Name = f.Name,
+                        ArabicName = f.ArabicName,
+                        EnglishName = f.EnglishName,
                         Description = f.Description,
                         ImageUrl = null,
                         SchoolId = f.SchoolId
@@ -192,8 +169,9 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         BuildingCount = b.BuildingCount,
                         ClassCount = b.ClassCount,
                         SchoolSpace = b.SchoolSpace,
-                        Latitude = b.Latitude,
-                        Longitude = b.Longitude,
+                        Latitude = b.Latitude ?? null,
+                        Longitude = b.Longitude ?? null,
+                        Address = b.Address ?? "",
                         SchoolId = b.SchoolId
                     }).ToList() : new List<SchoolBranchesDto>()
                 };

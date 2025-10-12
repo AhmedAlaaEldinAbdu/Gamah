@@ -1,4 +1,5 @@
 ﻿using GradeX.Application.Helpers.UploadHelper;
+using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
 
@@ -40,7 +41,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             school.Name = request.SchoolDto.Name;
             school.AcademicSystemId = request.SchoolDto.AcademicSystemId;
             school.FoundingDate = request.SchoolDto.FoundingDate;
-            school.About = request.SchoolDto.About;
+            school.Description = request.SchoolDto.Description;
             school.Services = request.SchoolDto.Services;
             school.NumberOfStudents = request.SchoolDto.NumberOfStudents;
             school.NumberOfTeachers = request.SchoolDto.NumberOfTeachers;
@@ -119,9 +120,10 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                         ? await Upload.UploadImage(facility.ImageUrl, _hosting, $"Facilities/{facility.ImageUrl.FileName}/Images")
                         : null;
 
-                    school.Facilities.Add(new Facilities
+                    school.Facilities.Add(new LKFacilities
                     {
-                        Name = facility.Name,
+                        ArabicName = facility.ArabicName,
+                        EnglishName = facility.EnglishName,
                         Description = facility.Description,
                         ImageUrl = imagePath
                     });
@@ -160,7 +162,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 Name = school.Name,
                 AcademicSystemId = school.AcademicSystemId,
                 FoundingDate = school.FoundingDate,
-                About = school.About,
+                Description = school.Description ?? "",
                 Services = school.Services,
                 NumberOfStudents = school.NumberOfStudents,
                 NumberOfTeachers = school.NumberOfTeachers,
@@ -184,7 +186,8 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 } : null,
                 Facilities = school.Facilities != null && school.Facilities.Any() ? school.Facilities.Select(f => new FacilitiesDto
                 {
-                    Name = f.Name,
+                    ArabicName = f.ArabicName,
+                    EnglishName = f.EnglishName,
                     Description = f.Description,
                     ImageUrl = null,
                     SchoolId = f.SchoolId

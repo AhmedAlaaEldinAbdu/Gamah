@@ -60,5 +60,12 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(new GetSchoolByIdQuery { Id = id });
             return Ok(result);
         }
+        [HttpGet("location/filters")]
+        public async Task<IActionResult> GetSchoolLocationFilters()
+        {
+            var result = await _mediator.Send(new GetAllSchoolLocationFiltersQuery());
+            return Ok(result.Value);
+        }
+
     }
 }

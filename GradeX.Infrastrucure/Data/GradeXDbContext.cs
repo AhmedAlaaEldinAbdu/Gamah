@@ -1,5 +1,4 @@
-﻿using GradeX.Domain.Entities.Education;
-using GradeX.Domain.Entities.LookUps;
+﻿using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
 using Microsoft.AspNetCore.Identity;
@@ -8,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage;
-using System.Reflection.Emit;
 
 namespace GradeX.Infrastructure.Data;
 
@@ -18,7 +16,8 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 {
 
     public GradeXDbContext(DbContextOptions<GradeXDbContext> options) :
-        base(options) {
+        base(options)
+    {
         //this.ChangeTracker.LazyLoadingEnabled = false;
 
     }
@@ -34,13 +33,13 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     #region School
     public DbSet<GradeX.Domain.Entities.School.School> Schools { get; set; }
     public DbSet<GradeX.Domain.Entities.School.LicensesAttachment> LicensesAttachments { get; set; }
-    public DbSet<GradeX.Domain.Entities.School.Facilities> Facilities { get; set; }
     public DbSet<GradeX.Domain.Entities.School.SchoolBranches> SchoolBranches { get; set; }
     public DbSet<GradeX.Domain.Entities.School.FinancialData> FinancialDatas { get; set; }
     #endregion
     #region LookUps
     public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKApplicationFeatures> LKApplicationFeatures { get; set; }
+    public DbSet<LKFacilities> LKFacilities { get; set; }
     #endregion
     #region Education
     public DbSet<GradeX.Domain.Entities.Education.AcademicSystem> AcademicSystems { get; set; }

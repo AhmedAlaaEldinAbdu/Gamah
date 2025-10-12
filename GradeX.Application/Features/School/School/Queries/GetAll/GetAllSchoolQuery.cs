@@ -8,6 +8,11 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
         public List<SchoolStatus>? SchoolStatuses { get; set; } //حالة المدرسة
+        public string? SearchTerm { get; set; } 
+        public Guid? AcademicSystemId { get; set; }
+        public Guid? LKCountries { get; set; } // الدولة
+        public Guid? Region { get; set; } // المنطقة
+        public Guid? Neighborhood { get; set; } // الحي
     }
 
     public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork)
@@ -18,18 +23,23 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var schoolsQuery = _unitOfWork.Repository<Domain.Entities.School.School>()
-                .GetAllAsTracking(s => true, request.PageIndex, request.PageSize, ref pagination);
+                .GetAllAsTracking(s => !s.IsDeleted &&
+                (string.IsNullOrWhiteSpace(request.SearchTerm) || s.Name.Contains(request.SearchTerm)) &&
+                (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
+                (!request.LKCountries.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountries)) &&
+                (!request.Region.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.Region)) &&
+                (!request.Neighborhood.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.Neighborhood)),
+                request.PageIndex, request.PageSize, ref pagination);
 
-            // ====== Apply status filter ======
             if (request.SchoolStatuses != null && request.SchoolStatuses.Any())
             {
                 schoolsQuery = schoolsQuery.Where(s =>
                     request.SchoolStatuses.Contains(SchoolStatus.Deleted) && s.IsDeleted  || // لو اختار المدارس المحذوقة
-                    request.SchoolStatuses.Contains(s.SchoolStatus) && s.SchoolStatus != SchoolStatus.Deleted);
+                    request.SchoolStatuses.Contains(s.SchoolStatus) && s.SchoolStatus != SchoolStatus.Deleted); // لو اختار حالة معينة
             }
             else
             {
-                schoolsQuery = schoolsQuery.Where(s => !s.IsDeleted);
+                schoolsQuery = schoolsQuery.Where(s => !s.IsDeleted); // لو مفيش فلتر رجع كل المدارس ال مش محذوفة
             }
 
             var schools = await schoolsQuery
@@ -39,7 +49,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Name = school.Name,
                     AcademicSystemId = school.AcademicSystemId,
                     FoundingDate = school.FoundingDate,
-                    About = school.About,
+                    Description = school.Description ?? "",
                     Services = school.Services,
                     NumberOfStudents = school.NumberOfStudents,
                     NumberOfTeachers = school.NumberOfTeachers,
@@ -75,8 +85,9 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         LKCountryId = sb.LKCountryId,
                         City = sb.City,
                         ZipCode = sb.ZipCode,
-                        Latitude = sb.Latitude,
-                        Longitude = sb.Longitude,
+                        Latitude = sb.Latitude ?? null,
+                        Longitude = sb.Longitude ?? null,
+                        Address = sb.Address ?? "",
                         Neighborhood = sb.Neighborhood,
                         Region = sb.Region,
                         Street = sb.Street,
@@ -89,7 +100,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
                     {
                         Id = f.Id,
-                        Name = f.Name ?? "",
+                        ArabicName = f.ArabicName?? "",
+                        EnglishName = f.EnglishName?? "",
                         Description = f.Description ?? "",
                         ImageUrl = f.ImageUrl ?? "",
                         SchoolId = f.SchoolId
