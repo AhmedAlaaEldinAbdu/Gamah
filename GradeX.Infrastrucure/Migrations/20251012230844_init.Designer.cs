@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GradeX.Infrastructure.Migrations
 {
     [DbContext(typeof(GradeXDbContext))]
-    [Migration("20251012225246_init")]
+    [Migration("20251012230844_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -337,7 +337,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsSeed")
                         .HasColumnType("bit");
 
-                    b.Property<Guid>("SchoolId")
+                    b.Property<Guid?>("SchoolId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -1077,8 +1077,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.School.School", "School")
                         .WithMany("Facilities")
                         .HasForeignKey("SchoolId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("School");
                 });

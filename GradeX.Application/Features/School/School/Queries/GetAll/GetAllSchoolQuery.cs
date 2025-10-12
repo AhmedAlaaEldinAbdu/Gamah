@@ -104,7 +104,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         EnglishName = f.EnglishName?? "",
                         Description = f.Description ?? "",
                         ImageUrl = f.ImageUrl ?? "",
-                        SchoolId = f.SchoolId
+                        SchoolId = f.SchoolId.Value
                     }).ToList()
                 })
                 .ToListAsync();

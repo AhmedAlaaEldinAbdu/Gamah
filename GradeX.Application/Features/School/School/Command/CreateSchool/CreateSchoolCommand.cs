@@ -149,7 +149,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         EnglishName = f.EnglishName,
                         Description = f.Description,
                         ImageUrl = null,
-                        SchoolId = f.SchoolId
+                        SchoolId = f.SchoolId.Value
                     }).ToList() : new List<FacilitiesDto>(),
                     LicensesAttachments = school.LicensesAttachments != null && school.LicensesAttachments.Any() ? school.LicensesAttachments.Select(a => new LicensesAttachmentDto
                     {
