@@ -23,7 +23,7 @@
                 Name = school.Name,
                 AcademicSystemId = school.AcademicSystemId,
                 FoundingDate = school.FoundingDate,
-                About = school.About,
+                Description = school.Description ?? "",
                 Services = school.Services,
                 NumberOfStudents = school.NumberOfStudents,
                 NumberOfTeachers = school.NumberOfTeachers,
@@ -59,8 +59,9 @@
                     LKCountryId = sb.LKCountryId,
                     City = sb.City,
                     ZipCode = sb.ZipCode,
-                    Latitude = sb.Latitude,
-                    Longitude = sb.Longitude,
+                    Latitude = sb.Latitude ?? null,
+                    Longitude = sb.Longitude ?? null,
+                    Address = sb.Address ?? "",
                     Neighborhood = sb.Neighborhood,
                     Region = sb.Region,
                     Street = sb.Street,
@@ -73,7 +74,8 @@
                 Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
                 {
                     Id = f.Id,
-                    Name = f.Name ?? "",
+                    ArabicName = f.ArabicName ?? "",
+                    EnglishName = f.EnglishName ?? "",
                     Description = f.Description ?? "",
                     ImageUrl = f.ImageUrl ?? "",
                     SchoolId = f.SchoolId

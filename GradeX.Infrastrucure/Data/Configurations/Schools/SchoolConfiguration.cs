@@ -22,7 +22,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             builder.Property(s => s.FoundingDate)
                 .IsRequired();
 
-            builder.Property(s => s.About)
+            builder.Property(s => s.Description)
                 .HasMaxLength(1000);
 
             builder.Property(s => s.Services)
@@ -85,6 +85,12 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
                 .WithOne(f => f.School)
                 .HasForeignKey(f => f.SchoolId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(s => s.SchoolUpdateRequest)
+               .WithOne(r => r.School)
+               .HasForeignKey<SchoolUpdateRequest>(r => r.SchoolId)
+               .OnDelete(DeleteBehavior.Cascade);
+
 
             // Indexes
             builder.HasIndex(s => s.Name);

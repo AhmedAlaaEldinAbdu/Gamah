@@ -1,20 +1,24 @@
 ﻿[
   {
+    "Id": "71acb791-7b67-4454-a39c-c2ea98f88888",
     "ArabicName": "الحضور و الإنصراف",
     "EnglishName": "Attendance and departure",
     "IsSeed": true
   },
   {
+    "id": "f5aa127b-79cf-4672-9f69-6f74525e2fe2",
     "ArabicName": "شراء الكتب عن طريقنا",
     "EnglishName": "Buy books through us",
     "IsSeed": true
   },
   {
+    "id": "3e4866e5-8f51-4c3d-bc13-8cf3856fceb2",
     "ArabicName": "دفع المصاريف كاش",
     "EnglishName": "Pay expenses in cash",
     "IsSeed": true
   },
   {
+    "id": "febbc867-02a2-473e-9b23-890ad5ab8ad0",
     "ArabicName": "دفع المصاريف قسط",
     "EnglishName": "Payment of expenses in installments",
     "IsSeed": true

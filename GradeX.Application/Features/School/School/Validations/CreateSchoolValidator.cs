@@ -1,0 +1,168 @@
+﻿using FluentValidation;
+using GradeX.Application.Features.School.School.Command.CreateSchool;
+using System.Text.RegularExpressions;
+
+namespace GradeX.Application.Features.School.School.Validations
+{
+    public class CreateSchoolValidator : AbstractValidator<CreateSchoolCommand>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public CreateSchoolValidator(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork=unitOfWork;
+            //التحقق من وجود AcademicSystemId
+            RuleFor(x => x.createSchoolDto.AcademicSystemId)
+                .MustAsync(AcademicSystemExists)
+                .WithMessage(x => $"AcademicSystemId '{x.createSchoolDto.AcademicSystemId}' NOT_FOUND");
+            //التحقق من وجود ApplicationFeaturesId
+            RuleFor(x => x.createSchoolDto.ApplicationFeaturesId)
+                .MustAsync(ApplicationFeatureExists)
+                .WithMessage(x => $"ApplicationFeaturesId '{x.createSchoolDto.ApplicationFeaturesId}' NOT_FOUND");
+            //التحقق من وجود LKCountryId في كل فرع من فروع المدرسة
+            RuleForEach(x => x.createSchoolDto.SchoolBranches)
+                .MustAsync(async (branch, cancellation) =>
+                await CountryExists(branch.LKCountryId, cancellation))
+                .WithMessage(b => $"LKCountryId '{b.createSchoolDto.SchoolBranches.Select(b => b.LKCountryId)}' NOT_FOUND");
+
+            RuleFor(x => x.createSchoolDto.FoundingDate)
+               .LessThanOrEqualTo(DateTime.UtcNow)
+               .WithMessage("FoundingDate cannot be in the future.");
+            //IBAN حسب كل دولة
+            RuleFor(x => x.createSchoolDto.FinancialData.IBAN)
+                  .NotEmpty().WithMessage("IBAN is required.")
+                  .MustAsync(ValidateIbanByCountries)
+                  .WithMessage("Invalid IBAN format for the provided countries.");
+
+            //AccountNumber
+            RuleFor(x => x.createSchoolDto.FinancialData.AccountNumber)
+                .NotEmpty().WithMessage("AccountNumber is required.")
+                .Matches(@"^\d{6,20}$").WithMessage("AccountNumber must contain only digits (6-20 length).");
+            //Email
+            RuleFor(x => x.createSchoolDto.Email)
+                .NotEmpty().WithMessage("Email is required.")
+                .EmailAddress().WithMessage("Invalid Email format.");
+            //Website
+            RuleFor(x => x.createSchoolDto.WebSite)
+                .NotEmpty().WithMessage("Website is required.")
+                .Matches(@"^(http|https)://").WithMessage("Website must start with http:// or https://");
+            //الرقم حسب كل دولة
+            RuleFor(x => x.createSchoolDto.PhoneNumber)
+                .NotEmpty().WithMessage("Phone number is required.")
+                .MustAsync(ValidatePhoneByCountry)
+                .WithMessage("Invalid phone number format");
+            RuleForEach(x => x.createSchoolDto.Facilities.Select(f => f.ArabicName))
+                .NotEmpty().WithMessage("Name in Arabic is required.")
+                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("Name in Arabic must be written in Arabic.");
+
+            RuleForEach(x => x.createSchoolDto.Facilities.Select(f => f.EnglishName))
+                .NotEmpty().WithMessage("Name in English is required.")
+                .Matches(@"^[A-Za-z\s]+$").WithMessage("Name in English must be written in English.");
+
+            RuleFor(x => x)
+                .Must(IsUniqueNameCombination)
+                .WithMessage("The combination of NameAr and NameEn must be unique.");
+
+        }
+
+        private async Task<bool> AcademicSystemExists(Guid id, CancellationToken cancellationToken)
+        {
+            return await _unitOfWork
+                .Repository<Domain.Entities.Education.AcademicSystem>()
+                .GetAllNoTracking()
+                .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+        }
+        private async Task<bool> ApplicationFeatureExists(Guid id, CancellationToken cancellationToken)
+        {
+            return await _unitOfWork
+                .LKRepository<Domain.Entities.LookUps.LKApplicationFeatures>()
+                .GetAllNoTracking()
+                .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+        }
+        private async Task<bool> CountryExists(Guid id, CancellationToken cancellationToken)
+        {
+            return await _unitOfWork
+                .LKRepository<Domain.Entities.LookUps.LKCountries>()
+                .GetAllNoTracking()
+                .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+        }
+        private async Task<bool> ValidateIbanByCountries(CreateSchoolCommand command, string iban, CancellationToken cancellationToken)
+        {
+            if (string.IsNullOrWhiteSpace(iban))
+                return false;
+
+            var countryIds = command.createSchoolDto.SchoolBranches.Select(b => b.LKCountryId).Distinct().ToList();
+
+            var countryCodes = await _unitOfWork
+                .LKRepository<Domain.Entities.LookUps.LKCountries>()
+                .GetAllNoTracking()
+                .Where(c => countryIds.Contains(c.Id))
+                .Select(c => c.CountryCode)
+                .ToListAsync(cancellationToken);
+
+            foreach (var code in countryCodes)
+            {
+                if (!IsValidIbanForCountry(code, iban))
+                    return false;
+            }
+
+            return true;
+        }
+        private bool IsValidIbanForCountry(string countryCode, string iban)
+        {
+            iban = iban?.Replace(" ", "").ToUpper();
+            if (string.IsNullOrEmpty(iban))
+                return false;
+
+            return countryCode switch
+            {
+                "EGY" => Regex.IsMatch(iban, @"^EG\d{27}$"), // مصر
+                "KSA" => Regex.IsMatch(iban, @"^SA\d{22}$"), // السعودية
+                _ => Regex.IsMatch(iban, @"^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$")
+            };
+        }
+        private async Task<bool> ValidatePhoneByCountry(CreateSchoolCommand command, string phone, CancellationToken cancellationToken)
+        {
+            if (string.IsNullOrWhiteSpace(phone))
+                return false;
+
+            var countryIds = command.createSchoolDto.SchoolBranches.Select(b => b.LKCountryId).Distinct().ToList();
+
+            var countryCodes = await _unitOfWork
+                .LKRepository<Domain.Entities.LookUps.LKCountries>()
+                .GetAllNoTracking()
+                .Where(c => countryIds.Contains(c.Id))
+                .Select(c => c.CountryCode)
+                .ToListAsync(cancellationToken);
+
+            foreach (var code in countryCodes)
+            {
+                if (IsValidPhoneForCountry(code, phone))
+                    return true;
+            }
+
+            return false;
+        }
+        private bool IsValidPhoneForCountry(string countryCode, string phone)
+        {
+            phone = phone.Replace(" ", "").Trim();
+
+            return countryCode switch
+            {
+                "EGY" => Regex.IsMatch(phone, @"^(\+20|0)?1[0-2,5]\d{8}$"),
+                "KSA" => Regex.IsMatch(phone, @"^(\+966|0)?5\d{8}$"),
+                _ => Regex.IsMatch(phone, @"^\+?\d{7,15}$")                // fallback عام
+            };
+        }
+        private bool IsUniqueNameCombination(CreateSchoolCommand command)
+        {
+            var repository = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKFacilities>();
+            var LookUp = repository.GetAllAsTracking(x =>
+            command.createSchoolDto.Facilities.Any(f =>
+            (f.ArabicName == x.ArabicName || f.EnglishName == x.EnglishName)) && !x.IsDeleted)
+                .FirstOrDefault();
+
+            return LookUp == null;
+        }
+    }
+}

@@ -1,12 +1,12 @@
-﻿using GradeX.Domain.Entities.School;
+﻿using GradeX.Domain.Entities.LookUps;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GradeX.Infrastructure.Persistence.Configurations.School
 {
-    public class FacilitiesConfiguration : IEntityTypeConfiguration<Facilities>
+    public class FacilitiesConfiguration : IEntityTypeConfiguration<LKFacilities>
     {
-        public void Configure(EntityTypeBuilder<Facilities> builder)
+        public void Configure(EntityTypeBuilder<LKFacilities> builder)
         {
             // Table Name
             builder.ToTable("Facilities");
@@ -14,8 +14,11 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School
             // Primary Key
             builder.HasKey(f => f.Id);
 
-            // Properties Configuration
-            builder.Property(f => f.Name)
+            builder.Property(e => e.ArabicName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            builder.Property(e => e.EnglishName)
                 .IsRequired()
                 .HasMaxLength(100);
 
@@ -33,7 +36,8 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School
 
             // Indexes
             builder.HasIndex(f => f.SchoolId);
-            builder.HasIndex(f => f.Name);
+            builder.HasIndex(f => f.ArabicName);
+            builder.HasIndex(f => f.EnglishName);
         }
     }
 }

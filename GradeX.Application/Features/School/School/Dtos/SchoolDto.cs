@@ -9,7 +9,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string Name { get; set; }
         public Guid AcademicSystemId { get; set; }
         public DateTime FoundingDate { get; set; }
-        public string About { get; set; }
+        public string? Description { get; set; }
         public string Services { get; set; }
         public int? NumberOfStudents { get; set; }
         public int? NumberOfTeachers { get; set; }
@@ -46,7 +46,8 @@ namespace GradeX.Application.Features.School.School.Dtos
     }
     public class FacilitiesDto
     {
-        public string Name { get; set; }
+        public string ArabicName { get; set; }
+        public string EnglishName { get; set; }
         public string? Description { get; set; }
         public IFormFile? ImageUrl { get; set; }
         public Guid SchoolId { get; set; }
@@ -63,8 +64,9 @@ namespace GradeX.Application.Features.School.School.Dtos
         public int BuildingCount { get; set; }
         public int ClassCount { get; set; }
         public double SchoolSpace { get; set; }
-        public double Latitude { get; set; }
-        public double Longitude { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public string? Address { get; set; } //Full address
         public Guid SchoolId { get; set; }
     }
 }
