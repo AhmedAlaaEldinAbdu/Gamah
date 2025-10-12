@@ -1,20 +1,22 @@
-﻿using AutoMapper;
+﻿using Ardalis.Result;
+using AutoMapper;
 using GradeX.Application.Features.UserManagement.Permission.Dtos;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Queries;
 
-public class GetAllPermissionsQuery : IRequest<List<PermissionGroupDto>>
+public class GetAllPermissionsQuery : IRequest<Result<List<PermissionGroupDto>>>
 {
     public string SearchName { get; set; }
 
 }
 
-public class GetAllPermissionsQueryHandler(IGradeXDbContext context, IMapper mapper) : IRequestHandler<GetAllPermissionsQuery, List<PermissionGroupDto>>
+public class GetAllPermissionsQueryHandler(IGradeXDbContext context, IMapper mapper) : IRequestHandler<GetAllPermissionsQuery, Result<List<PermissionGroupDto>>>
 {
 
-    public async Task<List<PermissionGroupDto>> Handle(GetAllPermissionsQuery request, CancellationToken cancellationToken)
+    public async Task<Result<List<PermissionGroupDto>>> Handle(GetAllPermissionsQuery request, CancellationToken cancellationToken)
     {
         var query = context.Permissions
             .Where(x => string.IsNullOrEmpty(request.SearchName) || x.code.Contains(request.SearchName));
