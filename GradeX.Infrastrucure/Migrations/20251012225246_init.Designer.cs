@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GradeX.Infrastructure.Migrations
 {
     [DbContext(typeof(GradeXDbContext))]
-    [Migration("20251012224109_init")]
+    [Migration("20251012225246_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -348,7 +348,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("SchoolId");
 
-                    b.ToTable("Facilities", (string)null);
+                    b.ToTable("LKFacilities", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.FinancialData", b =>

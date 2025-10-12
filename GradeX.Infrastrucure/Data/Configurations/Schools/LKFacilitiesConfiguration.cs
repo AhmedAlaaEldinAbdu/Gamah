@@ -4,12 +4,12 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GradeX.Infrastructure.Persistence.Configurations.School
 {
-    public class FacilitiesConfiguration : IEntityTypeConfiguration<LKFacilities>
+    public class LKFacilitiesConfiguration : IEntityTypeConfiguration<LKFacilities>
     {
         public void Configure(EntityTypeBuilder<LKFacilities> builder)
         {
             // Table Name
-            builder.ToTable("Facilities");
+            builder.ToTable("LKFacilities");
 
             // Primary Key
             builder.HasKey(f => f.Id);
