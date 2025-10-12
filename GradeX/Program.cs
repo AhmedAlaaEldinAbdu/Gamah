@@ -1,9 +1,28 @@
 ﻿using GradeX.Api.Extensions;
 using GradeX.Application;
+using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
 using GradeX.Infrastructure;
+using GradeX.Infrastructure.Data;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Json;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using System.Text;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ========== Services Configuration ==========
+
+//Add LazyLoadding Proxies
+builder.Services.AddDbContext<GradeXDbContext>(options =>
+{
+    options.UseLazyLoadingProxies().UseSqlServer(builder.Configuration.GetConnectionString("GradeXDb"));
+    options.EnableSensitiveDataLogging(true);
+});
+
+// Enable CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
@@ -16,64 +35,130 @@ builder.Services.AddCors(options =>
 });
 
 
-builder.Services.AddSwaggerGen(); 
+// Add Controllers
 builder.Services.AddControllers();
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+});
 
-// Add  Custom Builder Handler.
-builder.UseCustomBuilderHandler();
-
+builder.Services.Configure<JsonOptions>(options =>
+{
+    options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+});
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new() { Title = "My API", Version = "v1" });
 
+    // تعريف JWT Bearer
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "Token",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.Http, // 👈 مهم جدًا
+        Scheme = "bearer",               // 👈 لازم تكون lowercase
+        BearerFormat = "JWT"
+    });
+
+    // تطبيقه على كل الـ endpoints
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                },
+                Scheme = "bearer",
+                Name = "Authorization",
+                In = ParameterLocation.Header
+            },
+            Array.Empty<string>()
+        }
+    });
+});
+
+var jwtSettingsSection = builder.Configuration.GetSection("JwtSettings");
+builder.Services.Configure<JwtSettings>(jwtSettingsSection);
+
+var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
+
+var key = Encoding.UTF8.GetBytes(jwtSettings.Key);
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = true,
+        ValidateLifetime = true,
+        ValidateIssuerSigningKey = true,
+        ValidIssuer = jwtSettings.Issuer,
+        ValidAudience = jwtSettings.Audience,
+        IssuerSigningKey = new SymmetricSecurityKey(key)
+    };
+});
+
+
+// Custom Builder Extensions
+builder.UseCustomBuilderHandler();
 builder.AddApplicationServices();
-
 builder.AddInfrastructureServices();
 
 var app = builder.Build();
 
+// ========== Middleware Pipeline ==========
 
-
-// Configure the HTTP request pipeline.
-
-app.UseCors("AllowAll");
-
+// Swagger
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger(); 
-    app.UseSwaggerUI(); 
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
-// Redirect root URL to Swagger UI
-app.Use(async (context, next) =>
-    {
-        if (context.Request.Path == "/")
-        {
-            context.Response.Redirect("/swagger");
-            return;
-        }
-        await next();
-    });
-
-
+// Redirect root (optional)
 app.Use(async (context, next) =>
 {
-    if (context.Request.Method == "OPTIONS")
+    if (context.Request.Path == "/")
     {
-        context.Response.StatusCode = 200;
-        await context.Response.CompleteAsync();
+        context.Response.Redirect("/swagger");
         return;
     }
     await next();
 });
 
-app.UseStaticFiles(); // Enable serving files from wwwroot
- 
-//Custom Middlewares 
-app.UseCustomMiddlewaresHandler();
-app.ApplyAutoMigration();
+// HTTPS
 app.UseHttpsRedirection();
+
+// Static Files (for wwwroot)
+app.UseStaticFiles();
+
+// Routing
+app.UseRouting();
+
+// CORS
+app.UseCors("AllowAll");
+
+// Authentication & Authorization
 app.UseAuthentication();
 app.UseAuthorization();
 
+// Custom Middlewares & Migration
+app.UseCustomMiddlewaresHandler();
+app.ApplyAutoMigrationAsync();
+
+// Map Controllers
 app.MapControllers();
 
+// Run App
 app.Run();

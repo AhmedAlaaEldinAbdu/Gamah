@@ -1,12 +1,9 @@
 ﻿using AutoMapper;
-using AutoMapper.QueryableExtensions;
+using GradeX.Application.Common.Models;
+using GradeX.Domain.Entities.UserManagement;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using GradeX.Application.Common.Models;
-using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
-using GradeX.Domain.Entities.UserManagement;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.UserManagement.Roles.Queries;
 
@@ -22,18 +19,34 @@ public class GetAllRolesListQueryHandler(RoleManager<ApplicationRole> roleManage
 
     public async Task<PagedResponse<RoleDto>> Handle(GetAllRolesListQuery request, CancellationToken cancellationToken)
     {
-        var query = context.Roles.Where(x =>
-            string.IsNullOrEmpty(request.Search)
-            || x.Name.Contains(request.Search)
-            || x.Description.Contains(request.Search)
-        );
-        var totalCount = await query.CountAsync(cancellationToken);
-
-        var items = await query
+        // جلب الـ roles مع الـ permissions
+        var roles = await context.Roles
+            .Include(r => r.RolePermissions)
+                .ThenInclude(rp => rp.Permission)
+            .Where(x =>
+                string.IsNullOrEmpty(request.Search) ||
+                x.Name.Contains(request.Search) ||
+                x.Description.Contains(request.Search))
             .Skip((request.PageNumber - 1) * request.PageSize)
             .Take(request.PageSize)
-            .ProjectTo<RoleDto>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken);
+
+        var totalCount = await context.Roles
+            .Where(x =>
+                string.IsNullOrEmpty(request.Search) ||
+                x.Name.Contains(request.Search) ||
+                x.Description.Contains(request.Search))
+            .CountAsync(cancellationToken);
+
+        // Mapping يدوي لكل role
+        var items = roles.Select(role =>
+        {
+            var roleDto = mapper.Map<RoleDto>(role); // Mapping الأساسي
+            roleDto.PermissionIds = role.RolePermissions.Select(rp => rp.PermissionId).ToList();
+            roleDto.Permissions = role.RolePermissions.Select(rp => rp.Permission.code).ToList();
+            return roleDto;
+        }).ToList();
+            
         return new PagedResponse<RoleDto>
         {
             Items = items,

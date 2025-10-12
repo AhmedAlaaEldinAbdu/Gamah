@@ -1,7 +1,6 @@
-﻿using System.Diagnostics;
+﻿using MediatR;
 using Microsoft.Extensions.Logging;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
-using MediatR;
+using System.Diagnostics;
 
 namespace Rega.GradeX.Application.Common.Behaviours;
 

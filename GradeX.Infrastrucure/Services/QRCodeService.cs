@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using QRCoder;
-using GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Infrastructure.Services
 {

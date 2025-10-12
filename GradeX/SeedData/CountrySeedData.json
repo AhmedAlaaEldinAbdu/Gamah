@@ -1,0 +1,1579 @@
+﻿[
+  {
+    "CountryCode": "DZA",
+    "AreaCode": "+213",
+    "Flag": "🇩🇿",
+    "EnglishName": "Algeria",
+    "ArabicName": "الجزائر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "AGO",
+    "AreaCode": "+244",
+    "Flag": "🇦🇴",
+    "EnglishName": "Angola",
+    "ArabicName": "أنغولا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BEN",
+    "AreaCode": "+229",
+    "Flag": "🇧🇯",
+    "EnglishName": "Benin",
+    "ArabicName": "بنين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BWA",
+    "AreaCode": "+267",
+    "Flag": "🇧🇼",
+    "EnglishName": "Botswana",
+    "ArabicName": "بوتسوانا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BFA",
+    "AreaCode": "+226",
+    "Flag": "🇧🇫",
+    "EnglishName": "Burkina Faso",
+    "ArabicName": "بوركينا فاسو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BDI",
+    "AreaCode": "+257",
+    "Flag": "🇧🇮",
+    "EnglishName": "Burundi",
+    "ArabicName": "بوروندي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CMR",
+    "AreaCode": "+237",
+    "Flag": "🇨🇲",
+    "EnglishName": "Cameroon",
+    "ArabicName": "الكاميرون",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CPV",
+    "AreaCode": "+238",
+    "Flag": "🇨🇻",
+    "EnglishName": "Cape Verde",
+    "ArabicName": "الرأس الأخضر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CAF",
+    "AreaCode": "+236",
+    "Flag": "🇨🇫",
+    "EnglishName": "Central African Republic",
+    "ArabicName": "جمهورية أفريقيا الوسطى",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TCD",
+    "AreaCode": "+235",
+    "Flag": "🇹🇩",
+    "EnglishName": "Chad",
+    "ArabicName": "تشاد",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "COM",
+    "AreaCode": "+269",
+    "Flag": "🇰🇲",
+    "EnglishName": "Comoros",
+    "ArabicName": "جزر القمر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "COG",
+    "AreaCode": "+242",
+    "Flag": "🇨🇬",
+    "EnglishName": "Congo",
+    "ArabicName": "الكونغو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "COD",
+    "AreaCode": "+243",
+    "Flag": "🇨🇩",
+    "EnglishName": "Congo (Democratic Republic)",
+    "ArabicName": "جمهورية الكونغو الديمقراطية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CIV",
+    "AreaCode": "+225",
+    "Flag": "🇨🇮",
+    "EnglishName": "Ivory Coast",
+    "ArabicName": "ساحل العاج",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "DJI",
+    "AreaCode": "+253",
+    "Flag": "🇩🇯",
+    "EnglishName": "Djibouti",
+    "ArabicName": "جيبوتي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "EGY",
+    "AreaCode": "+20",
+    "Flag": "🇪🇬",
+    "EnglishName": "Egypt",
+    "ArabicName": "مصر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GNQ",
+    "AreaCode": "+240",
+    "Flag": "🇬🇶",
+    "EnglishName": "Equatorial Guinea",
+    "ArabicName": "غينيا الاستوائية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ERI",
+    "AreaCode": "+291",
+    "Flag": "🇪🇷",
+    "EnglishName": "Eritrea",
+    "ArabicName": "إريتريا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SWZ",
+    "AreaCode": "+268",
+    "Flag": "🇸🇿",
+    "EnglishName": "Eswatini",
+    "ArabicName": "إسواتيني",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ETH",
+    "AreaCode": "+251",
+    "Flag": "🇪🇹",
+    "EnglishName": "Ethiopia",
+    "ArabicName": "إثيوبيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GAB",
+    "AreaCode": "+241",
+    "Flag": "🇬🇦",
+    "EnglishName": "Gabon",
+    "ArabicName": "الغابون",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GMB",
+    "AreaCode": "+220",
+    "Flag": "🇬🇲",
+    "EnglishName": "Gambia",
+    "ArabicName": "غامبيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GHA",
+    "AreaCode": "+233",
+    "Flag": "🇬🇭",
+    "EnglishName": "Ghana",
+    "ArabicName": "غانا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GIN",
+    "AreaCode": "+224",
+    "Flag": "🇬🇳",
+    "EnglishName": "Guinea",
+    "ArabicName": "غينيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GNB",
+    "AreaCode": "+245",
+    "Flag": "🇬🇼",
+    "EnglishName": "Guinea-Bissau",
+    "ArabicName": "غينيا بيساو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KEN",
+    "AreaCode": "+254",
+    "Flag": "🇰🇪",
+    "EnglishName": "Kenya",
+    "ArabicName": "كينيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LSO",
+    "AreaCode": "+266",
+    "Flag": "🇱🇸",
+    "EnglishName": "Lesotho",
+    "ArabicName": "ليسوتو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LBR",
+    "AreaCode": "+231",
+    "Flag": "🇱🇷",
+    "EnglishName": "Liberia",
+    "ArabicName": "ليبيريا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LBY",
+    "AreaCode": "+218",
+    "Flag": "🇱🇾",
+    "EnglishName": "Libya",
+    "ArabicName": "ليبيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MDG",
+    "AreaCode": "+261",
+    "Flag": "🇲🇬",
+    "EnglishName": "Madagascar",
+    "ArabicName": "مدغشقر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MWI",
+    "AreaCode": "+265",
+    "Flag": "🇲🇼",
+    "EnglishName": "Malawi",
+    "ArabicName": "مالاوي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MLI",
+    "AreaCode": "+223",
+    "Flag": "🇲🇱",
+    "EnglishName": "Mali",
+    "ArabicName": "مالي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MRT",
+    "AreaCode": "+222",
+    "Flag": "🇲🇷",
+    "EnglishName": "Mauritania",
+    "ArabicName": "موريتانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MUS",
+    "AreaCode": "+230",
+    "Flag": "🇲🇺",
+    "EnglishName": "Mauritius",
+    "ArabicName": "موريشيوس",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MAR",
+    "AreaCode": "+212",
+    "Flag": "🇲🇦",
+    "EnglishName": "Morocco",
+    "ArabicName": "المغرب",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MOZ",
+    "AreaCode": "+258",
+    "Flag": "🇲🇿",
+    "EnglishName": "Mozambique",
+    "ArabicName": "موزمبيق",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NAM",
+    "AreaCode": "+264",
+    "Flag": "🇳🇦",
+    "EnglishName": "Namibia",
+    "ArabicName": "ناميبيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NER",
+    "AreaCode": "+227",
+    "Flag": "🇳🇪",
+    "EnglishName": "Niger",
+    "ArabicName": "النيجر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NGA",
+    "AreaCode": "+234",
+    "Flag": "🇳🇬",
+    "EnglishName": "Nigeria",
+    "ArabicName": "نيجيريا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "RWA",
+    "AreaCode": "+250",
+    "Flag": "🇷🇼",
+    "EnglishName": "Rwanda",
+    "ArabicName": "رواندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "STP",
+    "AreaCode": "+239",
+    "Flag": "🇸🇹",
+    "EnglishName": "São Tomé and Príncipe",
+    "ArabicName": "ساو تومي وبرينسيبي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SEN",
+    "AreaCode": "+221",
+    "Flag": "🇸🇳",
+    "EnglishName": "Senegal",
+    "ArabicName": "السنغال",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SYC",
+    "AreaCode": "+248",
+    "Flag": "🇸🇨",
+    "EnglishName": "Seychelles",
+    "ArabicName": "سيشل",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SLE",
+    "AreaCode": "+232",
+    "Flag": "🇸🇱",
+    "EnglishName": "Sierra Leone",
+    "ArabicName": "سيراليون",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SOM",
+    "AreaCode": "+252",
+    "Flag": "🇸🇴",
+    "EnglishName": "Somalia",
+    "ArabicName": "الصومال",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ZAF",
+    "AreaCode": "+27",
+    "Flag": "🇿🇦",
+    "EnglishName": "South Africa",
+    "ArabicName": "جنوب أفريقيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SSD",
+    "AreaCode": "+211",
+    "Flag": "🇸🇸",
+    "EnglishName": "South Sudan",
+    "ArabicName": "جنوب السودان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SDN",
+    "AreaCode": "+249",
+    "Flag": "🇸🇩",
+    "EnglishName": "Sudan",
+    "ArabicName": "السودان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TZA",
+    "AreaCode": "+255",
+    "Flag": "🇹🇿",
+    "EnglishName": "Tanzania",
+    "ArabicName": "تنزانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TGO",
+    "AreaCode": "+228",
+    "Flag": "🇹🇬",
+    "EnglishName": "Togo",
+    "ArabicName": "توجو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TUN",
+    "AreaCode": "+216",
+    "Flag": "🇹🇳",
+    "EnglishName": "Tunisia",
+    "ArabicName": "تونس",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "UGA",
+    "AreaCode": "+256",
+    "Flag": "🇺🇬",
+    "EnglishName": "Uganda",
+    "ArabicName": "أوغندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ZMB",
+    "AreaCode": "+260",
+    "Flag": "🇿🇲",
+    "EnglishName": "Zambia",
+    "ArabicName": "زامبيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ZWE",
+    "AreaCode": "+263",
+    "Flag": "🇿🇼",
+    "EnglishName": "Zimbabwe",
+    "ArabicName": "زيمبابوي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "AFG",
+    "AreaCode": "+93",
+    "Flag": "🇦🇫",
+    "EnglishName": "Afghanistan",
+    "ArabicName": "أفغانستان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ARM",
+    "AreaCode": "+374",
+    "Flag": "🇦🇲",
+    "EnglishName": "Armenia",
+    "ArabicName": "أرمينيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "AZE",
+    "AreaCode": "+994",
+    "Flag": "🇦🇿",
+    "EnglishName": "Azerbaijan",
+    "ArabicName": "أذربيجان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BHR",
+    "AreaCode": "+973",
+    "Flag": "🇧🇭",
+    "EnglishName": "Bahrain",
+    "ArabicName": "البحرين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BGD",
+    "AreaCode": "+880",
+    "Flag": "🇧🇩",
+    "EnglishName": "Bangladesh",
+    "ArabicName": "بنغلاديش",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BTN",
+    "AreaCode": "+975",
+    "Flag": "🇧🇹",
+    "EnglishName": "Bhutan",
+    "ArabicName": "بوتان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BRN",
+    "AreaCode": "+673",
+    "Flag": "🇧🇳",
+    "EnglishName": "Brunei",
+    "ArabicName": "بروناي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KHM",
+    "AreaCode": "+855",
+    "Flag": "🇰🇭",
+    "EnglishName": "Cambodia",
+    "ArabicName": "كمبوديا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CHN",
+    "AreaCode": "+86",
+    "Flag": "🇨🇳",
+    "EnglishName": "China",
+    "ArabicName": "الصين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CYP",
+    "AreaCode": "+357",
+    "Flag": "🇨🇾",
+    "EnglishName": "Cyprus",
+    "ArabicName": "قبرص",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GEO",
+    "AreaCode": "+995",
+    "Flag": "🇬🇪",
+    "EnglishName": "Georgia",
+    "ArabicName": "جورجيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "IND",
+    "AreaCode": "+91",
+    "Flag": "🇮🇳",
+    "EnglishName": "India",
+    "ArabicName": "الهند",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "IDN",
+    "AreaCode": "+62",
+    "Flag": "🇮🇩",
+    "EnglishName": "Indonesia",
+    "ArabicName": "إندونيسيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "IRN",
+    "AreaCode": "+98",
+    "Flag": "🇮🇷",
+    "EnglishName": "Iran",
+    "ArabicName": "إيران",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "IRQ",
+    "AreaCode": "+964",
+    "Flag": "🇮🇶",
+    "EnglishName": "Iraq",
+    "ArabicName": "العراق",
+    "IsSeed": true
+  },
+
+  {
+    "CountryCode": "JPN",
+    "AreaCode": "+81",
+    "Flag": "🇯🇵",
+    "EnglishName": "Japan",
+    "ArabicName": "اليابان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "JOR",
+    "AreaCode": "+962",
+    "Flag": "🇯🇴",
+    "EnglishName": "Jordan",
+    "ArabicName": "الأردن",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KAZ",
+    "AreaCode": "+7",
+    "Flag": "🇰🇿",
+    "EnglishName": "Kazakhstan",
+    "ArabicName": "كازاخستان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KWT",
+    "AreaCode": "+965",
+    "Flag": "🇰🇼",
+    "EnglishName": "Kuwait",
+    "ArabicName": "الكويت",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KGZ",
+    "AreaCode": "+996",
+    "Flag": "🇰🇬",
+    "EnglishName": "Kyrgyzstan",
+    "ArabicName": "قرغيزستان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LAO",
+    "AreaCode": "+856",
+    "Flag": "🇱🇦",
+    "EnglishName": "Laos",
+    "ArabicName": "لاوس",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LBN",
+    "AreaCode": "+961",
+    "Flag": "🇱🇧",
+    "EnglishName": "Lebanon",
+    "ArabicName": "لبنان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MYS",
+    "AreaCode": "+60",
+    "Flag": "🇲🇾",
+    "EnglishName": "Malaysia",
+    "ArabicName": "ماليزيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MDV",
+    "AreaCode": "+960",
+    "Flag": "🇲🇻",
+    "EnglishName": "Maldives",
+    "ArabicName": "المالديف",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MNG",
+    "AreaCode": "+976",
+    "Flag": "🇲🇳",
+    "EnglishName": "Mongolia",
+    "ArabicName": "منغوليا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MMR",
+    "AreaCode": "+95",
+    "Flag": "🇲🇲",
+    "EnglishName": "Myanmar (Burma)",
+    "ArabicName": "ميانمار",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NPL",
+    "AreaCode": "+977",
+    "Flag": "🇳🇵",
+    "EnglishName": "Nepal",
+    "ArabicName": "نيبال",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PRK",
+    "AreaCode": "+850",
+    "Flag": "🇰🇵",
+    "EnglishName": "North Korea",
+    "ArabicName": "كوريا الشمالية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "OMN",
+    "AreaCode": "+968",
+    "Flag": "🇴🇲",
+    "EnglishName": "Oman",
+    "ArabicName": "عمان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PAK",
+    "AreaCode": "+92",
+    "Flag": "🇵🇰",
+    "EnglishName": "Pakistan",
+    "ArabicName": "باكستان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PSE",
+    "AreaCode": "+970",
+    "Flag": "🇵🇸",
+    "EnglishName": "Palestine",
+    "ArabicName": "فلسطين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PHL",
+    "AreaCode": "+63",
+    "Flag": "🇵🇭",
+    "EnglishName": "Philippines",
+    "ArabicName": "الفلبين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "QAT",
+    "AreaCode": "+974",
+    "Flag": "🇶🇦",
+    "EnglishName": "Qatar",
+    "ArabicName": "قطر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KSA",
+    "AreaCode": "+966",
+    "Flag": "🇸🇦",
+    "EnglishName": "Saudi Arabia",
+    "ArabicName": "السعودية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SGP",
+    "AreaCode": "+65",
+    "Flag": "🇸🇬",
+    "EnglishName": "Singapore",
+    "ArabicName": "سنغافورة",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KOR",
+    "AreaCode": "+82",
+    "Flag": "🇰🇷",
+    "EnglishName": "South Korea",
+    "ArabicName": "كوريا الجنوبية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LKA",
+    "AreaCode": "+94",
+    "Flag": "🇱🇰",
+    "EnglishName": "Sri Lanka",
+    "ArabicName": "سريلانكا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SYR",
+    "AreaCode": "+963",
+    "Flag": "🇸🇾",
+    "EnglishName": "Syria",
+    "ArabicName": "سوريا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TJK",
+    "AreaCode": "+992",
+    "Flag": "🇹🇯",
+    "EnglishName": "Tajikistan",
+    "ArabicName": "طاجيكستان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "THA",
+    "AreaCode": "+66",
+    "Flag": "🇹🇭",
+    "EnglishName": "Thailand",
+    "ArabicName": "تايلاند",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TLS",
+    "AreaCode": "+670",
+    "Flag": "🇹🇱",
+    "EnglishName": "Timor-Leste",
+    "ArabicName": "تيمور الشرقية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TUR",
+    "AreaCode": "+90",
+    "Flag": "🇹🇷",
+    "EnglishName": "Turkey",
+    "ArabicName": "تركيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TKM",
+    "AreaCode": "+993",
+    "Flag": "🇹🇲",
+    "EnglishName": "Turkmenistan",
+    "ArabicName": "تركمانستان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "UAE",
+    "AreaCode": "+971",
+    "Flag": "🇦🇪",
+    "EnglishName": "United Arab Emirates",
+    "ArabicName": "الإمارات العربية المتحدة",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "UZB",
+    "AreaCode": "+998",
+    "Flag": "🇺🇿",
+    "EnglishName": "Uzbekistan",
+    "ArabicName": "أوزبكستان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "VNM",
+    "AreaCode": "+84",
+    "Flag": "🇻🇳",
+    "EnglishName": "Vietnam",
+    "ArabicName": "فيتنام",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "YEM",
+    "AreaCode": "+967",
+    "Flag": "🇾🇪",
+    "EnglishName": "Yemen",
+    "ArabicName": "اليمن",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ALB",
+    "AreaCode": "+355",
+    "Flag": "🇦🇱",
+    "EnglishName": "Albania",
+    "ArabicName": "ألبانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "AND",
+    "AreaCode": "+376",
+    "Flag": "🇦🇩",
+    "EnglishName": "Andorra",
+    "ArabicName": "أندورا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "AUT",
+    "AreaCode": "+43",
+    "Flag": "🇦🇹",
+    "EnglishName": "Austria",
+    "ArabicName": "النمسا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BLR",
+    "AreaCode": "+375",
+    "Flag": "🇧🇾",
+    "EnglishName": "Belarus",
+    "ArabicName": "بيلاروسيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BEL",
+    "AreaCode": "+32",
+    "Flag": "🇧🇪",
+    "EnglishName": "Belgium",
+    "ArabicName": "بلجيكا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BIH",
+    "AreaCode": "+387",
+    "Flag": "🇧🇦",
+    "EnglishName": "Bosnia and Herzegovina",
+    "ArabicName": "البوسنة والهرسك",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BGR",
+    "AreaCode": "+359",
+    "Flag": "🇧🇬",
+    "EnglishName": "Bulgaria",
+    "ArabicName": "بلغاريا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "HRV",
+    "AreaCode": "+385",
+    "Flag": "🇭🇷",
+    "EnglishName": "Croatia",
+    "ArabicName": "كرواتيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CZE",
+    "AreaCode": "+420",
+    "Flag": "🇨🇿",
+    "EnglishName": "Czech Republic",
+    "ArabicName": "جمهورية التشيك",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "DNK",
+    "AreaCode": "+45",
+    "Flag": "🇩🇰",
+    "EnglishName": "Denmark",
+    "ArabicName": "الدنمارك",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "EST",
+    "AreaCode": "+372",
+    "Flag": "🇪🇪",
+    "EnglishName": "Estonia",
+    "ArabicName": "إستونيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "FIN",
+    "AreaCode": "+358",
+    "Flag": "🇫🇮",
+    "EnglishName": "Finland",
+    "ArabicName": "فنلندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "FRA",
+    "AreaCode": "+33",
+    "Flag": "🇫🇷",
+    "EnglishName": "France",
+    "ArabicName": "فرنسا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "DEU",
+    "AreaCode": "+49",
+    "Flag": "🇩🇪",
+    "EnglishName": "Germany",
+    "ArabicName": "ألمانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GRC",
+    "AreaCode": "+30",
+    "Flag": "🇬🇷",
+    "EnglishName": "Greece",
+    "ArabicName": "اليونان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "HUN",
+    "AreaCode": "+36",
+    "Flag": "🇭🇺",
+    "EnglishName": "Hungary",
+    "ArabicName": "المجر",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ISL",
+    "AreaCode": "+354",
+    "Flag": "🇮🇸",
+    "EnglishName": "Iceland",
+    "ArabicName": "آيسلندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "IRL",
+    "AreaCode": "+353",
+    "Flag": "🇮🇪",
+    "EnglishName": "Ireland",
+    "ArabicName": "أيرلندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ITA",
+    "AreaCode": "+39",
+    "Flag": "🇮🇹",
+    "EnglishName": "Italy",
+    "ArabicName": "إيطاليا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LVA",
+    "AreaCode": "+371",
+    "Flag": "🇱🇻",
+    "EnglishName": "Latvia",
+    "ArabicName": "لاتفيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LIE",
+    "AreaCode": "+423",
+    "Flag": "🇱🇮",
+    "EnglishName": "Liechtenstein",
+    "ArabicName": "ليختنشتاين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LTU",
+    "AreaCode": "+370",
+    "Flag": "🇱🇹",
+    "EnglishName": "Lithuania",
+    "ArabicName": "ليتوانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LUX",
+    "AreaCode": "+352",
+    "Flag": "🇱🇺",
+    "EnglishName": "Luxembourg",
+    "ArabicName": "لوكسمبورغ",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MLT",
+    "AreaCode": "+356",
+    "Flag": "🇲🇹",
+    "EnglishName": "Malta",
+    "ArabicName": "مالطا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MDA",
+    "AreaCode": "+373",
+    "Flag": "🇲🇩",
+    "EnglishName": "Moldova",
+    "ArabicName": "مولدوفا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MCO",
+    "AreaCode": "+377",
+    "Flag": "🇲🇨",
+    "EnglishName": "Monaco",
+    "ArabicName": "موناكو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MNE",
+    "AreaCode": "+382",
+    "Flag": "🇲🇪",
+    "EnglishName": "Montenegro",
+    "ArabicName": "الجبل الأسود",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NLD",
+    "AreaCode": "+31",
+    "Flag": "🇳🇱",
+    "EnglishName": "Netherlands",
+    "ArabicName": "هولندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MKD",
+    "AreaCode": "+389",
+    "Flag": "🇲🇰",
+    "EnglishName": "North Macedonia",
+    "ArabicName": "مقدونيا الشمالية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NOR",
+    "AreaCode": "+47",
+    "Flag": "🇳🇴",
+    "EnglishName": "Norway",
+    "ArabicName": "النرويج",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "POL",
+    "AreaCode": "+48",
+    "Flag": "🇵🇱",
+    "EnglishName": "Poland",
+    "ArabicName": "بولندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PRT",
+    "AreaCode": "+351",
+    "Flag": "🇵🇹",
+    "EnglishName": "Portugal",
+    "ArabicName": "البرتغال",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ROU",
+    "AreaCode": "+40",
+    "Flag": "🇷🇴",
+    "EnglishName": "Romania",
+    "ArabicName": "رومانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "RUS",
+    "AreaCode": "+7",
+    "Flag": "🇷🇺",
+    "EnglishName": "Russia",
+    "ArabicName": "روسيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SMR",
+    "AreaCode": "+378",
+    "Flag": "🇸🇲",
+    "EnglishName": "San Marino",
+    "ArabicName": "سان مارينو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SRB",
+    "AreaCode": "+381",
+    "Flag": "🇷🇸",
+    "EnglishName": "Serbia",
+    "ArabicName": "صربيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SVK",
+    "AreaCode": "+421",
+    "Flag": "🇸🇰",
+    "EnglishName": "Slovakia",
+    "ArabicName": "سلوفاكيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SVN",
+    "AreaCode": "+386",
+    "Flag": "🇸🇮",
+    "EnglishName": "Slovenia",
+    "ArabicName": "سلوفينيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ESP",
+    "AreaCode": "+34",
+    "Flag": "🇪🇸",
+    "EnglishName": "Spain",
+    "ArabicName": "إسبانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SWE",
+    "AreaCode": "+46",
+    "Flag": "🇸🇪",
+    "EnglishName": "Sweden",
+    "ArabicName": "السويد",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CHE",
+    "AreaCode": "+41",
+    "Flag": "🇨🇭",
+    "EnglishName": "Switzerland",
+    "ArabicName": "سويسرا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "UKR",
+    "AreaCode": "+380",
+    "Flag": "🇺🇦",
+    "EnglishName": "Ukraine",
+    "ArabicName": "أوكرانيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GBR",
+    "AreaCode": "+44",
+    "Flag": "🇬🇧",
+    "EnglishName": "United Kingdom",
+    "ArabicName": "المملكة المتحدة",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "VAT",
+    "AreaCode": "+379",
+    "Flag": "🇻🇦",
+    "EnglishName": "Vatican City",
+    "ArabicName": "الفاتيكان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ATG",
+    "AreaCode": "+1268",
+    "Flag": "🇦🇬",
+    "EnglishName": "Antigua and Barbuda",
+    "ArabicName": "أنتيغوا وباربودا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BHS",
+    "AreaCode": "+1242",
+    "Flag": "🇧🇸",
+    "EnglishName": "Bahamas",
+    "ArabicName": "جزر البهاما",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BRB",
+    "AreaCode": "+1246",
+    "Flag": "🇧🇧",
+    "EnglishName": "Barbados",
+    "ArabicName": "بربادوس",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BLZ",
+    "AreaCode": "+501",
+    "Flag": "🇧🇿",
+    "EnglishName": "Belize",
+    "ArabicName": "بليز",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CAN",
+    "AreaCode": "+1",
+    "Flag": "🇨🇦",
+    "EnglishName": "Canada",
+    "ArabicName": "كندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CRI",
+    "AreaCode": "+506",
+    "Flag": "🇨🇷",
+    "EnglishName": "Costa Rica",
+    "ArabicName": "كوستاريكا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CUB",
+    "AreaCode": "+53",
+    "Flag": "🇨🇺",
+    "EnglishName": "Cuba",
+    "ArabicName": "كوبا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "DMA",
+    "AreaCode": "+1767",
+    "Flag": "🇩🇲",
+    "EnglishName": "Dominica",
+    "ArabicName": "دومينيكا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "DOM",
+    "AreaCode": "+1",
+    "Flag": "🇩🇴",
+    "EnglishName": "Dominican Republic",
+    "ArabicName": "جمهورية الدومينيكان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SLV",
+    "AreaCode": "+503",
+    "Flag": "🇸🇻",
+    "EnglishName": "El Salvador",
+    "ArabicName": "السلفادور",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GRD",
+    "AreaCode": "+1473",
+    "Flag": "🇬🇩",
+    "EnglishName": "Grenada",
+    "ArabicName": "غرينادا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GTM",
+    "AreaCode": "+502",
+    "Flag": "🇬🇹",
+    "EnglishName": "Guatemala",
+    "ArabicName": "غواتيمالا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "HTI",
+    "AreaCode": "+509",
+    "Flag": "🇭🇹",
+    "EnglishName": "Haiti",
+    "ArabicName": "هايتي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "HND",
+    "AreaCode": "+504",
+    "Flag": "🇭🇳",
+    "EnglishName": "Honduras",
+    "ArabicName": "هندوراس",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "JAM",
+    "AreaCode": "+1876",
+    "Flag": "🇯🇲",
+    "EnglishName": "Jamaica",
+    "ArabicName": "جامايكا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MEX",
+    "AreaCode": "+52",
+    "Flag": "🇲🇽",
+    "EnglishName": "Mexico",
+    "ArabicName": "المكسيك",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NIC",
+    "AreaCode": "+505",
+    "Flag": "🇳🇮",
+    "EnglishName": "Nicaragua",
+    "ArabicName": "نيكاراغوا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PAN",
+    "AreaCode": "+507",
+    "Flag": "🇵🇦",
+    "EnglishName": "Panama",
+    "ArabicName": "بنما",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KNA",
+    "AreaCode": "+1869",
+    "Flag": "🇰🇳",
+    "EnglishName": "Saint Kitts and Nevis",
+    "ArabicName": "سانت كيتس ونيفيس",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "LCA",
+    "AreaCode": "+1758",
+    "Flag": "🇱🇨",
+    "EnglishName": "Saint Lucia",
+    "ArabicName": "سانت لوسيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "VCT",
+    "AreaCode": "+1784",
+    "Flag": "🇻🇨",
+    "EnglishName": "Saint Vincent and the Grenadines",
+    "ArabicName": "سانت فنسنت والغرينادين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TTO",
+    "AreaCode": "+1868",
+    "Flag": "🇹🇹",
+    "EnglishName": "Trinidad and Tobago",
+    "ArabicName": "ترينيداد وتوباغو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "USA",
+    "AreaCode": "+1",
+    "Flag": "🇺🇸",
+    "EnglishName": "United States",
+    "ArabicName": "الولايات المتحدة الأمريكية",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GRL",
+    "AreaCode": "+299",
+    "Flag": "🇬🇱",
+    "EnglishName": "Greenland",
+    "ArabicName": "جرينلاند",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ARG",
+    "AreaCode": "+54",
+    "Flag": "🇦🇷",
+    "EnglishName": "Argentina",
+    "ArabicName": "الأرجنتين",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BOL",
+    "AreaCode": "+591",
+    "Flag": "🇧🇴",
+    "EnglishName": "Bolivia",
+    "ArabicName": "بوليفيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "BRA",
+    "AreaCode": "+55",
+    "Flag": "🇧🇷",
+    "EnglishName": "Brazil",
+    "ArabicName": "البرازيل",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "CHL",
+    "AreaCode": "+56",
+    "Flag": "🇨🇱",
+    "EnglishName": "Chile",
+    "ArabicName": "تشيلي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "COL",
+    "AreaCode": "+57",
+    "Flag": "🇨🇴",
+    "EnglishName": "Colombia",
+    "ArabicName": "كولومبيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "ECU",
+    "AreaCode": "+593",
+    "Flag": "🇪🇨",
+    "EnglishName": "Ecuador",
+    "ArabicName": "الإكوادور",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GUY",
+    "AreaCode": "+592",
+    "Flag": "🇬🇾",
+    "EnglishName": "Guyana",
+    "ArabicName": "غيانا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PRY",
+    "AreaCode": "+595",
+    "Flag": "🇵🇾",
+    "EnglishName": "Paraguay",
+    "ArabicName": "باراغواي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PER",
+    "AreaCode": "+51",
+    "Flag": "🇵🇪",
+    "EnglishName": "Peru",
+    "ArabicName": "بيرو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SUR",
+    "AreaCode": "+597",
+    "Flag": "🇸🇷",
+    "EnglishName": "Suriname",
+    "ArabicName": "سورينام",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "URY",
+    "AreaCode": "+598",
+    "Flag": "🇺🇾",
+    "EnglishName": "Uruguay",
+    "ArabicName": "الأوروغواي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "VEN",
+    "AreaCode": "+58",
+    "Flag": "🇻🇪",
+    "EnglishName": "Venezuela",
+    "ArabicName": "فنزويلا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "AUS",
+    "AreaCode": "+61",
+    "Flag": "🇦🇺",
+    "EnglishName": "Australia",
+    "ArabicName": "أستراليا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NZL",
+    "AreaCode": "+64",
+    "Flag": "🇳🇿",
+    "EnglishName": "New Zealand",
+    "ArabicName": "نيوزيلندا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "FJI",
+    "AreaCode": "+679",
+    "Flag": "🇫🇯",
+    "EnglishName": "Fiji",
+    "ArabicName": "فيجي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PNG",
+    "AreaCode": "+675",
+    "Flag": "🇵🇬",
+    "EnglishName": "Papua New Guinea",
+    "ArabicName": "بابوا غينيا الجديدة",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "SLB",
+    "AreaCode": "+677",
+    "Flag": "🇸🇧",
+    "EnglishName": "Solomon Islands",
+    "ArabicName": "جزر سليمان",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "VUT",
+    "AreaCode": "+678",
+    "Flag": "🇻🇺",
+    "EnglishName": "Vanuatu",
+    "ArabicName": "فانواتو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "WSM",
+    "AreaCode": "+685",
+    "Flag": "🇼🇸",
+    "EnglishName": "Samoa",
+    "ArabicName": "ساموا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TON",
+    "AreaCode": "+676",
+    "Flag": "🇹🇴",
+    "EnglishName": "Tonga",
+    "ArabicName": "تونغا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "TUV",
+    "AreaCode": "+688",
+    "Flag": "🇹🇻",
+    "EnglishName": "Tuvalu",
+    "ArabicName": "توفالو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "NRU",
+    "AreaCode": "+674",
+    "Flag": "🇳🇷",
+    "EnglishName": "Nauru",
+    "ArabicName": "ناورو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "KIR",
+    "AreaCode": "+686",
+    "Flag": "🇰🇮",
+    "EnglishName": "Kiribati",
+    "ArabicName": "كيريباتي",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "FSM",
+    "AreaCode": "+691",
+    "Flag": "🇫🇲",
+    "EnglishName": "Micronesia",
+    "ArabicName": "ميكرونيزيا",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "MHL",
+    "AreaCode": "+692",
+    "Flag": "🇲🇭",
+    "EnglishName": "Marshall Islands",
+    "ArabicName": "جزر مارشال",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "PLW",
+    "AreaCode": "+680",
+    "Flag": "🇵🇼",
+    "EnglishName": "Palau",
+    "ArabicName": "بالاو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "XKX",
+    "AreaCode": "+383",
+    "Flag": "🇽🇰",
+    "EnglishName": "Kosovo",
+    "ArabicName": "كوسوفو",
+    "IsSeed": true
+  },
+  {
+    "CountryCode": "GUF",
+    "AreaCode": "+594",
+    "Flag": "🇬🇫",
+    "EnglishName": "French Guiana",
+    "ArabicName": "غويانا الفرنسية",
+    "IsSeed": true
+  }
+]

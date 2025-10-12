@@ -1,8 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using GradeX.Domain.Common;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using GradeX.Domain.Common;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Infrastructure.Data.Interceptors;
 
@@ -42,9 +41,12 @@ public class AuditableEntityInterceptor : SaveChangesInterceptor
                 {
                     entry.Entity.CreatedById = _user.Id;
                     entry.Entity.Created = DateTime.Now;
-                } 
-                entry.Entity.LastModifiedById = _user.Id;
-                entry.Entity.LastModified = DateTime.Now; ;
+                }
+                if (entry.State == EntityState.Modified)
+                {
+                    entry.Entity.LastModifiedById = _user.Id;
+                    entry.Entity.LastModified = DateTime.Now; ;
+                }
             }
         }
     }

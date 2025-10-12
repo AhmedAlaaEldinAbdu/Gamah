@@ -1,14 +1,14 @@
 ﻿using Ardalis.GuardClauses;
+using GradeX.Infrastructure.Data;
+using GradeX.Infrastructure.Data.Interceptors;
+using GradeX.Infrastructure.Repostories;
+using GradeX.Infrastructure.Services;
+using GradeX.Infrastructure.UnitOfWorks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using GradeX.Application.Common.Interfaces;
-using GradeX.Infrastructure.Data;
-using GradeX.Infrastructure.Data.Interceptors;
-using GradeX.Infrastructure.Services;
-using Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Infrastructure;
 
@@ -27,7 +27,7 @@ public static class DependencyInjection
             options.AddInterceptors(sp.GetServices<ISaveChangesInterceptor>());
             options.UseSqlServer(connectionString);
             options.EnableSensitiveDataLogging(true);
-            options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+            options.UseLazyLoadingProxies();
         });
 
 
@@ -36,6 +36,8 @@ public static class DependencyInjection
         //builder.Services.AddScoped<IPdfService, Services.PdfService>();
 
         builder.Services.AddScoped<IQRCodeService, QRCodeService>();
+        builder.Services.AddScoped(typeof(IUnitOfWork), typeof(UnitOfWork));
+        builder.Services.AddScoped(typeof(IGRepository<>), typeof(GRepository<>));
 
 
     }

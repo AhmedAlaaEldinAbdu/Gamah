@@ -1,37 +1,67 @@
-﻿using FluentValidation;
-using MediatR;
-using GradeX.Application.Common.Exceptions;
+﻿using Ardalis.Result;
+using FluentValidation;
 
-namespace Rega.GradeX.Application.Common.Behaviours;
-
-public class ValidationBehaviour<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
-     where TRequest : notnull
+public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+    where TRequest : IRequest<TResponse>
 {
     private readonly IEnumerable<IValidator<TRequest>> _validators;
 
-    public ValidationBehaviour(IEnumerable<IValidator<TRequest>> validators)
+    public ValidationBehavior(IEnumerable<IValidator<TRequest>> validators)
     {
         _validators = validators;
     }
 
-    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
+    public async Task<TResponse> Handle(
+        TRequest request,
+        RequestHandlerDelegate<TResponse> next,
+        CancellationToken cancellationToken)
     {
-        if (_validators.Any())
+        if (!_validators.Any())
+            return await next();
+
+        var context = new ValidationContext<TRequest>(request);
+        var validationResults = await Task.WhenAll(
+            _validators.Select(v => v.ValidateAsync(context, cancellationToken))
+        );
+
+        var failures = validationResults
+            .SelectMany(r => r.Errors)
+            .Where(f => f != null)
+            .ToList();
+
+        if (failures.Count > 0)
         {
-            var context = new ValidationContext<TRequest>(request);
+            var errorMessages = failures.Select(f => f.ErrorMessage).ToList();
 
-            var validationResults = await Task.WhenAll(
-                _validators.Select(v =>
-                    v.ValidateAsync(context, cancellationToken)));
+            // إنشاء ValidationErrors
+            var validationErrors = errorMessages.Select(msg => new ValidationError
+            {
+                ErrorMessage = msg
+            }).ToList();
 
-            var failures = validationResults
-                .Where(r => r.Errors.Any())
-                .SelectMany(r => r.Errors)
-                .ToList();
+            // ✅ Result<T> with generic type
+            if (typeof(TResponse).IsGenericType &&
+                typeof(TResponse).GetGenericTypeDefinition() == typeof(Ardalis.Result.Result<>))
+            {
+                var resultType = typeof(Ardalis.Result.Result<>).MakeGenericType(typeof(TResponse).GetGenericArguments()[0]);
+                var invalidMethod = resultType.GetMethod("Invalid", new[] { typeof(List<ValidationError>) });
 
-            if (failures.Any())
-                throw new RegaValidationException(failures);
+                if (invalidMethod != null)
+                {
+                    var result = invalidMethod.Invoke(null, new object[] { validationErrors });
+                    return (TResponse)result!;
+                }
+            }
+
+            // ✅ Result بدون Generic
+            if (typeof(TResponse) == typeof(Ardalis.Result.Result))
+            {
+                return (TResponse)(object)Ardalis.Result.Result.Invalid(validationErrors);
+            }
+
+            throw new ValidationException(failures);
         }
+
         return await next();
     }
 }

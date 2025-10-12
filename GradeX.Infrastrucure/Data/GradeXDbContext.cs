@@ -1,11 +1,14 @@
-﻿using GradeX.Domain.Entities.UserManagement;
+﻿using GradeX.Domain.Entities.Education;
+using GradeX.Domain.Entities.LookUps;
+using GradeX.Domain.Entities.UserManagement;
+using GradeX.Infrastructure.Data.Configurations.Education;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage;
-using Rega.GradeX.Application.Common.Interfaces;
+using System.Reflection.Emit;
 
 namespace GradeX.Infrastructure.Data;
 
@@ -13,9 +16,11 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     IdentityUserClaim<string>, ApplicationUserRole, IdentityUserLogin<string>,
     IdentityRoleClaim<string>, IdentityUserToken<string>>, IGradeXDbContext
 {
+
     public GradeXDbContext(DbContextOptions<GradeXDbContext> options) :
         base(options) {
-        this.ChangeTracker.LazyLoadingEnabled = false;
+        //this.ChangeTracker.LazyLoadingEnabled = false;
+
     }
 
     #region User Mangement 
@@ -23,12 +28,33 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Permission> Permissions { get; set; }
     public DbSet<RolePermission> RolePermissions { get; set; }
 
+
+    #endregion
+
+    #region School
+    public DbSet<GradeX.Domain.Entities.School.School> Schools { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.LicensesAttachment> LicensesAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.Facilities> Facilities { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.SchoolBranches> SchoolBranches { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.FinancialData> FinancialDatas { get; set; }
+    #endregion
+    #region LookUps
+    public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKApplicationFeatures> LKApplicationFeatures { get; set; }
+    #endregion
+    #region Education
+    public DbSet<GradeX.Domain.Entities.Education.AcademicSystem> AcademicSystems { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.AcademicSubSystem> AcademicSubSystems { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.AcademicSystemCountry> AcademicSystemCountries { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.Grade> Grades { get; set; }
     #endregion
 
 
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
+
+
         return await base.SaveChangesAsync(cancellationToken);
     }
     protected override void OnModelCreating(ModelBuilder builder)
@@ -37,7 +63,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
         builder.ApplyConfigurationsFromAssembly(typeof(GradeXDbContext).Assembly);
 
         base.OnModelCreating(builder);
- 
+
         builder.Entity<ApplicationUserRole>()
             .HasKey(ur => new { ur.UserId, ur.RoleId });
 
@@ -52,7 +78,17 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
             .WithMany(r => r.UserRoles)
             .HasForeignKey(ur => ur.RoleId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.ApplyConfiguration(new AcademicSystemConfiguration());
+        builder.ApplyConfiguration(new AcademicSubSystemConfiguration());
+        builder.ApplyConfiguration(new AcademicSystemCountryConfiguration());
+        builder.ApplyConfiguration(new AcademicsystemSubSystemConfiguration());
+        builder.ApplyConfiguration(new LKCountriesConfiguration());
+
     }
+
+
+
 
 
     public Task<IDbContextTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default)

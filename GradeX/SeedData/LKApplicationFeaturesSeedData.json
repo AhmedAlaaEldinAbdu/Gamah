@@ -1,0 +1,22 @@
+﻿[
+  {
+    "ArabicName": "الحضور و الإنصراف",
+    "EnglishName": "Attendance and departure",
+    "IsSeed": true
+  },
+  {
+    "ArabicName": "شراء الكتب عن طريقنا",
+    "EnglishName": "Buy books through us",
+    "IsSeed": true
+  },
+  {
+    "ArabicName": "دفع المصاريف كاش",
+    "EnglishName": "Pay expenses in cash",
+    "IsSeed": true
+  },
+  {
+    "ArabicName": "دفع المصاريف قسط",
+    "EnglishName": "Payment of expenses in installments",
+    "IsSeed": true
+  }
+]

@@ -1,0 +1,86 @@
+﻿namespace GradeX.Application.Features.School.School.Queries.GetById
+{
+    public class GetSchoolByIdQuery : IRequest<Ardalis.Result.Result<GetAllSchoolDto>>
+    {
+        public Guid Id { get; set; }
+    }
+
+    public class GetSchoolByIdQueryHandler(IUnitOfWork _unitOfWork)
+        : IRequestHandler<GetSchoolByIdQuery, Ardalis.Result.Result<GetAllSchoolDto>>
+    {
+        public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(GetSchoolByIdQuery request, CancellationToken cancellationToken)
+        {
+            var school = await _unitOfWork.Repository<Domain.Entities.School.School>()
+                .GetAllNoTracking()
+                .FirstOrDefaultAsync(s => s.Id == request.Id, cancellationToken);
+
+            if (school == null)
+                return Ardalis.Result.Result.NotFound("SCHOOL_NOT_FOUND");
+
+            var dto = new GetAllSchoolDto
+            {
+                Id = school.Id,
+                Name = school.Name,
+                AcademicSystemId = school.AcademicSystemId,
+                FoundingDate = school.FoundingDate,
+                About = school.About,
+                Services = school.Services,
+                NumberOfStudents = school.NumberOfStudents,
+                NumberOfTeachers = school.NumberOfTeachers,
+                IsCurrentSystem = school.IsCurrentSystem,
+                LicensesAttachments = school.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentDto
+                {
+                    Id = la.Id,
+                    FileName = la.AttachmentName ?? la.FileName,
+                    FilePath = la.FileUrl,
+                    SchoolId = la.SchoolId
+                }).ToList(),
+                ApplicationFeaturesId = school.LKApplicationFeaturesId,
+                FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
+                {
+                    Id = school.FinancialData.Id,
+                    BankName = school.FinancialData.BankName,
+                    IBAN = school.FinancialData.IBAN,
+                    AccountNumber = school.FinancialData.AccountNumber,
+                    SchoolId = school.FinancialData.SchoolId
+                } : null,
+                Email = school.Email,
+                WebSite = school.WebSite,
+                PhoneNumber = school.PhoneNumber,
+                LandlineNumber = school.LandlineNumber,
+                CommunicationOfficer = school.CommunicationOfficer,
+                Neighborhood = school.Neighborhood,
+                Region = school.Region,
+                SchoolStatus = school.SchoolStatus,
+                OtherBranches = school.OtherBranches,
+                SchoolBranches = school.SchoolBranches.Select(sb => new Dtos.GetAllSchoolBranchesDto
+                {
+                    Id = sb.Id,
+                    LKCountryId = sb.LKCountryId,
+                    City = sb.City,
+                    ZipCode = sb.ZipCode,
+                    Latitude = sb.Latitude,
+                    Longitude = sb.Longitude,
+                    Neighborhood = sb.Neighborhood,
+                    Region = sb.Region,
+                    Street = sb.Street,
+                    BuildingCount = sb.BuildingCount,
+                    buildingNumber = sb.buildingNumber,
+                    ClassCount = sb.ClassCount,
+                    SchoolSpace = sb.SchoolSpace,
+                    SchoolId = sb.SchoolId
+                }).ToList(),
+                Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
+                {
+                    Id = f.Id,
+                    Name = f.Name ?? "",
+                    Description = f.Description ?? "",
+                    ImageUrl = f.ImageUrl ?? "",
+                    SchoolId = f.SchoolId
+                }).ToList()
+            };
+
+            return Ardalis.Result.Result.Success(dto, "RETRIEVED_SUCCESSFULLY");
+        }
+    }
+}

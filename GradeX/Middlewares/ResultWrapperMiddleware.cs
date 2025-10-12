@@ -1,4 +1,5 @@
-﻿using GradeX.Application.Common.Models;
+﻿using Ardalis.Result;
+using GradeX.Application.Common.Models;
 using System;
 using System.Text.Json;
 
@@ -68,7 +69,7 @@ public class ResultWrapperMiddleware
             _logger.LogError(exception, "Exception occurred: {Message}", exception.Message);
 
             var error = ExceptionDetails.GetExceptionDetails(exception);
-            var result = Result.Failure(error);
+            var result = Result.Error(error.ToString());
 
             context.Response.StatusCode = error.Status;
 
