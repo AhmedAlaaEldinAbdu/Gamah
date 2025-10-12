@@ -691,9 +691,6 @@ namespace GradeX.Infrastructure.Migrations
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("CountryCode")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -712,6 +709,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<Guid>("LKCountryId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("datetime2");
@@ -752,6 +752,9 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<Guid?>("lKCountriesId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedEmail")
@@ -761,6 +764,8 @@ namespace GradeX.Infrastructure.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("lKCountriesId");
 
                     b.ToTable("AspNetUsers", (string)null);
                 });
@@ -1088,6 +1093,15 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("School");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.UserManagement.ApplicationUser", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "lKCountries")
+                        .WithMany("Users")
+                        .HasForeignKey("lKCountriesId");
+
+                    b.Navigation("lKCountries");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.UserManagement.ApplicationUserRole", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.UserManagement.ApplicationRole", "Role")
@@ -1184,6 +1198,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("AcademicSystemCountry");
 
                     b.Navigation("SchoolBranches");
+
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.School", b =>

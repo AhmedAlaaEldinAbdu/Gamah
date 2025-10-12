@@ -1,23 +1,26 @@
-﻿using AutoMapper;
+﻿using Ardalis.Result;
+using AutoMapper;
 using GradeX.Application.Common.Models;
+using GradeX.Application.Features.UserManagement.Permission.Dtos;
 using GradeX.Domain.Entities.UserManagement;
 using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.UserManagement.Roles.Queries;
 
-public class GetAllRolesListQuery : IRequest<PagedResponse<RoleDto>>
+public class GetAllRolesListQuery : IRequest<Result< PagedResponse<RoleDto>>>
 {
     public string Search { get; set; }
     public int PageNumber { get; set; } = 1;
     public int PageSize { get; set; } = 10;
 }
 
-public class GetAllRolesListQueryHandler(RoleManager<ApplicationRole> roleManager, IGradeXDbContext context, IMapper mapper) : IRequestHandler<GetAllRolesListQuery, PagedResponse<RoleDto>>
+public class GetAllRolesListQueryHandler(RoleManager<ApplicationRole> roleManager, IGradeXDbContext context, IMapper mapper) : IRequestHandler<GetAllRolesListQuery, Result<PagedResponse<RoleDto>>>
 {
 
-    public async Task<PagedResponse<RoleDto>> Handle(GetAllRolesListQuery request, CancellationToken cancellationToken)
+    public async Task<Result<PagedResponse<RoleDto>>> Handle(GetAllRolesListQuery request, CancellationToken cancellationToken)
     {
         // جلب الـ roles مع الـ permissions
         var roles = await context.Roles
@@ -42,17 +45,24 @@ public class GetAllRolesListQueryHandler(RoleManager<ApplicationRole> roleManage
         var items = roles.Select(role =>
         {
             var roleDto = mapper.Map<RoleDto>(role); // Mapping الأساسي
-            roleDto.PermissionIds = role.RolePermissions.Select(rp => rp.PermissionId).ToList();
-            roleDto.Permissions = role.RolePermissions.Select(rp => rp.Permission.code).ToList();
+            roleDto.Permissions = role.RolePermissions.Select(rp => new PermissionDto
+            {
+                Id = rp.Id,
+                ArabicName = rp.Permission.ArabicName,
+                EnglishName = rp.Permission.EnglishName,
+                Category = rp.Permission.Category.ToString(),
+                Code = rp.Permission.code,
+            }).ToList();
             return roleDto;
         }).ToList();
             
-        return new PagedResponse<RoleDto>
+        var respone = new PagedResponse<RoleDto>
         {
             Items = items,
             TotalCount = totalCount,
             PageNumber = request.PageNumber,
             PageSize = request.PageSize
         };
+        return Result.Success(respone);
     }
 }

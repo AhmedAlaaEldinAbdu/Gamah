@@ -1,18 +1,19 @@
-﻿using GradeX.Application.Common.Exceptions;
+﻿using Ardalis.Result;
+using GradeX.Application.Common.Exceptions;
 using GradeX.Domain.Entities.UserManagement;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.UserManagement.Roles.Commands.DeleteRole;
-public class DeleteRoleCommand : IRequest<bool>
+public class DeleteRoleCommand : IRequest<Result<string>>
 {
     public string RoleId { get; set; }
 }
-public class DeleteRoleCommandHandler(RoleManager<ApplicationRole> roleManager, IGradeXDbContext context) : IRequestHandler<DeleteRoleCommand, bool>
+public class DeleteRoleCommandHandler(RoleManager<ApplicationRole> roleManager, IGradeXDbContext context) : IRequestHandler<DeleteRoleCommand, Result<string>>
 {
 
-    public async Task<bool> Handle(DeleteRoleCommand request, CancellationToken cancellationToken)
+    public async Task<Result<string>>Handle(DeleteRoleCommand request, CancellationToken cancellationToken)
     {
         // 🔹 Find the role with related UserRoles and RolePermissions
         var role = await roleManager.Roles
@@ -21,11 +22,11 @@ public class DeleteRoleCommandHandler(RoleManager<ApplicationRole> roleManager, 
             .FirstOrDefaultAsync(r => r.Id == request.RoleId, cancellationToken);
 
         if (role == null)
-            throw new RegaValidationException($"Role with ID '{request.RoleId}' not found.");
+            Result.Error ($"Role with ID '{request.RoleId}' not found.");
 
         // 🔹 Prevent deletion if the role is assigned to users
         if (role.UserRoles.Any())
-            throw new RegaValidationException("Cannot delete a role that has assigned users.");
+            Result.Error("Cannot delete a role that has assigned users.");
 
         // 🔹 Delete related permissions
         context.RolePermissions.RemoveRange(role.RolePermissions);
@@ -34,8 +35,8 @@ public class DeleteRoleCommandHandler(RoleManager<ApplicationRole> roleManager, 
         // 🔹 Delete the role
         var result = await roleManager.DeleteAsync(role);
         if (!result.Succeeded)
-            throw new Exception($"Failed to delete role: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+            Result.Error($"Failed to delete role: {string.Join(", ", result.Errors.Select(e => e.Description))}");
 
-        return true;
+        return Result.Success(request.RoleId);
     }
 }

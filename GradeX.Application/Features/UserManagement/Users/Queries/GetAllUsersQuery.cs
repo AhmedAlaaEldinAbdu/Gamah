@@ -1,15 +1,17 @@
-﻿using AutoMapper;
+﻿using Ardalis.Result;
+using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using GradeX.Application.Common.Models;
 using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
 using GradeX.Domain.Entities.UserManagement;
 using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.UserManagement.Users.Queries;
 
-public class GetAllUsersQuery : IRequest<PagedResponse<ApplicationUserDto>>
+public class GetAllUsersQuery : IRequest <Result< PagedResponse<ApplicationUserDto>>>
 {
     public string Search{ get; set; }
     public int PageNumber { get; set; } = 1;
@@ -17,9 +19,9 @@ public class GetAllUsersQuery : IRequest<PagedResponse<ApplicationUserDto>>
 }
 
 public class GetAllUsersQueryHandler(UserManager<ApplicationUser> userManager,  ICurrentUser user, IGradeXDbContext context, IMapper mapper)
-    : IRequestHandler<GetAllUsersQuery, PagedResponse<ApplicationUserDto>>
+    : IRequestHandler<GetAllUsersQuery, Result<PagedResponse<ApplicationUserDto>>>
 {
-    public async Task<PagedResponse<ApplicationUserDto>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
+    public async Task<Result<PagedResponse<ApplicationUserDto>>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
     {
         var query = context.Users.Where(x =>
             string.IsNullOrEmpty(request.Search)
