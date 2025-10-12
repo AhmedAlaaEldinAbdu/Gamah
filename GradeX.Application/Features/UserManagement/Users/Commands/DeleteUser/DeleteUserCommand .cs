@@ -2,15 +2,17 @@
 using Microsoft.AspNetCore.Identity;
 using GradeX.Application.Common.Exceptions;
 using GradeX.Domain.Entities.UserManagement;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Ardalis.Result;
 
 namespace GradeX.Application.Features.UserManagement.Users.Commands.DeleteUser;
 
-public class DeleteUserCommand : IRequest<bool>
+public class DeleteUserCommand : IRequest<Result<string>>
 {
     public string UserId { get; set; }
 }
 
-public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, bool>
+public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, Result<string>>
 {
     private readonly UserManager<ApplicationUser> _userManager;
 
@@ -19,12 +21,12 @@ public class DeleteUserCommandHandler : IRequestHandler<DeleteUserCommand, bool>
         _userManager = userManager;
     }
 
-    public async Task<bool> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
+    public async Task<Result<string>> Handle(DeleteUserCommand request, CancellationToken cancellationToken)
     {
         var user = await _userManager.FindByIdAsync(request.UserId);
-        if (user == null) throw new RegaValidationException("User not found");
+        if (user == null) Result.Error("User not found");
 
         var result = await _userManager.DeleteAsync(user);
-        return result.Succeeded;
+        return Result.Success(request.UserId,"DELETED_SUCCESSFULLY");
     }
 }

@@ -30,6 +30,8 @@ public class GetPermissionByIdQueryHandler(IGradeXDbContext context, IMapper map
         {
             Id = permission.Id,
             Code = permission.code,
+            ArabicName=permission.ArabicName,
+            EnglishName=permission.EnglishName,
             Category = permission.Category.ToString()
 
         };

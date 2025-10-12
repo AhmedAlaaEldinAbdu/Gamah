@@ -15,9 +15,9 @@ public class PermissionsController : BaseController
 {
     [HasPermission(PermissionConstants.PermissionTable.View)]
     [HttpGet("getAll")]
-    public async Task<IActionResult> GetAllPermissions()
+    public async Task<IActionResult> GetAllPermissions([FromQuery] GetAllPermissionsQuery query)
     {
-        return Ok(await _mediator.Send(new GetAllPermissionsQuery()));
+        return Ok(await _mediator.Send(query));
     }
 
     [HasPermission(PermissionConstants.PermissionTable.Create)]
@@ -28,10 +28,9 @@ public class PermissionsController : BaseController
     }
 
     [HasPermission(PermissionConstants.PermissionTable.Edit)]
-    [HttpPut("update/{id}")]
-    public async Task<IActionResult> UpdatePermission(Guid id, [FromBody] UpdatePermissionCommand command)
+    [HttpPut("update")]
+    public async Task<IActionResult> UpdatePermission( [FromBody] UpdatePermissionCommand command)
     {
-        command.Id = id;
         return Ok(await _mediator.Send(command));
     }
     [HasPermission(PermissionConstants.PermissionTable.Delete)]

@@ -48,6 +48,12 @@ public class UsersController : BaseController
     {
         return Ok(await _mediator.Send(command));
     }
+    [HasPermission(PermissionConstants.User.AssignRole)]
+    [HttpDelete("UnassignRole")]
+    public async Task<IActionResult> UnassignRoleToUser([FromBody] UnassignRoleFromUserCommand command)
+    {
+        return Ok(await _mediator.Send(command));
+    }
 
     [HasPermission(PermissionConstants.User.View)]
     [HttpGet("{id}")]
