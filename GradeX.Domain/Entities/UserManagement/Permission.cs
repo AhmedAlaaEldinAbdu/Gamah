@@ -2,7 +2,9 @@
 
 public class Permission : BaseAuditableEntity
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; }
-    public Enums.Enums Category { get; set; }
+    public string code { get; set; }
+    public PermissionType Category { get; set; }
+    public string ArabicName { get; set; }
+    public string EnglishName { get; set; }
+
 }

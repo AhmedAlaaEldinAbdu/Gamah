@@ -1,6 +1,6 @@
 ﻿namespace GradeX.Domain.Enums;
 
-public enum Enums
+public enum PermissionType
 {
     Users = 1,
     Roles = 2,

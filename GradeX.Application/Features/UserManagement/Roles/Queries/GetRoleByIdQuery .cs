@@ -26,7 +26,7 @@ public class GetRoleByIdQueryHandler(RoleManager<ApplicationRole> roleManager ,I
         var roleDto = mapper.Map<RoleDto>(role);
         // 🔹 Assign Permission IDs
         roleDto.PermissionIds = role.RolePermissions.Select(rp => rp.PermissionId).ToList();
-        roleDto.Permissions = role.RolePermissions.Select(rp => rp.Permission.Name).ToList();
+        roleDto.Permissions = role.RolePermissions.Select(rp => rp.Permission.code).ToList();
 
 
         return roleDto; 

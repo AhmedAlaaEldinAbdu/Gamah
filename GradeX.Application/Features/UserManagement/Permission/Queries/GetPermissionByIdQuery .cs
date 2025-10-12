@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿using Ardalis.Result;
+using AutoMapper;
 using GradeX.Application.Common.Models;
 using GradeX.Application.Features.UserManagement.Lookup.LKCountries.Dto;
 using GradeX.Application.Features.UserManagement.Permission.Dtos;
@@ -20,7 +21,7 @@ public class GetPermissionByIdQueryHandler(IGradeXDbContext context, IMapper map
     {
         var permission = await context.Permissions.FindAsync(request.Id, cancellationToken);
         if (permission == null)
-            return Result.Failure<PermissionDto>(Error.NotFound("No permission found."));
+            return Result.Error("No permission found.");
 
 
 
@@ -28,7 +29,7 @@ public class GetPermissionByIdQueryHandler(IGradeXDbContext context, IMapper map
         var newpermission = new PermissionDto
         {
             Id = permission.Id,
-            Name = permission.Name,
+            Code = permission.code,
             Category = permission.Category.ToString()
 
         };

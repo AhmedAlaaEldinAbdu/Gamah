@@ -17,7 +17,7 @@ public class GetAllPermissionsQueryHandler(IGradeXDbContext context, IMapper map
     public async Task<List<PermissionGroupDto>> Handle(GetAllPermissionsQuery request, CancellationToken cancellationToken)
     {
         var query = context.Permissions
-            .Where(x => string.IsNullOrEmpty(request.SearchName) || x.Name.Contains(request.SearchName));
+            .Where(x => string.IsNullOrEmpty(request.SearchName) || x.code.Contains(request.SearchName));
 
         var totalCount = await query.CountAsync(cancellationToken);
 
@@ -26,7 +26,7 @@ public class GetAllPermissionsQueryHandler(IGradeXDbContext context, IMapper map
             .Select(g => new PermissionGroupDto
             {
                 Module = g.Key.ToString(),
-                Permissions =  g.Select(p => new PermissionDto {Name = p.Name ,Id = p.Id ,Category =p.Category.ToString()} ).ToList()
+                Permissions =  g.Select(p => new PermissionDto {Code = p.code ,Id = p.Id ,Category =p.Category.ToString()} ).ToList()
             })
             .ToListAsync(cancellationToken);
 

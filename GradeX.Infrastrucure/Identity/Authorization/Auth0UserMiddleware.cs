@@ -85,7 +85,7 @@ public class Auth0UserMiddleware
         var permissions = await dbContext.RolePermissions
             .Where(rp => user.UserRoles.Select(ur => ur.RoleId).Contains(rp.RoleId))
             .Include(rp => rp.Permission)
-            .Select(rp => rp.Permission.Name)
+            .Select(rp => rp.Permission.code)
             .Distinct()
             .ToListAsync();
 

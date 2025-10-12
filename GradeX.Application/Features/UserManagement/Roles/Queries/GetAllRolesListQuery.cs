@@ -43,10 +43,10 @@ public class GetAllRolesListQueryHandler(RoleManager<ApplicationRole> roleManage
         {
             var roleDto = mapper.Map<RoleDto>(role); // Mapping الأساسي
             roleDto.PermissionIds = role.RolePermissions.Select(rp => rp.PermissionId).ToList();
-            roleDto.Permissions = role.RolePermissions.Select(rp => rp.Permission.Name).ToList();
+            roleDto.Permissions = role.RolePermissions.Select(rp => rp.Permission.code).ToList();
             return roleDto;
         }).ToList();
-
+            
         return new PagedResponse<RoleDto>
         {
             Items = items,

@@ -88,7 +88,7 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
                         .GetAllAsTracking()
                         .Where(rp => rp.RoleId == role.Id)
                         .Include(rp => rp.Permission)
-                        .Select(rp => rp.Permission.Name)
+                        .Select(rp => rp.Permission.code)
                         .ToListAsync();
 
                     permissions.AddRange(rolePermissions);

@@ -1,4 +1,6 @@
-﻿namespace GradeX.Application.Features.UserManagement.Lookup.LKCountries.Queries
+﻿using Ardalis.Result;
+
+namespace GradeX.Application.Features.UserManagement.Lookup.LKCountries.Queries
 {
     public class GetAllLKCountriesQuery : IRequest<Result<List<LKCountriesDto>>>
     {
@@ -24,13 +26,13 @@
                     }).ToList();
 
                 if (countries == null || !countries.Any())
-                    return Result.Failure<List<LKCountriesDto>>(Error.NotFound("No countries found."));
+                    return Result.NotFound("NO_COUNTRY_FOUND");
 
-                return Result.Success(countries);
+                return Result.Success(countries,"");
             }
             catch (Exception ex)
             {
-                return Result.Failure<List<LKCountriesDto>>(Error.InternalServerError(ex.Message));
+                return Result.Error(ex.Message);
 
             }
         }
