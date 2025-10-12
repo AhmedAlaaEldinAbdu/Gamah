@@ -1,17 +1,19 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Identity;
+﻿using Ardalis.Result;
 using GradeX.Application.Common.Exceptions;
 using GradeX.Domain.Entities.UserManagement;
+using MediatR;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.UserManagement.UserRoles.Commands;
 
-public class AssignRoleToUserCommand : IRequest<bool>
+public class AssignRoleToUserCommand : IRequest<Result<AssignRoleToUserCommand>>
 {
     public string UserId { get; set; }
     public string RoleId { get; set; }
 }
 
-public class AssignRoleToUserCommandHandler : IRequestHandler<AssignRoleToUserCommand, bool>
+public class AssignRoleToUserCommandHandler : IRequestHandler<AssignRoleToUserCommand, Result<AssignRoleToUserCommand>>
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly RoleManager<ApplicationRole> _roleManager;
@@ -22,15 +24,15 @@ public class AssignRoleToUserCommandHandler : IRequestHandler<AssignRoleToUserCo
         _roleManager = roleManager;
     }
 
-    public async Task<bool> Handle(AssignRoleToUserCommand request, CancellationToken cancellationToken)
+    public async Task<Result<AssignRoleToUserCommand>> Handle(AssignRoleToUserCommand request, CancellationToken cancellationToken)
     {
         var user = await _userManager.FindByIdAsync(request.UserId);
-        if (user == null) throw new RegaValidationException("User not found");
+        if (user == null) Result.Error("USER_NOT_FOUNT");
 
         var role = await _roleManager.FindByIdAsync(request.RoleId);
-        if (role == null) throw new RegaValidationException("Role not found");
+        if (role == null) Result.Error("ROLE_NOT_FOUND");
 
         var result = await _userManager.AddToRoleAsync(user, role.Name);
-        return result.Succeeded;
+        return Result.Success(request,"ROLE_ASSIGNED_SUCCESSFULLY");
     }
 }
