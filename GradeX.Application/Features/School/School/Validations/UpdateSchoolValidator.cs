@@ -21,17 +21,28 @@ namespace GradeX.Application.Features.School.School.Validations
                 .MustAsync(ApplicationFeatureExists)
                 .WithMessage(x => $"ApplicationFeaturesId '{x.SchoolDto.ApplicationFeaturesId}' NOT_FOUND");
 
-            //التحقق من وجود LKFacilitiesId في كل مرفق من مرافق المدرسة
-            RuleForEach(x => x.SchoolDto.Facilities)
-                .MustAsync(async (facility, cancellation) =>
-                await LkFacalitiesExists(facility.Id ?? Guid.Empty, cancellation))
-                .WithMessage(b => $"LKFacilitiesId '{b.SchoolDto.Facilities.Select(f => f.Id)}' NOT_FOUND");
-
             //التحقق من وجود LKCountryId في كل فرع من فروع المدرسة
             RuleForEach(x => x.SchoolDto.SchoolBranches)
                 .MustAsync(async (branch, cancellation) =>
                 await CountryExists(branch.LKCountryId, cancellation))
                 .WithMessage(b => $"LKCountryId '{b.SchoolDto.SchoolBranches.Select(b => b.LKCountryId)}' NOT_FOUND");
+
+            // التحقق من وجود LKFacilitiesId في كل مرفق من مرافق المدرسة
+            RuleForEach(x => x.SchoolDto.Facilities)
+             .ChildRules(facility =>
+             {
+                 facility.RuleFor(f => f.Id)
+                      .MustAsync(async (id, cancellation) => id == null || await LkFacalitiesExists(id.Value, cancellation))
+                      .WithMessage(f => $"LKFacilitiesId '{f.Id}' NOT_FOUND");
+
+                 facility.RuleFor(f => f.ArabicName)
+                     .Matches(@"^[\u0600-\u06FF\s]+$")
+                     .WithMessage("Name in Arabic must be written in Arabic.");
+
+                 facility.RuleFor(f => f.EnglishName)
+                     .Matches(@"^[A-Za-z\s]+$")
+                     .WithMessage("Name in English must be written in English.");
+             });
 
             RuleFor(x => x.SchoolDto.FoundingDate)
                .LessThanOrEqualTo(DateTime.UtcNow)
@@ -69,21 +80,12 @@ namespace GradeX.Application.Features.School.School.Validations
 
             //Website
             RuleFor(x => x.SchoolDto.WebSite)
-                .NotEmpty().WithMessage("Website is required.")
                 .Matches(@"^(http|https)://").WithMessage("Website must start with http:// or https://");
             //الرقم حسب كل دولة
             RuleFor(x => x.SchoolDto.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
                 .MustAsync(ValidatePhoneByCountry)
                 .WithMessage("Invalid phone number format");
-
-            RuleForEach(x => x.SchoolDto.Facilities.Select(f => f.ArabicName))
-                .NotEmpty().WithMessage("Name in Arabic is required.")
-                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("Name in Arabic must be written in Arabic.");
-
-            RuleForEach(x => x.SchoolDto.Facilities.Select(f => f.EnglishName))
-                .NotEmpty().WithMessage("Name in English is required.")
-                .Matches(@"^[A-Za-z\s]+$").WithMessage("Name in English must be written in English.");
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
@@ -189,14 +191,19 @@ namespace GradeX.Application.Features.School.School.Validations
         }
         private bool IsUniqueNameCombination(UpdateSchoolCommand command)
         {
-            var repository = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKFacilities>();
-            var LookUp = repository.GetAllAsTracking(x =>
-            command.SchoolDto.Facilities.Any(f =>
-            (f.ArabicName == x.ArabicName || f.EnglishName == x.EnglishName)) && !x.IsDeleted &&
-            x.Id != command.Id)
-                .FirstOrDefault();
+            var facilities = command.SchoolDto.Facilities ?? new List<FacilitiesDto>();
 
-            return LookUp == null;
+            var duplicate = facilities
+                .GroupBy(f => new
+                {
+                    ArabicName = f.ArabicName?.Trim() ?? string.Empty,
+                    EnglishName = f.EnglishName?.Trim() ?? string.Empty
+                })
+                .FirstOrDefault(g =>
+                    g.Count() > 1 &&
+                    g.Any(x => x.Id != null)); // لو كلهم جداد (بدون Id) عادي، لكن لو في Id متكرر ده يعتبر تعديل لنفسه فقط
+
+            return duplicate == null;
         }
     }
 }
