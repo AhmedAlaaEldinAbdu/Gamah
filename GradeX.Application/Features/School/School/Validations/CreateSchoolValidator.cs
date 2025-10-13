@@ -90,7 +90,6 @@ namespace GradeX.Application.Features.School.School.Validations
                 .EmailAddress().WithMessage("Invalid Email format.");
             //Website
             RuleFor(x => x.createSchoolDto.WebSite)
-                .NotEmpty().WithMessage("Website is required.")
                 .Matches(@"^(http|https)://").WithMessage("Website must start with http:// or https://");
             //الرقم حسب كل دولة
             RuleFor(x => x.createSchoolDto.PhoneNumber)

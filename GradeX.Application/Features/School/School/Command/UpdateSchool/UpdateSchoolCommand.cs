@@ -93,34 +93,64 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             // Facilities
             if (request.SchoolDto.Facilities != null && request.SchoolDto.Facilities.Any())
             {
-                school.Facilities.Clear();
+                var oldFacilities = school.Facilities.ToList();
+                foreach (var f in oldFacilities)
+                {
+                   await _unitOfWork.LKRepository<LKFacilities>().DeleteAsync(f);
+                }
+
                 foreach (var facilityDto in request.SchoolDto.Facilities)
                 {
-                    // Seed Data
+                    // رفع الصورة لو موجودة
+                    var imagePath = facilityDto.ImageUrl != null
+                        ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
+                        : null;
+
+                    LKFacilities facilityToAdd = null;
+
                     if (facilityDto.Id != null)
                     {
+                        // نحاول نجيب المرفق الموجود
                         var existingFacility = await _unitOfWork.LKRepository<LKFacilities>()
                             .GetByIdAsync(facilityDto.Id.Value);
 
                         if (existingFacility != null)
-                            school.Facilities.Add(existingFacility);
+                        {
+                            // نعمل نسخة جديدة منه (علشان ما نعدلش الأصل في قاعدة البيانات)
+                            facilityToAdd = new LKFacilities
+                            {
+                                ArabicName = facilityDto.ArabicName ?? existingFacility.ArabicName,
+                                EnglishName = facilityDto.EnglishName ?? existingFacility.EnglishName,
+                                Description = facilityDto.Description ?? existingFacility.Description,
+                                ImageUrl = imagePath ?? existingFacility.ImageUrl
+                            };
+                        }
+                        else
+                        {
+                            // لو الـ Id مش موجود فعلًا في قاعدة البيانات → نضيف جديد
+                            facilityToAdd = new LKFacilities
+                            {
+                                ArabicName = facilityDto.ArabicName,
+                                EnglishName = facilityDto.EnglishName,
+                                Description = facilityDto.Description,
+                                ImageUrl = imagePath
+                            };
+                        }
                     }
-
-                    // New facility
-                    if (facilityDto.Id == null || facilityDto.ImageUrl != null || !string.IsNullOrEmpty(facilityDto.ArabicName))
+                    else
                     {
-                        var imagePath = facilityDto.ImageUrl != null
-                            ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
-                            : null;
-
-                        school.Facilities.Add(new LKFacilities
+                        // مرفق جديد خالص
+                        facilityToAdd = new LKFacilities
                         {
                             ArabicName = facilityDto.ArabicName,
                             EnglishName = facilityDto.EnglishName,
                             Description = facilityDto.Description,
                             ImageUrl = imagePath
-                        });
+                        };
                     }
+
+                    // ربط المرفق الجديد بالمدرسة (صف جديد)
+                    school.Facilities.Add(facilityToAdd);
                 }
             }
 

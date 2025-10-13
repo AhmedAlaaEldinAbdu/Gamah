@@ -5,6 +5,7 @@ using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
+using GradeX.Domain.Entities.Education;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
 
@@ -48,19 +49,32 @@ namespace GradeX.Controllers.School
 
         [HttpGet]
         public async Task<IActionResult> GetAll(
-            [FromQuery] int pageIndex = 1,
-            [FromQuery] int pageSize = 10,
-            [FromQuery] SchoolStatus? schoolStatus = null)
+        [FromQuery] int pageIndex = 1,
+        [FromQuery] int pageSize = 10,
+        [FromQuery] SchoolStatus? schoolStatus = null,
+        [FromQuery] Guid? academicSystemId = null,
+        [FromQuery] Guid? lKCountries = null,
+        [FromQuery] string? region = null,
+        [FromQuery] string? neighborhood = null,
+        [FromQuery] string? searchTerm = null)
         {
             var result = await _mediator.Send(new GetAllSchoolQuery
             {
                 PageIndex = pageIndex,
                 PageSize = pageSize,
-                SchoolStatuses = schoolStatus.HasValue ? new List<SchoolStatus> { schoolStatus.Value } : null
+                SearchTerm = searchTerm,
+                AcademicSystemId = academicSystemId,
+                LKCountries = lKCountries,
+                Region = region,
+                Neighborhood = neighborhood,
+                SchoolStatuses = schoolStatus.HasValue
+                    ? new List<SchoolStatus> { schoolStatus.Value }
+                    : null
             });
 
             return Ok(result);
         }
+
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetById(Guid id)
         {

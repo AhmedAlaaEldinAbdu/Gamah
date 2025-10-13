@@ -11,8 +11,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public string? SearchTerm { get; set; } 
         public Guid? AcademicSystemId { get; set; }
         public Guid? LKCountries { get; set; } // الدولة
-        public Guid? Region { get; set; } // المنطقة
-        public Guid? Neighborhood { get; set; } // الحي
+        public string? Region { get; set; } // المنطقة
+        public string? Neighborhood { get; set; } // الحي
     }
 
     public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork)
@@ -27,8 +27,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 (string.IsNullOrWhiteSpace(request.SearchTerm) || s.Name.Contains(request.SearchTerm)) &&
                 (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
                 (!request.LKCountries.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountries)) &&
-                (!request.Region.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.Region)) &&
-                (!request.Neighborhood.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.Neighborhood)),
+                (string.IsNullOrWhiteSpace(request.Region) || s.Region.Contains(request.Region)) &&
+                (string.IsNullOrWhiteSpace(request.Neighborhood) || s.Neighborhood.Contains(request.Neighborhood)),
                 request.PageIndex, request.PageSize, ref pagination);
 
             if (request.SchoolStatuses != null && request.SchoolStatuses.Any())
