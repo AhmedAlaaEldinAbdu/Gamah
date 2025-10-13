@@ -11,14 +11,48 @@ namespace GradeX.Application.Features.School.School.Validations
         public CreateSchoolValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork=unitOfWork;
+
+            // تحقق من عدم تكرار اسم المدرسة
+            RuleFor(x => x.createSchoolDto)
+                .MustAsync(async (dto, cancellation) =>
+                {
+                    var repository = _unitOfWork.Repository<Domain.Entities.School.School>();
+                    var exists = await repository.GetAllNoTracking()
+                        .AnyAsync(s => !s.IsDeleted &&
+                            (s.Name == dto.Name), cancellation);
+
+                    return !exists;
+                })
+                .WithMessage(x => $"A school with Name'{x.createSchoolDto.Name} ALREADY_EXIST");
+
             //التحقق من وجود AcademicSystemId
             RuleFor(x => x.createSchoolDto.AcademicSystemId)
                 .MustAsync(AcademicSystemExists)
                 .WithMessage(x => $"AcademicSystemId '{x.createSchoolDto.AcademicSystemId}' NOT_FOUND");
+
             //التحقق من وجود ApplicationFeaturesId
             RuleFor(x => x.createSchoolDto.ApplicationFeaturesId)
                 .MustAsync(ApplicationFeatureExists)
                 .WithMessage(x => $"ApplicationFeaturesId '{x.createSchoolDto.ApplicationFeaturesId}' NOT_FOUND");
+
+            //التحقق من وجود LKFacilitiesId في كل مرفق من مرافق المدرسة
+            RuleForEach(x => x.createSchoolDto.Facilities)
+              .ChildRules(facility =>
+              {
+                  // Seed facility must exist
+                  facility.RuleFor(f => f.Id)
+                      .MustAsync(async (id, cancellation) => id == null || await LkFacalitiesExists(id.Value, cancellation))
+                      .WithMessage(f => $"LKFacilitiesId '{f.Id}' NOT_FOUND");
+
+                  // Arabic Name
+                  facility.RuleFor(f => f.ArabicName)
+                      .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("Name in Arabic must be written in Arabic.");
+
+                  // English Name
+                  facility.RuleFor(f => f.EnglishName)
+                      .Matches(@"^[A-Za-z\s]+$").WithMessage("Name in English must be written in English.");
+              });
+
             //التحقق من وجود LKCountryId في كل فرع من فروع المدرسة
             RuleForEach(x => x.createSchoolDto.SchoolBranches)
                 .MustAsync(async (branch, cancellation) =>
@@ -51,13 +85,6 @@ namespace GradeX.Application.Features.School.School.Validations
                 .NotEmpty().WithMessage("Phone number is required.")
                 .MustAsync(ValidatePhoneByCountry)
                 .WithMessage("Invalid phone number format");
-            RuleForEach(x => x.createSchoolDto.Facilities.Select(f => f.ArabicName))
-                .NotEmpty().WithMessage("Name in Arabic is required.")
-                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("Name in Arabic must be written in Arabic.");
-
-            RuleForEach(x => x.createSchoolDto.Facilities.Select(f => f.EnglishName))
-                .NotEmpty().WithMessage("Name in English is required.")
-                .Matches(@"^[A-Za-z\s]+$").WithMessage("Name in English must be written in English.");
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
@@ -69,6 +96,13 @@ namespace GradeX.Application.Features.School.School.Validations
         {
             return await _unitOfWork
                 .Repository<Domain.Entities.Education.AcademicSystem>()
+                .GetAllNoTracking()
+                .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+        }
+        private async Task<bool> LkFacalitiesExists(Guid id, CancellationToken cancellationToken)
+        {
+            return await _unitOfWork
+                .LKRepository<Domain.Entities.LookUps.LKFacilities>()
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
@@ -157,12 +191,17 @@ namespace GradeX.Application.Features.School.School.Validations
         private bool IsUniqueNameCombination(CreateSchoolCommand command)
         {
             var repository = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKFacilities>();
-            var LookUp = repository.GetAllAsTracking(x =>
-            command.createSchoolDto.Facilities.Any(f =>
-            (f.ArabicName == x.ArabicName || f.EnglishName == x.EnglishName)) && !x.IsDeleted)
-                .FirstOrDefault();
 
-            return LookUp == null;
+            var facilities = repository.GetAllNoTracking()
+                .Where(x => !x.IsDeleted)
+                .AsEnumerable(); // هنا التحويل لل memory
+
+            var duplicate = facilities.FirstOrDefault(x =>
+                command.createSchoolDto.Facilities.Any(f =>
+                    f.ArabicName == x.ArabicName || f.EnglishName == x.EnglishName));
+
+            return duplicate == null;
         }
+
     }
 }

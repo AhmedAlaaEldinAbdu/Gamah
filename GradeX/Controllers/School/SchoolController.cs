@@ -1,4 +1,5 @@
 ﻿using GradeX.Api.Controllers;
+using GradeX.Application.Features.School.School.Command.CreateSchool;
 using GradeX.Application.Features.School.School.Command.UpdateSchool;
 using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
 using GradeX.Application.Features.School.School.Dtos;
@@ -12,11 +13,17 @@ namespace GradeX.Controllers.School
     public class SchoolController : BaseController
     {
         [HttpPost]
-        public async Task<IActionResult> Create([FromForm] SchoolDto command)
+        public async Task<IActionResult> Create([FromForm] SchoolDto schoolDto)
         {
+            var command = new CreateSchoolCommand
+            {
+                createSchoolDto = schoolDto
+            };
+
             var result = await _mediator.Send(command);
             return Ok(result);
         }
+
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid Id, [FromForm] SchoolDto Dto)
         {

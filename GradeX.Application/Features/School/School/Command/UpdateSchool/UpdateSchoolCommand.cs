@@ -21,22 +21,9 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
             var schoolRepo = _unitOfWork.Repository<Domain.Entities.School.School>();
             var school = await schoolRepo.GetByIdAsync(request.Id);
+
             if (school == null)
                 return Ardalis.Result.Result.Error("NOT_FOUND");
-
-            var academicSystemExists = await _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
-                .GetAllNoTracking()
-                .AnyAsync(x => x.Id == request.SchoolDto.AcademicSystemId, cancellationToken);
-
-            if (!academicSystemExists)
-                return Ardalis.Result.Result.Error($"AcademicSystemId '{request.SchoolDto.AcademicSystemId}' NOT_FOUND");
-
-            var ApplicationFeaturesExists = await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKApplicationFeatures>()
-                .GetAllNoTracking()
-                .AnyAsync(x => x.Id == request.SchoolDto.ApplicationFeaturesId);
-            if (!ApplicationFeaturesExists)
-                return Ardalis.Result.Result.Error($"ApplicationFeaturesId '{request.SchoolDto.ApplicationFeaturesId}' NOT_FOUND");
-
 
             school.Name = request.SchoolDto.Name;
             school.AcademicSystemId = request.SchoolDto.AcademicSystemId;
@@ -55,6 +42,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             school.Neighborhood = request.SchoolDto.Neighborhood;
             school.Region = request.SchoolDto.Region;
             school.OtherBranches = request.SchoolDto.OtherBranches;
+            school.SchoolStatus = request.SchoolDto.SchoolStatus;
 
             // Financial Data
             if (request.SchoolDto.FinancialData != null)
@@ -66,7 +54,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                         BankName = request.SchoolDto.FinancialData.BankName,
                         IBAN = request.SchoolDto.FinancialData.IBAN,
                         AccountNumber = request.SchoolDto.FinancialData.AccountNumber,
-                        SchoolId = request.Id
+                        SchoolId = school.Id
                     };
                 }
                 else
@@ -80,14 +68,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             // School Branches
             if (request.SchoolDto.SchoolBranches != null && request.SchoolDto.SchoolBranches.Any())
             {
-                var countryIds = request.SchoolDto.SchoolBranches.Select(b => b.LKCountryId).Distinct();
-                var countriesExist = await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>()
-                    .GetAllNoTracking()
-                    .Where(c => countryIds.Contains(c.Id))
-                    .CountAsync(cancellationToken);
-
-                if (countriesExist != countryIds.Count())
-                    return Ardalis.Result.Result.Error("NOT_FOUND");
                 school.SchoolBranches.Clear();
                 foreach (var branch in request.SchoolDto.SchoolBranches)
                 {
@@ -114,19 +94,33 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             if (request.SchoolDto.Facilities != null && request.SchoolDto.Facilities.Any())
             {
                 school.Facilities.Clear();
-                foreach (var facility in request.SchoolDto.Facilities)
+                foreach (var facilityDto in request.SchoolDto.Facilities)
                 {
-                    var imagePath = facility.ImageUrl != null
-                        ? await Upload.UploadImage(facility.ImageUrl, _hosting, $"Facilities/{facility.ImageUrl.FileName}/Images")
-                        : null;
-
-                    school.Facilities.Add(new LKFacilities
+                    // Seed Data
+                    if (facilityDto.Id != null)
                     {
-                        ArabicName = facility.ArabicName,
-                        EnglishName = facility.EnglishName,
-                        Description = facility.Description,
-                        ImageUrl = imagePath
-                    });
+                        var existingFacility = await _unitOfWork.LKRepository<LKFacilities>()
+                            .GetByIdAsync(facilityDto.Id.Value);
+
+                        if (existingFacility != null)
+                            school.Facilities.Add(existingFacility);
+                    }
+
+                    // New facility
+                    if (facilityDto.Id == null || facilityDto.ImageUrl != null || !string.IsNullOrEmpty(facilityDto.ArabicName))
+                    {
+                        var imagePath = facilityDto.ImageUrl != null
+                            ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
+                            : null;
+
+                        school.Facilities.Add(new LKFacilities
+                        {
+                            ArabicName = facilityDto.ArabicName,
+                            EnglishName = facilityDto.EnglishName,
+                            Description = facilityDto.Description,
+                            ImageUrl = imagePath
+                        });
+                    }
                 }
             }
 
@@ -137,12 +131,11 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 foreach (var attachment in request.SchoolDto.LicensesAttachments)
                 {
                     var path = await Upload.UploadFileSmartAsync(
-                    attachment.AttachmentFile, _hosting, "Schools/" + Guid.NewGuid() + "LicensesAttachments");
+                        attachment.AttachmentFile, _hosting, "Schools/" + Guid.NewGuid() + "LicensesAttachments");
 
                     if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                    {
                         return Ardalis.Result.Result.Error(path);
-                    }
+
                     school.LicensesAttachments.Add(new LicensesAttachment
                     {
                         AttachmentName = attachment.AttachmentName,
@@ -184,21 +177,21 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                     AccountNumber = school.FinancialData.AccountNumber,
                     SchoolId = school.FinancialData.SchoolId
                 } : null,
-                Facilities = school.Facilities != null && school.Facilities.Any() ? school.Facilities.Select(f => new FacilitiesDto
+                Facilities = school.Facilities?.Select(f => new FacilitiesDto
                 {
                     ArabicName = f.ArabicName,
                     EnglishName = f.EnglishName,
                     Description = f.Description,
                     ImageUrl = null,
-                    SchoolId = f.SchoolId.Value
-                }).ToList() : new List<FacilitiesDto>(),
-                LicensesAttachments = school.LicensesAttachments != null && school.LicensesAttachments.Any() ? school.LicensesAttachments.Select(a => new LicensesAttachmentDto
+                    SchoolId = f.SchoolId ?? Guid.Empty
+                }).ToList() ?? new List<FacilitiesDto>(),
+                LicensesAttachments = school.LicensesAttachments?.Select(a => new LicensesAttachmentDto
                 {
                     FileName = a.AttachmentName ?? a.FileName,
                     FilePath = a.FileUrl,
                     SchoolId = a.SchoolId
-                }).ToList() : new List<LicensesAttachmentDto>(),
-                SchoolBranches = school.SchoolBranches != null && school.SchoolBranches.Any() ? school.SchoolBranches.Select(b => new SchoolBranchesDto
+                }).ToList() ?? new List<LicensesAttachmentDto>(),
+                SchoolBranches = school.SchoolBranches?.Select(b => new SchoolBranchesDto
                 {
                     LKCountryId = b.LKCountryId,
                     City = b.City,
@@ -213,11 +206,10 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                     Latitude = b.Latitude,
                     Longitude = b.Longitude,
                     SchoolId = b.SchoolId
-                }).ToList() : new List<SchoolBranchesDto>()
+                }).ToList() ?? new List<SchoolBranchesDto>()
             };
 
             return Ardalis.Result.Result.Success(resultDtos, "UPDATED_SUCCESSFULY");
         }
     }
-
 }
