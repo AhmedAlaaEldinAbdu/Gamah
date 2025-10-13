@@ -1,8 +1,11 @@
 ﻿using GradeX.Infrastructure.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 
 
 namespace GradeX.Infrastructure.Identity.Authorization;
@@ -22,10 +25,20 @@ public class Auth0UserMiddleware
 
     public async Task InvokeAsync(HttpContext context, GradeXDbContext dbContext, ICurrentUser currentUser)
     {
-        var authHeader = context.Request.Headers["Authorization"].FirstOrDefault();
-        if (authHeader == null || !authHeader.StartsWith("Bearer "))
-         {
+        // ✅ 1. تحقق هل الـ endpoint عليه [AllowAnonymous]
+        var endpoint = context.GetEndpoint();
+        if (endpoint?.Metadata?.GetMetadata<AllowAnonymousAttribute>() != null)
+        {
             await _next(context);
+            return;
+        }
+
+        var authHeader = context.Request.Headers["Authorization"].FirstOrDefault();
+
+        // ✅ 2. لا يوجد توكن → Unauthorized
+        if (authHeader == null || !authHeader.StartsWith("Bearer "))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return;
         }
 
@@ -34,7 +47,7 @@ public class Auth0UserMiddleware
 
         if (!handler.CanReadToken(token))
         {
-            await _next(context);
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return;
         }
 
@@ -45,19 +58,18 @@ public class Auth0UserMiddleware
 
             if (string.IsNullOrEmpty(auth0Id) || string.IsNullOrEmpty(email))
             {
-                await _next(context);
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
                 return;
             }
 
-            await FindAndFillUserAsync(dbContext, auth0Id, email , currentUser);
-
+            await FindAndFillUserAsync(dbContext, auth0Id, email, currentUser);
 
             _logger.LogInformation("Current user set: {UserId}, {UserName}", currentUser.Id, currentUser.UserName);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "An error occurred while processing the JWT token.");
-            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
             return;
         }
 
@@ -67,7 +79,7 @@ public class Auth0UserMiddleware
     private (string auth0Id, string email) ExtractClaims(JwtSecurityToken jwtToken)
     {
         var auth0Id = jwtToken.Claims.FirstOrDefault(c => c.Type == "sub")?.Value;
-        var email = jwtToken.Claims.FirstOrDefault(c => c.Type == "email")?.Value;
+        var email = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Email)?.Value;
         return (auth0Id, email);
     }
 
@@ -95,7 +107,7 @@ public class Auth0UserMiddleware
             .ToList();
 
 
-        if (user.Auth0Id == null)
+        if (string.IsNullOrEmpty( user.Auth0Id))
         {
             user.Auth0Id = auth0Id;
             dbContext.Users.Update(user);
