@@ -10,6 +10,11 @@ namespace GradeX.Application.Features.LookUps.LKFacalities.Queries
         {
             var entity = await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKFacilities>()
                 .GetAllAsNoTracking(f => !f.IsDeleted)
+                .ToListAsync(cancellationToken); // نجلب البيانات كلها أولاً
+
+            var distinctEntity = entity
+                .GroupBy(f => f.ArabicName) // التكرار على حسب الاسم العربي فقط
+                .Select(g => g.First())     // ناخد أول عنصر من كل مجموعة
                 .Select(f => new LKFacalitiesDto
                 {
                     Id = f.Id,
@@ -18,11 +23,15 @@ namespace GradeX.Application.Features.LookUps.LKFacalities.Queries
                     Description = f.Description,
                     ImageUrl = f.ImageUrl
                 })
-                .ToListAsync(cancellationToken);
-            if (entity == null || !entity.Any())
+                .ToList();
+
+            if (!distinctEntity.Any())
                 return Ardalis.Result.Result.Error("NOT_FOUND");
 
-            return Ardalis.Result.Result.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(distinctEntity, "RETRIEVED_SUCCESSFULLY");
+
+
         }
+
     }
 }

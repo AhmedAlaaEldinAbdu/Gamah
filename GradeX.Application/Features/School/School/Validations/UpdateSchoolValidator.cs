@@ -39,9 +39,23 @@ namespace GradeX.Application.Features.School.School.Validations
 
             //IBAN حسب كل دولة
             RuleFor(x => x.SchoolDto.FinancialData.IBAN)
-                  .NotEmpty().WithMessage("IBAN is required.")
-                  .MustAsync(ValidateIbanByCountries)
-                  .WithMessage("Invalid IBAN format for the provided countries.");
+                .NotEmpty().WithMessage("IBAN is required.")
+                .MustAsync(ValidateIbanByCountries)
+                .WithMessage("Invalid IBAN format for the provided countries.")
+                .MustAsync(async (command, iban, cancellation) =>
+                {
+                    var repo = _unitOfWork.Repository<Domain.Entities.School.School>();
+
+                    var exists = await repo.GetAllNoTracking()
+                        .AnyAsync(s => !s.IsDeleted &&
+                                       s.Id != command.Id && 
+                                       s.FinancialData != null &&
+                                       s.FinancialData.IBAN == iban, cancellation);
+
+                    return !exists;
+                })
+                .WithMessage("This IBAN is already used by another school.");
+
 
             //AccountNumber
             RuleFor(x => x.SchoolDto.FinancialData.AccountNumber)
