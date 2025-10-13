@@ -72,7 +72,9 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
             new Claim(JwtRegisteredClaimNames.Sub, user.Id),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(ClaimTypes.MobilePhone, user.PhoneNumber ?? string.Empty),
-            new Claim("FullName", user.FullName ?? string.Empty)
+            new Claim("FullName", user.FullName ?? string.Empty),
+            new Claim(ClaimTypes.Email, user.Email ?? string.Empty)
+
         };
 
             var roles = await _userManager.GetRolesAsync(user);
