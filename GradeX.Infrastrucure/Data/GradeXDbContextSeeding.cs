@@ -126,11 +126,26 @@ public class GradeXDbContextSeeding
             await _GradeXDbContext.Database.OpenConnectionAsync();
             try
             {
-                if (!_GradeXDbContext.LKFacilities.Any())
+                foreach (var facility in facalities)
                 {
-                    _GradeXDbContext.LKFacilities.AddRange(facalities);
-                    await _GradeXDbContext.SaveChangesAsync();
+                    var existingFacility = await _GradeXDbContext.LKFacilities
+                        .FirstOrDefaultAsync(f => f.ArabicName == facility.ArabicName);
+
+                    if (existingFacility == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKFacilities.Add(facility);
+                    }
+                    else
+                    {
+                        existingFacility.ArabicName = facility.ArabicName;
+                        existingFacility.EnglishName = facility.EnglishName;
+                        existingFacility.Description = facility.Description;
+                        existingFacility.ImageUrl = facility.ImageUrl;
+                    }
                 }
+
+                await _GradeXDbContext.SaveChangesAsync();
             }
             finally
             {
@@ -138,6 +153,7 @@ public class GradeXDbContextSeeding
             }
         }
     }
+
     public static async Task SeedSuperAdminAsync(GradeXDbContext context)
     {
         try { 

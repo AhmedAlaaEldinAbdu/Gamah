@@ -74,19 +74,22 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 }
                 if (request.createSchoolDto.Facilities != null && request.createSchoolDto.Facilities.Any())
                 {
-                    foreach (var facility in request.createSchoolDto.Facilities)
+                    foreach (var facilityDto in request.createSchoolDto.Facilities)
                     {
-                        var imagePath = facility.ImageUrl != null
-                            ? await Upload.UploadImage(facility.ImageUrl, _hosting, $"Facilities/{facility.ImageUrl.FileName}/Images")
+                        // رفع الصورة لو موجودة
+                        var imagePath = facilityDto.ImageUrl != null
+                            ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
                             : null;
 
-                        school.Facilities.Add(new LKFacilities
+                        var facility = new LKFacilities
                         {
-                            ArabicName = facility.ArabicName,
-                            EnglishName = facility.EnglishName,
-                            Description = facility.Description,
+                            ArabicName = facilityDto.ArabicName,
+                            EnglishName = facilityDto.EnglishName,
+                            Description = facilityDto.Description,
                             ImageUrl = imagePath
-                        });
+                        };
+
+                        school.Facilities.Add(facility);
                     }
                 }
                 if (request.createSchoolDto.SchoolBranches != null && request.createSchoolDto.SchoolBranches.Any())

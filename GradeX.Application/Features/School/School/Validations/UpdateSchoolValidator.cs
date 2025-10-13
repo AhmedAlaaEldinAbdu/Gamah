@@ -15,10 +15,18 @@ namespace GradeX.Application.Features.School.School.Validations
             RuleFor(x => x.SchoolDto.AcademicSystemId)
                 .MustAsync(AcademicSystemExists)
                 .WithMessage(x => $"AcademicSystemId '{x.SchoolDto.AcademicSystemId}' NOT_FOUND");
+
             //التحقق من وجود ApplicationFeaturesId
             RuleFor(x => x.SchoolDto.ApplicationFeaturesId)
                 .MustAsync(ApplicationFeatureExists)
                 .WithMessage(x => $"ApplicationFeaturesId '{x.SchoolDto.ApplicationFeaturesId}' NOT_FOUND");
+
+            //التحقق من وجود LKFacilitiesId في كل مرفق من مرافق المدرسة
+            RuleForEach(x => x.SchoolDto.Facilities)
+                .MustAsync(async (facility, cancellation) =>
+                await LkFacalitiesExists(facility.Id ?? Guid.Empty, cancellation))
+                .WithMessage(b => $"LKFacilitiesId '{b.SchoolDto.Facilities.Select(f => f.Id)}' NOT_FOUND");
+
             //التحقق من وجود LKCountryId في كل فرع من فروع المدرسة
             RuleForEach(x => x.SchoolDto.SchoolBranches)
                 .MustAsync(async (branch, cancellation) =>
@@ -28,6 +36,7 @@ namespace GradeX.Application.Features.School.School.Validations
             RuleFor(x => x.SchoolDto.FoundingDate)
                .LessThanOrEqualTo(DateTime.UtcNow)
                .WithMessage("FoundingDate cannot be in the future.");
+
             //IBAN حسب كل دولة
             RuleFor(x => x.SchoolDto.FinancialData.IBAN)
                   .NotEmpty().WithMessage("IBAN is required.")
@@ -38,10 +47,12 @@ namespace GradeX.Application.Features.School.School.Validations
             RuleFor(x => x.SchoolDto.FinancialData.AccountNumber)
                 .NotEmpty().WithMessage("AccountNumber is required.")
                 .Matches(@"^\d{6,20}$").WithMessage("AccountNumber must contain only digits (6-20 length).");
+
             //Email
             RuleFor(x => x.SchoolDto.Email)
                 .NotEmpty().WithMessage("Email is required.")
                 .EmailAddress().WithMessage("Invalid Email format.");
+
             //Website
             RuleFor(x => x.SchoolDto.WebSite)
                 .NotEmpty().WithMessage("Website is required.")
@@ -51,6 +62,7 @@ namespace GradeX.Application.Features.School.School.Validations
                 .NotEmpty().WithMessage("Phone number is required.")
                 .MustAsync(ValidatePhoneByCountry)
                 .WithMessage("Invalid phone number format");
+
             RuleForEach(x => x.SchoolDto.Facilities.Select(f => f.ArabicName))
                 .NotEmpty().WithMessage("Name in Arabic is required.")
                 .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("Name in Arabic must be written in Arabic.");
@@ -76,6 +88,13 @@ namespace GradeX.Application.Features.School.School.Validations
         {
             return await _unitOfWork
                 .LKRepository<Domain.Entities.LookUps.LKApplicationFeatures>()
+                .GetAllNoTracking()
+                .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+        }
+        private async Task<bool> LkFacalitiesExists(Guid id, CancellationToken cancellationToken)
+        {
+            return await _unitOfWork
+                .LKRepository<Domain.Entities.LookUps.LKFacilities>()
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
