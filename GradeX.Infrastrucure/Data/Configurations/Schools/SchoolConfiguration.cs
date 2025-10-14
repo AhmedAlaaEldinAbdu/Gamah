@@ -49,12 +49,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             builder.Property(s => s.CommunicationOfficer)
                 .HasMaxLength(100);
 
-            builder.Property(s => s.Neighborhood)
-                .HasMaxLength(100);
-
-            builder.Property(s => s.Region)
-                .HasMaxLength(100);
-
             // Relationships
             builder.HasOne(s => s.AcademicSystem)
                 .WithMany()

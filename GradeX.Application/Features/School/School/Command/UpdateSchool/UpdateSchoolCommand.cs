@@ -39,8 +39,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             school.PhoneNumber = request.SchoolDto.PhoneNumber;
             school.LandlineNumber = request.SchoolDto.LandlineNumber;
             school.CommunicationOfficer = request.SchoolDto.CommunicationOfficer;
-            school.Neighborhood = request.SchoolDto.Neighborhood;
-            school.Region = request.SchoolDto.Region;
             school.OtherBranches = request.SchoolDto.OtherBranches;
             school.SchoolStatus = request.SchoolDto.SchoolStatus;
 
@@ -196,8 +194,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 PhoneNumber = school.PhoneNumber,
                 LandlineNumber = school.LandlineNumber,
                 CommunicationOfficer = school.CommunicationOfficer,
-                Neighborhood = school.Neighborhood,
-                Region = school.Region,
                 SchoolStatus = school.SchoolStatus,
                 OtherBranches = school.OtherBranches,
                 FinancialData = school.FinancialData != null ? new FinancialDataDto

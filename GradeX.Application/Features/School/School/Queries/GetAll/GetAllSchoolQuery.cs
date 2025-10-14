@@ -76,8 +76,6 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     PhoneNumber = school.PhoneNumber,
                     LandlineNumber = school.LandlineNumber,
                     CommunicationOfficer = school.CommunicationOfficer,
-                    Neighborhood = school.Neighborhood,
-                    Region = school.Region,
                     SchoolStatus = school.SchoolStatus,
                     OtherBranches = school.OtherBranches,
                     SchoolBranches = school.SchoolBranches.Select(sb => new Dtos.GetAllSchoolBranchesDto
