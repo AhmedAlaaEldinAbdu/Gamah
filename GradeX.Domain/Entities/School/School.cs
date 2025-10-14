@@ -20,8 +20,6 @@
         public string PhoneNumber { get; set; }
         public string LandlineNumber { get; set; }
         public string CommunicationOfficer { get; set; }
-        public string Neighborhood { get; set; }
-        public string Region { get; set; }
         public SchoolStatus SchoolStatus { get; set; }
         public string? RejectionReason { get; set; }
         public bool OtherBranches { get; set; }

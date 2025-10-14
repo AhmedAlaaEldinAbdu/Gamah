@@ -37,8 +37,6 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     PhoneNumber = request.createSchoolDto.PhoneNumber,
                     LandlineNumber = request.createSchoolDto.LandlineNumber,
                     CommunicationOfficer = request.createSchoolDto.CommunicationOfficer,
-                    Neighborhood = request.createSchoolDto.Neighborhood,
-                    Region = request.createSchoolDto.Region,
                     OtherBranches = request.createSchoolDto.OtherBranches,
                     SchoolStatus = request.createSchoolDto.SchoolStatus
                 };
@@ -171,8 +169,6 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     PhoneNumber = school.PhoneNumber,
                     LandlineNumber = school.LandlineNumber,
                     CommunicationOfficer = school.CommunicationOfficer,
-                    Neighborhood = school.Neighborhood,
-                    Region = school.Region,
                     SchoolStatus = school.SchoolStatus,
                     OtherBranches = school.OtherBranches,
                     FinancialData = school.FinancialData != null ? new FinancialDataDto

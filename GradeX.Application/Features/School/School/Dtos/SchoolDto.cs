@@ -22,8 +22,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string PhoneNumber { get; set; }
         public string LandlineNumber { get; set; }
         public string CommunicationOfficer { get; set; }
-        public string Neighborhood { get; set; }
-        public string Region { get; set; }
         public SchoolStatus SchoolStatus { get; set; } = SchoolStatus.Pending;
         public bool OtherBranches { get; set; }
         public virtual ICollection<SchoolBranchesDto> SchoolBranches { get; set; } = new List<SchoolBranchesDto>();
