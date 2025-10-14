@@ -53,7 +53,7 @@ namespace GradeX.Controllers.School
         [FromQuery] int pageSize = 10,
         [FromQuery] SchoolStatus? schoolStatus = null,
         [FromQuery] Guid? academicSystemId = null,
-        [FromQuery] Guid? lKCountries = null,
+        [FromQuery] Guid? lKCountryId = null,
         [FromQuery] string? region = null,
         [FromQuery] string? neighborhood = null,
         [FromQuery] string? searchTerm = null)
@@ -64,7 +64,7 @@ namespace GradeX.Controllers.School
                 PageSize = pageSize,
                 SearchTerm = searchTerm,
                 AcademicSystemId = academicSystemId,
-                LKCountries = lKCountries,
+                LKCountryId = lKCountryId,
                 Region = region,
                 Neighborhood = neighborhood,
                 SchoolStatuses = schoolStatus.HasValue
