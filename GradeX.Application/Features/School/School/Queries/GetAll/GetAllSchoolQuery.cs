@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public List<SchoolStatus>? SchoolStatuses { get; set; } //حالة المدرسة
         public string? SearchTerm { get; set; } 
         public Guid? AcademicSystemId { get; set; }
-        public Guid? LKCountries { get; set; } // الدولة
+        public Guid? LKCountryId { get; set; } // الدولة
         public string? Region { get; set; } // المنطقة
         public string? Neighborhood { get; set; } // الحي
     }
@@ -26,9 +26,10 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 .GetAllAsTracking(s => !s.IsDeleted &&
                 (string.IsNullOrWhiteSpace(request.SearchTerm) || s.Name.Contains(request.SearchTerm)) &&
                 (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
-                (!request.LKCountries.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountries)) &&
-                (string.IsNullOrWhiteSpace(request.Region) || s.Region.Contains(request.Region)) &&
-                (string.IsNullOrWhiteSpace(request.Neighborhood) || s.Neighborhood.Contains(request.Neighborhood)),
+               (!request.LKCountryId.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
+               (string.IsNullOrWhiteSpace(request.Region) || s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
+               (string.IsNullOrWhiteSpace(request.Neighborhood) || s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood)),
+
                 request.PageIndex, request.PageSize, ref pagination);
 
             if (request.SchoolStatuses != null && request.SchoolStatuses.Any())
