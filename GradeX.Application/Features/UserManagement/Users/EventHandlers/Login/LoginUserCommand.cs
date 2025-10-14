@@ -48,7 +48,7 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
             var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == request.Email, cancellationToken);
 
             if (user == null)
-                return new LoginResultDto { Success = false, Message = "The phone number is not registered." };
+                return new LoginResultDto { Success = false, Message = "The Email  is not registered." };
 
             var result = await _signInManager.PasswordSignInAsync(user, request.Password, false, false);
 
