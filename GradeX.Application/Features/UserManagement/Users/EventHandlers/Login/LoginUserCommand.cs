@@ -16,7 +16,7 @@ namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.Login
 {
     public class LoginUserCommand : IRequest<LoginResultDto>
     {
-        public string PhoneNumber { get; set; }
+        public string Email { get; set; }
         public string Password { get; set; }
     }
 
@@ -45,10 +45,10 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
 
         public async Task<LoginResultDto> Handle(LoginUserCommand request, CancellationToken cancellationToken)
         {
-            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == request.PhoneNumber, cancellationToken);
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == request.Email, cancellationToken);
 
             if (user == null)
-                return new LoginResultDto { Success = false, Message = "The phone number is not registered." };
+                return new LoginResultDto { Success = false, Message = "The Email  is not registered." };
 
             var result = await _signInManager.PasswordSignInAsync(user, request.Password, false, false);
 
