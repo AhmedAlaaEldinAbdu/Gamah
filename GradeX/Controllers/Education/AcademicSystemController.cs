@@ -16,13 +16,9 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Get all academic systems with pagination and related data (Countries + SubSystems)
         /// </summary>
         [HttpGet]
-        public async Task<IActionResult> GetAll([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        public async Task<IActionResult> GetAll([FromQuery] GetAllAcademicSystemsQuery query)
         {
-            var result = await _mediator.Send(new GetAllAcademicSystemsQuery
-            {
-                PageIndex = pageNumber,
-                PageSize = pageSize
-            });
+            var result = await _mediator.Send(query);
 
 
             return Ok(result);
