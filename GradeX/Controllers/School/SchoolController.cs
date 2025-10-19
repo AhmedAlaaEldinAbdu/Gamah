@@ -1,5 +1,6 @@
 ﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.School.School.Command.CreateSchool;
+using GradeX.Application.Features.School.School.Command.CreateSchoolUpdateRequest;
 using GradeX.Application.Features.School.School.Command.UpdateSchool;
 using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
 using GradeX.Application.Features.School.School.Dtos;
@@ -37,13 +38,27 @@ namespace GradeX.Controllers.School
         }
 
         [HttpPut("{id}/status")]
-        public async Task<IActionResult> UpdateStatus(Guid id, [FromQuery] Domain.Enums.SchoolStatus status)
+        public async Task<IActionResult> UpdateStatus(
+        Guid id, [FromQuery] Domain.Enums.SchoolStatus status, [FromQuery] string? rejectionReason = null)
         {
             var result = await _mediator.Send(new UpdateSchoolStatusCommand
             {
                 SchoolId = id,
-                SchoolStatus = status
+                SchoolStatus = status,
+                RejectionReason = rejectionReason
             });
+            return Ok(result);
+        }
+
+        [HttpPost("{id}/update-request")]
+        public async Task<IActionResult> CreateUpdateRequest(Guid id, [FromBody] string requestText)
+        {
+            var result = await _mediator.Send(new CreateSchoolUpdateRequestCommand
+            {
+                SchoolId = id,
+                RequestText = requestText
+            });
+
             return Ok(result);
         }
 
@@ -51,7 +66,7 @@ namespace GradeX.Controllers.School
         public async Task<IActionResult> GetAll(
         [FromQuery] int pageIndex = 1,
         [FromQuery] int pageSize = 10,
-        [FromQuery] SchoolStatus? schoolStatus = null,
+        [FromQuery] List<SchoolStatus>? schoolStatus = null,
         [FromQuery] Guid? academicSystemId = null,
         [FromQuery] Guid? lKCountryId = null,
         [FromQuery] string? region = null,
@@ -67,8 +82,8 @@ namespace GradeX.Controllers.School
                 LKCountryId = lKCountryId,
                 Region = region,
                 Neighborhood = neighborhood,
-                SchoolStatuses = schoolStatus.HasValue
-                    ? new List<SchoolStatus> { schoolStatus.Value }
+                SchoolStatuses = schoolStatus != null && schoolStatus.Any()
+                    ? schoolStatus
                     : null
             });
 

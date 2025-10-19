@@ -154,8 +154,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             }
 
             // Licenses Attachments
-
-            // Licenses Attachments (الحذف)
             if (request.SchoolDto.OldFilePath == null || !request.SchoolDto.OldFilePath.Any())
             {
                 // امسح كل التراخيص القديمة
