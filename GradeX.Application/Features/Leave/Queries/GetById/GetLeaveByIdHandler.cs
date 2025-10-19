@@ -1,0 +1,47 @@
+﻿
+namespace GradeX.Application.Features.Leaves.Queries.GetById
+{
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLeaveByIdQuery, Ardalis.Result.Result<LeaveDto>>
+    {
+
+
+        public async Task<Ardalis.Result.Result<LeaveDto>> Handle(GetLeaveByIdQuery request, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var entity = await _unitOfWork.Repository<Leave>()
+    .GetAllAsTracking(x => x.Id == request.Id)
+    .Select(x => new LeaveDto
+    {
+        Id = x.Id,
+        StartDate= x.StartDate,
+        EndDate= x.EndDate,
+        FileName = x.FileName,
+        FilePath = x.FilePath,
+        Reason = x.Reason,
+        LeaveCategory=x.LeaveCategory.ToString(),
+        CountryNameAR=x.LKCountry.ArabicName,
+        CountryNameEN=x.LKCountry.EnglishName,
+
+    })
+    .FirstOrDefaultAsync(cancellationToken);
+
+
+
+
+
+
+                if (entity == null)
+                    return Ardalis.Result.Result.Error("NOT_FOUND");
+
+
+                return Ardalis.Result.Result.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+
+}

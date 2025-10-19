@@ -4,12 +4,12 @@ using System.Reflection;
 
 namespace GradeX.Application.Common.Mapper
 {
-    public class MappingProfile : Profile
+    public partial class MappingProfile : Profile
     {
         public MappingProfile()
         {
             ApplyMappingsFromAssembly(Assembly.GetExecutingAssembly());
-
+            LeaveMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)
