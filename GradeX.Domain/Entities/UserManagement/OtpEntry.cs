@@ -7,6 +7,5 @@
         public string Code { get; set; } = string.Empty;
         public bool IsUsed { get; set; } = false;
         public DateTime ExpiryTime { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

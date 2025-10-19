@@ -8,3 +8,4 @@ global using GradeX.Application.Features.UserManagement.Lookup.LKCountries.Dto;
 global using GradeX.Domain.Entities.LookUps.City;
 global using GradeX.Infrastructure.Repostories;
 global using  FluentValidation;
+global using GradeX.Domain.Entities.Leaves;

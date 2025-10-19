@@ -39,6 +39,16 @@ namespace GradeX.Infrastructure.Data.Configurations.Education
                 .HasForeignKey(e => e.LKCountryId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+                builder.HasMany(e => e.Regions)
+             .WithOne(e => e.LKCountry)
+             .HasForeignKey(e => e.LKCountryId)
+             .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasMany(e => e.Leaves)
+         .WithOne(e => e.LKCountry)
+         .HasForeignKey(e => e.LKCountryId)
+         .OnDelete(DeleteBehavior.Cascade);
+
             builder.HasMany(e => e.SchoolBranches)
                 .WithOne() // ضع الـ Navigation Property هنا إذا كان موجوداً
                 .HasForeignKey(e => e.LKCountryId)
