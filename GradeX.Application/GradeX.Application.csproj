@@ -8,10 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Features\Education\%24safeitemname%24\**" />
     <Compile Remove="Features\UserManagement\Permission\Dto\**" />
     <Compile Remove="Services\**" />
+    <EmbeddedResource Remove="Features\Education\%24safeitemname%24\**" />
     <EmbeddedResource Remove="Features\UserManagement\Permission\Dto\**" />
     <EmbeddedResource Remove="Services\**" />
+    <None Remove="Features\Education\%24safeitemname%24\**" />
     <None Remove="Features\UserManagement\Permission\Dto\**" />
     <None Remove="Services\**" />
   </ItemGroup>

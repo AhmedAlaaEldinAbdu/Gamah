@@ -1,5 +1,6 @@
 ﻿using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
 using GradeX.Application.Features.Education.AcademicSystem.Dtos;
+using GradeX.Domain.Enums;
 using GradeX.Infrastructure.Repostories;
 
 namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAcademicSystems
@@ -8,6 +9,12 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
+        public AcademicSystemType? Type { get; set; }
+        public string? Name { get; set; }
+        public Guid? SubsystemId { get; set; }
+        public Guid? CountryId { get; set; }
+
+
     }
 
     public class GetAllAcademicSystemsQueryHandler : IRequestHandler<GetAllAcademicSystemsQuery, Ardalis.Result.Result<GetallAcademicSubSystemResponse>>
@@ -26,7 +33,13 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
-                .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                .GetAllAsTracking(x=>
+              (!request.Type.HasValue || x.Type == request.Type.Value) &&
+                        (string.IsNullOrEmpty(request.Name) || x.AcademicsystemSubSystem.Any(x=>x.AcademicSubSystem.NameEn.Contains(request.Name))|| x.AcademicsystemSubSystem.Any(x => x.AcademicSubSystem.NameAr.Contains(request.Name))) &&
+                        (!request.CountryId.HasValue || x.AcademicSystemCountry.Any(x=>x.LKCountryId == request.CountryId.Value)) &&
+                        (!request.SubsystemId.HasValue ||
+                            x.AcademicsystemSubSystem.Any(s => s.AcademicSubSystemId == request.SubsystemId))
+                , request.PageIndex, request.PageSize, ref pagination)
                .Select(academicSystem => new AcademicSubSystemResponse
                {
                    Id = academicSystem.Id,

@@ -5,3 +5,7 @@ global using GradeX.Infrastructure.UnitOfWorks;
 global using AutoMapper;
 global using GradeX.Application.Common.Models;
 global using GradeX.Application.Features.UserManagement.Lookup.LKCountries.Dto;
+global using GradeX.Domain.Entities.LookUps.City;
+global using GradeX.Infrastructure.Repostories;
+global using  FluentValidation;
+global using GradeX.Domain.Entities.Leaves;

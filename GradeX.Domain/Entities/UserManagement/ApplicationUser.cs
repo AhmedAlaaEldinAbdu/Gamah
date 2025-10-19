@@ -1,13 +1,29 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using GradeX.Domain.Entities.LookUps.City;
+using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Domain.Entities.UserManagement;
 
 public class ApplicationUser : IdentityUser
 {
     public string FullName { get; set; }
-    public string Auth0Id { get; set; } // Auth0 User ID (sub claim)
+    public string Auth0Id { get; set; } 
     public Guid LKCountryId { get; set; }
     public virtual LKCountries lKCountries { get; set; }
+    public AppLanguage appLanguage { get; set; }
+    public UserType userType { get; set; }
+    public Guid? RegionId { get; set; }
+    public virtual Region? Region { get; set; }
+    public Guid? CityId { get; set; }
+    public virtual City? City { get; set; }
+
+    public string? DistrictName { get; set; } 
+    public string? StreetName { get; set; }  
+    public string? BuildingNumber { get; set; }
+
+    public double? Latitude { get; set; }        
+    public double? Longitude { get; set; }       
+    public string? LocationUrl { get; set; }     
+
     public DateTime Created { get; set; }
     public Guid CreatedById { get; set; }
     public DateTime? LastModified { get; set; }
