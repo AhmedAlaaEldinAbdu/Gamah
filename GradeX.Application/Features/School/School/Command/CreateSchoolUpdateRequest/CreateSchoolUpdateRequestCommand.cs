@@ -14,11 +14,14 @@
                 .GetByIdAsync(request.SchoolId);
             if (school == null)
                 return Ardalis.Result.Result.NotFound("NOT_FOUND");
+
+            if (string.IsNullOrWhiteSpace(request.RequestText))
+                return Ardalis.Result.Result.Error("REQUESTTEXT_REQUIRED");
+
             var updateRequest = new Domain.Entities.School.SchoolUpdateRequest
             {
                 SchoolId = request.SchoolId,
-                RequestText = request.RequestText,
-                //RequestedBy = updateRequest.Created
+                RequestText = request.RequestText
             };
 
             await _unitOfWork.Repository<Domain.Entities.School.SchoolUpdateRequest>().AddAsync(updateRequest);
