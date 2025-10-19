@@ -5,7 +5,6 @@ namespace GradeX.Application.Features.School.School.Dtos
 {
     public class SchoolDto
     {
-        public Guid? Id { get; set; }
         public string Name { get; set; }
         public Guid AcademicSystemId { get; set; }
         public DateTime FoundingDate { get; set; }
@@ -24,6 +23,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string CommunicationOfficer { get; set; }
         public SchoolStatus SchoolStatus { get; set; } = SchoolStatus.Pending;
         public bool OtherBranches { get; set; }
+        public List<string>? OldFilePath { get; set; }
         public virtual ICollection<SchoolBranchesDto> SchoolBranches { get; set; } = new List<SchoolBranchesDto>();
         public virtual ICollection<FacilitiesDto> Facilities { get; set; } = new List<FacilitiesDto>();
     }
@@ -31,16 +31,12 @@ namespace GradeX.Application.Features.School.School.Dtos
     {
         public IFormFile AttachmentFile { get; set; }
         public string AttachmentName { get; set; }
-        public string? FileName { get; set; }
-        public string? FilePath { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class FinancialDataDto
     {
         public string BankName { get; set; }
         public string IBAN { get; set; }
         public string AccountNumber { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class FacilitiesDto
     {
@@ -49,7 +45,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string EnglishName { get; set; }
         public string? Description { get; set; }
         public IFormFile? ImageUrl { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class SchoolBranchesDto
     {
@@ -66,6 +61,5 @@ namespace GradeX.Application.Features.School.School.Dtos
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
-        public Guid SchoolId { get; set; }
     }
 }

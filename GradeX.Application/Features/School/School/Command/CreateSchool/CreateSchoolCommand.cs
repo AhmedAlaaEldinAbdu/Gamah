@@ -1,20 +1,21 @@
-﻿using GradeX.Application.Helpers.UploadHelper;
+﻿using GradeX.Application.Features.School.School.Queries.GetById;
+using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.School.Command.CreateSchool
 {
-    public class CreateSchoolCommand : IRequest<Ardalis.Result.Result<SchoolDto>>
+    public class CreateSchoolCommand : IRequest<Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public SchoolDto createSchoolDto { get; set; } = new();
     }
 
-    public class CreateSchoolCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting) :
-        IRequestHandler<CreateSchoolCommand, Ardalis.Result.Result<SchoolDto>>
+    public class CreateSchoolCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator) :
+        IRequestHandler<CreateSchoolCommand, Ardalis.Result.Result<GetAllSchoolDto>>
     {
 
-        public async Task<Ardalis.Result.Result<SchoolDto>> Handle(CreateSchoolCommand request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(CreateSchoolCommand request, CancellationToken cancellationToken)
         {
             try
             {
@@ -152,67 +153,9 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
-                var resultDtos = new SchoolDto
-                {
-                    Id = school.Id,
-                    Name = school.Name,
-                    AcademicSystemId = school.AcademicSystemId,
-                    FoundingDate = school.FoundingDate,
-                    Description = school.Description ?? "",
-                    Services = school.Services,
-                    NumberOfStudents = school.NumberOfStudents,
-                    NumberOfTeachers = school.NumberOfTeachers,
-                    IsCurrentSystem = school.IsCurrentSystem,
-                    ApplicationFeaturesId = school.LKApplicationFeaturesId,
-                    Email = school.Email,
-                    WebSite = school.WebSite,
-                    PhoneNumber = school.PhoneNumber,
-                    LandlineNumber = school.LandlineNumber,
-                    CommunicationOfficer = school.CommunicationOfficer,
-                    SchoolStatus = school.SchoolStatus,
-                    OtherBranches = school.OtherBranches,
-                    FinancialData = school.FinancialData != null ? new FinancialDataDto
-                    {
-                        BankName = school.FinancialData.BankName,
-                        IBAN = school.FinancialData.IBAN,
-                        AccountNumber = school.FinancialData.AccountNumber,
-                        SchoolId = school.FinancialData.SchoolId
-                    } : null,
-                    Facilities = school.Facilities != null && school.Facilities.Any() ? school.Facilities.Select(f => new FacilitiesDto
-                    {
-                        ArabicName = f.ArabicName,
-                        EnglishName = f.EnglishName,
-                        Description = f.Description,
-                        ImageUrl = null,
-                        SchoolId = f.SchoolId.Value
-                    }).ToList() : new List<FacilitiesDto>(),
-                    LicensesAttachments = school.LicensesAttachments != null && school.LicensesAttachments.Any() ? school.LicensesAttachments.Select(a => new LicensesAttachmentDto
-                    {
-                        FileName = a.AttachmentName ?? a.FileName,
-                        FilePath = a.FileUrl,
-                        SchoolId = a.SchoolId
-                    }).ToList() : new List<LicensesAttachmentDto>(),
-                    SchoolBranches = school.SchoolBranches != null && school.SchoolBranches.Any() ? school.SchoolBranches.Select(b => new SchoolBranchesDto
-                    {
-                        LKCountryId = b.LKCountryId,
-                        City = b.City,
-                        Neighborhood = b.Neighborhood,
-                        Region = b.Region,
-                        Street = b.Street,
-                        buildingNumber = b.buildingNumber,
-                        ZipCode = b.ZipCode,
-                        BuildingCount = b.BuildingCount,
-                        ClassCount = b.ClassCount,
-                        SchoolSpace = b.SchoolSpace,
-                        Latitude = b.Latitude ?? null,
-                        Longitude = b.Longitude ?? null,
-                        Address = b.Address ?? "",
-                        SchoolId = b.SchoolId
-                    }).ToList() : new List<SchoolBranchesDto>()
-                };
+                var result = await _mediator.Send(new GetSchoolByIdQuery { Id = school.Id });
 
-
-                return Ardalis.Result.Result.Success(resultDtos, "ADDED_SUCCESSFULY");
+                return Ardalis.Result.Result.Success(result, "ADDED_SUCCESSFULY");
             }
             catch (Exception ex)
             {
