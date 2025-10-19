@@ -1,20 +1,21 @@
-﻿using GradeX.Application.Helpers.UploadHelper;
+﻿using GradeX.Application.Features.School.School.Queries.GetById;
+using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 {
-    public class UpdateSchoolCommand : IRequest<Ardalis.Result.Result<SchoolDto>>
+    public class UpdateSchoolCommand : IRequest<Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public Guid Id { get; set; }
         public SchoolDto SchoolDto { get; set; } = new();
     }
 
-    public class UpdateSchoolCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting)
-        : IRequestHandler<UpdateSchoolCommand, Ardalis.Result.Result<SchoolDto>>
+    public class UpdateSchoolCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator)
+        : IRequestHandler<UpdateSchoolCommand, Ardalis.Result.Result<GetAllSchoolDto>>
     {
-        public async Task<Ardalis.Result.Result<SchoolDto>> Handle(UpdateSchoolCommand request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(UpdateSchoolCommand request, CancellationToken cancellationToken)
         {
             if (request == null)
                 return Ardalis.Result.Result.Error("NODATA_PROVIDED");
@@ -153,13 +154,40 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             }
 
             // Licenses Attachments
+
+            // Licenses Attachments (الحذف)
+            if (request.SchoolDto.OldFilePath == null || !request.SchoolDto.OldFilePath.Any())
+            {
+                // امسح كل التراخيص القديمة
+                var oldAttachments = school.LicensesAttachments.ToList();
+                foreach (var attachment in oldAttachments)
+                {
+                    await _unitOfWork.Repository<LicensesAttachment>().DeleteAsync(attachment);
+                    school.LicensesAttachments.Remove(attachment);
+                }
+            }
+            else
+            {
+                // امسح فقط اللي مش موجود في OldFilePath
+                var attachmentsToDelete = school.LicensesAttachments
+                    .Where(a => !request.SchoolDto.OldFilePath.Contains(a.FileUrl))
+                    .ToList();
+
+                foreach (var attachment in attachmentsToDelete)
+                {
+                    await _unitOfWork.Repository<LicensesAttachment>().DeleteAsync(attachment);
+                    school.LicensesAttachments.Remove(attachment);
+                }
+            }
             if (request.SchoolDto.LicensesAttachments != null && request.SchoolDto.LicensesAttachments.Any())
             {
-                school.LicensesAttachments.Clear();
                 foreach (var attachment in request.SchoolDto.LicensesAttachments)
                 {
                     var path = await Upload.UploadFileSmartAsync(
-                        attachment.AttachmentFile, _hosting, "Schools/" + Guid.NewGuid() + "LicensesAttachments");
+                        attachment.AttachmentFile,
+                        _hosting,
+                        "Schools/" + Guid.NewGuid() + "/LicensesAttachments"
+                    );
 
                     if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
                         return Ardalis.Result.Result.Error(path);
@@ -173,69 +201,14 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 }
             }
 
+
             await schoolRepo.UpdateAsync(school);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var resultDtos = new SchoolDto
-            {
-                Id = school.Id,
-                Name = school.Name,
-                AcademicSystemId = school.AcademicSystemId,
-                FoundingDate = school.FoundingDate,
-                Description = school.Description ?? "",
-                Services = school.Services,
-                NumberOfStudents = school.NumberOfStudents,
-                NumberOfTeachers = school.NumberOfTeachers,
-                IsCurrentSystem = school.IsCurrentSystem,
-                ApplicationFeaturesId = school.LKApplicationFeaturesId,
-                Email = school.Email,
-                WebSite = school.WebSite,
-                PhoneNumber = school.PhoneNumber,
-                LandlineNumber = school.LandlineNumber,
-                CommunicationOfficer = school.CommunicationOfficer,
-                SchoolStatus = school.SchoolStatus,
-                OtherBranches = school.OtherBranches,
-                FinancialData = school.FinancialData != null ? new FinancialDataDto
-                {
-                    BankName = school.FinancialData.BankName,
-                    IBAN = school.FinancialData.IBAN,
-                    AccountNumber = school.FinancialData.AccountNumber,
-                    SchoolId = school.FinancialData.SchoolId
-                } : null,
-                Facilities = school.Facilities?.Select(f => new FacilitiesDto
-                {
-                    ArabicName = f.ArabicName,
-                    EnglishName = f.EnglishName,
-                    Description = f.Description,
-                    ImageUrl = null,
-                    SchoolId = f.SchoolId ?? Guid.Empty
-                }).ToList() ?? new List<FacilitiesDto>(),
-                LicensesAttachments = school.LicensesAttachments?.Select(a => new LicensesAttachmentDto
-                {
-                    FileName = a.AttachmentName ?? a.FileName,
-                    FilePath = a.FileUrl,
-                    SchoolId = a.SchoolId
-                }).ToList() ?? new List<LicensesAttachmentDto>(),
-                SchoolBranches = school.SchoolBranches?.Select(b => new SchoolBranchesDto
-                {
-                    LKCountryId = b.LKCountryId,
-                    City = b.City,
-                    Neighborhood = b.Neighborhood,
-                    Region = b.Region,
-                    Street = b.Street,
-                    buildingNumber = b.buildingNumber,
-                    ZipCode = b.ZipCode,
-                    BuildingCount = b.BuildingCount,
-                    ClassCount = b.ClassCount,
-                    SchoolSpace = b.SchoolSpace,
-                    Latitude = b.Latitude,
-                    Longitude = b.Longitude,
-                    SchoolId = b.SchoolId
-                }).ToList() ?? new List<SchoolBranchesDto>()
-            };
+            var result = await _mediator.Send(new GetSchoolByIdQuery { Id = school.Id });
 
-            return Ardalis.Result.Result.Success(resultDtos, "UPDATED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(result, "ADDED_SUCCESSFULY");
         }
     }
 }
