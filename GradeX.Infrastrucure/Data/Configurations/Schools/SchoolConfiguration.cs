@@ -55,10 +55,11 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
                 .HasForeignKey(s => s.AcademicSystemId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            builder.HasOne(s => s.LKApplicationFeatures)
-                .WithMany(af => af.Schools)
-                .HasForeignKey(s => s.LKApplicationFeaturesId)
-                .OnDelete(DeleteBehavior.Restrict);
+            builder.HasMany(s => s.SchoolApplicationFeatures)
+               .WithOne(saf => saf.School)
+               .HasForeignKey(saf => saf.SchoolId)
+               .OnDelete(DeleteBehavior.Restrict);
+
 
             builder.HasOne(s => s.FinancialData)
                 .WithOne(fd => fd.School)
@@ -89,7 +90,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             // Indexes
             builder.HasIndex(s => s.Name);
             builder.HasIndex(s => s.AcademicSystemId);
-            builder.HasIndex(s => s.LKApplicationFeaturesId);
             builder.HasIndex(s => s.Email);
             builder.HasIndex(s => s.SchoolStatus);
         }

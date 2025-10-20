@@ -3,6 +3,7 @@ using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
+using System.Net.Mail;
 
 namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 {
@@ -34,7 +35,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             school.NumberOfStudents = request.SchoolDto.NumberOfStudents;
             school.NumberOfTeachers = request.SchoolDto.NumberOfTeachers;
             school.IsCurrentSystem = request.SchoolDto.IsCurrentSystem;
-            school.LKApplicationFeaturesId = request.SchoolDto.ApplicationFeaturesId;
             school.Email = request.SchoolDto.Email;
             school.WebSite = request.SchoolDto.WebSite;
             school.PhoneNumber = request.SchoolDto.PhoneNumber;
@@ -92,15 +92,17 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             // Facilities
             if (request.SchoolDto.Facilities != null && request.SchoolDto.Facilities.Any())
             {
+                // امسح كل الـ Facilities القديمة
                 var oldFacilities = school.Facilities.ToList();
                 foreach (var f in oldFacilities)
                 {
-                   await _unitOfWork.LKRepository<LKFacilities>().DeleteAsync(f);
+                    await _unitOfWork.LKRepository<LKFacilities>().DeleteAsync(f);
                 }
 
+                //اضافة المرفقات الجديدة
                 foreach (var facilityDto in request.SchoolDto.Facilities)
                 {
-                    // رفع الصورة لو موجودة
+                    // رفع الصورة الأساسية لو موجودة
                     var imagePath = facilityDto.ImageUrl != null
                         ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
                         : null;
@@ -109,13 +111,11 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
                     if (facilityDto.Id != null)
                     {
-                        // نحاول نجيب المرفق الموجود
                         var existingFacility = await _unitOfWork.LKRepository<LKFacilities>()
                             .GetByIdAsync(facilityDto.Id.Value);
 
                         if (existingFacility != null)
                         {
-                            // نعمل نسخة جديدة منه (علشان ما نعدلش الأصل في قاعدة البيانات)
                             facilityToAdd = new LKFacilities
                             {
                                 ArabicName = facilityDto.ArabicName ?? existingFacility.ArabicName,
@@ -126,7 +126,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                         }
                         else
                         {
-                            // لو الـ Id مش موجود فعلًا في قاعدة البيانات → نضيف جديد
                             facilityToAdd = new LKFacilities
                             {
                                 ArabicName = facilityDto.ArabicName,
@@ -138,7 +137,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                     }
                     else
                     {
-                        // مرفق جديد خالص
                         facilityToAdd = new LKFacilities
                         {
                             ArabicName = facilityDto.ArabicName,
@@ -147,11 +145,69 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                             ImageUrl = imagePath
                         };
                     }
+                    if (request.SchoolDto.Facilities.Select(f => f.OldFacilitiesFilePath) == null ||
+                    !request.SchoolDto.Facilities.Select(f => f.OldFacilitiesFilePath).Any())
+                    {
+                        // امسح كل التراخيص القديمة
+                        var oldAttachments = school.Facilities
+                            .SelectMany(f => f.LicensesAttachmentsFacilities)
+                            .ToList();
 
-                    // ربط المرفق الجديد بالمدرسة (صف جديد)
+                        foreach (var attachment in oldAttachments)
+                        {
+                            await _unitOfWork.Repository<LicensesAttachmentsFacilities>().DeleteAsync(attachment);
+                        }
+
+                        school.Facilities.ToList().ForEach(f => f.LicensesAttachmentsFacilities.Clear());
+                    }
+                    else
+                    {
+                        // امسح فقط اللي مش موجود في OldFilePath
+                        var oldFilePaths = request.SchoolDto.Facilities
+                            .SelectMany(f => f.OldFacilitiesFilePath ?? new List<string>())
+                            .ToList();
+
+                        var attachmentsToDelete = school.Facilities
+                            .SelectMany(f => f.LicensesAttachmentsFacilities)
+                            .Where(a => !oldFilePaths.Contains(a.FileUrl))
+                            .ToList();
+
+                        foreach (var attachment in attachmentsToDelete)
+                        {
+                            await _unitOfWork.Repository<LicensesAttachmentsFacilities>().DeleteAsync(attachment);
+                        }
+
+                        foreach (var facility in school.Facilities)
+                        {
+                            facility.LicensesAttachmentsFacilities = facility.LicensesAttachmentsFacilities
+                                .Where(a => oldFilePaths.Contains(a.FileUrl))
+                                .ToList();
+                        }
+                    }
+                    // ✳️ رفع ملفات التراخيص (Attachments) الخاصة بالـ Facility
+                    if (facilityDto.LicensesAttachmentFacilitiesDto != null && facilityDto.LicensesAttachmentFacilitiesDto.Any())
+                    {
+                        foreach (var attachment in facilityDto.LicensesAttachmentFacilitiesDto)
+                        {
+                            var path = await Upload.UploadFileSmartAsync(
+                                attachment.AttachmentFile,
+                                _hosting,
+                                "Schools/" + Guid.NewGuid() + "/LicensesAttachments");
+
+                            var newAttachment = new LicensesAttachmentsFacilities
+                            {
+                                FileUrl = path,
+                                FileName = attachment.AttachmentName ?? attachment.AttachmentFile?.FileName
+                            };
+
+                            facilityToAdd.LicensesAttachmentsFacilities.Add(newAttachment);
+                        }
+                    }
+                    // ربط المرفق الجديد بالمدرسة
                     school.Facilities.Add(facilityToAdd);
                 }
             }
+
 
             // Licenses Attachments
             if (request.SchoolDto.OldFilePath == null || !request.SchoolDto.OldFilePath.Any())

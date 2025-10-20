@@ -7,5 +7,6 @@
         public Guid? SchoolId { get; set; }
         public virtual School.School? School { get; set; }
         public bool IsSeed { get; set; }
+        public virtual ICollection<LicensesAttachmentsFacilities>? LicensesAttachmentsFacilities { get; set; } = new HashSet<LicensesAttachmentsFacilities>();
     }
 }

@@ -11,9 +11,6 @@
         public int? NumberOfStudents { get; set; }
         public int? NumberOfTeachers { get; set; }
         public bool IsCurrentSystem { get; set; }
-        public virtual ICollection<LicensesAttachment> LicensesAttachments { get; set; } = new HashSet<LicensesAttachment>();
-        public Guid LKApplicationFeaturesId { get; set; }
-        public virtual LKApplicationFeatures LKApplicationFeatures { get; set; }
         public virtual FinancialData FinancialData { get; set; }
         public string Email { get; set; }
         public string? WebSite { get; set; }
@@ -23,6 +20,8 @@
         public SchoolStatus SchoolStatus { get; set; }
         public string? RejectionReason { get; set; }
         public bool OtherBranches { get; set; }
+        public virtual ICollection<LicensesAttachment> LicensesAttachments { get; set; } = new HashSet<LicensesAttachment>();
+        public virtual ICollection<SchoolApplicationFeature>? SchoolApplicationFeatures { get; set; } = new HashSet<SchoolApplicationFeature>();
         public virtual ICollection<SchoolBranches> SchoolBranches { get; set; } = new HashSet<SchoolBranches>();
         public virtual ICollection<LKFacilities> Facilities { get; set; } = new HashSet<LKFacilities>();
         public virtual SchoolUpdateRequest? SchoolUpdateRequest { get; set; }

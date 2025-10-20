@@ -13,8 +13,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public int? NumberOfStudents { get; set; }
         public int? NumberOfTeachers { get; set; }
         public bool IsCurrentSystem { get; set; }
-        public virtual ICollection<LicensesAttachmentDto> LicensesAttachments { get; set; } = new List<LicensesAttachmentDto>();
-        public Guid ApplicationFeaturesId { get; set; }
+        public List<Guid> ApplicationFeaturesId { get; set; }
         public virtual FinancialDataDto FinancialData { get; set; }
         public string Email { get; set; }
         public string WebSite { get; set; }
@@ -26,6 +25,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public List<string>? OldFilePath { get; set; }
         public virtual ICollection<SchoolBranchesDto> SchoolBranches { get; set; } = new List<SchoolBranchesDto>();
         public virtual ICollection<FacilitiesDto> Facilities { get; set; } = new List<FacilitiesDto>();
+        public virtual ICollection<LicensesAttachmentDto> LicensesAttachments { get; set; } = new List<LicensesAttachmentDto>();
     }
     public class LicensesAttachmentDto
     {
@@ -38,6 +38,11 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string IBAN { get; set; }
         public string AccountNumber { get; set; }
     }
+    public class LicensesAttachmentFacilitiesDto
+    {
+        public IFormFile AttachmentFile { get; set; }
+        public string AttachmentName { get; set; }
+    }
     public class FacilitiesDto
     {
         public Guid? Id { get; set; }
@@ -45,6 +50,8 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string EnglishName { get; set; }
         public string? Description { get; set; }
         public IFormFile? ImageUrl { get; set; }
+        public List<string>? OldFacilitiesFilePath { get; set; }
+        public virtual ICollection<LicensesAttachmentFacilitiesDto> LicensesAttachmentFacilitiesDto { get; set; } = new List<LicensesAttachmentFacilitiesDto>();
     }
     public class SchoolBranchesDto
     {

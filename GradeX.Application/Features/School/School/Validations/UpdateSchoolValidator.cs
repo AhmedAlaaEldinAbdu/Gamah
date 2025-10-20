@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.School.School.Command.UpdateSchool;
+﻿using GradeX.Application.Features.School.School.Command.UpdateSchool;
 using System.Text.RegularExpressions;
 
 namespace GradeX.Application.Features.School.School.Validations
@@ -18,7 +17,7 @@ namespace GradeX.Application.Features.School.School.Validations
 
             //التحقق من وجود ApplicationFeaturesId
             RuleFor(x => x.SchoolDto.ApplicationFeaturesId)
-                .MustAsync(ApplicationFeatureExists)
+                .MustAsync(ApplicationFeaturesExist)
                 .WithMessage(x => $"ApplicationFeaturesId '{x.SchoolDto.ApplicationFeaturesId}' NOT_FOUND");
 
             //التحقق من وجود LKCountryId في كل فرع من فروع المدرسة
@@ -59,7 +58,7 @@ namespace GradeX.Application.Features.School.School.Validations
 
                     var exists = await repo.GetAllNoTracking()
                         .AnyAsync(s => !s.IsDeleted &&
-                                       s.Id != command.Id && 
+                                       s.Id != command.Id &&
                                        s.FinancialData != null &&
                                        s.FinancialData.IBAN == iban, cancellation);
 
@@ -92,7 +91,6 @@ namespace GradeX.Application.Features.School.School.Validations
                 .WithMessage("The combination of NameAr and NameEn must be unique.");
 
         }
-
         private async Task<bool> AcademicSystemExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
@@ -100,12 +98,19 @@ namespace GradeX.Application.Features.School.School.Validations
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
-        private async Task<bool> ApplicationFeatureExists(Guid id, CancellationToken cancellationToken)
+        private async Task<bool> ApplicationFeaturesExist(List<Guid> ids, CancellationToken cancellationToken)
         {
-            return await _unitOfWork
+            if (ids == null || !ids.Any())
+                return true;
+
+            var existingIds = await _unitOfWork
                 .LKRepository<Domain.Entities.LookUps.LKApplicationFeatures>()
                 .GetAllNoTracking()
-                .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+                .Where(x => !x.IsDeleted && ids.Contains(x.Id))
+                .Select(x => x.Id)
+                .ToListAsync(cancellationToken);
+
+            return ids.All(id => existingIds.Contains(id));
         }
         private async Task<bool> LkFacalitiesExists(Guid id, CancellationToken cancellationToken)
         {

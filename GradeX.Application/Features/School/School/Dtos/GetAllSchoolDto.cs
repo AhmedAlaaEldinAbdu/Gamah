@@ -14,8 +14,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public int? NumberOfStudents { get; set; }
         public int? NumberOfTeachers { get; set; }
         public bool IsCurrentSystem { get; set; }
-        public virtual ICollection<GetAllLicensesAttachmentDto> LicensesAttachments { get; set; } = new List<GetAllLicensesAttachmentDto>();
-        public Guid ApplicationFeaturesId { get; set; }
         public virtual GetAllFinancialDataDto FinancialData { get; set; }
         public string Email { get; set; }
         public string WebSite { get; set; }
@@ -24,8 +22,18 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string CommunicationOfficer { get; set; }
         public SchoolStatus SchoolStatus { get; set; } 
         public bool OtherBranches { get; set; }
+        public List<GetAllApplicationFeaturesDto> ApplicationFeaturesDto { get; set; } = new List<GetAllApplicationFeaturesDto>();
+        public virtual ICollection<GetAllLicensesAttachmentDto> LicensesAttachments { get; set; } = new List<GetAllLicensesAttachmentDto>();
         public virtual ICollection<GetAllSchoolBranchesDto> SchoolBranches { get; set; } = new List<GetAllSchoolBranchesDto>();
         public virtual ICollection<GetAllFacilitiesDto> Facilities { get; set; } = new List<GetAllFacilitiesDto>();
+    }
+    public class GetAllApplicationFeaturesDto
+    {
+        public Guid Id { get; set; }
+        public string NameAr { get; set; }
+        public string NameEn { get; set; }
+        public Guid LKApplicationFeatureId { get; set; }
+        public Guid SchoolId { get; set; }
     }
     public class GetAllLicensesAttachmentDto
     {
@@ -42,6 +50,13 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string AccountNumber { get; set; }
         public Guid SchoolId { get; set; }
     }
+    public class GetAllLicensesAttachmentFacilitiesDto
+    {
+        public Guid Id { get; set; }
+        public string AttachmentFile { get; set; }
+        public string AttachmentName { get; set; }
+        public Guid LKFacilitiesId { get; set; }
+    }
     public class GetAllFacilitiesDto
     {
         public Guid Id { get; set; }
@@ -50,6 +65,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string? Description { get; set; }
         public string? ImageUrl { get; set; }
         public Guid SchoolId { get; set; }
+        public virtual ICollection<GetAllLicensesAttachmentFacilitiesDto> LicensesAttachmentsFacilities { get; set; } = new List<GetAllLicensesAttachmentFacilitiesDto>();
     }
     public class GetAllSchoolBranchesDto
     {

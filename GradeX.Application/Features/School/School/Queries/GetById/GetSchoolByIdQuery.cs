@@ -35,7 +35,14 @@
                     FilePath = la.FileUrl,
                     SchoolId = la.SchoolId
                 }).ToList(),
-                ApplicationFeaturesId = school.LKApplicationFeaturesId,
+                ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesDto
+                {
+                    Id = af.Id,
+                    NameAr = af.LKApplicationFeature.ArabicName ?? "",
+                    NameEn = af.LKApplicationFeature.EnglishName ?? "",
+                    LKApplicationFeatureId = af.LKApplicationFeatureId,
+                    SchoolId = af.SchoolId
+                }).ToList(),
                 FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
                 {
                     Id = school.FinancialData.Id,
@@ -76,7 +83,14 @@
                     EnglishName = f.EnglishName ?? "",
                     Description = f.Description ?? "",
                     ImageUrl = f.ImageUrl ?? "",
-                    SchoolId = f.SchoolId.Value
+                    SchoolId = f.SchoolId.Value,
+                    LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesDto
+                    {
+                        Id = laf.Id,
+                        AttachmentName = laf.AttachmentName ?? laf.FileName,
+                        AttachmentFile = laf.FileUrl,
+                        LKFacilitiesId = laf.LKFacilitieId
+                    }).ToList()
                 }).ToList()
             };
 
