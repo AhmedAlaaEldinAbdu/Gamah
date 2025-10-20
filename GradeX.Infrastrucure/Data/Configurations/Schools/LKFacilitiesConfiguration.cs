@@ -34,6 +34,11 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School
                 .HasForeignKey(f => f.SchoolId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasMany(f => f.LicensesAttachmentsFacilities)
+                .WithOne(la => la.LKFacilities)
+                .HasForeignKey(la => la.LKFacilitieId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             // Indexes
             builder.HasIndex(f => f.SchoolId);
             builder.HasIndex(f => f.ArabicName);

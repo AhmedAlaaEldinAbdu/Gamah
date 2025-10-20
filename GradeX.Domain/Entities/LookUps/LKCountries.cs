@@ -6,7 +6,6 @@ namespace GradeX.Domain.Entities.LookUps
 {
     public class LKCountries : BaseLookupEntity
     {
-
         public string CountryCode { get; set; }
         public string AreaCode { get; set; }
         public string flag { get; set; }

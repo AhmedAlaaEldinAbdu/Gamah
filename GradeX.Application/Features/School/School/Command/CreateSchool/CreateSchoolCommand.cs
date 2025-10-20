@@ -32,7 +32,6 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     NumberOfStudents = request.createSchoolDto.NumberOfStudents,
                     NumberOfTeachers = request.createSchoolDto.NumberOfTeachers,
                     IsCurrentSystem = request.createSchoolDto.IsCurrentSystem,
-                    LKApplicationFeaturesId = request.createSchoolDto.ApplicationFeaturesId,
                     Email = request.createSchoolDto.Email,
                     WebSite = request.createSchoolDto.WebSite,
                     PhoneNumber = request.createSchoolDto.PhoneNumber,
@@ -41,6 +40,17 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     OtherBranches = request.createSchoolDto.OtherBranches,
                     SchoolStatus = request.createSchoolDto.SchoolStatus
                 };
+
+                if (request.createSchoolDto.ApplicationFeaturesId != null && request.createSchoolDto.ApplicationFeaturesId.Any())
+                {
+                    foreach (var featureId in request.createSchoolDto.ApplicationFeaturesId)
+                    {
+                        school.SchoolApplicationFeatures.Add(new SchoolApplicationFeature
+                        {
+                            LKApplicationFeatureId = featureId
+                        });
+                    }
+                }
 
                 if (request.createSchoolDto.FinancialData != null)
                 {
@@ -101,7 +111,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                             }
                             else
                             {
-                                // لو الـ Id مش موجود فعلًا في قاعدة البيانات → نضيف جديد
+                                // لو الـ Id مش موجود فعلًا في قاعدة البيانات نضيف جديد
                                 facilityToAdd = new LKFacilities
                                 {
                                     ArabicName = facilityDto.ArabicName,
@@ -122,11 +132,34 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                                 ImageUrl = imagePath
                             };
                         }
+                        //رفع تصاريح او شهادات المباني
+                        if (facilityDto.LicensesAttachmentFacilitiesDto != null && facilityDto.LicensesAttachmentFacilitiesDto.Any())
+                        {
+                            foreach (var attach in facilityDto.LicensesAttachmentFacilitiesDto)
+                            {
+                                var path = await Upload.UploadFileSmartAsync(
+                                    attach.AttachmentFile,
+                                    _hosting,
+                                    $"Facilities/{facilityDto.ArabicName}/Attachments"
+                                );
+
+                                if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
+                                    return Ardalis.Result.Result.Error(path);
+
+                                facilityToAdd.LicensesAttachmentsFacilities.Add(new LicensesAttachmentsFacilities
+                                {
+                                    AttachmentName = attach.AttachmentName,
+                                    FileName = attach.AttachmentFile.FileName,
+                                    FileUrl = path
+                                });
+                            }
+                        }
 
                         // ربط المرفق الجديد بالمدرسة (صف جديد)
                         school.Facilities.Add(facilityToAdd);
                     }
                 }
+
                 if (request.createSchoolDto.SchoolBranches != null && request.createSchoolDto.SchoolBranches.Any())
                 {
                     foreach (var branch in request.createSchoolDto.SchoolBranches)

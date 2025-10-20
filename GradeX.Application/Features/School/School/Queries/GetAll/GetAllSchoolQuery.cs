@@ -8,7 +8,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
         public List<SchoolStatus>? SchoolStatuses { get; set; } //حالة المدرسة
-        public string? SearchTerm { get; set; } 
+        public string? SearchTerm { get; set; }
         public Guid? AcademicSystemId { get; set; }
         public Guid? LKCountryId { get; set; } // الدولة
         public string? Region { get; set; } // المنطقة
@@ -62,7 +62,14 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         FilePath = la.FileUrl,
                         SchoolId = la.SchoolId
                     }).ToList(),
-                    ApplicationFeaturesId = school.LKApplicationFeaturesId,
+                    ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesDto
+                    {
+                        Id = af.Id,
+                        NameAr = af.LKApplicationFeature.ArabicName ?? "",
+                        NameEn = af.LKApplicationFeature.EnglishName ?? "",
+                        LKApplicationFeatureId = af.LKApplicationFeatureId,
+                        SchoolId = af.SchoolId
+                    }).ToList(),
                     FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
                     {
                         Id = school.FinancialData.Id,
@@ -99,14 +106,21 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
                     {
                         Id = f.Id,
-                        ArabicName = f.ArabicName?? "",
-                        EnglishName = f.EnglishName?? "",
+                        ArabicName = f.ArabicName ?? "",
+                        EnglishName = f.EnglishName ?? "",
                         Description = f.Description ?? "",
                         ImageUrl = f.ImageUrl ?? "",
-                        SchoolId = f.SchoolId.Value
+                        SchoolId = f.SchoolId.Value,
+                        LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesDto
+                        {
+                            Id = laf.Id,
+                            AttachmentName = laf.AttachmentName ?? laf.FileName,
+                            AttachmentFile = laf.FileUrl,
+                            LKFacilitiesId = laf.LKFacilitieId
+                        }).ToList()
                     }).ToList()
-                })
-                .ToListAsync();
+                }) 
+                .ToListAsync(cancellationToken);
 
             if (schools == null || !schools.Any())
                 return Ardalis.Result.Result.NotFound("NOT_FOUND");

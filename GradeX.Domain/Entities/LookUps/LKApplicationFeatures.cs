@@ -3,6 +3,6 @@
     public class LKApplicationFeatures : BaseLookupEntity
     {
         public bool IsSeed { get; set; }
-        public virtual ICollection<School.School> Schools { get; set; } = new List<School.School>();
+        public virtual ICollection<SchoolApplicationFeature> SchoolApplicationFeatures { get; set; } = new List<SchoolApplicationFeature>();
     }
 }

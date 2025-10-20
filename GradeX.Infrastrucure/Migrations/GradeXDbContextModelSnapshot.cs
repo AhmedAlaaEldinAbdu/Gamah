@@ -595,7 +595,54 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("SchoolId");
 
-                    b.ToTable("LicensesAttachments", (string)null);
+                    b.ToTable("LicensesAttachmentsSchool", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.LicensesAttachmentsFacilities", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AttachmentName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("FileUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("LKFacilitieId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FileName");
+
+                    b.HasIndex("LKFacilitieId");
+
+                    b.ToTable("LicensesAttachmentsFacilities", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.School", b =>
@@ -633,9 +680,6 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
-
-                    b.Property<Guid>("LKApplicationFeaturesId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("LandlineNumber")
                         .HasMaxLength(20)
@@ -687,13 +731,52 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("Email");
 
-                    b.HasIndex("LKApplicationFeaturesId");
-
                     b.HasIndex("Name");
 
                     b.HasIndex("SchoolStatus");
 
                     b.ToTable("Schools", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolApplicationFeature", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("LKApplicationFeatureId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("LKApplicationFeaturesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SchoolId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LKApplicationFeatureId");
+
+                    b.HasIndex("LKApplicationFeaturesId");
+
+                    b.HasIndex("SchoolId");
+
+                    b.ToTable("SchoolApplicationFeatures", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolBranches", b =>
@@ -1392,6 +1475,17 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("School");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.School.LicensesAttachmentsFacilities", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKFacilities", "LKFacilities")
+                        .WithMany("LicensesAttachmentsFacilities")
+                        .HasForeignKey("LKFacilitieId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LKFacilities");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.School.School", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.AcademicSystem", "AcademicSystem")
@@ -1400,15 +1494,30 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("GradeX.Domain.Entities.LookUps.LKApplicationFeatures", "LKApplicationFeatures")
-                        .WithMany("Schools")
-                        .HasForeignKey("LKApplicationFeaturesId")
+                    b.Navigation("AcademicSystem");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolApplicationFeature", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKApplicationFeatures", "LKApplicationFeature")
+                        .WithMany()
+                        .HasForeignKey("LKApplicationFeatureId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("AcademicSystem");
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKApplicationFeatures", null)
+                        .WithMany("SchoolApplicationFeatures")
+                        .HasForeignKey("LKApplicationFeaturesId");
 
-                    b.Navigation("LKApplicationFeatures");
+                    b.HasOne("GradeX.Domain.Entities.School.School", "School")
+                        .WithMany("SchoolApplicationFeatures")
+                        .HasForeignKey("SchoolId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("LKApplicationFeature");
+
+                    b.Navigation("School");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolBranches", b =>
@@ -1566,7 +1675,7 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKApplicationFeatures", b =>
                 {
-                    b.Navigation("Schools");
+                    b.Navigation("SchoolApplicationFeatures");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKCountries", b =>
@@ -1582,6 +1691,11 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Users");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKFacilities", b =>
+                {
+                    b.Navigation("LicensesAttachmentsFacilities");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.School.School", b =>
                 {
                     b.Navigation("Facilities");
@@ -1589,6 +1703,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("FinancialData");
 
                     b.Navigation("LicensesAttachments");
+
+                    b.Navigation("SchoolApplicationFeatures");
 
                     b.Navigation("SchoolBranches");
 
