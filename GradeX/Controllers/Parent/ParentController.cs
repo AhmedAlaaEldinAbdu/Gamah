@@ -1,9 +1,11 @@
 ﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.Leaves.Commands.Create;
+using GradeX.Application.Features.Parent.Command.ChangePasswoed;
 using GradeX.Application.Features.Parent.Command.ConfiremOtp;
 using GradeX.Application.Features.Parent.Command.Login;
 using GradeX.Application.Features.Parent.Command.Registration;
 using GradeX.Application.Features.Parent.Command.ResendOtp;
+using GradeX.Application.Features.Parent.Command.ResetPassword;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Dto;
 using Microsoft.AspNetCore.Authorization;
@@ -47,6 +49,18 @@ namespace GradeX.Controllers.Parent
         public async Task<IActionResult> ConfiremOtp(ConfiremOtpCommand command)
         {
             var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+        [HttpPost("ConfiremOtp")]
+        public async Task<IActionResult> ConfiremOtp(ChangePasswordDTO dto)
+        {
+            var result = await _mediator.Send(new ChangePasswordCommand {DTO =dto });
+            return Ok(result);
+        }
+        [HttpPost("ConfiremOtp")]
+        public async Task<IActionResult> ConfiremOtp(ResetPasswordRequestDTO dto)
+        {
+            var result = await _mediator.Send( new ResetPasswordCommand { dTO=dto});
             return Ok(result);
         }
     }

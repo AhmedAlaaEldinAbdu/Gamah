@@ -1,7 +1,5 @@
-﻿using FluentValidation;
-using GradeX.Application.Helpers;
+﻿using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Interface;
-using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Rega.GradeX.Application.Common.Behaviours;
@@ -34,6 +32,8 @@ namespace GradeX.Application
             builder.Services.AddScoped<IUserRegistration, UserRegistration>();
             builder.Services.AddScoped<ILoginService, LoginService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
+            builder.Services.AddScoped<IPasswordService, PasswordService>();
+
 
 
 

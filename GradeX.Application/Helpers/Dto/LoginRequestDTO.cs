@@ -1,4 +1,5 @@
-﻿namespace GradeX.Application.Helpers.Dto
+﻿
+namespace GradeX.Application.Helpers.Dto
 {
     public class LoginRequestDTO
     {
