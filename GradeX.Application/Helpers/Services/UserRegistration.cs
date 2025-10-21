@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Services.SharedServices.Auth
 {
-    public class UserRegistration /*: IUserRegistration*/
+    public class UserRegistration : IUserRegistration
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly RoleManager<ApplicationRole> _roleManager;
@@ -27,6 +27,7 @@ namespace Services.SharedServices.Auth
 
         public async Task<Result<ApplicationUser>> RegisterUserAsync(UserRegisterDto dto)
         {
+
             // User check
             var existing = await _userManager.Users
                  .Where(u => u.Email == dto.Email || u.PhoneNumber == dto.PhoneNumber)
@@ -51,6 +52,7 @@ namespace Services.SharedServices.Auth
                 FullName = dto.FullName,
                 Email = dto.Email,
                 CityId = dto.CityId,
+                PhoneNumber=dto.PhoneNumber,
                 LKCountryId = dto.LKCountryId,
                 RegionId = dto.RegionId,
                 UserName = dto.Email,
@@ -70,9 +72,10 @@ namespace Services.SharedServices.Auth
             var createResult = await _userManager.CreateAsync(user, dto.Password);
             if (!createResult.Succeeded)
             {
-                return Result.Error("CreateFiled");
-
+                var errors = string.Join(", ", createResult.Errors.Select(e => e.Description));
+                return Result.Error(errors);
             }
+
 
             // Add Role
             var roleName = ((UserType)dto.UserType).ToString();
@@ -81,7 +84,9 @@ namespace Services.SharedServices.Auth
                 await _roleManager.CreateAsync(new ApplicationRole { Name = roleName });
             await _userManager.AddToRoleAsync(user, roleName);
 
-            var usercreate = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == dto.PhoneNumber);
+            var usercreate = await _userManager.Users
+                 .Where(u => u.Email == dto.Email || u.PhoneNumber == dto.PhoneNumber)
+                 .FirstOrDefaultAsync();
 
 
 

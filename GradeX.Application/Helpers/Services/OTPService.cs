@@ -43,6 +43,9 @@ namespace Services.SharedServices.Auth
             otpEntry.IsUsed = false;
 
             await _unitOfWork.Repository<OtpEntry>().AddAsync(otpEntry);
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
             return otp;
         }
 
@@ -60,7 +63,10 @@ namespace Services.SharedServices.Auth
                 Result.Error("Otp.InvalidOrExpired");
             }
             otpEntry.IsUsed = true;
-            await DeleteOtpsAsync(phone);
+            var user = _userManager.Users.FirstOrDefault(x=>x.PhoneNumber == phone);
+            user.PhoneNumberConfirmed=true;
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
             return Result.Success();
         }
 
@@ -75,6 +81,8 @@ namespace Services.SharedServices.Auth
            
               await  _unitOfWork.Repository<OtpEntry>().DeleteRangeAsync(expiredOtps);
             }
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
         }
 
         public async Task<Result> ResendOtpAsync(string phone)
@@ -88,6 +96,7 @@ namespace Services.SharedServices.Auth
 
             // OTP
             var otp = await OtpForEmailAsync(phone);
+
 
             return Result.Success();
 
