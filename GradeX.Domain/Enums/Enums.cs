@@ -1,8 +1,8 @@
 ﻿namespace GradeX.Domain.Enums;
 public enum LeaveCategory
 {
-    Static = 1, // إجازة خاصة بالموظف (سنوية، مرضية، إلخ)
-    Official = 2  // إجازة رسمية عامة
+    Static = 1, 
+    Official = 2  
 }
 public enum PermissionType
 {
@@ -12,21 +12,21 @@ public enum PermissionType
 }
 public enum AppLanguage
 {
-    English,//0
-    Arabic //1
+    English=1,
+    Arabic =2
 }
 public enum UserType
 {
-    Admin, 
-    Teacher,
-    Parent,  
+    Admin=1, 
+    Teacher=2,
+    Parent=3,  
 
 }
 
 public enum AcademicSystemType
 {
-    National = 1, //محلي
-    International = 2 //دولي
+    National = 1, 
+    International = 2 
 }
 
 public enum SchoolStatus

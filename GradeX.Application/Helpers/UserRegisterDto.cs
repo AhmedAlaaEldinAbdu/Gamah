@@ -13,6 +13,7 @@ namespace GradeX.Application.Helpers
         public string FullName { get; set; }
         public Guid LKCountryId { get; set; }
         public AppLanguage appLanguage { get; set; }
+        public UserType UserType { get;  set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
         public string Password { get; set; }
@@ -25,6 +26,5 @@ namespace GradeX.Application.Helpers
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? LocationUrl { get; set; }
-        public UserType UserType { get; internal set; }
     }
 }
