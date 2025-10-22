@@ -51,14 +51,16 @@ namespace GradeX.Controllers.Parent
             var result = await _mediator.Send(command);
             return Ok(result);
         }
-        [HttpPost("ConfiremOtp")]
-        public async Task<IActionResult> ConfiremOtp(ChangePasswordDTO dto)
+        [HttpPost("ChangePassword")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordDTO dto)
         {
             var result = await _mediator.Send(new ChangePasswordCommand {DTO =dto });
             return Ok(result);
         }
-        [HttpPost("ConfiremOtp")]
-        public async Task<IActionResult> ConfiremOtp(ResetPasswordRequestDTO dto)
+        [AllowAnonymous]
+
+        [HttpPost("ResetPassword")]
+        public async Task<IActionResult> ResetPassword(ResetPasswordRequestDTO dto)
         {
             var result = await _mediator.Send( new ResetPasswordCommand { dTO=dto});
             return Ok(result);

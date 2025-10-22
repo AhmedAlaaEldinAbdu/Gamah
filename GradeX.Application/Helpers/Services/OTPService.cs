@@ -2,9 +2,11 @@
 
 using Ardalis.Result;
 using GradeX.Application.Helpers;
+using GradeX.Domain.Entities;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace Services.SharedServices.Auth
 {
@@ -60,7 +62,7 @@ namespace Services.SharedServices.Auth
 
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
-                Result.Error("Otp.InvalidOrExpired");
+                return Result.Error("Otp.InvalidOrExpired");
             }
             otpEntry.IsUsed = true;
             var user = _userManager.Users.FirstOrDefault(x=>x.PhoneNumber == phone);
@@ -90,6 +92,21 @@ namespace Services.SharedServices.Auth
             var user =  _userManager.Users.FirstOrDefault(x=>x.PhoneNumber==phone);
             if (user == null)
                 return Result.Error("User.NotFound");
+            var lastOtp = await _unitOfWork.Repository<OtpEntry>().GetAllAsNoTracking(o => o.phoneNumber == phone)
+                         .OrderByDescending(o => o.Created)
+                         .FirstOrDefaultAsync();
+
+            if (lastOtp != null)
+            {
+                var OtpDuration =  _unitOfWork.Repository<SystemSetting>().GetAllNoTracking()
+                         .FirstOrDefaultAsync().Result.OtpDuration;
+                var timeSinceLastOtp = DateTime.UtcNow - lastOtp.Created;
+                if (timeSinceLastOtp.TotalMinutes < OtpDuration)
+                {
+                    var remainingSeconds = (int)((OtpDuration * 60) - timeSinceLastOtp.TotalSeconds);
+                    return Result.Error($"Otp.WaitBeforeResend ({remainingSeconds} seconds remaining)");
+                }
+            }
 
             // Delete Otp
             await DeleteOtpsAsync(phone);
