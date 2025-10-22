@@ -1,20 +1,30 @@
 ﻿using Ardalis.Result;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using GradeX.Domain.Entities.UserManagement;
+using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Helpers
 {
     public interface IOTPService
     {
-         Task<string> OtpForEmailAsync(string phonenumber);
-
+        Task<string> OtpForPhoneAsync(string phonenumber);
         Task<Result> OtpConsumptionAsync(string phone, string otp);
-
         Task DeleteOtpsAsync(string phone);
         Task<Result> ResendOtpAsync(string phone);
+        Task<string> OtpForEmailAsync(string Email);
+        Task<Result> OtpEmailConsumptionAsync(string Email, string otp);
+        Task DeleteEmailOtpsAsync(string Email);
+        Task<Result> ResendEmailOtpAsync(string Email);
+      
+
+
+
+
+
+
+
+
+
+
 
     }
 }

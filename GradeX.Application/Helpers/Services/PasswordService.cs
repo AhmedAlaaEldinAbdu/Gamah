@@ -93,5 +93,43 @@ namespace Services.SharedServices.Auth
 
             return Result.Success();
         }
+        public async Task<Result> ResetEmailPasswordAsync(ResetEmailPasswordRequestDTO dto)
+        {
+            // تحقق من الـ OTP
+            var opt = await _otpService.OtpEmailConsumptionAsync(dto.Email, dto.Otp);
+            if (!opt.IsSuccess)
+                return Result.Error("Otp.InvalidOrExpired");
+
+            // جلب المستخدم
+            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.Email == dto.Email);
+            if (user == null)
+                return Result.Error("User.NotFound");
+
+            var hasPassword = await _userManager.HasPasswordAsync(user);
+
+            IdentityResult result;
+
+            if (hasPassword)
+            {
+                // في حالة وجود باسورد حالي، استخدم ChangePasswordAsync
+                // بس بما إننا معندناش الباسورد القديم، نقدر نستخدم ResetPasswordToken
+                var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+                result = await _userManager.ResetPasswordAsync(user, resetToken, dto.Password);
+            }
+            else
+            {
+                // لو المستخدم ملوش باسورد أساسًا
+                result = await _userManager.AddPasswordAsync(user, dto.Password);
+            }
+
+            if (!result.Succeeded)
+            {
+                var errors = string.Join("; ", result.Errors.Select(e => e.Description));
+                return Result.Error("ResetPassword.Failed, " + errors);
+            }
+
+            return Result.Success();
+        }
+
     }
 }
