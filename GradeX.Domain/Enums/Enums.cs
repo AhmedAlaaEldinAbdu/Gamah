@@ -36,3 +36,9 @@ public enum SchoolStatus
     Pending = 3, //قيد المراجعة
     Deleted = 4 //محذوف
 }
+public enum SchoolGender
+{
+    Boys = 1,
+    Girls = 2,
+    Mixed = 3
+}

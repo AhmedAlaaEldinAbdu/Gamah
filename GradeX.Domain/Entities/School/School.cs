@@ -18,12 +18,14 @@
         public string LandlineNumber { get; set; }
         public string CommunicationOfficer { get; set; }
         public SchoolStatus SchoolStatus { get; set; }
+        public SchoolGender SchoolGender { get; set; }
         public string? RejectionReason { get; set; }
         public bool OtherBranches { get; set; }
         public virtual ICollection<LicensesAttachment> LicensesAttachments { get; set; } = new HashSet<LicensesAttachment>();
         public virtual ICollection<SchoolApplicationFeature>? SchoolApplicationFeatures { get; set; } = new HashSet<SchoolApplicationFeature>();
         public virtual ICollection<SchoolBranches> SchoolBranches { get; set; } = new HashSet<SchoolBranches>();
         public virtual ICollection<LKFacilities> Facilities { get; set; } = new HashSet<LKFacilities>();
+        public virtual ICollection<SchoolStage> SchoolStages { get; set; } = new HashSet<SchoolStage>();
         public virtual SchoolUpdateRequest? SchoolUpdateRequest { get; set; }
 
     }

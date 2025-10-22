@@ -115,7 +115,7 @@ namespace GradeX.Application.Features.School.School.Validations
         private async Task<bool> LkFacalitiesExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
-                .LKRepository<Domain.Entities.LookUps.LKFacilities>()
+                .LKRepository<Domain.Entities.LookUps.LKSchoolStage>()
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
