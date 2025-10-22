@@ -10,6 +10,7 @@ namespace GradeX.Application.Common.Mapper
         {
             ApplyMappingsFromAssembly(Assembly.GetExecutingAssembly());
             LeaveMapping();
+            SystemSettingMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)
