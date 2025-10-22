@@ -86,6 +86,11 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
                .HasForeignKey<SchoolUpdateRequest>(r => r.SchoolId)
                .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasMany(s => s.SchoolStages)
+                .WithOne(ss => ss.School)
+                .HasForeignKey(ss => ss.SchoolId)
+                .OnDelete(DeleteBehavior.Cascade);
+
 
             // Indexes
             builder.HasIndex(s => s.Name);

@@ -99,7 +99,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                     await _unitOfWork.LKRepository<LKFacilities>().DeleteAsync(f);
                 }
 
-                //اضافة المرفقات الجديدة
                 foreach (var facilityDto in request.SchoolDto.Facilities)
                 {
                     // رفع الصورة الأساسية لو موجودة

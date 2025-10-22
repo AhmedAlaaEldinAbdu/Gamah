@@ -24,6 +24,7 @@ public class GradeXDbContextSeeding
             await SeedAcademicSystemsAsync(_GradeXDbContext);
             await SeedApplicationFeatures(_GradeXDbContext);
             await SeedFacalities(_GradeXDbContext);
+            await SeedSchoolStages(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -153,7 +154,44 @@ public class GradeXDbContextSeeding
             }
         }
     }
+    private static async Task SeedSchoolStages(GradeXDbContext _GradeXDbContext)
+    {
+        string schoolStagesDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKSchoolStageSeedData.json")
+        );
 
+        var schoolStages = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKSchoolStage>>(schoolStagesDataAsJson);
+
+        if (schoolStages != null && schoolStages.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var schoolStage in schoolStages)
+                {
+                    var existingschoolStage = await _GradeXDbContext.LKSchoolStages
+                        .FirstOrDefaultAsync(f => f.ArabicName == schoolStage.ArabicName);
+
+                    if (existingschoolStage == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKSchoolStages.Add(schoolStage);
+                    }
+                    else
+                    {
+                        existingschoolStage.ArabicName = schoolStage.ArabicName;
+                        existingschoolStage.EnglishName = schoolStage.EnglishName;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
     public static async Task SeedSuperAdminAsync(GradeXDbContext context)
     {
         try { 

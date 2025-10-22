@@ -112,7 +112,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                             else
                             {
                                 // لو الـ Id مش موجود فعلًا في قاعدة البيانات نضيف جديد
-                                facilityToAdd = new LKFacilities
+                                facilityToAdd = new Domain.Entities.LookUps.LKFacilities
                                 {
                                     ArabicName = facilityDto.ArabicName,
                                     EnglishName = facilityDto.EnglishName,

@@ -1,24 +1,23 @@
-﻿using GradeX.Domain.Enums;
-using GradeX.Infrastructure.Repostories;
+﻿using Ardalis.Result;
+using GradeX.Domain.Enums;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
-    public class GetAllSchoolQuery : IRequest<Ardalis.Result.Result<List<Dtos.GetAllSchoolDto>>>
+    public class GetAllSchoolQuery : IRequest<Result<GetAllSchoolResponseDto>>
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
-        public List<SchoolStatus>? SchoolStatuses { get; set; } //حالة المدرسة
+        public List<SchoolStatus>? SchoolStatuses { get; set; } // حالة المدرسة
         public string? SearchTerm { get; set; }
         public Guid? AcademicSystemId { get; set; }
         public Guid? LKCountryId { get; set; } // الدولة
         public string? Region { get; set; } // المنطقة
         public string? Neighborhood { get; set; } // الحي
     }
-
     public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork)
-        : IRequestHandler<GetAllSchoolQuery, Ardalis.Result.Result<List<Dtos.GetAllSchoolDto>>>
+        : IRequestHandler<GetAllSchoolQuery, Result<GetAllSchoolResponseDto>>
     {
-        public async Task<Ardalis.Result.Result<List<Dtos.GetAllSchoolDto>>> Handle(GetAllSchoolQuery request, CancellationToken cancellationToken)
+        public async Task<Result<GetAllSchoolResponseDto>> Handle(GetAllSchoolQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
 
@@ -26,25 +25,24 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 .GetAllAsTracking(s => !s.IsDeleted &&
                 (string.IsNullOrWhiteSpace(request.SearchTerm) || s.Name.Contains(request.SearchTerm)) &&
                 (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
-               (!request.LKCountryId.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
-               (string.IsNullOrWhiteSpace(request.Region) || s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
-               (string.IsNullOrWhiteSpace(request.Neighborhood) || s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood)),
-
+                (!request.LKCountryId.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
+                (string.IsNullOrWhiteSpace(request.Region) || s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
+                (string.IsNullOrWhiteSpace(request.Neighborhood) || s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood)),
                 request.PageIndex, request.PageSize, ref pagination);
 
             if (request.SchoolStatuses != null && request.SchoolStatuses.Any())
             {
                 schoolsQuery = schoolsQuery.Where(s =>
-                    request.SchoolStatuses.Contains(SchoolStatus.Deleted) && s.IsDeleted  || // لو اختار المدارس المحذوقة
-                    request.SchoolStatuses.Contains(s.SchoolStatus) && s.SchoolStatus != SchoolStatus.Deleted); // لو اختار حالة معينة
+                    request.SchoolStatuses.Contains(SchoolStatus.Deleted) && s.IsDeleted || // لو اختار المدارس المحذوفة
+                    request.SchoolStatuses.Contains(s.SchoolStatus) && s.SchoolStatus != SchoolStatus.Deleted);
             }
             else
             {
-                schoolsQuery = schoolsQuery.Where(s => !s.IsDeleted); // لو مفيش فلتر رجع كل المدارس ال مش محذوفة
+                schoolsQuery = schoolsQuery.Where(s => !s.IsDeleted);
             }
 
             var schools = await schoolsQuery
-                .Select(school => new GetAllSchoolDto
+                .Select(school => new Dtos.GetAllSchoolDto
                 {
                     Id = school.Id,
                     Name = school.Name,
@@ -91,8 +89,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         LKCountryId = sb.LKCountryId,
                         City = sb.City,
                         ZipCode = sb.ZipCode,
-                        Latitude = sb.Latitude ?? null,
-                        Longitude = sb.Longitude ?? null,
+                        Latitude = sb.Latitude,
+                        Longitude = sb.Longitude,
                         Address = sb.Address ?? "",
                         Neighborhood = sb.Neighborhood,
                         Region = sb.Region,
@@ -119,13 +117,22 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                             LKFacilitiesId = laf.LKFacilitieId
                         }).ToList()
                     }).ToList()
-                }) 
+                })
                 .ToListAsync(cancellationToken);
 
             if (schools == null || !schools.Any())
-                return Ardalis.Result.Result.NotFound("NOT_FOUND");
+                return Result.NotFound("NOT_FOUND");
 
-            return Ardalis.Result.Result.Success(schools, "RETRIEVED_SUCCESSFULY");
+            var response = new GetAllSchoolResponseDto
+            {
+                Items = schools,
+                TotalItems = pagination.TotalItems,
+                TotalPages = pagination.TotalPages,
+                PageIndex = pagination.PageIndex,
+                PageSize = pagination.PageSize
+            };
+
+            return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
         }
     }
 }

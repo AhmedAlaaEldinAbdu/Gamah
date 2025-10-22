@@ -3,6 +3,7 @@ using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.LookUps.City;
 using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
 using Microsoft.AspNetCore.Identity;
@@ -46,11 +47,13 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.School.SchoolBranches> SchoolBranches { get; set; }
     public DbSet<GradeX.Domain.Entities.School.FinancialData> FinancialDatas { get; set; }
     public DbSet<Leave> Leaves { get; set; }
+    public DbSet<SchoolStage> SchoolStages { get; set; }
     #endregion
     #region LookUps
     public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKApplicationFeatures> LKApplicationFeatures { get; set; }
     public DbSet<LKFacilities> LKFacilities { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKSchoolStage> LKSchoolStages { get; set; }
     public DbSet<City> Citys { get; set; }
     public DbSet<Region> Regions { get; set; }
 

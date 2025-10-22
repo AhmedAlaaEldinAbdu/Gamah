@@ -6,7 +6,6 @@ using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
-using GradeX.Domain.Entities.Education;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
 
@@ -101,6 +100,35 @@ namespace GradeX.Controllers.School
         {
             var result = await _mediator.Send(new GetAllSchoolLocationFiltersQuery());
             return Ok(result.Value);
+        }
+
+        [HttpGet("by-distance")]
+        public async Task<IActionResult> GetSchoolsByDistance(
+            [FromQuery] double? latitude,
+            [FromQuery] double? longitude,
+            [FromQuery] string? address,
+            [FromQuery] Guid? academicSystemId,
+            [FromQuery] SchoolGender? schoolGender,
+            [FromQuery] List<Guid>? schoolStageIds,
+            [FromQuery] bool isNearest = true,
+            [FromQuery] int pageIndex = 1,
+            [FromQuery] int pageSize = 10)
+        {
+
+            var query = new GetSchoolsByDistanceQuery
+            {
+                Latitude = latitude,
+                Longitude = longitude,
+                Address = address,
+                AcademicSystemId = academicSystemId,
+                SchoolGender = schoolGender,
+                LKSchoolStageIds = schoolStageIds,
+                PageIndex = pageIndex,
+                PageSize = pageSize
+            };
+
+            var result = await _mediator.Send(query);
+            return Ok(result);
         }
 
     }
