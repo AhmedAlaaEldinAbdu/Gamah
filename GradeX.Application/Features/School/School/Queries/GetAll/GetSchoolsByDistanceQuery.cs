@@ -1,12 +1,11 @@
 ﻿using Ardalis.Result;
-using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
     public class GetSchoolsByDistanceQuery
-        : IRequest<Result<List<GetAllSchoolDto>>>
+    : IRequest<Result<GetAllSchoolResponseDto>> 
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
@@ -15,28 +14,32 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public string? Address { get; set; }
         public Guid? AcademicSystemId { get; set; }
         public SchoolGender? SchoolGender { get; set; }
-        public List<LKSchoolStage> SchoolStage { get; set; } = new List<LKSchoolStage>();
-        bool IsNearset { get; set; } = true;
+        public List<Guid>? LKSchoolStageIds { get; set; }
+        public bool IsNearset { get; set; } = true; 
 
-        public class GetSchoolsByDistanceQueryHandler(IUnitOfWork _unitOfWork,
+        public class GetSchoolsByDistanceQueryHandler(
+            IUnitOfWork _unitOfWork,
             ICurrentUser _currentUser,
             UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager)
-            : IRequestHandler<GetSchoolsByDistanceQuery, Result<List<GetAllSchoolDto>>>
+            : IRequestHandler<GetSchoolsByDistanceQuery, Result<GetAllSchoolResponseDto>> // ✅ هنا كمان
         {
-            public async Task<Result<List<GetAllSchoolDto>>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
+            public async Task<Result<GetAllSchoolResponseDto>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
             {
                 var distanceKm = _unitOfWork.Repository<Domain.Entities.SystemSetting>()
                     .GetAllAsTracking()
                     .FirstOrDefault()
                     .SchoolDistance;
 
-                double userLat = request.Latitude.Value;
-                double userLng = request.Longitude.Value;
+                double userLat, userLng;
 
-                if (!request.Latitude.HasValue && !request.Longitude.HasValue)
+                if (request.Latitude.HasValue && request.Longitude.HasValue)
+                {
+                    userLat = request.Latitude.Value;
+                    userLng = request.Longitude.Value;
+                }
+                else
                 {
                     var userId = _currentUser.Id.ToString();
-
                     var user = await _userManager.Users
                         .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
 
@@ -54,66 +57,77 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     s.SchoolStatus == Domain.Enums.SchoolStatus.Accept &&
                     (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
                     (!request.SchoolGender.HasValue || s.SchoolGender == request.SchoolGender) &&
-                    (!request.SchoolStage.Any() || s.SchoolStages.Any(ss => request.SchoolStage.Contains(ss.LKSchoolStage))));
+                    (request.LKSchoolStageIds == null || !request.LKSchoolStageIds.Any() ||
+                     s.SchoolStages.Any(ss => request.LKSchoolStageIds.Contains(ss.LKSchoolStageId))),
+                    request.PageIndex, request.PageSize, ref pagination);
 
                 var nearbySchools = schoolsQuery
-                   .AsEnumerable()
-                   .Select(school =>
-                   {
-                       var nearestBranch = school.SchoolBranches
-                           .Where(sb => sb.Latitude.HasValue && sb.Longitude.HasValue)
-                           .Select(sb => CalculateDistance(userLat, userLng, sb.Latitude.Value, sb.Longitude.Value))
-                           .DefaultIfEmpty(double.MaxValue)
-                           .Min();
+                    .AsEnumerable()
+                    .Select(school =>
+                    {
+                        var nearestBranch = school.SchoolBranches
+                            .Where(sb => sb.Latitude.HasValue && sb.Longitude.HasValue)
+                            .Select(sb => CalculateDistance(userLat, userLng, sb.Latitude.Value, sb.Longitude.Value))
+                            .DefaultIfEmpty(double.MaxValue)
+                            .Min();
 
-                       return new
-                       {
-                           School = school,
-                           DistanceKm = nearestBranch
-                       };
-                   })
-                   .Where(x => x.DistanceKm <= distanceKm) 
-                   .ToList();
+                        return new
+                        {
+                            School = school,
+                            DistanceKm = nearestBranch
+                        };
+                    })
+                    .Where(x => x.DistanceKm <= distanceKm)
+                    .ToList();
 
                 nearbySchools = request.IsNearset
                     ? nearbySchools.OrderBy(x => x.DistanceKm).ToList()
                     : nearbySchools.OrderByDescending(x => x.DistanceKm).ToList();
 
                 var result = nearbySchools.Select(s => s.School)
-                      .Select(school => new GetAllSchoolDto
-                      {
-                          Id = school.Id,
-                          Name = school.Name,
-                          AcademicSystemId = school.AcademicSystemId,
-                          FoundingDate = school.FoundingDate,
-                          Description = school.Description ?? "",
-                          Services = school.Services,
-                          NumberOfStudents = school.NumberOfStudents,
-                          NumberOfTeachers = school.NumberOfTeachers,
-                          IsCurrentSystem = school.IsCurrentSystem,
-                          Email = school.Email,
-                          WebSite = school.WebSite,
-                          PhoneNumber = school.PhoneNumber,
-                          LandlineNumber = school.LandlineNumber,
-                          CommunicationOfficer = school.CommunicationOfficer,
-                          SchoolStatus = school.SchoolStatus,
-                          OtherBranches = school.OtherBranches,
-                          SchoolBranches = school.SchoolBranches.Select(sb => new GetAllSchoolBranchesDto
-                          {
-                              Id = sb.Id,
-                              City = sb.City,
-                              Latitude = sb.Latitude,
-                              Longitude = sb.Longitude,
-                              Address = sb.Address ?? "",
-                              Region = sb.Region
-                          }).ToList()
-                      })
-                     .ToList();
+                    .Select(school => new GetAllSchoolDto
+                    {
+                        Id = school.Id,
+                        Name = school.Name,
+                        AcademicSystemId = school.AcademicSystemId,
+                        FoundingDate = school.FoundingDate,
+                        Description = school.Description ?? "",
+                        Services = school.Services,
+                        NumberOfStudents = school.NumberOfStudents,
+                        NumberOfTeachers = school.NumberOfTeachers,
+                        IsCurrentSystem = school.IsCurrentSystem,
+                        Email = school.Email,
+                        WebSite = school.WebSite,
+                        PhoneNumber = school.PhoneNumber,
+                        LandlineNumber = school.LandlineNumber,
+                        CommunicationOfficer = school.CommunicationOfficer,
+                        SchoolStatus = school.SchoolStatus,
+                        OtherBranches = school.OtherBranches,
+                        SchoolBranches = school.SchoolBranches.Select(sb => new GetAllSchoolBranchesDto
+                        {
+                            Id = sb.Id,
+                            City = sb.City,
+                            Latitude = sb.Latitude,
+                            Longitude = sb.Longitude,
+                            Address = sb.Address ?? "",
+                            Region = sb.Region
+                        }).ToList()
+                    })
+                    .ToList();
 
                 if (!result.Any())
                     return Result.NotFound("NO_NEARBY_SCHOOLS_FOUND");
 
-                return Result.Success(result, "RETRIEVED_SUCCESSFULLY");
+                var response = new GetAllSchoolResponseDto
+                {
+                    Items = result,
+                    TotalItems = pagination.TotalItems,
+                    TotalPages = pagination.TotalPages,
+                    PageIndex = pagination.PageIndex,
+                    PageSize = pagination.PageSize
+                };
+
+                return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
             }
 
             private static double CalculateDistance(double lat1, double lon1, double lat2, double lon2)
@@ -129,7 +143,6 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 var c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
                 return R * c;
             }
-
             private static double ToRadians(double angle) => Math.PI * angle / 180.0;
         }
     }
