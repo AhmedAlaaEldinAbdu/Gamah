@@ -36,7 +36,7 @@ namespace Services.SharedServices.Auth
                 return Result.Error("ResetPassword.Change.Failed,"+ errors);
             }
 
-            return Result.Success(null,"ResetPassword.Success");
+            return Result.Success();
         }
 
 
@@ -58,37 +58,40 @@ namespace Services.SharedServices.Auth
 
         public async Task<Result> ResetPasswordAsync(ResetPasswordRequestDTO dto)
         {
+            // تحقق من الـ OTP
             var opt = await _otpService.OtpConsumptionAsync(dto.PhoneNumber, dto.Otp);
             if (!opt.IsSuccess)
-            {
-                Result.Error("Otp.InvalidOrExpired");
+                return Result.Error("Otp.InvalidOrExpired");
 
-            }
-            var user = await _userManager.Users.FirstOrDefaultAsync(x=>x.PhoneNumber==dto.PhoneNumber);
+            // جلب المستخدم
+            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.PhoneNumber == dto.PhoneNumber);
             if (user == null)
                 return Result.Error("User.NotFound");
+
             var hasPassword = await _userManager.HasPasswordAsync(user);
+
+            IdentityResult result;
+
             if (hasPassword)
             {
-                var removeResult = await _userManager.RemovePasswordAsync(user);
-                if (!removeResult.Succeeded)
-                {
-                    var errors = string.Join("; ", removeResult.Errors.Select(e => e.Description));
-
-                    return Result.Error("ResetPassword.Remove.Failed ," + errors);
-                    
-                }
+                // في حالة وجود باسورد حالي، استخدم ChangePasswordAsync
+                // بس بما إننا معندناش الباسورد القديم، نقدر نستخدم ResetPasswordToken
+                var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+                result = await _userManager.ResetPasswordAsync(user, resetToken, dto.Password);
+            }
+            else
+            {
+                // لو المستخدم ملوش باسورد أساسًا
+                result = await _userManager.AddPasswordAsync(user, dto.Password);
             }
 
-            var result = await _userManager.AddPasswordAsync(user, dto.Password);
             if (!result.Succeeded)
             {
                 var errors = string.Join("; ", result.Errors.Select(e => e.Description));
-
-                return Result.Error("ResetPassword.Add.Failed,"+errors);
-                
+                return Result.Error("ResetPassword.Failed, " + errors);
             }
-             return Result.Success(null ,"ResetPassword.Success");
+
+            return Result.Success();
         }
     }
 }
