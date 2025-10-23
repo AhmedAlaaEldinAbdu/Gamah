@@ -41,6 +41,23 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     SchoolStatus = request.createSchoolDto.SchoolStatus
                 };
 
+                //المراحل التعليمية 
+                if (request.createSchoolDto.SchoolStageIds != null && request.createSchoolDto.SchoolStageIds.Any())
+                {
+                    foreach (var stageId in request.createSchoolDto.SchoolStageIds)
+                    {
+                        var existingStage = await _unitOfWork.LKRepository<LKSchoolStage>().GetByIdAsync(stageId);
+                        if (existingStage != null && existingStage.IsSeed)
+                        {
+                            school.SchoolStages.Add(new SchoolStage
+                            {
+                                LKSchoolStageId = stageId
+                            });
+                        }
+                    }
+                }
+
+                //مميزات التطبيق
                 if (request.createSchoolDto.ApplicationFeaturesId != null && request.createSchoolDto.ApplicationFeaturesId.Any())
                 {
                     foreach (var featureId in request.createSchoolDto.ApplicationFeaturesId)
@@ -51,7 +68,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         });
                     }
                 }
-
+                //البيانات المالية
                 if (request.createSchoolDto.FinancialData != null)
                 {
                     school.FinancialData = new FinancialData
@@ -62,6 +79,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     };
                 }
 
+                //تراخيص او شهادات المدرسة
                 if (request.createSchoolDto.LicensesAttachments != null && request.createSchoolDto.LicensesAttachments.Any())
                 {
                     foreach (var attachment in request.createSchoolDto.LicensesAttachments)
@@ -81,6 +99,8 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         });
                     }
                 }
+
+                //مرافق المدرسة
                 if (request.createSchoolDto.Facilities != null && request.createSchoolDto.Facilities.Any())
                 {
                     foreach (var facilityDto in request.createSchoolDto.Facilities)
@@ -160,6 +180,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     }
                 }
 
+                //فروع المدرسة
                 if (request.createSchoolDto.SchoolBranches != null && request.createSchoolDto.SchoolBranches.Any())
                 {
                     foreach (var branch in request.createSchoolDto.SchoolBranches)

@@ -43,6 +43,41 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             school.OtherBranches = request.SchoolDto.OtherBranches;
             school.SchoolStatus = request.SchoolDto.SchoolStatus;
 
+            // School Stages
+            if (request.SchoolDto.SchoolStageIds != null)
+            {
+                var existingStages = school.SchoolStages.ToList();
+
+                var newStageIds = request.SchoolDto.SchoolStageIds;
+
+                var stagesToRemove = existingStages
+                    .Where(es => !newStageIds.Contains(es.LKSchoolStageId))
+                    .ToList();
+
+                foreach (var stage in stagesToRemove)
+                {
+                    await _unitOfWork.Repository<SchoolStage>().DeleteAsync(stage);
+                }
+                var existingStageIds = existingStages.Select(es => es.LKSchoolStageId).ToList();
+
+                var stagesToAdd = newStageIds
+                    .Where(id => !existingStageIds.Contains(id))
+                    .ToList();
+
+                foreach (var stageId in stagesToAdd)
+                {
+                    var existingStage = await _unitOfWork.LKRepository<LKSchoolStage>().GetByIdAsync(stageId);
+                    if (existingStage != null && existingStage.IsSeed)
+                    {
+                        school.SchoolStages.Add(new SchoolStage
+                        {
+                            LKSchoolStageId = stageId,
+                            SchoolId = school.Id
+                        });
+                    }
+                }
+            }
+
             // Financial Data
             if (request.SchoolDto.FinancialData != null)
             {
@@ -156,8 +191,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                         {
                             await _unitOfWork.Repository<LicensesAttachmentsFacilities>().DeleteAsync(attachment);
                         }
-
-                        school.Facilities.ToList().ForEach(f => f.LicensesAttachmentsFacilities.Clear());
                     }
                     else
                     {
@@ -183,7 +216,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                                 .ToList();
                         }
                     }
-                    // ✳️ رفع ملفات التراخيص (Attachments) الخاصة بالـ Facility
+                    //  رفع ملفات التراخيص (Attachments) الخاصة بالـ Facility
                     if (facilityDto.LicensesAttachmentFacilitiesDto != null && facilityDto.LicensesAttachmentFacilitiesDto.Any())
                     {
                         foreach (var attachment in facilityDto.LicensesAttachmentFacilitiesDto)
@@ -195,8 +228,9 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
                             var newAttachment = new LicensesAttachmentsFacilities
                             {
-                                FileUrl = path,
-                                FileName = attachment.AttachmentName ?? attachment.AttachmentFile?.FileName
+                                AttachmentName = attachment.AttachmentName,
+                                FileName = attachment.AttachmentFile.FileName,
+                                FileUrl = path
                             };
 
                             facilityToAdd.LicensesAttachmentsFacilities.Add(newAttachment);
@@ -216,7 +250,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 foreach (var attachment in oldAttachments)
                 {
                     await _unitOfWork.Repository<LicensesAttachment>().DeleteAsync(attachment);
-                    school.LicensesAttachments.Remove(attachment);
                 }
             }
             else
@@ -229,7 +262,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 foreach (var attachment in attachmentsToDelete)
                 {
                     await _unitOfWork.Repository<LicensesAttachment>().DeleteAsync(attachment);
-                    school.LicensesAttachments.Remove(attachment);
                 }
             }
             if (request.SchoolDto.LicensesAttachments != null && request.SchoolDto.LicensesAttachments.Any())
@@ -261,7 +293,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
             var result = await _mediator.Send(new GetSchoolByIdQuery { Id = school.Id });
 
-            return Ardalis.Result.Result.Success(result, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(result, "UPDATED_SUCCESSFUL");
         }
     }
 }

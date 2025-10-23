@@ -1,4 +1,4 @@
-﻿namespace GradeX.Application.Features.LookUps.Dtos
+﻿namespace GradeX.Application.Features.LookUps.LKApplicationFeatures.Dtos
 {
     public class LKApplicationFeaturesDto
     {
