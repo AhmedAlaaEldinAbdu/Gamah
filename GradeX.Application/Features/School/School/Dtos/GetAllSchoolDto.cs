@@ -22,6 +22,9 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string CommunicationOfficer { get; set; }
         public SchoolStatus SchoolStatus { get; set; } 
         public bool OtherBranches { get; set; }
+        public Guid? LKSchoolStageId { get; set; }
+        public string? LKSchoolStageNameAr { get; set; }
+        public string? LKSchoolStageNameEn { get; set; }
         public List<GetAllApplicationFeaturesDto> ApplicationFeaturesDto { get; set; } = new List<GetAllApplicationFeaturesDto>();
         public virtual ICollection<GetAllLicensesAttachmentDto> LicensesAttachments { get; set; } = new List<GetAllLicensesAttachmentDto>();
         public virtual ICollection<GetAllSchoolBranchesDto> SchoolBranches { get; set; } = new List<GetAllSchoolBranchesDto>();

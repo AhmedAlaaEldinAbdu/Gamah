@@ -8,7 +8,7 @@ namespace GradeX.Controllers.LookUps.LKFacalities
     public class LKFacalitiesController : BaseController
     {
         [HttpPost]
-        public async Task<IActionResult> Create([FromForm] CreateLKFacilitiesDto Dto)
+        public async Task<IActionResult> Create([FromBody] CreateLKFacilitiesDto Dto)
         {
             return Ok(await _mediator.Send(Dto));
         }

@@ -28,6 +28,9 @@
                 NumberOfStudents = school.NumberOfStudents,
                 NumberOfTeachers = school.NumberOfTeachers,
                 IsCurrentSystem = school.IsCurrentSystem,
+                LKSchoolStageId = school.SchoolStages.FirstOrDefault() != null ? school.SchoolStages.FirstOrDefault()!.LKSchoolStageId : null,
+                LKSchoolStageNameAr = school.SchoolStages.FirstOrDefault() != null ? school.SchoolStages.FirstOrDefault()!.LKSchoolStage.ArabicName : "",
+                LKSchoolStageNameEn = school.SchoolStages.FirstOrDefault() != null ? school.SchoolStages.FirstOrDefault()!.LKSchoolStage.EnglishName : "",
                 LicensesAttachments = school.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentDto
                 {
                     Id = la.Id,

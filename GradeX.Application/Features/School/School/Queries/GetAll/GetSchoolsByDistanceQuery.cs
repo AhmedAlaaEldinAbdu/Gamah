@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Identity;
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
     public class GetSchoolsByDistanceQuery
-    : IRequest<Result<GetAllSchoolResponseDto>> 
+    : IRequest<Result<GetAllSchoolResponseDto>>
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
@@ -15,17 +15,17 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public Guid? AcademicSystemId { get; set; }
         public SchoolGender? SchoolGender { get; set; }
         public List<Guid>? LKSchoolStageIds { get; set; }
-        public bool IsNearset { get; set; } = true; 
+        public bool IsNearset { get; set; } = true;
 
         public class GetSchoolsByDistanceQueryHandler(
             IUnitOfWork _unitOfWork,
             ICurrentUser _currentUser,
             UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager)
-            : IRequestHandler<GetSchoolsByDistanceQuery, Result<GetAllSchoolResponseDto>> // ✅ هنا كمان
+            : IRequestHandler<GetSchoolsByDistanceQuery, Result<GetAllSchoolResponseDto>>
         {
             public async Task<Result<GetAllSchoolResponseDto>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
             {
-                var distanceKm = _unitOfWork.Repository<Domain.Entities.SystemSetting>()
+                var distanceSetting = _unitOfWork.Repository<Domain.Entities.SystemSetting>()
                     .GetAllAsTracking()
                     .FirstOrDefault()
                     .SchoolDistance;
@@ -77,7 +77,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                             DistanceKm = nearestBranch
                         };
                     })
-                    .Where(x => x.DistanceKm <= distanceKm)
+                    .Where(x => x.DistanceKm <= distanceSetting)
                     .ToList();
 
                 nearbySchools = request.IsNearset
@@ -85,7 +85,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     : nearbySchools.OrderByDescending(x => x.DistanceKm).ToList();
 
                 var result = nearbySchools.Select(s => s.School)
-                    .Select(school => new GetAllSchoolDto
+                    .Select(school => new Dtos.GetAllSchoolDto
                     {
                         Id = school.Id,
                         Name = school.Name,
@@ -96,6 +96,29 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         NumberOfStudents = school.NumberOfStudents,
                         NumberOfTeachers = school.NumberOfTeachers,
                         IsCurrentSystem = school.IsCurrentSystem,
+                        LicensesAttachments = school.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentDto
+                        {
+                            Id = la.Id,
+                            FileName = la.AttachmentName ?? la.FileName,
+                            FilePath = la.FileUrl,
+                            SchoolId = la.SchoolId
+                        }).ToList(),
+                        ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesDto
+                        {
+                            Id = af.Id,
+                            NameAr = af.LKApplicationFeature.ArabicName ?? "",
+                            NameEn = af.LKApplicationFeature.EnglishName ?? "",
+                            LKApplicationFeatureId = af.LKApplicationFeatureId,
+                            SchoolId = af.SchoolId
+                        }).ToList(),
+                        FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
+                        {
+                            Id = school.FinancialData.Id,
+                            BankName = school.FinancialData.BankName,
+                            IBAN = school.FinancialData.IBAN,
+                            AccountNumber = school.FinancialData.AccountNumber,
+                            SchoolId = school.FinancialData.SchoolId
+                        } : null,
                         Email = school.Email,
                         WebSite = school.WebSite,
                         PhoneNumber = school.PhoneNumber,
@@ -103,20 +126,45 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         CommunicationOfficer = school.CommunicationOfficer,
                         SchoolStatus = school.SchoolStatus,
                         OtherBranches = school.OtherBranches,
-                        SchoolBranches = school.SchoolBranches.Select(sb => new GetAllSchoolBranchesDto
+                        SchoolBranches = school.SchoolBranches.Select(sb => new Dtos.GetAllSchoolBranchesDto
                         {
                             Id = sb.Id,
+                            LKCountryId = sb.LKCountryId,
                             City = sb.City,
+                            ZipCode = sb.ZipCode,
                             Latitude = sb.Latitude,
                             Longitude = sb.Longitude,
                             Address = sb.Address ?? "",
-                            Region = sb.Region
+                            Neighborhood = sb.Neighborhood,
+                            Region = sb.Region,
+                            Street = sb.Street,
+                            BuildingCount = sb.BuildingCount,
+                            buildingNumber = sb.buildingNumber,
+                            ClassCount = sb.ClassCount,
+                            SchoolSpace = sb.SchoolSpace,
+                            SchoolId = sb.SchoolId
+                        }).ToList(),
+                        Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
+                        {
+                            Id = f.Id,
+                            ArabicName = f.ArabicName ?? "",
+                            EnglishName = f.EnglishName ?? "",
+                            Description = f.Description ?? "",
+                            ImageUrl = f.ImageUrl ?? "",
+                            SchoolId = f.SchoolId.Value,
+                            LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesDto
+                            {
+                                Id = laf.Id,
+                                AttachmentName = laf.AttachmentName ?? laf.FileName,
+                                AttachmentFile = laf.FileUrl,
+                                LKFacilitiesId = laf.LKFacilitieId
+                            }).ToList()
                         }).ToList()
                     })
                     .ToList();
 
-                if (!result.Any())
-                    return Result.NotFound("NO_NEARBY_SCHOOLS_FOUND");
+                if (result == null || !result.Any())
+                    return Result.NotFound("NOT_FOUND");
 
                 var response = new GetAllSchoolResponseDto
                 {

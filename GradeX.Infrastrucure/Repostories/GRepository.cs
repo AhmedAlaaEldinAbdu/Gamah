@@ -66,9 +66,22 @@ namespace GradeX.Infrastructure.Repostories
 
         public virtual async Task DeleteAsync(T entity)
         {
-            _dbContext.Set<T>().Remove(entity);
-            await _dbContext.SaveChangesAsync();
+            var trackedEntity = _dbContext.Set<T>().Local.FirstOrDefault(e => e == entity);
+            if (trackedEntity == null)
+            {
+                var idProperty = _dbContext.Entry(entity).Property("Id").CurrentValue;
+                var existing = await _dbContext.Set<T>().FindAsync(idProperty);
+                if (existing == null)
+                    return;
+
+                _dbContext.Set<T>().Remove(existing);
+            }
+            else
+            {
+                _dbContext.Set<T>().Remove(trackedEntity);
+            }
         }
+
         public virtual async Task DeleteRangeAsync(ICollection<T> entities)
         {
        
