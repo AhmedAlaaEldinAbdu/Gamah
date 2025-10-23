@@ -32,7 +32,17 @@ namespace GradeX.Infrastructure.Repostories
         }
 
 
+        public virtual async Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate)
+        {
+            return await _dbContext.Set<T>().AnyAsync(predicate);
+        }
 
+        // ✅ (Optional) check by Id directly
+        public virtual async Task<bool> ExistsAsync(Guid id)
+        {
+            // this assumes your entity has a property named "Id"
+            return await _dbContext.Set<T>().AnyAsync(e => EF.Property<Guid>(e, "Id") == id);
+        }
         public virtual IQueryable<T> GetAllNoTracking()
         {
             return _dbContext.Set<T>().AsNoTracking().AsQueryable();

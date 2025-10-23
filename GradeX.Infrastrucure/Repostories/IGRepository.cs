@@ -8,6 +8,10 @@ namespace GradeX.Infrastructure.Repostories
     {
         Task DeleteRangeAsync(ICollection<T> entities);
         Task<T> GetByIdAsync<TKey>(TKey id);
+        Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate);
+
+         Task<bool> ExistsAsync(Guid id);
+
         Task AddAsync(T entity);
         Task AddRangeAsync(ICollection<T> entities);
         Task UpdateAsync(T entity);

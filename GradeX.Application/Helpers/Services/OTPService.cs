@@ -106,7 +106,7 @@ namespace Services.SharedServices.Auth
             }
             otpEntry.IsUsed = true;
             var user = _userManager.Users.FirstOrDefault(x => x.Email == Email);
-            user.PhoneNumberConfirmed = true;
+            user.EmailConfirmed = true;
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
             return Result.Success();
@@ -211,7 +211,6 @@ namespace Services.SharedServices.Auth
 
             await _emailService.SendEmailAsync(user.Email, subject, body);
 
-           await _emailService.SendEmailAsync(user.Email, subject, body);
 
             return Result.Success();
 
