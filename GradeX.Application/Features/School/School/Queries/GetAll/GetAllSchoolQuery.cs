@@ -53,9 +53,12 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     NumberOfStudents = school.NumberOfStudents,
                     NumberOfTeachers = school.NumberOfTeachers,
                     IsCurrentSystem = school.IsCurrentSystem,
-                    LKSchoolStageId = school.SchoolStages.FirstOrDefault() != null ? school.SchoolStages.FirstOrDefault()!.LKSchoolStageId : null,
-                    LKSchoolStageNameAr = school.SchoolStages.FirstOrDefault() != null ? school.SchoolStages.FirstOrDefault()!.LKSchoolStage.ArabicName : "",
-                    LKSchoolStageNameEn = school.SchoolStages.FirstOrDefault() != null ? school.SchoolStages.FirstOrDefault()!.LKSchoolStage.EnglishName : "",
+                    SchoolStagesDto = school.SchoolStages.Select(ss => new Dtos.GetAllSchoolStageDto
+                    {
+                        LKSchoolStageId = ss.LKSchoolStageId,
+                        LKSchoolStageNameAr = ss.LKSchoolStage.ArabicName ?? "",
+                        LKSchoolStageNameEn = ss.LKSchoolStage.EnglishName ?? ""
+                    }).ToList(),
                     LicensesAttachments = school.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentDto
                     {
                         Id = la.Id,

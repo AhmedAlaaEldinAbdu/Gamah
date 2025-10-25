@@ -22,9 +22,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string CommunicationOfficer { get; set; }
         public SchoolStatus SchoolStatus { get; set; } 
         public bool OtherBranches { get; set; }
-        public Guid? LKSchoolStageId { get; set; }
-        public string? LKSchoolStageNameAr { get; set; }
-        public string? LKSchoolStageNameEn { get; set; }
+        public List<GetAllSchoolStageDto> SchoolStagesDto { get; set; } = new List<GetAllSchoolStageDto>();
         public List<GetAllApplicationFeaturesDto> ApplicationFeaturesDto { get; set; } = new List<GetAllApplicationFeaturesDto>();
         public virtual ICollection<GetAllLicensesAttachmentDto> LicensesAttachments { get; set; } = new List<GetAllLicensesAttachmentDto>();
         public virtual ICollection<GetAllSchoolBranchesDto> SchoolBranches { get; set; } = new List<GetAllSchoolBranchesDto>();
@@ -37,6 +35,12 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string NameEn { get; set; }
         public Guid LKApplicationFeatureId { get; set; }
         public Guid SchoolId { get; set; }
+    }
+    public class GetAllSchoolStageDto
+    {
+        public Guid LKSchoolStageId { get; set; }
+        public string LKSchoolStageNameAr { get; set; } = string.Empty;
+        public string LKSchoolStageNameEn { get; set; } = string.Empty;
     }
     public class GetAllLicensesAttachmentDto
     {
