@@ -21,6 +21,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string LandlineNumber { get; set; }
         public string CommunicationOfficer { get; set; }
         public SchoolStatus SchoolStatus { get; set; } 
+        public SchoolGender SchoolGender { get; set; }
         public bool OtherBranches { get; set; }
         public List<GetAllSchoolStageDto> SchoolStagesDto { get; set; } = new List<GetAllSchoolStageDto>();
         public List<GetAllApplicationFeaturesDto> ApplicationFeaturesDto { get; set; } = new List<GetAllApplicationFeaturesDto>();

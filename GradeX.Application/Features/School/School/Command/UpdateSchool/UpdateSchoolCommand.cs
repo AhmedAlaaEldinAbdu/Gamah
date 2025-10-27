@@ -42,6 +42,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             school.CommunicationOfficer = request.SchoolDto.CommunicationOfficer;
             school.OtherBranches = request.SchoolDto.OtherBranches;
             school.SchoolStatus = request.SchoolDto.SchoolStatus;
+            school.SchoolGender = request.SchoolDto.SchoolGender;
 
             // School Stages
             if (request.SchoolDto.SchoolStageIds != null)

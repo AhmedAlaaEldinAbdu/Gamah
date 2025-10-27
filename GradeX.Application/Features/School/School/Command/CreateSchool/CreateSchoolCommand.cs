@@ -38,7 +38,9 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     LandlineNumber = request.createSchoolDto.LandlineNumber,
                     CommunicationOfficer = request.createSchoolDto.CommunicationOfficer,
                     OtherBranches = request.createSchoolDto.OtherBranches,
-                    SchoolStatus = request.createSchoolDto.SchoolStatus
+                    SchoolStatus = request.createSchoolDto.SchoolStatus,
+                    SchoolGender = request.createSchoolDto.SchoolGender
+
                 };
 
                 //المراحل التعليمية 
