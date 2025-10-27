@@ -28,6 +28,7 @@
                 NumberOfStudents = school.NumberOfStudents,
                 NumberOfTeachers = school.NumberOfTeachers,
                 IsCurrentSystem = school.IsCurrentSystem,
+                SchoolGender = school.SchoolGender,
                 SchoolStagesDto = school.SchoolStages.Select(ss => new Dtos.GetAllSchoolStageDto
                 {
                     LKSchoolStageId = ss.LKSchoolStageId,
