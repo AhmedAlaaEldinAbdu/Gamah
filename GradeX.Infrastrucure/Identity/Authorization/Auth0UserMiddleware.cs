@@ -52,8 +52,14 @@ public class Auth0UserMiddleware
         }
 
         try
-        {
+        { // فك التوكن
             var jwtToken = handler.ReadJwtToken(token);
+
+            // ضع الـ claims داخل HttpContext.User
+            var identity = new ClaimsIdentity(jwtToken.Claims, "jwt");
+            context.User = new ClaimsPrincipal(identity);
+
+            // استخرج بيانات Auth0Id و Email
             var (auth0Id, email) = ExtractClaims(jwtToken);
 
             if (string.IsNullOrEmpty(auth0Id) || string.IsNullOrEmpty(email))
