@@ -87,7 +87,7 @@ namespace GradeX.Application.Features.School.School.Validations
                 .WithMessage("Invalid phone number format");
 
             RuleFor(x => x)
-                .Must(IsUniqueNameCombination)
+                .Must(IsUniqueFacilityName)
                 .WithMessage("The combination of NameAr and NameEn must be unique.");
 
         }
@@ -115,7 +115,7 @@ namespace GradeX.Application.Features.School.School.Validations
         private async Task<bool> LkFacalitiesExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
-                .LKRepository<Domain.Entities.LookUps.LKSchoolStage>()
+                .LKRepository<Domain.Entities.LookUps.LKFacilities>()
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
@@ -194,21 +194,26 @@ namespace GradeX.Application.Features.School.School.Validations
                 _ => Regex.IsMatch(phone, @"^\+?\d{7,15}$")                // fallback عام
             };
         }
-        private bool IsUniqueNameCombination(UpdateSchoolCommand command)
+        private bool IsUniqueFacilityName(UpdateSchoolCommand command)
         {
-            var facilities = command.SchoolDto.Facilities ?? new List<FacilitiesDto>();
+            foreach (var facility in command.SchoolDto.Facilities ?? new List<FacilitiesDto>())
+            {
+                var existingFacility = _unitOfWork
+                    .LKRepository<Domain.Entities.LookUps.LKFacilities>()
+                    .GetAllAsTracking(f =>
+                        !f.IsDeleted &&
+                        f.SchoolId == command.Id && // علشان تتحقق داخل نفس المدرسة فقط
+                        (f.ArabicName == facility.ArabicName ||
+                         f.EnglishName == facility.EnglishName) &&
+                        (facility.Id == null || f.Id != facility.Id)) // تجاهل نفس العنصر في حالة التعديل
+                    .FirstOrDefault();
 
-            var duplicate = facilities
-                .GroupBy(f => new
-                {
-                    ArabicName = f.ArabicName?.Trim() ?? string.Empty,
-                    EnglishName = f.EnglishName?.Trim() ?? string.Empty
-                })
-                .FirstOrDefault(g =>
-                    g.Count() > 1 &&
-                    g.Any(x => x.Id != null)); // لو كلهم جداد (بدون Id) عادي، لكن لو في Id متكرر ده يعتبر تعديل لنفسه فقط
+                if (existingFacility != null)
+                    return false; // لقى تكرار
+            }
 
-            return duplicate == null;
+            return true; 
         }
+
     }
 }
