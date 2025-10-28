@@ -16,6 +16,7 @@ namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.Login
 {
     public class LoginUserCommand : IRequest<LoginResultDto>
     {
+
         public string Email { get; set; }
         public string Password { get; set; }
     }
@@ -45,25 +46,33 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
 
         public async Task<LoginResultDto> Handle(LoginUserCommand request, CancellationToken cancellationToken)
         {
-            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == request.Email, cancellationToken);
-
-            if (user == null)
-                return new LoginResultDto { Success = false, Message = "The Email  is not registered." };
-
-            var result = await _signInManager.PasswordSignInAsync(user, request.Password, false, false);
-
-            if (!result.Succeeded)
-                return new LoginResultDto { Success = false, Message = "The password is incorrect." };
-
-            var token = await GenerateJwtTokenAsync(user);
-
-            return new LoginResultDto
+            try
             {
-                Success = true,
-                Message = "Login successful.",
-                Token = token
-            };
-        }
+                var user = await _userManager.Users.FirstOrDefaultAsync(u => u.Email == request.Email, cancellationToken);
+
+                if (user == null)
+                    return new LoginResultDto { Success = false, Message = "The Email  is not registered." };
+
+                var result = await _signInManager.PasswordSignInAsync(user, request.Password, false, false);
+
+                if (!result.Succeeded)
+                    return new LoginResultDto { Success = false, Message = "The password is incorrect." };
+
+                var token = await GenerateJwtTokenAsync(user);
+
+                return new LoginResultDto
+                {
+                    Success = true,
+                    Message = "Login successful.",
+                    Token = token
+                };
+            }
+            catch (Exception ex)
+            {
+                return new LoginResultDto { Message = ex.Message };
+            }
+            }
+        
 
         private async Task<string> GenerateJwtTokenAsync(ApplicationUser user)
         {
