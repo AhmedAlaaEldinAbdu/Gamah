@@ -69,6 +69,7 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
         {
             var claims = new List<Claim>
         {
+            new Claim(ClaimTypes.NameIdentifier, user.Id),
             new Claim(JwtRegisteredClaimNames.Sub, user.Id),
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(ClaimTypes.MobilePhone, user.PhoneNumber ?? string.Empty),
