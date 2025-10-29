@@ -1,5 +1,6 @@
 ﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.Education.AcademicSystem.Command.DeleteAcademicSystem;
+using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 using GradeX.Application.Features.Education.AcademicSystem.Queries.GetAcademicSystemById;
 using GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAcademicSystems;
 using GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem;
@@ -39,9 +40,9 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Create new academic system
         /// </summary>
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateAcademicSystemCommand command)
+        public async Task<IActionResult> Create([FromBody] List<CreateAcademicsubsystemDto> Dtos)
         {
-            var result = await _mediator.Send(command);
+            var result = await _mediator.Send(new CreateAcademicSystemCommand { Dtos=Dtos});
             return Ok(result);
         }
 
@@ -49,9 +50,9 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Update existing academic system (replaces CountryIds & SubSystemIds)
         /// </summary>
         [HttpPut]
-        public async Task<IActionResult> Update([FromBody] UpdateAcademicSystemCommand command)
+        public async Task<IActionResult> Update([FromBody] List<AcademicSystemDto> Dtos  )
         {
-            var result = await _mediator.Send(command);
+            var result = await _mediator.Send(new UpdateAcademicSystemCommand { Dtos = Dtos});
 
       
 

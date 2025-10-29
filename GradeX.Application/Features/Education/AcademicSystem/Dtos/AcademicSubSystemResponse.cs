@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Dtos
 {
     public class AcademicSubSystemResponse
     {
-        public AcademicSystemType Type { get; set; }
+        public String Name { get; set; }
         public Guid Id { get; set; }
         public List<AcademicSubSystemDto> AcademicSubSystemDto { get; set; } = new List<AcademicSubSystemDto>();
         public List<LKCountriesDto> LKCountriesDto { get; set; } = new List<LKCountriesDto>();

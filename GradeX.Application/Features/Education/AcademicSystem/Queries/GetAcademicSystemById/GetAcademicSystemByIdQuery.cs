@@ -29,7 +29,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAcadem
     .Select(x => new AcademicSubSystemResponse
     {
         Id = x.Id,
-        Type = x.Type,
+        Name = x.Name,
         LKCountriesDto = x.AcademicSystemCountry
             .Where(c => c.lKCountries != null)
             .Select(c => new LKCountriesDto

@@ -9,7 +9,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
-        public AcademicSystemType? Type { get; set; }
+        public string? AcademicSubSystemName { get; set; }
         public string? Name { get; set; }
         public Guid? SubsystemId { get; set; }
         public Guid? CountryId { get; set; }
@@ -34,8 +34,8 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
 
             var items = _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
                 .GetAllAsTracking(x=>
-              (!request.Type.HasValue || x.Type == request.Type.Value) &&
-                        (string.IsNullOrEmpty(request.Name) || x.AcademicsystemSubSystem.Any(x=>x.AcademicSubSystem.NameEn.Contains(request.Name))|| x.AcademicsystemSubSystem.Any(x => x.AcademicSubSystem.NameAr.Contains(request.Name))) &&
+              (string.IsNullOrEmpty(request.Name) || x.Name == request.Name) &&
+                        (string.IsNullOrEmpty(request.AcademicSubSystemName) || x.AcademicsystemSubSystem.Any(x=>x.AcademicSubSystem.NameEn.Contains(request.AcademicSubSystemName))|| x.AcademicsystemSubSystem.Any(x => x.AcademicSubSystem.NameAr.Contains(request.AcademicSubSystemName))) &&
                         (!request.CountryId.HasValue || x.AcademicSystemCountry.Any(x=>x.LKCountryId == request.CountryId.Value)) &&
                         (!request.SubsystemId.HasValue ||
                             x.AcademicsystemSubSystem.Any(s => s.AcademicSubSystemId == request.SubsystemId))
@@ -43,7 +43,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
                .Select(academicSystem => new AcademicSubSystemResponse
                {
                    Id = academicSystem.Id,
-                   Type = academicSystem.Type,
+                   Name = academicSystem.Name,
                    LKCountriesDto = academicSystem.AcademicSystemCountry
                     .Select(c => new LKCountriesDto
                     {
