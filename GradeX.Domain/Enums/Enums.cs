@@ -23,11 +23,11 @@ public enum UserType
 
 }
 
-public enum AcademicSystemType
-{
-    National = 1, 
-    International = 2 
-}
+//public enum AcademicSystemType
+//{
+//    National = 1, 
+//    International = 2 
+//}
 
 public enum SchoolStatus
 {
