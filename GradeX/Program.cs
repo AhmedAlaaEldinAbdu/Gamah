@@ -1,17 +1,18 @@
-﻿using System.Text;
+﻿using GradeX.Api.Extensions;
+using GradeX.Application;
+using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
+using GradeX.Infrastructure;
+using GradeX.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.Net.Http.Headers;
 using Microsoft.OpenApi.Models;
 using Serilog;
+using System.Text;
 using System.Text.Json;
-using GradeX.Api.Extensions;
-using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
-using GradeX.Application;
-using GradeX.Infrastructure.Data;
-using GradeX.Infrastructure;
 
 // =============================
 // ✅ Configure Serilog (top-level)
@@ -70,21 +71,60 @@ try
     // ✅ Swagger + JWT Definition
     // =============================
     builder.Services.AddEndpointsApiExplorer();
+    //builder.Services.AddSwaggerGen(c =>
+    //{
+    //    c.SwaggerDoc("v1", new() { Title = "Gradex APIs Refernce", Version = "v1" });
+
+    //    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    //    {
+    //        Description = "JWT Authorization header using the Bearer scheme.",
+    //        Name = "Authorization",
+    //        In = ParameterLocation.Header,
+    //        Type = SecuritySchemeType.Http,
+    //        Scheme = "bearer",
+    //        BearerFormat = "JWT"
+    //    });
+
+    //    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    //    {
+    //        {
+    //            new OpenApiSecurityScheme
+    //            {
+    //                Reference = new OpenApiReference
+    //                {
+    //                    Type = ReferenceType.SecurityScheme,
+    //                    Id = "Bearer"
+    //                },
+    //                Scheme = "bearer",
+    //                Name = "Authorization",
+    //                In = ParameterLocation.Header
+    //            },
+    //            Array.Empty<string>()
+    //        }
+    //    });
+    //});
+    #region Swagger
     builder.Services.AddSwaggerGen(c =>
     {
-        c.SwaggerDoc("v1", new() { Title = "My API", Version = "v1" });
-
-        c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+        c.SwaggerDoc("v1", new OpenApiInfo
         {
-            Description = "JWT Authorization header using the Bearer scheme.",
-            Name = "Authorization",
-            In = ParameterLocation.Header,
-            Type = SecuritySchemeType.Http,
-            Scheme = "bearer",
-            BearerFormat = "JWT"
+            Version = "v1",
+            Title = "Gradex APIs Reference",
         });
 
-        c.AddSecurityRequirement(new OpenApiSecurityRequirement
+        c.AddSecurityDefinition(
+        "token",
+        new OpenApiSecurityScheme
+        {
+            Type = SecuritySchemeType.Http,
+            BearerFormat = "JWT",
+            Scheme = "Bearer",
+            In = ParameterLocation.Header,
+            Name = HeaderNames.Authorization
+        }
+            );
+        c.AddSecurityRequirement(
+        new OpenApiSecurityRequirement
         {
             {
                 new OpenApiSecurityScheme
@@ -92,17 +132,15 @@ try
                     Reference = new OpenApiReference
                     {
                         Type = ReferenceType.SecurityScheme,
-                        Id = "Bearer"
+                         Id = "token"
                     },
-                    Scheme = "bearer",
-                    Name = "Authorization",
-                    In = ParameterLocation.Header
                 },
                 Array.Empty<string>()
             }
         });
     });
-
+    #endregion
+    builder.Services.AddSwaggerGen();
     // =============================
     // ✅ JWT Authentication
     // =============================
@@ -145,8 +183,8 @@ try
 
     //if (app.Environment.IsDevelopment())
     //{
-        app.UseSwagger();
-        app.UseSwaggerUI();
+    app.UseSwagger();
+    app.UseSwaggerUI();
     //}
 
     // Redirect root to swagger
