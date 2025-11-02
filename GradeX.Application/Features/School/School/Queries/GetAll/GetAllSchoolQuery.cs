@@ -7,41 +7,43 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
-        public List<SchoolStatus>? SchoolStatuses { get; set; } // حالة المدرسة
+        public List<SchoolStatus>? SchoolStatuses { get; set; }
         public string? SearchTerm { get; set; }
         public Guid? AcademicSystemId { get; set; }
-        public Guid? LKCountryId { get; set; } // الدولة
-        public string? Region { get; set; } // المنطقة
-        public string? Neighborhood { get; set; } // الحي
+        public Guid? LKCountryId { get; set; }
+        public string? Region { get; set; }
+        public string? Neighborhood { get; set; }
     }
+
     public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork)
         : IRequestHandler<GetAllSchoolQuery, Result<GetAllSchoolResponseDto>>
     {
         public async Task<Result<GetAllSchoolResponseDto>> Handle(GetAllSchoolQuery request, CancellationToken cancellationToken)
         {
-            var pagination = new PaginationResultDto();
+            var repo = _unitOfWork.Repository<Domain.Entities.School.School>();
 
-            var schoolsQuery = _unitOfWork.Repository<Domain.Entities.School.School>()
-                .GetAllAsTracking(s => !s.IsDeleted &&
+            var query = repo.GetAllAsNoTracking(s => !s.IsDeleted &&
                 (string.IsNullOrWhiteSpace(request.SearchTerm) || s.Name.Contains(request.SearchTerm)) &&
                 (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
                 (!request.LKCountryId.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
                 (string.IsNullOrWhiteSpace(request.Region) || s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
-                (string.IsNullOrWhiteSpace(request.Neighborhood) || s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood)),
-                request.PageIndex, request.PageSize, ref pagination);
+                (string.IsNullOrWhiteSpace(request.Neighborhood) || s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood))
+            );
 
             if (request.SchoolStatuses != null && request.SchoolStatuses.Any())
             {
-                schoolsQuery = schoolsQuery.Where(s =>
-                    request.SchoolStatuses.Contains(SchoolStatus.Deleted) && s.IsDeleted || // لو اختار المدارس المحذوفة
-                    request.SchoolStatuses.Contains(s.SchoolStatus) && s.SchoolStatus != SchoolStatus.Deleted);
-            }
-            else
-            {
-                schoolsQuery = schoolsQuery.Where(s => !s.IsDeleted);
+                query = query.Where(s => request.SchoolStatuses.Contains(s.SchoolStatus));
             }
 
-            var schools = await schoolsQuery
+            var totalItems = await query.CountAsync(cancellationToken);
+            var totalPages = (int)Math.Ceiling(totalItems / (double)request.PageSize);
+
+            var pagedQuery = query
+                .OrderByDescending(s => s.Created)
+                .Skip((request.PageIndex - 1) * request.PageSize)
+                .Take(request.PageSize);
+
+            var schools = await pagedQuery
                 .Select(school => new Dtos.GetAllSchoolDto
                 {
                     Id = school.Id,
@@ -133,10 +135,10 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
             var response = new GetAllSchoolResponseDto
             {
                 Items = schools,
-                TotalItems = pagination.TotalItems,
-                TotalPages = pagination.TotalPages,
-                PageIndex = pagination.PageIndex,
-                PageSize = pagination.PageSize
+                TotalItems = totalItems,
+                TotalPages = totalPages,
+                PageIndex = request.PageIndex,
+                PageSize = request.PageSize
             };
 
             return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
