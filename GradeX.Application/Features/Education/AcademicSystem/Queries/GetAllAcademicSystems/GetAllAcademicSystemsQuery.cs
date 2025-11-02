@@ -33,17 +33,21 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
-                .GetAllAsTracking(x=>
+                .GetAll(x=>
               (string.IsNullOrEmpty(request.Name) || x.Name == request.Name) &&
                         (string.IsNullOrEmpty(request.AcademicSubSystemName) || x.AcademicsystemSubSystem.Any(x=>x.AcademicSubSystem.NameEn.Contains(request.AcademicSubSystemName))|| x.AcademicsystemSubSystem.Any(x => x.AcademicSubSystem.NameAr.Contains(request.AcademicSubSystemName))) &&
                         (!request.CountryId.HasValue || x.AcademicSystemCountry.Any(x=>x.LKCountryId == request.CountryId.Value)) &&
                         (!request.SubsystemId.HasValue ||
                             x.AcademicsystemSubSystem.Any(s => s.AcademicSubSystemId == request.SubsystemId))
-                , request.PageIndex, request.PageSize, ref pagination)
+                , request.PageIndex, request.PageSize, ref pagination , orderBy: x=>x.Created ,descending :true )
                .Select(academicSystem => new AcademicSubSystemResponse
                {
                    Id = academicSystem.Id,
                    Name = academicSystem.Name,
+                   Created= academicSystem.Created,
+                   GradeCount = academicSystem.AcademicsystemSubSystem
+                    .SelectMany(sub => sub.AcademicSubSystem.Grades)
+                    .Count() ,
                    LKCountriesDto = academicSystem.AcademicSystemCountry
                     .Select(c => new LKCountriesDto
                     {

@@ -166,6 +166,98 @@ namespace GradeX.Infrastructure.Repostories
 
             return items;
         }
+        public virtual IQueryable<T> GetAllAsTracking<TKey>(
+    Expression<Func<T, bool>> where,
+    int pageNumber,
+    int pageSize,
+    ref PaginationResultDto responseDto,
+    Expression<Func<T, TKey>>? orderBy = null,
+    bool descending = false)
+        {
+            // ✅ تأكيد القيم الافتراضية للصفحات
+            if (pageNumber <= 0)
+                pageNumber = 1;
+
+            if (pageSize <= 0)
+                pageSize = 10;
+
+            // ✅ إنشاء الاستعلام الأساسي
+            var query = _dbContext.Set<T>()
+                .Where(where)
+                .AsQueryable();
+
+            // ✅ الترتيب (لو اتبعت OrderBy)
+            if (orderBy != null)
+            {
+                query = descending
+                    ? query.OrderByDescending(orderBy)
+                    : query.OrderBy(orderBy);
+            }
+            else
+            {
+                // ترتيب افتراضي لتثبيت النتائج بين الصفحات
+                query = query.OrderBy(e => e.GetHashCode());
+            }
+
+            // ✅ حساب عدد العناصر الكلي
+            var count = query.Count();
+
+            // ✅ تطبيق Pagination
+            var items = query
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .AsQueryable();
+
+            // ✅ تعبئة بيانات الـ Pagination
+            responseDto.PageIndex = pageNumber;
+            responseDto.PageSize = pageSize;
+            responseDto.TotalItems = count;
+            responseDto.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+
+            return items;
+        }
+
+        public virtual IQueryable<T> GetAll<TKey>(
+    Expression<Func<T, bool>> where,
+    int pageNumber,
+    int pageSize,
+    ref PaginationResultDto responseDto,
+    Expression<Func<T, TKey>>? orderBy = null,
+    bool descending = false)
+        {
+            if (pageNumber <= 0)
+                pageNumber = 1;
+
+            if (pageSize <= 0)
+                pageSize = 10;
+
+            var query = _dbContext.Set<T>()
+                .Where(where)
+                .AsQueryable();
+
+            // ✅ Apply ordering if provided
+            if (orderBy != null)
+            {
+                query = descending
+                    ? query.OrderByDescending(orderBy)
+                    : query.OrderBy(orderBy);
+            }
+
+            var count = query.Count();
+
+            var items = query
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .AsQueryable();
+
+            responseDto.PageIndex = pageNumber;
+            responseDto.PageSize = pageSize;
+            responseDto.TotalItems = count;
+            responseDto.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+
+            return items;
+        }
+
         public virtual IQueryable<T> GetAllAsTracking(int pageNumber, int pageSize, ref PaginationResultDto responseDto)
         {
             if (pageNumber <= 0)

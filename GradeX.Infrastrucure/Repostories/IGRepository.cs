@@ -11,7 +11,13 @@ namespace GradeX.Infrastructure.Repostories
         Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate);
 
          Task<bool> ExistsAsync(Guid id);
-
+        IQueryable<T> GetAll<TKey>(
+        Expression<Func<T, bool>> where,
+        int pageNumber,
+        int pageSize,
+        ref PaginationResultDto responseDto,
+        Expression<Func<T, TKey>>? orderBy = null,
+        bool descending = false);
         Task AddAsync(T entity);
         Task AddRangeAsync(ICollection<T> entities);
         Task UpdateAsync(T entity);

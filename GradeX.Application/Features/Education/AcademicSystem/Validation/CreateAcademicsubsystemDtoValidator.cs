@@ -1,7 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.Education.AcademicSystem.Dtos;
-using GradeX.Infrastructure.UnitOfWorks;
-using Microsoft.EntityFrameworkCore;
+﻿using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 
 namespace GradeX.Application.Features.Education.AcademicSystem.Validation
 {
