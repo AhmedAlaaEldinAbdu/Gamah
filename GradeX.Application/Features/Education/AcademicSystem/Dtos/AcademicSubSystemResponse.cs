@@ -13,6 +13,8 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Dtos
     {
         public String Name { get; set; }
         public Guid Id { get; set; }
+        public DateTime Created { get; set; }
+        public int GradeCount { get; set; }
         public List<AcademicSubSystemDto> AcademicSubSystemDto { get; set; } = new List<AcademicSubSystemDto>();
         public List<LKCountriesDto> LKCountriesDto { get; set; } = new List<LKCountriesDto>();
 
