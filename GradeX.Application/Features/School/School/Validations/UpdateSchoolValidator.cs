@@ -10,6 +10,33 @@ namespace GradeX.Application.Features.School.School.Validations
         public UpdateSchoolValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork=unitOfWork;
+            //التحقق من عدم وجود اسم المدرسة مكرر
+            RuleFor(x => x.SchoolDto)
+                .MustAsync(async (command, dto, cancellation) =>
+                {
+                    var repository = _unitOfWork.Repository<Domain.Entities.School.School>();
+
+                    var exists = await repository.GetAllNoTracking()
+                        .AnyAsync(s =>
+                            !s.IsDeleted &&
+                            s.Id != command.Id && 
+                            (s.NameAr == dto.NameAr || s.NameEn == dto.NameEn),
+                            cancellation);
+
+                    return !exists;
+                })
+                .WithMessage(x =>
+                $"A school with Name '{x.SchoolDto.NameAr ?? x.SchoolDto.NameEn}' ALREADY_EXISTS");
+
+            RuleFor(x => x.SchoolDto.NameAr)
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .Matches(@"^[\u0600-\u06FF\s]+$")
+                .WithMessage("NAME_MUST_BE_ARABIC");
+
+            RuleFor(x => x.SchoolDto.NameEn)
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("NAME_MUST_BE_ENGLISH");
             //التحقق من وجود AcademicSystemId
             RuleFor(x => x.SchoolDto.AcademicSystemId)
                 .MustAsync(AcademicSystemExists)
@@ -36,11 +63,11 @@ namespace GradeX.Application.Features.School.School.Validations
 
                  facility.RuleFor(f => f.ArabicName)
                      .Matches(@"^[\u0600-\u06FF\s]+$")
-                     .WithMessage("Name in Arabic must be written in Arabic.");
+                     .WithMessage("NAME_MUST_BE_ARABIC");
 
                  facility.RuleFor(f => f.EnglishName)
                      .Matches(@"^[A-Za-z\s]+$")
-                     .WithMessage("Name in English must be written in English.");
+                     .WithMessage("NAME_MUST_BE_ENGLISH");
              });
 
             RuleFor(x => x.SchoolDto.FoundingDate)

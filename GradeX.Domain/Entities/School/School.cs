@@ -2,7 +2,8 @@
 {
     public class School : BaseAuditableEntity
     {
-        public string Name { get; set; }
+        public string NameAr { get; set; }
+        public string? NameEn{ get; set; }
         public Guid AcademicSystemId { get; set; }
         public virtual Education.AcademicSystem AcademicSystem { get; set; }
         public DateTime FoundingDate { get; set; }

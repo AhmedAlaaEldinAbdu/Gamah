@@ -27,7 +27,7 @@ public class CreateAcademicSystemCommandHandler : IRequestHandler<CreateAcademic
             {
                 var academicSystem = new AcademicSystem
                 {
-                    Name = dto.Name,
+                    NameAr = dto.Name,
                     AcademicsystemSubSystem = new List<AcademicsystemSubSystem>(),
                     AcademicSystemCountry = new List<AcademicSystemCountry>()
                 };
@@ -58,7 +58,8 @@ public class CreateAcademicSystemCommandHandler : IRequestHandler<CreateAcademic
                 resultList.Add(new AcademicSystemDto
                 {
                     Id = academicSystem.Id,
-                    Name = academicSystem.Name,
+                    NameAr = academicSystem.NameAr,
+                    NameEn = academicSystem.NameEn,
                     SubSystemIds = academicSystem.AcademicsystemSubSystem.Select(x => x.AcademicSubSystemId).ToList(),
                     CountryIds = academicSystem.AcademicSystemCountry.Select(x => x.LKCountryId).ToList()
                 });

@@ -88,7 +88,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     .Select(school => new Dtos.GetAllSchoolDto
                     {
                         Id = school.Id,
-                        Name = school.Name,
+                        NameAr = school.NameAr,
+                        NameEn = school.NameEn,
                         AcademicSystemId = school.AcademicSystemId,
                         FoundingDate = school.FoundingDate,
                         Description = school.Description ?? "",

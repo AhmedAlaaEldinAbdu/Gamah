@@ -24,7 +24,8 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
 
                 var school = new Domain.Entities.School.School
                 {
-                    Name = request.createSchoolDto.Name,
+                    NameAr = request.createSchoolDto.NameAr,
+                    NameEn = request.createSchoolDto.NameEn,
                     AcademicSystemId = request.createSchoolDto.AcademicSystemId,
                     FoundingDate = request.createSchoolDto.FoundingDate,
                     Description = request.createSchoolDto.Description,

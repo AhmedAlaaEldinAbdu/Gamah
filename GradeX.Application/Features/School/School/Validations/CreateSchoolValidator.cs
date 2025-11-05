@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.School.School.Command.CreateSchool;
+﻿using GradeX.Application.Features.School.School.Command.CreateSchool;
 using System.Text.RegularExpressions;
 
 namespace GradeX.Application.Features.School.School.Validations
@@ -13,17 +12,27 @@ namespace GradeX.Application.Features.School.School.Validations
             _unitOfWork=unitOfWork;
 
             // تحقق من عدم تكرار اسم المدرسة
-            RuleFor(x => x.createSchoolDto)
+                RuleFor(x => x.createSchoolDto)
                 .MustAsync(async (dto, cancellation) =>
                 {
                     var repository = _unitOfWork.Repository<Domain.Entities.School.School>();
                     var exists = await repository.GetAllNoTracking()
-                        .AnyAsync(s => !s.IsDeleted &&
-                            (s.Name == dto.Name), cancellation);
-
+                    .AnyAsync(s => !s.IsDeleted &&
+                    (s.NameAr == dto.NameAr || s.NameEn == dto.NameEn), cancellation);
                     return !exists;
                 })
-                .WithMessage(x => $"A school with Name'{x.createSchoolDto.Name} ALREADY_EXIST");
+                .WithMessage(x =>
+                $"A school with Name '{x.createSchoolDto.NameAr ?? x.createSchoolDto.NameEn}' already exists");
+
+            RuleFor(x => x.createSchoolDto.NameAr)
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .Matches(@"^[\u0600-\u06FF\s]+$") 
+                .WithMessage("NAME_MUST_BE_ARABIC");
+
+            RuleFor(x => x.createSchoolDto.NameEn)
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$") 
+                .WithMessage("NAME_MUST_BE_ENGLISH");
 
             //التحقق من وجود AcademicSystemId
             RuleFor(x => x.createSchoolDto.AcademicSystemId)
@@ -120,7 +129,7 @@ namespace GradeX.Application.Features.School.School.Validations
         private async Task<bool> ApplicationFeaturesExist(List<Guid> ids, CancellationToken cancellationToken)
         {
             if (ids == null || !ids.Any())
-                return true; 
+                return true;
 
             var existingIds = await _unitOfWork
                 .LKRepository<Domain.Entities.LookUps.LKApplicationFeatures>()

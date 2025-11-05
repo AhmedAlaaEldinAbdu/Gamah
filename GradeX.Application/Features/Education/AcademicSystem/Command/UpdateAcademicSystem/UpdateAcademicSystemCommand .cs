@@ -35,7 +35,8 @@ namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAc
                         continue; // ممكن تتجاهل أو تجمع IDs المفقودة وترجعهم في الرسالة لو حابب
 
                     // تحديث الاسم
-                    academicSystem.Name = dto.Name;
+                    academicSystem.NameAr = dto.NameAr;
+                    academicSystem.NameEn = dto.NameEn;
 
                     // ---------------------
                     // تحديث الـ SubSystems
@@ -88,7 +89,8 @@ namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAc
                     updatedList.Add(new AcademicSystemDto
                     {
                         Id = academicSystem.Id,
-                        Name = academicSystem.Name,
+                        NameAr = academicSystem.NameAr,
+                        NameEn = academicSystem.NameEn,
                         SubSystemIds = dto.SubSystemIds,
                         CountryIds = dto.CountryIds
                     });

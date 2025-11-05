@@ -41,8 +41,15 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
                 .WithMessage("ACADEMIC_SYSTEM_NOT_FOUND");
 
             // التحقق من الاسم
-            RuleFor(x => x.Name)
-                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED");
+            RuleFor(x => x.NameAr)
+                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
+                .Matches(@"^[\u0600-\u06FF\s]+$") 
+                .WithMessage("NAME_MUST_BE_ARABIC");
+
+            RuleFor(x => x.NameEn)
+                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$") 
+                .WithMessage("NAME_MUST_BE_ENGLISH");
 
             // التحقق من الأنظمة الفرعية
             RuleForEach(x => x.SubSystemIds)

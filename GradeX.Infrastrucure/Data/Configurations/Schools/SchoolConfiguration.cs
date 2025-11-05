@@ -15,8 +15,11 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             builder.HasKey(s => s.Id);
 
             // Properties Configuration
-            builder.Property(s => s.Name)
+            builder.Property(s => s.NameAr)
                 .IsRequired()
+                .HasMaxLength(200);
+
+            builder.Property(s => s.NameEn)
                 .HasMaxLength(200);
 
             builder.Property(s => s.FoundingDate)
@@ -93,7 +96,8 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
 
 
             // Indexes
-            builder.HasIndex(s => s.Name);
+            builder.HasIndex(s => s.NameAr);
+            builder.HasIndex(s => s.NameEn);
             builder.HasIndex(s => s.AcademicSystemId);
             builder.HasIndex(s => s.Email);
             builder.HasIndex(s => s.SchoolStatus);
