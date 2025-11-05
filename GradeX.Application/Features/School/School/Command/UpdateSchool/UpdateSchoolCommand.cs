@@ -27,7 +27,8 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             if (school == null)
                 return Ardalis.Result.Result.Error("NOT_FOUND");
 
-            school.Name = request.SchoolDto.Name;
+            school.NameAr = request.SchoolDto.NameAr;
+            school.NameEn = request.SchoolDto.NameEn;
             school.AcademicSystemId = request.SchoolDto.AcademicSystemId;
             school.FoundingDate = request.SchoolDto.FoundingDate;
             school.Description = request.SchoolDto.Description;

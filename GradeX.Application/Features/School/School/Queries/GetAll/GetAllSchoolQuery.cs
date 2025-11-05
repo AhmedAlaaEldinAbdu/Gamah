@@ -23,7 +23,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
             var repo = _unitOfWork.Repository<Domain.Entities.School.School>();
 
             var query = repo.GetAllAsNoTracking(s => !s.IsDeleted &&
-                (string.IsNullOrWhiteSpace(request.SearchTerm) || s.Name.Contains(request.SearchTerm)) &&
+                (string.IsNullOrWhiteSpace(request.SearchTerm) || s.NameAr.Contains(request.SearchTerm)) ||
+                (s.NameEn.Contains(request.SearchTerm)) &&
                 (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
                 (!request.LKCountryId.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
                 (string.IsNullOrWhiteSpace(request.Region) || s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
@@ -47,7 +48,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 .Select(school => new Dtos.GetAllSchoolDto
                 {
                     Id = school.Id,
-                    Name = school.Name,
+                    NameAr = school.NameAr,
+                    NameEn = school.NameEn,
                     AcademicSystemId = school.AcademicSystemId,
                     FoundingDate = school.FoundingDate,
                     Description = school.Description ?? "",
