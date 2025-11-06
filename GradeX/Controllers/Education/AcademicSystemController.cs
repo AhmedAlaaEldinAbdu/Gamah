@@ -5,6 +5,7 @@ using GradeX.Application.Features.Education.AcademicSystem.Queries.GetAcademicSy
 using GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAcademicSystems;
 using GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.API.Controllers.Education
@@ -17,6 +18,7 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Get all academic systems with pagination and related data (Countries + SubSystems)
         /// </summary>
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> GetAll([FromQuery] GetAllAcademicSystemsQuery query)
         {
             var result = await _mediator.Send(query);

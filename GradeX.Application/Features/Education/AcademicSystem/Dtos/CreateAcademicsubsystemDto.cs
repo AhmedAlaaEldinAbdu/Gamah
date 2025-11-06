@@ -2,7 +2,8 @@
 {
     public class CreateAcademicsubsystemDto
     {
-        public string Name { get; set; }
+        public string NameAr { get; set; }
+        public string NameEn { get; set; }
         public List<Guid> SubSystemIds { get; set; } = new();
         public List<Guid> CountryIds { get; set; } = new();
     }

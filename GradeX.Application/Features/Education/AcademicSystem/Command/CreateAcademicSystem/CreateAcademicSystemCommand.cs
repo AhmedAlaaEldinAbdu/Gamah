@@ -27,7 +27,8 @@ public class CreateAcademicSystemCommandHandler : IRequestHandler<CreateAcademic
             {
                 var academicSystem = new AcademicSystem
                 {
-                    NameAr = dto.Name,
+                    NameAr = dto.NameAr,
+                    NameEn = dto.NameEn,
                     AcademicsystemSubSystem = new List<AcademicsystemSubSystem>(),
                     AcademicSystemCountry = new List<AcademicSystemCountry>()
                 };

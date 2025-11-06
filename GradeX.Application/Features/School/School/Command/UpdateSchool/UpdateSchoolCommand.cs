@@ -129,11 +129,33 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             // Facilities
             if (request.SchoolDto.Facilities != null && request.SchoolDto.Facilities.Any())
             {
-                // امسح كل الـ Facilities القديمة
-                var oldFacilities = school.Facilities.ToList();
-                foreach (var f in oldFacilities)
+                var allOldFilePaths = request.SchoolDto.Facilities
+                   .Where(f => f.OldFacilitiesFilePath != null)
+                   .SelectMany(f => f.OldFacilitiesFilePath)
+                   .ToList();
+
+                var oldAttachments = school.Facilities
+                    .SelectMany(f => f.LicensesAttachmentsFacilities)
+                    .ToList();
+
+
+                if (allOldFilePaths == null || !allOldFilePaths.Any())
                 {
-                    await _unitOfWork.LKRepository<LKFacilities>().DeleteAsync(f);
+                    foreach (var attachment in oldAttachments)
+                    {
+                        await _unitOfWork.Repository<LicensesAttachmentsFacilities>().DeleteAsync(attachment);
+                    }
+                }
+                else
+                {
+                    var attachmentsToDelete = oldAttachments
+                        .Where(a => !allOldFilePaths.Contains(a.FileUrl))
+                        .ToList();
+
+                    foreach (var attachment in attachmentsToDelete)
+                    {
+                        await _unitOfWork.Repository<LicensesAttachmentsFacilities>().DeleteAsync(attachment);
+                    }
                 }
 
                 foreach (var facilityDto in request.SchoolDto.Facilities)
@@ -143,8 +165,17 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                         ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
                         : null;
 
-                    LKFacilities facilityToAdd = null;
+                    // تهيئة المرفق الجديد
+                    LKFacilities facilityToAdd = new LKFacilities
+                    {
+                        ArabicName = facilityDto.ArabicName,
+                        EnglishName = facilityDto.EnglishName,
+                        Description = facilityDto.Description,
+                        ImageUrl = imagePath,
+                        LicensesAttachmentsFacilities = new List<LicensesAttachmentsFacilities>()
+                    };
 
+                    // لو Id موجود يبقى نجيب البيانات القديمة
                     if (facilityDto.Id != null)
                     {
                         var existingFacility = await _unitOfWork.LKRepository<LKFacilities>()
@@ -152,73 +183,14 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
                         if (existingFacility != null)
                         {
-                            facilityToAdd = new LKFacilities
-                            {
-                                ArabicName = facilityDto.ArabicName ?? existingFacility.ArabicName,
-                                EnglishName = facilityDto.EnglishName ?? existingFacility.EnglishName,
-                                Description = facilityDto.Description ?? existingFacility.Description,
-                                ImageUrl = imagePath ?? existingFacility.ImageUrl
-                            };
-                        }
-                        else
-                        {
-                            facilityToAdd = new LKFacilities
-                            {
-                                ArabicName = facilityDto.ArabicName,
-                                EnglishName = facilityDto.EnglishName,
-                                Description = facilityDto.Description,
-                                ImageUrl = imagePath
-                            };
+                            facilityToAdd.ArabicName = facilityDto.ArabicName ?? existingFacility.ArabicName;
+                            facilityToAdd.EnglishName = facilityDto.EnglishName ?? existingFacility.EnglishName;
+                            facilityToAdd.Description = facilityDto.Description ?? existingFacility.Description;
+                            facilityToAdd.ImageUrl = imagePath ?? existingFacility.ImageUrl;
                         }
                     }
-                    else
-                    {
-                        facilityToAdd = new LKFacilities
-                        {
-                            ArabicName = facilityDto.ArabicName,
-                            EnglishName = facilityDto.EnglishName,
-                            Description = facilityDto.Description,
-                            ImageUrl = imagePath
-                        };
-                    }
-                    if (request.SchoolDto.Facilities.Select(f => f.OldFacilitiesFilePath) == null ||
-                    !request.SchoolDto.Facilities.Select(f => f.OldFacilitiesFilePath).Any())
-                    {
-                        // امسح كل التراخيص القديمة
-                        var oldAttachments = school.Facilities
-                            .SelectMany(f => f.LicensesAttachmentsFacilities)
-                            .ToList();
 
-                        foreach (var attachment in oldAttachments)
-                        {
-                            await _unitOfWork.Repository<LicensesAttachmentsFacilities>().DeleteAsync(attachment);
-                        }
-                    }
-                    else
-                    {
-                        // امسح فقط اللي مش موجود في OldFilePath
-                        var oldFilePaths = request.SchoolDto.Facilities
-                            .SelectMany(f => f.OldFacilitiesFilePath ?? new List<string>())
-                            .ToList();
-
-                        var attachmentsToDelete = school.Facilities
-                            .SelectMany(f => f.LicensesAttachmentsFacilities)
-                            .Where(a => !oldFilePaths.Contains(a.FileUrl))
-                            .ToList();
-
-                        foreach (var attachment in attachmentsToDelete)
-                        {
-                            await _unitOfWork.Repository<LicensesAttachmentsFacilities>().DeleteAsync(attachment);
-                        }
-
-                        foreach (var facility in school.Facilities)
-                        {
-                            facility.LicensesAttachmentsFacilities = facility.LicensesAttachmentsFacilities
-                                .Where(a => oldFilePaths.Contains(a.FileUrl))
-                                .ToList();
-                        }
-                    }
-                    //  رفع ملفات التراخيص (Attachments) الخاصة بالـ Facility
+                    // رفع ملفات التراخيص الجديدة (Attachments)
                     if (facilityDto.LicensesAttachmentFacilitiesDto != null && facilityDto.LicensesAttachmentFacilitiesDto.Any())
                     {
                         foreach (var attachment in facilityDto.LicensesAttachmentFacilitiesDto)
@@ -227,6 +199,9 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                                 attachment.AttachmentFile,
                                 _hosting,
                                 "Schools/" + Guid.NewGuid() + "/LicensesAttachments");
+
+                            if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
+                                return Ardalis.Result.Result.Error(path);
 
                             var newAttachment = new LicensesAttachmentsFacilities
                             {
@@ -238,7 +213,8 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                             facilityToAdd.LicensesAttachmentsFacilities.Add(newAttachment);
                         }
                     }
-                    // ربط المرفق الجديد بالمدرسة
+
+                    // أضف المرفق الجديد للمدرسة
                     school.Facilities.Add(facilityToAdd);
                 }
             }
