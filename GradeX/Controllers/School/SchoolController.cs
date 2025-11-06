@@ -7,6 +7,7 @@ using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
 using GradeX.Domain.Enums;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School
@@ -14,6 +15,7 @@ namespace GradeX.Controllers.School
     public class SchoolController : BaseController
     {
         [HttpPost]
+        [AllowAnonymous]
         public async Task<IActionResult> Create([FromForm] SchoolDto schoolDto)
         {
             var command = new CreateSchoolCommand

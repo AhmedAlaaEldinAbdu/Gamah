@@ -22,14 +22,19 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         {
             var repo = _unitOfWork.Repository<Domain.Entities.School.School>();
 
-            var query = repo.GetAllAsNoTracking(s => !s.IsDeleted &&
-                (string.IsNullOrWhiteSpace(request.SearchTerm) || s.NameAr.Contains(request.SearchTerm)) ||
-                (s.NameEn.Contains(request.SearchTerm)) &&
-                (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
-                (!request.LKCountryId.HasValue || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
-                (string.IsNullOrWhiteSpace(request.Region) || s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
-                (string.IsNullOrWhiteSpace(request.Neighborhood) || s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood))
-            );
+            var query = repo.GetAllAsNoTracking(s =>
+                !s.IsDeleted &&
+                ( string.IsNullOrWhiteSpace(request.SearchTerm) ||
+                    s.NameAr.Contains(request.SearchTerm) ||
+                    s.NameEn.Contains(request.SearchTerm)) &&
+                ( !request.AcademicSystemId.HasValue ||
+                    s.AcademicSystemId == request.AcademicSystemId ) &&
+                ( !request.LKCountryId.HasValue ||
+                    s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
+                ( string.IsNullOrWhiteSpace(request.Region) ||
+                    s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
+                ( string.IsNullOrWhiteSpace(request.Neighborhood) ||
+                    s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood)));
 
             if (request.SchoolStatuses != null && request.SchoolStatuses.Any())
             {
