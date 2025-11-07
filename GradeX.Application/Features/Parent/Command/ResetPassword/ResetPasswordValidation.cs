@@ -9,10 +9,15 @@ namespace GradeX.Application.Features.Parent.Command.ResetPassword
             RuleFor(x => x.dTO.PhoneNumber)
                 .NotEmpty().WithMessage("PHONE_REQUIRED")
                 .Matches(@"^\+?\d{10,15}$").WithMessage("PHONE_INVALID_FORMAT");
+                RuleFor(x => x.dTO.CountryCode)
+                .NotEmpty().WithMessage("COUNTRY_CODE_REQUIRED")
+                .Matches(@"^\+\d{1,4}$").WithMessage("COUNTRY_CODE_INVALID_FORMAT")
+                .MaximumLength(5).WithMessage("COUNTRY_CODE_MAX_LENGTH_5");
+
 
             RuleFor(x => x.dTO.Otp)
                 .NotEmpty().WithMessage("OTP_REQUIRED")
-                .Matches(@"^\d{6}$").WithMessage("OTP_MUST_BE_6_DIGITS");
+                .Matches(@"^\d{4}$").WithMessage("OTP_MUST_BE_6_DIGITS");
 
             RuleFor(x => x.dTO.Password)
                 .NotEmpty().WithMessage("PASSWORD_REQUIRED")

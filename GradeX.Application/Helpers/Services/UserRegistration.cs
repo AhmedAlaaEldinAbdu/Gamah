@@ -64,6 +64,7 @@ namespace Services.SharedServices.Auth
                 BuildingNumber = dto.BuildingNumber,
                 LocationUrl = dto.LocationUrl,
                 userType = dto.UserType,
+                CountryCode=dto.CountryCode,
 
 
 
@@ -93,21 +94,21 @@ namespace Services.SharedServices.Auth
 
             return usercreate;
         }
-        public async Task<Result<string>> ConfirmUserAsync(VerifyOtpDTO dto)
+        public async Task<Result<ApplicationUser>> ConfirmUserAsync(VerifyOtpDTO dto)
         {
-            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber==dto.PhoneNumber);
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber==dto.PhoneNumber&&u.CountryCode==dto.CountryCode);
             if (user == null)
                 return  Result.Error( "User.NotFound");
 
 
-            var otpResult = await _otpService.OtpConsumptionAsync(dto.PhoneNumber, dto.Otp);
+            var otpResult = await _otpService.OtpConsumptionAsync(dto.PhoneNumber,dto.CountryCode, dto.Otp);
             if (!otpResult.IsSuccess)
                 return otpResult;
 
             user.PhoneNumberConfirmed = true;
             await _userManager.UpdateAsync(user);
 
-            return Result.Success("ConfirmUser.Success");
+            return Result.Success(user,"ConfirmUser.Success");
 
         }
     }

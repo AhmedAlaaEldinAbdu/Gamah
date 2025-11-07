@@ -1,17 +1,20 @@
 ﻿using Ardalis.Result;
+using GradeX.Application.Common.Response;
+using GradeX.Application.Features.Parent.Dto;
+using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers;
 
 namespace GradeX.Application.Features.Parent.Command.Registration
 {
-    public class RegistrationParentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService) : IRequestHandler<RegistrationParentCommand, Ardalis.Result.Result<string>>
+    public class RegistrationParentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService) : IRequestHandler<RegistrationParentCommand, ResponseResult<GetParentByIdDto>>
     {
-        public async Task<Ardalis.Result.Result<string>> Handle(RegistrationParentCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<GetParentByIdDto>> Handle(RegistrationParentCommand request, CancellationToken cancellationToken)
         {
             var user = await _userRegistration.RegisterUserAsync(request.UserRegisterDto);
             if (!user.IsSuccess)
             {
                 var errors = string.Join(", ", user.Errors);
-                return Result.Error(errors);
+                return ResponseResult<GetParentByIdDto>.Error(errors);
             }
 
 
@@ -21,13 +24,14 @@ namespace GradeX.Application.Features.Parent.Command.Registration
             };
             await _unitOfWork.Repository<Domain.Entities.Parents.Parent>().AddAsync(parent);
 
-            await _oTPService.ResendOtpAsync(user.Value.PhoneNumber);
+            await _oTPService.ResendOtpAsync(user.Value.PhoneNumber,user.Value.CountryCode);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
+            var response = _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
 
-            return Ardalis.Result.Result.Success(user.Value.Id, "ADDED_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Result, "ADDED_SUCCESSFULY");
         }
     }
 

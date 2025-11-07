@@ -1,24 +1,29 @@
 ﻿using Ardalis.Result;
+using GradeX.Application.Common.Response;
+using GradeX.Application.Features.Parent.Dto;
+using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers;
 
 namespace GradeX.Application.Features.Parent.Command.ResendOtp
 {
-    public class ResendOtpHandler( IOTPService _oTPService) : IRequestHandler<ResendOtpCommand, Ardalis.Result.Result<string>>
+    public class ResendOtpHandler(IMediator _mediator, IOTPService _oTPService) : IRequestHandler<ResendOtpCommand, ResponseResult<GetParentByIdDto>>
     {
 
 
-        public async Task<Ardalis.Result.Result<string>> Handle(ResendOtpCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<GetParentByIdDto>> Handle(ResendOtpCommand request, CancellationToken cancellationToken)
         {
 
 
-            var user = await _oTPService.ResendOtpAsync(request.PhoneNumber);
+            var user = await _oTPService.ResendOtpAsync(request.PhoneNumber,request.CountryCode);
             if (!user.IsSuccess)
             {
                 var errors = string.Join(", ", user.Errors);
-                return Result.Error(errors);
+                return ResponseResult<GetParentByIdDto>.Error(errors);
             }
+           var response = _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id});
 
-            return Ardalis.Result.Result.Success(request.PhoneNumber, "OTP_SENT");
+
+            return ResponseResult<GetParentByIdDto>.Success(response.Result, "OTP_SENT");
         }
     }
 

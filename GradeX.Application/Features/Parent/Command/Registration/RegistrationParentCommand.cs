@@ -1,8 +1,10 @@
-﻿using GradeX.Application.Helpers;
+﻿using GradeX.Application.Common.Response;
+using GradeX.Application.Features.Parent.Dto;
+using GradeX.Application.Helpers;
 
 namespace GradeX.Application.Features.Parent.Command.Registration
 {
-    public class RegistrationParentCommand  : IRequest<Ardalis.Result.Result<string>>
+    public class RegistrationParentCommand  : IRequest<ResponseResult<GetParentByIdDto>>
     {
          public UserRegisterDto UserRegisterDto { get; set; }
     }
