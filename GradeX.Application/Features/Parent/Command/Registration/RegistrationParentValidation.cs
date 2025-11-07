@@ -17,6 +17,10 @@ namespace GradeX.Application.Features.Parent.Command.Registration
 
             RuleFor(x => x.UserRegisterDto)
                 .NotNull().WithMessage("USER_DATA_REQUIRED");
+                    RuleFor(x => x.UserRegisterDto.CountryCode)
+            .NotEmpty().WithMessage("COUNTRY_CODE_REQUIRED")
+            .Matches(@"^\+\d{1,4}$").WithMessage("COUNTRY_CODE_INVALID_FORMAT")
+            .MaximumLength(5).WithMessage("COUNTRY_CODE_MAX_LENGTH_5");
 
             RuleFor(x => x.UserRegisterDto.FullName)
                 .NotEmpty().WithMessage("FULL_NAME_REQUIRED")

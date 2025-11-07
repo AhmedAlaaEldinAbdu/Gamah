@@ -59,7 +59,6 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
                 return (TResponse)(object)Ardalis.Result.Result.Invalid(validationErrors);
             }
 
-            throw new ValidationException(failures);
         }
 
         return await next();

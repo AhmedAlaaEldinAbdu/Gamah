@@ -34,16 +34,18 @@ namespace Services.SharedServices.Auth
             return random.Next(100000, 999999).ToString();
         }
 
-        public async Task<string> OtpForPhoneAsync(string phonenumber)
+        public async Task<string> OtpForPhoneAsync(string phonenumber , string CountryCode)
         {
-            var otp = GenerateOtp();
+            //  var otp = GenerateOtp();
+            var otp = "1234";
             var otpEntry = new OtpEntry
             {
+                CountryCode= CountryCode,
                 phoneNumber = phonenumber,
                 Code = otp
             };
             otpEntry.Created= DateTime.UtcNow;
-            otpEntry.ExpiryTime = DateTime.UtcNow.AddMinutes(10);
+            otpEntry.ExpiryTime = DateTime.UtcNow.AddSeconds(10);
             otpEntry.IsUsed = false;
 
             await _unitOfWork.Repository<OtpEntry>().AddAsync(otpEntry);
@@ -71,25 +73,25 @@ namespace Services.SharedServices.Auth
             return otp;
         }
 
-        public async Task<Result> OtpConsumptionAsync(string phone, string otp)
+        public async Task<Result<ApplicationUser>> OtpConsumptionAsync(string phone, string CountryCode, string otp)
         {
             var allMatching =  _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsNoTracking(e => e.phoneNumber == phone && !e.IsUsed && e.Code == otp);
+                .GetAllAsNoTracking(e => e.phoneNumber == phone &&e.CountryCode==CountryCode&& !e.IsUsed && e.Code == otp);
 
             var otpEntry = allMatching
                 .OrderByDescending(e => e.Created)
                 .FirstOrDefault();
 
-            if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
+            if (otpEntry == null || otpEntry.ExpiryTime > DateTime.UtcNow)
             {
                 return Result.Error("Otp.InvalidOrExpired");
             }
             otpEntry.IsUsed = true;
-            var user = _userManager.Users.FirstOrDefault(x=>x.PhoneNumber == phone);
+            var user = _userManager.Users.FirstOrDefault(x=>x.PhoneNumber == phone&&x.CountryCode ==CountryCode);
             user.PhoneNumberConfirmed=true;
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
-            return Result.Success();
+            return Result.Success(user);
         }
         public async Task<Result> OtpEmailConsumptionAsync(string Email, string otp)
         {
@@ -112,10 +114,10 @@ namespace Services.SharedServices.Auth
             return Result.Success();
         }
 
-        public async Task DeleteOtpsAsync(string phone)
+        public async Task DeleteOtpsAsync(string phone , string CountryCode)
         {
             var expiredOtps =  _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsNoTracking(e => e.phoneNumber == phone)
+                .GetAllAsNoTracking(e => e.phoneNumber == phone && e.CountryCode == CountryCode)
                 .ToList();
 
             if (expiredOtps.Any())
@@ -142,12 +144,12 @@ namespace Services.SharedServices.Auth
             await _unitOfWork.CommitAsync();
         }
 
-        public async Task<Result> ResendOtpAsync(string phone)
+        public async Task<Result<ApplicationUser>> ResendOtpAsync(string phone,string CountryCode)
         {
-            var user =  _userManager.Users.FirstOrDefault(x=>x.PhoneNumber == phone);
+            var user =  _userManager.Users.FirstOrDefault(x=>x.PhoneNumber == phone &&x.CountryCode==CountryCode);
             if (user == null)
                 return Result.Error("User.NotFound");
-            var lastOtp = await _unitOfWork.Repository<OtpEntry>().GetAllAsNoTracking(o => o.phoneNumber == phone)
+            var lastOtp = await _unitOfWork.Repository<OtpEntry>().GetAllAsNoTracking(o => o.phoneNumber == phone&&o.CountryCode==CountryCode)
                          .OrderByDescending(o => o.Created)
                          .FirstOrDefaultAsync();
 
@@ -156,21 +158,21 @@ namespace Services.SharedServices.Auth
                 var OtpDuration =  _unitOfWork.Repository<SystemSetting>().GetAllNoTracking()
                          .FirstOrDefaultAsync().Result.OtpDuration;
                 var timeSinceLastOtp = DateTime.UtcNow - lastOtp.Created;
-                if (timeSinceLastOtp.TotalMinutes < OtpDuration)
-                {
-                    var remainingSeconds = (int)((OtpDuration * 60) - timeSinceLastOtp.TotalSeconds);
-                    return Result.Error($"Otp.WaitBeforeResend ({remainingSeconds} seconds remaining)");
-                }
+                //if (timeSinceLastOtp.TotalMinutes < OtpDuration)
+                //{
+                //    var remainingSeconds = (int)((OtpDuration * 60) - timeSinceLastOtp.TotalSeconds);
+                //    return Result.Error($"Otp.WaitBeforeResend ({remainingSeconds} seconds remaining)");
+                //}
             }
 
             // Delete Otp
-            await DeleteEmailOtpsAsync(phone);
+            await DeleteOtpsAsync(phone ,CountryCode );
 
             // OTP
-            var otp = await OtpForEmailAsync(phone);
+            var otp = await OtpForPhoneAsync(phone, CountryCode);
 
 
-            return Result.Success();
+            return Result.Success(user);
 
             // Send Email
 

@@ -6,10 +6,10 @@ namespace GradeX.Application.Helpers
 {
     public interface IOTPService
     {
-        Task<string> OtpForPhoneAsync(string phonenumber);
-        Task<Result> OtpConsumptionAsync(string phone, string otp);
-        Task DeleteOtpsAsync(string phone);
-        Task<Result> ResendOtpAsync(string phone);
+        Task<string> OtpForPhoneAsync(string phonenumber ,string CountryCode);
+        Task<Result<ApplicationUser>> OtpConsumptionAsync(string phone, string CountryCode, string otp);
+        Task DeleteOtpsAsync(string phone, string CountryCode);
+        Task<Result<ApplicationUser>> ResendOtpAsync(string phone, string CountryCode);
         Task<string> OtpForEmailAsync(string Email);
         Task<Result> OtpEmailConsumptionAsync(string Email, string otp);
         Task DeleteEmailOtpsAsync(string Email);

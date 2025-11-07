@@ -1,0 +1,29 @@
+﻿using GradeX.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GradeX.Application.Features.Parent.Dto
+{
+    public class GetParentByIdDto
+    {
+        public string Id { get; set; }
+        public string FullName { get; set; }
+        public string CountryName { get; set; }
+        public AppLanguage appLanguage { get; set; }
+        public UserType UserType { get; set; }
+        public string Email { get; set; }
+        public string CountryCode { get; set; }
+        public string PhoneNumber { get; set; }
+        public string? CityName { get; set; }
+        public string? RegionName { get; set; }
+        public string? DistrictName { get; set; }
+        public string? StreetName { get; set; }
+        public string? BuildingNumber { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public string? LocationUrl { get; set; }
+    }
+}

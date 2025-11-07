@@ -22,7 +22,7 @@ namespace Services.SharedServices.Auth
             _otpService = otpService;
         }
 
-        public async Task<Result> ChangePasswordAsync(ChangePasswordDTO dto ,string userId)
+        public async Task<Result<ApplicationUser>> ChangePasswordAsync(ChangePasswordDTO dto ,string userId)
         {
             var user = await _userManager.FindByIdAsync(userId);
             if (user == null)
@@ -36,7 +36,7 @@ namespace Services.SharedServices.Auth
                 return Result.Error("ResetPassword.Change.Failed,"+ errors);
             }
 
-            return Result.Success();
+            return Result.Success(user);
         }
 
 
@@ -56,15 +56,15 @@ namespace Services.SharedServices.Auth
         //    return new ReturnModelDTO { Status = true, Message = _localizer["ResetPassword.VerificationSuccess"] };
         //}
 
-        public async Task<Result> ResetPasswordAsync(ResetPasswordRequestDTO dto)
+        public async Task<Result<ApplicationUser>> ResetPasswordAsync(ResetPasswordRequestDTO dto)
         {
             // تحقق من الـ OTP
-            var opt = await _otpService.OtpConsumptionAsync(dto.PhoneNumber, dto.Otp);
+            var opt = await _otpService.OtpConsumptionAsync(dto.PhoneNumber,dto.CountryCode, dto.Otp);
             if (!opt.IsSuccess)
                 return Result.Error("Otp.InvalidOrExpired");
 
             // جلب المستخدم
-            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.PhoneNumber == dto.PhoneNumber);
+            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.PhoneNumber == dto.PhoneNumber&&x.CountryCode==dto.CountryCode);
             if (user == null)
                 return Result.Error("User.NotFound");
 
@@ -91,9 +91,9 @@ namespace Services.SharedServices.Auth
                 return Result.Error("ResetPassword.Failed, " + errors);
             }
 
-            return Result.Success();
+            return Result.Success(user);
         }
-        public async Task<Result> ResetEmailPasswordAsync(ResetEmailPasswordRequestDTO dto)
+        public async Task<Result<ApplicationUser>> ResetEmailPasswordAsync(ResetEmailPasswordRequestDTO dto)
         {
             // تحقق من الـ OTP
             var opt = await _otpService.OtpEmailConsumptionAsync(dto.Email, dto.Otp);
@@ -128,7 +128,7 @@ namespace Services.SharedServices.Auth
                 return Result.Error("ResetPassword.Failed, " + errors);
             }
 
-            return Result.Success();
+            return Result.Success(user);
         }
 
     }

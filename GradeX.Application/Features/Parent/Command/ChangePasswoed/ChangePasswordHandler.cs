@@ -1,15 +1,18 @@
 ﻿using Ardalis.Result;
+using GradeX.Application.Common.Response;
 using GradeX.Application.Features.Parent.Command.Login;
+using GradeX.Application.Features.Parent.Dto;
+using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers.Dto;
 using GradeX.Application.Helpers.Interface;
 
 namespace GradeX.Application.Features.Parent.Command.ChangePasswoed
 {
-    public class ChangePasswordHandler(IUnitOfWork _unitOfWork, IPasswordService _passwordService ,ICurrentUser _currentUser) : IRequestHandler<ChangePasswordCommand, Ardalis.Result.Result<string>>
+    public class ChangePasswordHandler(IMediator _mediator, IUnitOfWork _unitOfWork, IPasswordService _passwordService ,ICurrentUser _currentUser) : IRequestHandler<ChangePasswordCommand, ResponseResult<GetParentByIdDto>>
     {
 
 
-        public async Task<Ardalis.Result.Result<string>> Handle(ChangePasswordCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<GetParentByIdDto>> Handle(ChangePasswordCommand request, CancellationToken cancellationToken)
         {
 
 
@@ -17,11 +20,12 @@ namespace GradeX.Application.Features.Parent.Command.ChangePasswoed
             if (!user.IsSuccess)
             {
                 var errors = string.Join(", ", user.Errors);
-                return Result.Error(errors);
+                return ResponseResult<GetParentByIdDto>.Error(errors);
             }
+            var response = _mediator.Send(new GetParentByIdQuery { Id = _currentUser.Id.ToString() });
 
 
-            return Ardalis.Result.Result.Success(_currentUser.Id.ToString(), "CHANGE_PASSWORD_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Result, "CHANGE_PASSWORD_SUCCESSFULY");
         }
     }
 

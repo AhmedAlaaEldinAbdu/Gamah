@@ -32,7 +32,7 @@ namespace Services.SharedServices.Auth
 
         public async Task<Result<string>> LoginAsync(LoginRequestDTO dto)
         {
-            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == dto.PhoneNumber);
+            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == dto.PhoneNumber&&u.CountryCode==dto.CountryCode);
 
             if (user == null)
                 return Result.Error("PHONE_NUMBER_NOT_REGISTER");
@@ -43,7 +43,7 @@ namespace Services.SharedServices.Auth
                 return Result.Error("PASSWORD_INCORRECT");
             if (!user.PhoneNumberConfirmed)
             {
-                await _otpService.ResendOtpAsync(user.PhoneNumber);
+                await _otpService.ResendOtpAsync(user.PhoneNumber,user.CountryCode);
 
                 return Result.Error("OTP_SENT");
 

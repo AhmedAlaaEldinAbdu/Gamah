@@ -7,6 +7,7 @@ public class ApplicationUser : IdentityUser
 {
     public string FullName { get; set; }
     public string Auth0Id { get; set; } 
+    public string? CountryCode { get; set; }
     public Guid LKCountryId { get; set; }
     public virtual LKCountries lKCountries { get; set; }
     public AppLanguage appLanguage { get; set; }

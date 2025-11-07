@@ -1,13 +1,16 @@
 ﻿using Ardalis.Result;
+using GradeX.Application.Common.Response;
+using GradeX.Application.Features.Parent.Dto;
+using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers.Interface;
 
 namespace GradeX.Application.Features.Parent.Command.ResetPassword
 {
-    public class ResetPasswordHandler(IUnitOfWork _unitOfWork, IPasswordService _passwordService) : IRequestHandler<ResetPasswordCommand, Ardalis.Result.Result<string>>
+    public class ResetPasswordHandler(IMediator _mediator ,IUnitOfWork _unitOfWork, IPasswordService _passwordService) : IRequestHandler<ResetPasswordCommand, ResponseResult<GetParentByIdDto>>
     {
 
 
-        public async Task<Ardalis.Result.Result<string>> Handle(ResetPasswordCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<GetParentByIdDto>> Handle(ResetPasswordCommand request, CancellationToken cancellationToken)
         {
 
 
@@ -15,11 +18,12 @@ namespace GradeX.Application.Features.Parent.Command.ResetPassword
             if (!user.IsSuccess)
             {
                 var errors = string.Join(", ", user.Errors);
-                return Result.Error(errors);
+                return ResponseResult<GetParentByIdDto>.Error(errors);
             }
 
+            var response = _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
 
-            return Ardalis.Result.Result.Success(request.dTO.PhoneNumber, "RESET_PASSWORD_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Result, "RESET_PASSWORD_SUCCESSFULY");
         }
     }
 

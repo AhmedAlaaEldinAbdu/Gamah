@@ -5,7 +5,7 @@ namespace GradeX.Application.Helpers
 {
     public interface IUserRegistration
     {
-        Task<Result<string>> ConfirmUserAsync(VerifyOtpDTO dto);
+        Task<Result<ApplicationUser>> ConfirmUserAsync(VerifyOtpDTO dto);
         Task<Result<ApplicationUser>> RegisterUserAsync(UserRegisterDto dto);
 
     }
