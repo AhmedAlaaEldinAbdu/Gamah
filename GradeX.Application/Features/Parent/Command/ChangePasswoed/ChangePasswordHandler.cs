@@ -22,10 +22,10 @@ namespace GradeX.Application.Features.Parent.Command.ChangePasswoed
                 var errors = string.Join(", ", user.Errors);
                 return ResponseResult<GetParentByIdDto>.Error(errors);
             }
-            var response = _mediator.Send(new GetParentByIdQuery { Id = _currentUser.Id.ToString() });
+            var response =await _mediator.Send(new GetParentByIdQuery { Id = _currentUser.Id.ToString() });
 
 
-            return ResponseResult<GetParentByIdDto>.Success(response.Result, "CHANGE_PASSWORD_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Data, "CHANGE_PASSWORD_SUCCESSFULY");
         }
     }
 

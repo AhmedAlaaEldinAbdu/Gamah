@@ -29,9 +29,9 @@ namespace GradeX.Application.Features.Parent.Command.Registration
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var response = _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
+            var response =await _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
 
-            return ResponseResult<GetParentByIdDto>.Success(response.Result, "ADDED_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Data, "ADDED_SUCCESSFULY");
         }
     }
 

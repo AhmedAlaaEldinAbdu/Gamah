@@ -21,9 +21,9 @@ namespace GradeX.Application.Features.Parent.Command.ResetPassword
                 return ResponseResult<GetParentByIdDto>.Error(errors);
             }
 
-            var response = _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
+            var response = await _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
 
-            return ResponseResult<GetParentByIdDto>.Success(response.Result, "RESET_PASSWORD_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Data, "RESET_PASSWORD_SUCCESSFULY");
         }
     }
 

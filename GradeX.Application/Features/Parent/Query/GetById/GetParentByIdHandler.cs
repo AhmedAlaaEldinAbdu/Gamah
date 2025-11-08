@@ -1,18 +1,21 @@
-﻿using GradeX.Application.Features.Parent.Dto;
+﻿using GradeX.Application.Common.Response;
+using GradeX.Application.Features.Parent.Dto;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.Parent.Query.GetById
 {
  
-        public class GetParentByIdHandler(UserManager<ApplicationUser> _userManager) : IRequestHandler<GetParentByIdQuery, Ardalis.Result.Result<GetParentByIdDto>>
+        public class GetParentByIdHandler(UserManager<ApplicationUser> _userManager) : IRequestHandler<GetParentByIdQuery, ResponseResult<GetParentByIdDto>>
         {
 
 
-            public async Task<Ardalis.Result.Result<GetParentByIdDto>> Handle(GetParentByIdQuery request, CancellationToken cancellationToken)
+            public async Task<ResponseResult<GetParentByIdDto>> Handle(GetParentByIdQuery request, CancellationToken cancellationToken)
             {
                 try
                 {
+                var lang = request.Language?.ToLower() ?? "ar";
+
                 var entity = await _userManager.Users
                     .Where(x=>x.Id == request.Id)
                         .Select(x => new GetParentByIdDto
@@ -24,9 +27,12 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                             Email= x.Email,
                             appLanguage =x.appLanguage,
                             BuildingNumber=x.BuildingNumber,
-                            CityName=x.City.ArabicName,
-                            RegionName=x.Region.ArabicName,
-                            CountryName=x.lKCountries.ArabicName,
+                            CityId= x.CityId,
+                            CityName=lang=="en"? x.City.EnglishName : x.City.ArabicName,
+                            RegionId= x.RegionId,
+                            RegionName= lang == "en" ? x.Region.EnglishName :x.Region.ArabicName,
+                            LKCountryId=x.LKCountryId,
+                            CountryName=lang == "en" ? x.lKCountries.EnglishName : x.lKCountries.ArabicName,
                             DistrictName=x.DistrictName,
                             Latitude=x.Latitude,
                             LocationUrl=x.LocationUrl,
@@ -36,7 +42,7 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                             
                         }
 
-                        ).FirstOrDefaultAsync();
+                        ).FirstOrDefaultAsync(cancellationToken);
 
 
 
@@ -44,10 +50,10 @@ namespace GradeX.Application.Features.Parent.Query.GetById
 
 
                     if (entity == null)
-                        return Ardalis.Result.Result.Error("NOT_FOUND");
+                        return ResponseResult<GetParentByIdDto>.Error("NOT_FOUND");
 
 
-                    return Ardalis.Result.Result.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                    return ResponseResult<GetParentByIdDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
                 }
                 catch (Exception ex)
                 {
