@@ -1,16 +1,17 @@
 ﻿using Ardalis.Result;
+using GradeX.Application.Common.Response;
 
 
-    public class GetAllCountriesQuery : IRequest<Result<List<CountriesDto>>>
+    public class GetAllCountriesQuery : IRequest<ResponseResult<List<CountriesDto>>>
     {
     public string Language { get; set; } = "ar";
 
 }
 
-public class GetAllCountriesHandler(IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<GetAllCountriesQuery, Result<List<CountriesDto>>>
+public class GetAllCountriesHandler(IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<GetAllCountriesQuery, ResponseResult<List<CountriesDto>>>
     {
 
-        public async Task<Result<List<CountriesDto>>> Handle(GetAllCountriesQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<List<CountriesDto>>> Handle(GetAllCountriesQuery request, CancellationToken cancellationToken)
         {
             try
             {
@@ -28,13 +29,13 @@ public class GetAllCountriesHandler(IUnitOfWork unitOfWork, IMapper mapper) : IR
                     }).ToList();
 
                 if (countries == null || !countries.Any())
-                    return Result.NotFound("NO_COUNTRY_FOUND");
+                    return ResponseResult<List<CountriesDto>>.Error("NO_COUNTRY_FOUND");
 
-                return Result.Success(countries,"");
+                return ResponseResult<List<CountriesDto>>.Success(countries,"");
             }
             catch (Exception ex)
             {
-                return Result.Error(ex.Message);
+                return ResponseResult<List<CountriesDto>>.Error(ex.Message);
 
             }
         }
