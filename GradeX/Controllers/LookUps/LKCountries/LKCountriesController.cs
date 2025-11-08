@@ -13,5 +13,11 @@ namespace GradeX.Controllers.LookUps.LKCountries
         {
             return Ok(await _mediator.Send(new GetAllLKCountriesQuery()));
         }
+        [HttpGet("GetAllCountriesMobile")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetAllCountriesMobile([FromQuery] string lang = "ar")
+        {
+            return Ok(await _mediator.Send(new GetAllCountriesQuery { Language=lang}));
+        }
     }
 }

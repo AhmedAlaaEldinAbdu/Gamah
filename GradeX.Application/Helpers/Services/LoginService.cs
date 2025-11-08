@@ -41,14 +41,14 @@ namespace Services.SharedServices.Auth
 
             if (!result.Succeeded)
                 return Result.Error("PASSWORD_INCORRECT");
-            if (!user.PhoneNumberConfirmed)
-            {
-                await _otpService.ResendOtpAsync(user.PhoneNumber,user.CountryCode);
+            //if (!user.PhoneNumberConfirmed)
+            //{
+            //    await _otpService.ResendOtpAsync(user.PhoneNumber,user.CountryCode);
 
-                return Result.Error("OTP_SENT");
+            //    return Result.Error("OTP_SENT");
 
 
-            }
+            //}
 
             var token =await _tokenService.GenerateJwtTokenAsync(user);
 

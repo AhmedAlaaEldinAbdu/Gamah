@@ -39,6 +39,8 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                             Longitude=x.Longitude,
                             StreetName  =x.StreetName,
                             UserType =x.userType,
+                            PhoneNumberConfirmed=x.PhoneNumberConfirmed,
+                            Token=""
                             
                         }
 
