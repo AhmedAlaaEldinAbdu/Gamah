@@ -27,10 +27,10 @@ namespace GradeX.Application.Features.Parent.Command.ConfiremOtp
                 var errors = string.Join(", ", user.Errors);
                 return ResponseResult<GetParentByIdDto>.Error(errors);
             }
-            var response = _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
+            var response =await _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
 
 
-            return ResponseResult<GetParentByIdDto>.Success(response.Result, "OTP_CONFIREMD");
+            return ResponseResult<GetParentByIdDto>.Success(response.Data, "OTP_CONFIREMD");
         }
     }
 

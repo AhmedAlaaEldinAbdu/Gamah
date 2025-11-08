@@ -33,8 +33,9 @@ namespace GradeX.Application.Features.Parent.Command.Registration
 
             RuleFor(x => x.UserRegisterDto.PhoneNumber)
                 .NotEmpty().WithMessage("PHONE_NUMBER_REQUIRED")
-                .Matches(@"^[0-9]{10,15}$").WithMessage("PHONE_NUMBER_INVALID_FORMAT")
-                .MustAsync(BeUniquePhone).WithMessage("PHONE_NUMBER_ALREADY_EXISTS");
+    .Matches(@"^\d{8,15}$").WithMessage("PHONE_NUMBER_INVALID_FORMAT")
+  .MustAsync(async (dto, phone, cancellationToken) =>
+        await BeUniquePhone(phone, dto.UserRegisterDto.CountryCode, cancellationToken)).WithMessage("PHONE_NUMBER_ALREADY_EXISTS");
 
             RuleFor(x => x.UserRegisterDto.Password)
                 .NotEmpty().WithMessage("PASSWORD_REQUIRED")
@@ -88,9 +89,9 @@ namespace GradeX.Application.Features.Parent.Command.Registration
         }
 
         // ✅ Check if phone is unique
-        private async Task<bool> BeUniquePhone(string phone, CancellationToken cancellationToken)
+        private async Task<bool> BeUniquePhone(string phone,string CountryCode, CancellationToken cancellationToken)
         {
-            var exists = await _userManager.Users.Where(u => u.PhoneNumber == phone).FirstOrDefaultAsync();
+            var exists = await _userManager.Users.Where(u => u.PhoneNumber == phone &&u.CountryCode==CountryCode).FirstOrDefaultAsync();
             return exists == null;
         }
 

@@ -1,5 +1,6 @@
 ﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.Leaves.Commands.Create;
+using GradeX.Application.Features.Leaves.Commands.Update;
 using GradeX.Application.Features.Leaves.Queries.GetById;
 using GradeX.Application.Features.Parent.Command.ChangePasswoed;
 using GradeX.Application.Features.Parent.Command.ConfiremOtp;
@@ -7,6 +8,7 @@ using GradeX.Application.Features.Parent.Command.Login;
 using GradeX.Application.Features.Parent.Command.Registration;
 using GradeX.Application.Features.Parent.Command.ResendOtp;
 using GradeX.Application.Features.Parent.Command.ResetPassword;
+using GradeX.Application.Features.Parent.Command.Update;
 using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers;
@@ -69,11 +71,25 @@ namespace GradeX.Controllers.Parent
             return Ok(result);
         }
 
-        [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetById(string id)
+        [HttpPut]
+        public async Task<IActionResult> Update(UpdateParentCommand command)
         {
-            var result = await _mediator.Send(new GetParentByIdQuery { Id = id });
+            var result = await _mediator.Send(command);
             return Ok(result);
         }
+        [HttpGet("{id:guid}")]
+        public async Task<IActionResult> GetById(Guid id, [FromQuery] string lang = "ar")
+        {
+            var result = await _mediator.Send(new GetParentByIdQuery
+            {
+                Id = id.ToString(),
+                Language = lang.ToLower()
+            });
+
+            
+
+            return Ok(result);
+        }
+
     }
 }
