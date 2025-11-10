@@ -64,6 +64,14 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Education.AcademicSubSystem> AcademicSubSystems { get; set; }
     public DbSet<GradeX.Domain.Entities.Education.AcademicSystemCountry> AcademicSystemCountries { get; set; }
     public DbSet<GradeX.Domain.Entities.Education.Grade> Grades { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.Classroom> Classrooms { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.Material> Materials { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.MaterialStage> MaterialStages { get; set; }
+
+
+    public DbSet<Domain.Entities.Books.Book> Books { get; set; }
+    public DbSet<Domain.Entities.Books.BookGrade> BookGrades { get; set; }
+
     #endregion
 
     public DbSet<SystemSetting> SystemSettings { get; set; }

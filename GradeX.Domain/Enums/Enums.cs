@@ -42,3 +42,24 @@ public enum SchoolGender
     Girls = 2,
     Mixed = 3
 }
+public enum MaterialLevel
+{
+    Easy = 1,
+    Medium = 2,
+    Hard = 3
+}
+public enum BookStatus
+{
+    Available = 1,     // متوفر
+    NotAvailable = 2   // غير متوفر
+}
+public enum PackageType
+{
+    Single = 1,   // فردي
+    Group = 2     // مجموعة
+}
+public enum PriceView
+{
+    Single = 1,   // فردي
+    Group = 2     // مجموعة
+}
