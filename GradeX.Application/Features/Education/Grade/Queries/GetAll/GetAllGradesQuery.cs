@@ -68,63 +68,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
             if (!grades.Any())
                 return Result<GetlAllGradeResponse>.Error("NOT_FOUND");
 
-            //var subSystemIds = grades.Select(g => g.AcademicSubSystemId).Distinct().ToList();
-            //var subSystems = _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>()
-            //    .GetAllAsTracking(
-            //        where: s => subSystemIds.Contains(s.Id)
-            //    )
-            //    .ToList();
-
-            //var subSystemSysIds = subSystems
-            //    .SelectMany(s => s.AcademicsystemSubSystem.Select(ss => ss.AcademicSystemId))
-            //    .Distinct()
-            //    .ToList();
-            //var systems = _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
-            //    .GetAllAsTracking(
-            //        where: sys => subSystemSysIds.Contains(sys.Id)
-            //    )
-            //    .ToList();
-
-            //var gradeDtos = grades.Select(g =>
-            //{
-            //    var sub = subSystems.FirstOrDefault(s => s.Id == g.AcademicSubSystemId);
-
-            //    var subDto = sub == null ? null : new AcademicSubSystemGradeDto
-            //    {
-            //        Id = sub.Id,
-            //        NameAr = sub.NameAr,
-            //        NameEn = sub.NameEn
-            //    };
-
-            //    // جلب AcademicSystem المرتبطة بالـ subSystem مع فلترة حسب AcdemicsystemId إذا موجود
-            //    var sysDtos = sub?.AcademicsystemSubSystem
-            //        .Where(ss => !request.AcdemicsystemId.HasValue || ss.AcademicSystemId == request.AcdemicsystemId.Value)
-            //        .Select(ss =>
-            //        {
-            //            var system = systems.FirstOrDefault(sys => sys.Id == ss.AcademicSystemId);
-            //            if (system == null) return null;
-
-            //            return new AcademicSystemsGradeDto
-            //            {
-            //                Id = system.Id,
-            //                NameAr = system.NameAr ?? "",
-            //                NameEn = system.NameEn ?? ""
-            //            };
-            //        })
-            //        .Where(dto => dto != null)
-            //        .ToList() ?? new List<AcademicSystemsGradeDto>();
-
-            //    return new GetAllGradeDto
-            //    {
-            //        Id = g.Id,
-            //        NameAr = g.NameAr,
-            //        NameEn = g.NameEn,
-            //        age = g.age,
-            //        AcademicSubSystemGradeId = g.AcademicSubSystemId,
-            //        AcademicSubSystemGradeDto = subDto,
-            //        AcademicSystemsDto = sysDtos
-            //    };
-            //}).ToList();
+        
 
             var response = new GetlAllGradeResponse
             {
