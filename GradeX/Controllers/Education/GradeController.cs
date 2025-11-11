@@ -14,13 +14,9 @@ namespace GradeX.API.Controllers.Education
     {
 
         [HttpGet]
-        public async Task<IActionResult> GetAll([FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 10)
+        public async Task<IActionResult> GetAll([FromQuery] GetAllGradesQuery query)
         {
-            var result = await _mediator.Send(new GetAllGradesQuery
-            {
-                PageIndex = pageIndex,
-                PageSize = pageSize
-            });
+            var result = await _mediator.Send(query);
             return Ok(result);
         }
         [HttpGet("GetGradeBySubSystemId")]
