@@ -372,13 +372,17 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("NameAr")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("NameEn")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<int?>("age")
-                        .HasColumnType("int");
+                        .HasColumnType("int")
+                        .HasColumnName("Age");
 
                     b.HasKey("Id");
 
@@ -386,7 +390,11 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("AcademicSubSystemId1");
 
-                    b.ToTable("Grades");
+                    b.HasIndex("NameAr");
+
+                    b.HasIndex("NameEn");
+
+                    b.ToTable("Grades", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.Material", b =>

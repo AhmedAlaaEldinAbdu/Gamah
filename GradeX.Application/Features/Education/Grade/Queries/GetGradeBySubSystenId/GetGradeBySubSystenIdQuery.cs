@@ -1,5 +1,4 @@
 ﻿using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Infrastructure.Repostories;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSystemId
 {
@@ -33,7 +32,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
                 return Ardalis.Result.Result.Error("NOT_FOUND");
             var response = new GetlAllGradeResponse
             {
-                gradeDtos = grades,
+                //gradeDtos = grades,
                 TotalItems = paginationInfo.TotalItems,
                 TotalPages = paginationInfo.TotalPages,
                 PageIndex = paginationInfo.PageIndex,

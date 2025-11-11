@@ -1,8 +1,5 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.Education.AcademicSystem.Dtos;
+﻿using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 using GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem;
-using GradeX.Infrastructure.UnitOfWorks;
-using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.Education.AcademicSystem.Validation
 {
@@ -14,12 +11,9 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
         {
             _unitOfWork = unitOfWork;
 
-            // تحقق من أن القائمة نفسها مش فاضية
-            RuleFor(x => x.Dtos)
-                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_LIST_REQUIRED");
-
             // تحقق من كل عنصر في القائمة
-            RuleForEach(x => x.Dtos).SetValidator(new AcademicSystemItemValidator(_unitOfWork));
+            RuleFor(x => x.Dto)
+                .SetValidator(new AcademicSystemItemValidator(_unitOfWork));
         }
     }
 
@@ -43,12 +37,12 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
             // التحقق من الاسم
             RuleFor(x => x.NameAr)
                 .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
-                .Matches(@"^[\u0600-\u06FF\s]+$") 
+                .Matches(@"^[\u0600-\u06FF\s]+$")
                 .WithMessage("NAME_MUST_BE_ARABIC");
 
             RuleFor(x => x.NameEn)
                 .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$") 
+                .Matches(@"^[A-Za-z\s]+$")
                 .WithMessage("NAME_MUST_BE_ENGLISH");
 
             // التحقق من الأنظمة الفرعية

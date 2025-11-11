@@ -22,8 +22,6 @@ namespace GradeX.API.Controllers.Education
         public async Task<IActionResult> GetAll([FromQuery] GetAllAcademicSystemsQuery query)
         {
             var result = await _mediator.Send(query);
-
-
             return Ok(result);
         }
 
@@ -52,9 +50,9 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Update existing academic system (replaces CountryIds & SubSystemIds)
         /// </summary>
         [HttpPut]
-        public async Task<IActionResult> Update([FromBody] List<AcademicSystemDto> Dtos  )
+        public async Task<IActionResult> Update([FromBody] AcademicSystemDto Dto  )
         {
-            var result = await _mediator.Send(new UpdateAcademicSystemCommand { Dtos = Dtos});
+            var result = await _mediator.Send(new UpdateAcademicSystemCommand { Dto = Dto});
 
       
 
