@@ -29,7 +29,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Education
 
             // إذا كان لديك علاقة مع Grades
             builder.HasMany(e => e.Grades)
-                .WithOne() // ضع الـ Navigation Property هنا إذا كان موجوداً
+                .WithOne(e=>e.AcademicSubSystem) // ضع الـ Navigation Property هنا إذا كان موجوداً
                 .HasForeignKey(e => e.AcademicSubSystemId)
                 .OnDelete(DeleteBehavior.Cascade);
 
