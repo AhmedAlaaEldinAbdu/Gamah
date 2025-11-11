@@ -26,10 +26,9 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Education
             builder.Property(c => c.Note)
                 .HasMaxLength(500);
 
-            builder.Property(c => c.FileName)
-                .HasMaxLength(255);
+          
 
-            builder.Property(c => c.FilePath)
+            builder.Property(c => c.ImagePath)
                 .HasMaxLength(500);
 
             // العلاقات

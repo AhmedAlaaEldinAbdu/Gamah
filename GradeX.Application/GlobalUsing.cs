@@ -10,4 +10,6 @@ global using GradeX.Infrastructure.Repostories;
 global using  FluentValidation;
 global using GradeX.Domain.Entities.Leaves;
 global using GradeX.Domain.Entities;
+global using GradeX.Application.Common.Response;
+global using GradeX.Domain.Entities.Education;
 

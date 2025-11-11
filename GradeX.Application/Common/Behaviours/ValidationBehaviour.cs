@@ -34,7 +34,7 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
             var errorMessages = failures.Select(f => f.ErrorMessage).ToList();
 
             // إنشاء ValidationErrors
-            var validationErrors = errorMessages.Select(msg => new ValidationError
+            var validationErrors = errorMessages.Select(msg => new Ardalis.Result.ValidationError
             {
                 ErrorMessage = msg
             }).ToList();
@@ -44,7 +44,7 @@ public class ValidationBehavior<TRequest, TResponse> : IPipelineBehavior<TReques
                 typeof(TResponse).GetGenericTypeDefinition() == typeof(Ardalis.Result.Result<>))
             {
                 var resultType = typeof(Ardalis.Result.Result<>).MakeGenericType(typeof(TResponse).GetGenericArguments()[0]);
-                var invalidMethod = resultType.GetMethod("Invalid", new[] { typeof(List<ValidationError>) });
+                var invalidMethod = resultType.GetMethod("Invalid", new[] { typeof(List<Ardalis.Result.ValidationError>) });
 
                 if (invalidMethod != null)
                 {
