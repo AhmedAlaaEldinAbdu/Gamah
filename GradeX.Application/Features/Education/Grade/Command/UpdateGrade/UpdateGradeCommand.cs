@@ -32,6 +32,8 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
 
             await gradeRepo.UpdateAsync(grade);
             await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
 
             var response = new GradeDto
             {
