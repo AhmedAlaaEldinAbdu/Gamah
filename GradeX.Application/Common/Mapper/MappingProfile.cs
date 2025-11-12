@@ -14,6 +14,7 @@ namespace GradeX.Application.Common.Mapper
             CityMapping();
             RegionMapping();
             ClassroomMapping();
+            BookMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)
