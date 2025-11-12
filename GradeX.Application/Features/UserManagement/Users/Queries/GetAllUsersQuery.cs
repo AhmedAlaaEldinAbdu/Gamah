@@ -16,6 +16,7 @@ public class GetAllUsersQuery : IRequest <Result< PagedResponse<ApplicationUserD
     public string Search{ get; set; }
     public int PageNumber { get; set; } = 1;
     public int PageSize { get; set; } = 10;
+    public string? RoleId {  get; set; }
 }
 
 public class GetAllUsersQueryHandler(UserManager<ApplicationUser> userManager,  ICurrentUser user, IGradeXDbContext context, IMapper mapper)
@@ -23,11 +24,22 @@ public class GetAllUsersQueryHandler(UserManager<ApplicationUser> userManager,  
 {
     public async Task<Result<PagedResponse<ApplicationUserDto>>> Handle(GetAllUsersQuery request, CancellationToken cancellationToken)
     {
-        var query = context.Users.Where(x =>
-            string.IsNullOrEmpty(request.Search)
-            || x.FullName.Contains(request.Search)
-            || x.Email.Contains(request.Search)
-            );
+        var query = context.Users
+       .Include(u => u.UserRoles)
+           .ThenInclude(ur => ur.Role)
+       .Where(x =>
+           (
+               string.IsNullOrEmpty(request.Search)
+               || x.FullName.Contains(request.Search)
+               || x.Email.Contains(request.Search)
+           )
+           &&
+           (
+               string.IsNullOrEmpty(request.RoleId)
+               || x.UserRoles.Any(ur => ur.RoleId == request.RoleId)
+           )
+       );
+
         var totalCount = await query.CountAsync(cancellationToken);
          
         var items = await query

@@ -30,7 +30,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
 
             await _unitOfWork.Repository<Domain.Entities.Education.Grade>().AddRangeAsync(grades);
             await _unitOfWork.SaveChangesAsync();
-
+            await _unitOfWork.CommitAsync();
             var resultDtos = grades.Select(g => new GradeDto
             {
                 Id = g.Id,
