@@ -1,8 +1,6 @@
-
-
 public class GetAllBookDto : PaginationResultDto
 {
-    public List<BookDto> BookDto { get; set; } = new List<BookDto>();
+    public List<BookGradeDto> BookGradeDto { get; set; } = new List<BookGradeDto>();
 
 }
 

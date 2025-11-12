@@ -14,7 +14,13 @@ namespace GradeX.Application.Features.Materials.Queries.GetById
                             .Select(x => new MaterialDto
                             {
                                 Id = x.Id,
-
+                                MaterialLevel = x.MaterialLevel,
+                                SchoolStages = x.MaterialStages.Select(sc => new SchoolStagesDto
+                                {
+                                    Id = sc.Id,
+                                    NameAr = sc.lKSchoolStage.ArabicName,
+                                    NameEn = sc.lKSchoolStage.EnglishName,
+                                }).ToList(),
                             })
                             .FirstOrDefaultAsync(cancellationToken);
 

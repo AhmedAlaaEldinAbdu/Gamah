@@ -35,7 +35,7 @@ public class BookController : BaseController
     /// ?? Create 
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateBookDto Dto)
+    public async Task<IActionResult> Create([FromForm] CreateBookDto Dto)
     {
         var result = await _mediator.Send(new CreateBookCommand { Dto = Dto });
         return Ok(result);
@@ -45,7 +45,7 @@ public class BookController : BaseController
     /// ?? Update 
     /// </summary>
     [HttpPut]
-    public async Task<IActionResult> Update(Guid Id, [FromBody] CreateBookDto Dto)
+    public async Task<IActionResult> Update(Guid Id, [FromForm] CreateBookDto Dto)
     {
         var result = await _mediator.Send(new UpdateBookCommand { Id = Id, Dto = Dto });
         return Ok(result);
