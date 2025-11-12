@@ -1,6 +1,4 @@
-﻿
-
-namespace GradeX.Application.Features.Classrooms.Commands.Delete
+﻿namespace GradeX.Application.Features.Classrooms.Commands.Delete
 {
     public class DeleteClassroomCommand : IRequest<ResponseResult<Guid>>
     {

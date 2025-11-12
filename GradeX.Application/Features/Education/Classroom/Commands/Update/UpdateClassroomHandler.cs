@@ -6,8 +6,6 @@ namespace GradeX.Application.Features.Classrooms.Commands.Update
 {
     public class UpdateClassroomHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IWebHostEnvironment _hosting) : IRequestHandler<UpdateClassroomCommand, ResponseResult<ClassroomDto>>
     {
-
-
         public async Task<ResponseResult<ClassroomDto>> Handle(UpdateClassroomCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Classroom>().GetByIdAsync(request.Id);

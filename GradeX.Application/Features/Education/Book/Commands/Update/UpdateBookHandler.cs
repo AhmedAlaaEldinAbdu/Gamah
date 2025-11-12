@@ -1,20 +1,30 @@
 ﻿using GradeX.Application.Features.Books.Queries.GetById;
+using GradeX.Application.Helpers.UploadHelper;
+using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Books.Commands.Update
 {
-    public class UpdateBookHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateBookCommand, ResponseResult<BookDto>>
+    public class UpdateBookHandler(IUnitOfWork _unitOfWork, 
+        IMapper _mapper, IMediator _mediator,
+        IWebHostEnvironment _hosting) : IRequestHandler<UpdateBookCommand, ResponseResult<BookGradeDto>>
     {
-
-
-        public async Task<ResponseResult<BookDto>> Handle(UpdateBookCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<BookGradeDto>> Handle(UpdateBookCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Book>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<BookDto>.Error("NOT_FOUND");
+                return ResponseResult<BookGradeDto>.Error("NOT_FOUND");
 
             _mapper.Map(request.Dto, entity);
-
+            entity.FilePath = request.FilePath;
+            if (request.Dto.FilePath != null)
+            {
+                entity.FilePath = await Upload.UploadImage(
+                    request.Dto.FilePath,
+                    _hosting,
+                    $"Classrooms/{request.Dto.Name}/Files"
+               );
+            }
 
             await _unitOfWork.Repository<Book>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();
@@ -22,7 +32,7 @@ namespace GradeX.Application.Features.Books.Commands.Update
 
             var dto = await _mediator.Send(new GetBookByIdQuery { Id = entity.Id });
 
-            return ResponseResult<BookDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<BookGradeDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
 
         }
     }

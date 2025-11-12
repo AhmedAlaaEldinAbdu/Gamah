@@ -1,33 +1,46 @@
 ﻿
 namespace GradeX.Application.Features.Books.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetBookByIdQuery, ResponseResult<BookDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetBookByIdQuery, ResponseResult<BookGradeDto>>
     {
-
-
-        public async Task<ResponseResult<BookDto>> Handle(GetBookByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<BookGradeDto>> Handle(GetBookByIdQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var entity = await _unitOfWork.Repository<Book>()
+                var entity = await _unitOfWork.Repository<BookGrade>()
                             .GetAllAsTracking(x => x.Id == request.Id)
-                            .Select(x => new BookDto
+                            .Select(x => new BookGradeDto
                             {
-                                Id = x.Id,
-
+                                // بيانات المرحلة والمادة
+                                GradeId = x.GradeId,
+                                GradeNameEn = x.Grade != null ? x.Grade.NameEn : null,
+                                GradeNameAr = x.Grade != null ? x.Grade.NameAr : null,
+                                MaterialId = x.MaterialId,
+                                MaterialName = x.Material != null ? x.Material.Name : null,
+                                Number = x.Number,
+                                PackageType = x.PackageType,
+                                PriceView = x.priceView,
+                                CreatedOn = x.Created,
+                                BookDtos = x.Books.Select(b => new BookDto
+                                {
+                                    Id = x.Id,
+                                    Name = b.Name,
+                                    Code = b.Code,
+                                    Price = b.Price,
+                                    FileName = b.FileName,
+                                    FilePath = b.FilePath,
+                                    TotalQuantity = b.TotalQuantity,
+                                    SoldQuantity = b.SoldQuantity,
+                                    RemainingQuantity = b.RemainingQuantity,
+                                    Status = b.Status,
+                                }).ToList()
                             })
                             .FirstOrDefaultAsync(cancellationToken);
 
-
-
-
-
-
                 if (entity == null)
-                    return ResponseResult<BookDto>.Error("NOT_FOUND");
+                    return ResponseResult<BookGradeDto>.Error("NOT_FOUND");
 
-
-                return ResponseResult<BookDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<BookGradeDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
             }
             catch (Exception ex)
             {
@@ -35,5 +48,4 @@ namespace GradeX.Application.Features.Books.Queries.GetById
             }
         }
     }
-
 }

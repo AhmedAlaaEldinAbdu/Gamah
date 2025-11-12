@@ -3,8 +3,6 @@ namespace GradeX.Application.Features.Classrooms.Commands.Delete
 {
     public class DeleteClassroomHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteClassroomCommand, ResponseResult<Guid>>
     {
-
-
         public async Task<ResponseResult<Guid>> Handle(DeleteClassroomCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Classroom>().GetByIdAsync(request.Id);
