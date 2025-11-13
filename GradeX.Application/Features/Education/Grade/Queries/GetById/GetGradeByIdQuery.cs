@@ -2,29 +2,54 @@
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeById
 {
-    public class GetGradeByIdQuery : IRequest<Ardalis.Result.Result<GradeDto>>
+    public class GetGradeByIdQuery : IRequest<Ardalis.Result.Result<GetAllGradeDto>>
     {
         public Guid Id { get; set; }
     }
 
-    public class GetGradeByIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetGradeByIdQuery, Ardalis.Result.Result<GradeDto>>
+    public class GetGradeByIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetGradeByIdQuery, Ardalis.Result.Result<GetAllGradeDto>>
     {
-        public async Task<Ardalis.Result.Result<GradeDto>> Handle(GetGradeByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Ardalis.Result.Result<GetAllGradeDto>> Handle(GetGradeByIdQuery request, CancellationToken cancellationToken)
         {
-            var grade = await unitOfWork.Repository<Domain.Entities.Education.Grade>().GetByIdAsync(request.Id);
 
+            var grade = unitOfWork.Repository<Domain.Entities.Education.Grade>()
+               .GetAllAsTracking(x => x.Id == request.Id)
+            .Select(x => new GetAllGradeDto
+            {
+                Id = x.Id,
+                age = x.age,
+                NameAr = x.NameAr,
+                CreatedDate = x.Created,
+                NameEn = x.NameEn,
+                AcademicSubSystemGradeId = x.AcademicSubSystemId,
+
+                AcademicSubSystemGradeDto = x.AcademicSubSystem == null
+       ? null
+       : new AcademicSubSystemGradeDto
+       {
+           Id = x.AcademicSubSystem.Id,
+           NameAr = x.AcademicSubSystem.NameAr,
+           NameEn = x.AcademicSubSystem.NameEn
+       },
+
+                AcademicSystemsDto = x.AcademicSubSystem != null
+       ? x.AcademicSubSystem.AcademicsystemSubSystem
+           .Where(a => a.AcademicSystem != null)
+           .Select(a => new AcademicSystemsGradeDto
+           {
+               Id = a.AcademicSystem.Id,
+               NameAr = a.AcademicSystem.NameAr,
+               NameEn = a.AcademicSystem.NameEn
+           })
+           .ToList()
+       : new List<AcademicSystemsGradeDto>()
+            })
+.FirstOrDefault();
             if (grade == null)
                 return Ardalis.Result.Result.Error("NOT_FOUND");
 
-            var response = new GradeDto
-            {
-                Id = grade.Id,
-                NameAr = grade.NameAr,
-                NameEn = grade.NameEn,
-                age = grade.age,
-                AcademicSubSystemId = grade.AcademicSubSystemId
-            };
-            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULY");
+          
+            return Ardalis.Result.Result.Success(grade, "RETRIEVED_SUCCESSFULY");
 
         }
     }

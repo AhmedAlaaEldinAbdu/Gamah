@@ -38,6 +38,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
              Id = x.Id,
              age = x.age,
              NameAr = x.NameAr,
+             CreatedDate=x.Created,
              NameEn = x.NameEn,
              AcademicSubSystemGradeId = x.AcademicSubSystemId,
 
