@@ -19,6 +19,7 @@
 
             await gradeRepo.DeleteAsync(grade);
             await unitOfWork.SaveChangesAsync();
+            await unitOfWork.CommitAsync();
 
             return Ardalis.Result.Result.Success(request.Id, "DELETED_SUCCESSFULY");
         }

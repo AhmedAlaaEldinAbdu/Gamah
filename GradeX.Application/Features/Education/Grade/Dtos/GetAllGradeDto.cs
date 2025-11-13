@@ -6,6 +6,7 @@
         public string NameAr { get; set; }
         public string NameEn { get; set; }
         public int? age { get; set; }
+        public DateTime CreatedDate { get; set; }
         public Guid AcademicSubSystemGradeId { get; set; }
         public AcademicSubSystemGradeDto AcademicSubSystemGradeDto { get; set; }
         public virtual ICollection<AcademicSystemsGradeDto> AcademicSystemsDto { get; set; } = new HashSet<AcademicSystemsGradeDto>();
