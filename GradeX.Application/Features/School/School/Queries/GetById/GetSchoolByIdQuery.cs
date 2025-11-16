@@ -71,6 +71,7 @@
                     Id = sb.Id,
                     LKCountryId = sb.LKCountryId,
                     City = sb.City,
+                    CodeSchoolCity = sb.CodeSchoolCity ?? "",
                     ZipCode = sb.ZipCode,
                     Latitude = sb.Latitude ?? null,
                     Longitude = sb.Longitude ?? null,

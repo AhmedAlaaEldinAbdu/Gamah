@@ -22,16 +22,18 @@ namespace GradeX.Infrastructure.Data.Configurations.Education
                 .HasMaxLength(200);
 
             // العلاقات One-to-Many
-            builder.HasMany(e => e.AcademicsystemSubSystem)
+            builder.HasMany(e => e.AcademicsystemSubSystems)
                 .WithOne(e => e.AcademicSubSystem)
                 .HasForeignKey(e => e.AcademicSubSystemId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
 
             // إذا كان لديك علاقة مع Grades
-            builder.HasMany(e => e.Grades)
-                .WithOne(e=>e.AcademicSubSystem) // ضع الـ Navigation Property هنا إذا كان موجوداً
-                .HasForeignKey(e => e.AcademicSubSystemId)
-                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasMany(a => a.Grades)
+                .WithOne(g => g.AcademicSubSystem)
+                .HasForeignKey(g => g.AcademicSubSystemId)
+                .IsRequired()
+                .OnDelete(DeleteBehavior.Restrict);
+
 
             builder.HasIndex(e => e.NameAr);
             builder.HasIndex(e => e.NameEn);

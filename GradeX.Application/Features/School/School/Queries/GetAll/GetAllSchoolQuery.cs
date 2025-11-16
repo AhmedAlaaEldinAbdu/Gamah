@@ -104,6 +104,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         Id = sb.Id,
                         LKCountryId = sb.LKCountryId,
                         City = sb.City,
+                        CodeSchoolCity = sb.CodeSchoolCity ?? "",
                         ZipCode = sb.ZipCode,
                         Latitude = sb.Latitude,
                         Longitude = sb.Longitude,

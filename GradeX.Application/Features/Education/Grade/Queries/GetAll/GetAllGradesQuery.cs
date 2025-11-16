@@ -26,7 +26,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                  (string.IsNullOrEmpty(request.NameEn) || g.NameEn.Contains(request.NameEn)) &&
                  (!request.AcdemicSubsystemId.HasValue || g.AcademicSubSystemId == request.AcdemicSubsystemId.Value) &&
                  (!request.AcdemicsystemId.HasValue ||
-                     g.AcademicSubSystem.AcademicsystemSubSystem.Any(a => a.AcademicSystemId == request.AcdemicsystemId.Value)),
+                     g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == request.AcdemicsystemId.Value)),
 
              pageNumber: request.PageIndex,
              pageSize: request.PageSize,
@@ -52,7 +52,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
         },
 
              AcademicSystemsDto = x.AcademicSubSystem != null
-        ? x.AcademicSubSystem.AcademicsystemSubSystem
+        ? x.AcademicSubSystem.AcademicsystemSubSystems
             .Where(a => a.AcademicSystem != null)
             .Select(a => new AcademicSystemsGradeDto
             {
