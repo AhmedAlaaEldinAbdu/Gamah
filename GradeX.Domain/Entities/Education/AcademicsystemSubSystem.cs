@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GradeX.Domain.Entities.Education
+﻿namespace GradeX.Domain.Entities.Education
 {
     public class AcademicsystemSubSystem : BaseAuditableEntity
     {

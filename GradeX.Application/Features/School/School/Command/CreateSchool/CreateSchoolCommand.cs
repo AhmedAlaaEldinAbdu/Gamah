@@ -3,6 +3,7 @@ using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
+using System;
 
 namespace GradeX.Application.Features.School.School.Command.CreateSchool
 {
@@ -182,16 +183,27 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         school.Facilities.Add(facilityToAdd);
                     }
                 }
-
+                var random = new Random();
                 //فروع المدرسة
                 if (request.createSchoolDto.SchoolBranches != null && request.createSchoolDto.SchoolBranches.Any())
                 {
                     foreach (var branch in request.createSchoolDto.SchoolBranches)
                     {
+                        var country = await _unitOfWork.LKRepository<LKCountries>().GetByIdAsync(branch.LKCountryId);
+                        var countryCode = country?.CountryCode ?? "XX"; 
+
+                        // توليد الكود من أول حرفين من المدينة + سنة تأسيس المدرسة + رقمين عشوائيين
+                        var cityCode = branch.City.Length >= 2 ? branch.City.Substring(0, 2).ToUpper() : branch.City.ToUpper();
+                        var year = request.createSchoolDto.FoundingDate.Year.ToString();
+                        var randomNumber = random.Next(10, 99);
+
+                        var codeSchoolCity = $"{countryCode}{cityCode}{year}{randomNumber}";
+
                         school.SchoolBranches.Add(new SchoolBranches
                         {
                             LKCountryId = branch.LKCountryId,
                             City = branch.City,
+                            CodeSchoolCity = codeSchoolCity,
                             Neighborhood = branch.Neighborhood,
                             Region = branch.Region,
                             Street = branch.Street,

@@ -102,27 +102,76 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             }
 
             // School Branches
+            // School Branches
             if (request.SchoolDto.SchoolBranches != null && request.SchoolDto.SchoolBranches.Any())
             {
-                school.SchoolBranches.Clear();
-                foreach (var branch in request.SchoolDto.SchoolBranches)
+                var existingBranches = school.SchoolBranches.ToList();
+
+                // امسح الفروع اللي مش موجودة في DTO
+                var branchesToRemove = existingBranches
+                    .Where(b => !request.SchoolDto.SchoolBranches.Any(dto => dto.City == b.City && dto.LKCountryId == b.LKCountryId))
+                    .ToList();
+
+                foreach (var branch in branchesToRemove)
                 {
-                    school.SchoolBranches.Add(new SchoolBranches
+                    await _unitOfWork.Repository<SchoolBranches>().DeleteAsync(branch);
+                }
+
+                foreach (var branchDto in request.SchoolDto.SchoolBranches)
+                {
+                    // لو الفرع موجود بالفعل نخليه كما هو
+                    var existingBranch = existingBranches
+                    .FirstOrDefault(b =>
+                        b.City == branchDto.City &&
+                        b.LKCountryId == branchDto.LKCountryId &&
+                        b.Neighborhood == branchDto.Neighborhood &&
+                        b.Street == branchDto.Street        // لو عايزة تحديد أدق
+                    );
+
+
+                    if (existingBranch != null)
                     {
-                        LKCountryId = branch.LKCountryId,
-                        City = branch.City,
-                        Neighborhood = branch.Neighborhood,
-                        Region = branch.Region,
-                        Street = branch.Street,
-                        buildingNumber = branch.buildingNumber,
-                        ZipCode = branch.ZipCode,
-                        BuildingCount = branch.BuildingCount,
-                        ClassCount = branch.ClassCount,
-                        SchoolSpace = branch.SchoolSpace,
-                        Latitude = branch.Latitude,
-                        Longitude = branch.Longitude,
-                        SchoolId = school.Id
-                    });
+                        // حدث باقي البيانات بدون تغيير CodeSchoolCity
+                        existingBranch.Neighborhood = branchDto.Neighborhood;
+                        existingBranch.Region = branchDto.Region;
+                        existingBranch.Street = branchDto.Street;
+                        existingBranch.buildingNumber = branchDto.buildingNumber;
+                        existingBranch.ZipCode = branchDto.ZipCode;
+                        existingBranch.BuildingCount = branchDto.BuildingCount;
+                        existingBranch.ClassCount = branchDto.ClassCount;
+                        existingBranch.SchoolSpace = branchDto.SchoolSpace;
+                        existingBranch.Latitude = branchDto.Latitude;
+                        existingBranch.Longitude = branchDto.Longitude;
+                    }
+                    else
+                    {
+                        // الفرع جديد → نولّد CodeSchoolCity كما في الإضافة
+                        var country = await _unitOfWork.LKRepository<LKCountries>().GetByIdAsync(branchDto.LKCountryId);
+                        var countryCode = country?.CountryCode ?? "XX";
+                        var cityCode = branchDto.City.Length >= 2 ? branchDto.City.Substring(0, 2).ToUpper() : branchDto.City.ToUpper();
+                        var year = school.FoundingDate.Year.ToString();
+                        var random = new Random();
+                        var randomNumber = random.Next(10, 99);
+                        var codeSchoolCity = $"{countryCode}{cityCode}{year}{randomNumber}";
+
+                        school.SchoolBranches.Add(new SchoolBranches
+                        {
+                            LKCountryId = branchDto.LKCountryId,
+                            City = branchDto.City,
+                            CodeSchoolCity = codeSchoolCity,
+                            Neighborhood = branchDto.Neighborhood,
+                            Region = branchDto.Region,
+                            Street = branchDto.Street,
+                            buildingNumber = branchDto.buildingNumber,
+                            ZipCode = branchDto.ZipCode,
+                            BuildingCount = branchDto.BuildingCount,
+                            ClassCount = branchDto.ClassCount,
+                            SchoolSpace = branchDto.SchoolSpace,
+                            Latitude = branchDto.Latitude,
+                            Longitude = branchDto.Longitude,
+                            SchoolId = school.Id
+                        });
+                    }
                 }
             }
 

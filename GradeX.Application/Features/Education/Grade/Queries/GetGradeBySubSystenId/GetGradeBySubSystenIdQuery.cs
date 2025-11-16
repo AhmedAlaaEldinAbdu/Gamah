@@ -37,7 +37,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
         },
 
                  AcademicSystemsDto = x.AcademicSubSystem != null
-        ? x.AcademicSubSystem.AcademicsystemSubSystem
+        ? x.AcademicSubSystem.AcademicsystemSubSystems
             .Where(a => a.AcademicSystem != null)
             .Select(a => new AcademicSystemsGradeDto
             {

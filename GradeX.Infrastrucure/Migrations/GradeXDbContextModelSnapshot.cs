@@ -353,9 +353,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("AcademicSubSystemId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("AcademicSubSystemId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -372,29 +369,19 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("NameAr")
-                        .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("NameEn")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("age")
-                        .HasColumnType("int")
-                        .HasColumnName("Age");
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("AcademicSubSystemId");
 
-                    b.HasIndex("AcademicSubSystemId1");
-
-                    b.HasIndex("NameAr");
-
-                    b.HasIndex("NameEn");
-
-                    b.ToTable("Grades", (string)null);
+                    b.ToTable("Grades");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.Material", b =>
@@ -1083,6 +1070,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int>("ClassCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("CodeSchoolCity")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -1104,10 +1094,10 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("Latitude")
+                    b.Property<decimal?>("Latitude")
                         .HasColumnType("decimal(9,6)");
 
-                    b.Property<decimal>("Longitude")
+                    b.Property<decimal?>("Longitude")
                         .HasColumnType("decimal(9,6)");
 
                     b.Property<string>("Neighborhood")
@@ -1722,9 +1712,9 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicsystemSubSystem", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.AcademicSubSystem", "AcademicSubSystem")
-                        .WithMany("AcademicsystemSubSystem")
+                        .WithMany("AcademicsystemSubSystems")
                         .HasForeignKey("AcademicSubSystemId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.Education.AcademicSystem", "AcademicSystem")
@@ -1759,15 +1749,11 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.Grade", b =>
                 {
-                    b.HasOne("GradeX.Domain.Entities.Education.AcademicSubSystem", null)
+                    b.HasOne("GradeX.Domain.Entities.Education.AcademicSubSystem", "AcademicSubSystem")
                         .WithMany("Grades")
                         .HasForeignKey("AcademicSubSystemId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.Education.AcademicSubSystem", "AcademicSubSystem")
-                        .WithMany()
-                        .HasForeignKey("AcademicSubSystemId1");
 
                     b.Navigation("AcademicSubSystem");
                 });
@@ -2067,7 +2053,7 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicSubSystem", b =>
                 {
-                    b.Navigation("AcademicsystemSubSystem");
+                    b.Navigation("AcademicsystemSubSystems");
 
                     b.Navigation("Grades");
                 });

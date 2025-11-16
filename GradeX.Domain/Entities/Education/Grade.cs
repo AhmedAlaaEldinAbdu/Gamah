@@ -1,5 +1,4 @@
-﻿using GradeX.Domain.Common;
-using GradeX.Domain.Entities.Books;
+﻿using GradeX.Domain.Entities.Books;
 
 namespace GradeX.Domain.Entities.Education
 {
@@ -11,7 +10,6 @@ namespace GradeX.Domain.Entities.Education
         public Guid AcademicSubSystemId { get; set; }
         public virtual AcademicSubSystem AcademicSubSystem { get; set; }
         public virtual ICollection<Classroom> Classrooms { get; set; } = new List<Classroom>();
-
         public virtual ICollection<BookGrade> BookGrades { get; set; } = new HashSet<BookGrade>();
 
 

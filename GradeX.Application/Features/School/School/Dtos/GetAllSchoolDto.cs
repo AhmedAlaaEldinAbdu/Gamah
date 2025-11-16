@@ -81,6 +81,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public Guid Id { get; set; }
         public Guid LKCountryId { get; set; }
         public string City { get; set; }
+        public string? CodeSchoolCity { get; set; }
         public string Neighborhood { get; set; }
         public string Region { get; set; }
         public string Street { get; set; }
