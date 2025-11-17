@@ -27,8 +27,7 @@ namespace GradeX.Application.Features.Education.Grade.Validation
                 .Matches(@"^[A-Za-z\s]+$").WithMessage("NAME_EN_INVALID_FORMAT");
 
             RuleFor(x => x.age)
-                .NotNull().WithMessage("AGE_REQUIRED")
-                .InclusiveBetween(3, 18).WithMessage("AGE_MUST_BE_BETWEEN_3_AND_18");
+                .NotNull().WithMessage("AGE_REQUIRED");
 
             RuleFor(x => x.AcademicSubSystemId)
                 .NotEmpty().WithMessage("ACADEMIC_SUBSYSTEM_ID_REQUIRED")

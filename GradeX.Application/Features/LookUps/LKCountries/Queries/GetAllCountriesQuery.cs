@@ -1,5 +1,6 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Common.Response;
+using GradeX.Domain.Entities.LookUps.City;
 
 
     public class GetAllCountriesQuery : IRequest<ResponseResult<List<CountriesDto>>>
@@ -16,19 +17,31 @@ public class GetAllCountriesHandler(IUnitOfWork unitOfWork, IMapper mapper) : IR
             try
             {
             var lang = request.Language?.ToLower() ?? "ar";
-            var countries = unitOfWork.LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>().GetAllNoTracking()
-                    .Select(X => new CountriesDto
-                    {
-                        Id = X.Id,
-                        //ArabicName = X.ArabicName,
-                        Name = lang == "en" ? X.EnglishName : X.ArabicName,
-                        AreaCode = X.AreaCode,
-                        CountryCode = X.CountryCode,
-                        flag = X.flag,
+            var countries = await unitOfWork.LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
+     .GetAllNoTracking()
+    .Select(country => new CountriesDto
+    {
+        Id = country.Id,
+        Name = lang == "en" ? country.EnglishName : country.ArabicName,
+        AreaCode = country.AreaCode,
+        CountryCode = country.CountryCode,
+        flag = country.flag,
+        Regions = country.Regions
+                        .Select(region => new Regiondtos
+                        {
+                            Id = region.Id,
+                            Name = lang == "en" ? region.EnglishName : region.ArabicName,
+                            Cities = region.Cities
+                                .Select(city => new Citydtos
+                                {
+                                    Id = city.Id,
+                                    Name = lang == "en" ? city.EnglishName : city.ArabicName
+                                }).ToList()
+                        }).ToList()
+    }).ToListAsync(cancellationToken);
 
-                    }).ToList();
 
-                if (countries == null || !countries.Any())
+            if (countries == null || !countries.Any())
                     return ResponseResult<List<CountriesDto>>.Error("NO_COUNTRY_FOUND");
 
                 return ResponseResult<List<CountriesDto>>.Success(countries,"");
