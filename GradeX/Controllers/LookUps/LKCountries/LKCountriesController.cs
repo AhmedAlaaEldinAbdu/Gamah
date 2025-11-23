@@ -19,5 +19,10 @@ namespace GradeX.Controllers.LookUps.LKCountries
         {
             return Ok(await _mediator.Send(new GetAllCountriesQuery { Language=lang}));
         }
+        [HttpGet("GetAllCountriesWithLeave")]
+        public async Task<IActionResult> GetAllCountriesWithLeave([FromQuery] GetAllCountriesWithLeaveQuery query)
+        {
+            return Ok(await _mediator.Send(query));
+        }
     }
 }
