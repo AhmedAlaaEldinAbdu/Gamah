@@ -3,6 +3,8 @@ using GradeX.Application.Features.Parent.Command.Registration;
 using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers;
+using GradeX.Application.Helpers.UploadHelper;
+using Microsoft.AspNetCore.Hosting;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace GradeX.Application.Features.Parent.Command.Update
 {
-    public class UpdateParentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateParentCommand, ResponseResult<GetParentByIdDto>>
+    public class UpdateParentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IWebHostEnvironment _hosting) : IRequestHandler<UpdateParentCommand, ResponseResult<GetParentByIdDto>>
     {
         public async Task<ResponseResult<GetParentByIdDto>> Handle(UpdateParentCommand request, CancellationToken cancellationToken)
         {
@@ -33,6 +35,23 @@ namespace GradeX.Application.Features.Parent.Command.Update
             parent.User.Latitude = request.Latitude;
             parent.User.Longitude = request.Longitude;
             parent.User.LocationUrl = request.LocationUrl;
+            parent.RelationshipType = request.RelationshipType;
+            if (request.PictureProfile != null)
+            {
+                parent.PictureProfilePath = await Upload.UploadImage(
+                    request.PictureProfile,
+                    _hosting,
+                    $"Parent/{request.PictureProfile.Name}/Files"
+               );
+            }
+            if (request.EducationalCustody != null)
+            {
+                parent.EducationalCustodyPath = await Upload.UploadImage(
+                    request.EducationalCustody,
+                    _hosting,
+                    $"Parent/{request.EducationalCustody.Name}/Files"
+               );
+            }
 
             await _unitOfWork.Repository<Domain.Entities.Parents.Parent>().UpdateAsync(parent);
 

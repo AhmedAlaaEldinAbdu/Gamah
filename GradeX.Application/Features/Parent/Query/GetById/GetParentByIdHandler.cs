@@ -1,12 +1,13 @@
 ﻿using GradeX.Application.Common.Response;
 using GradeX.Application.Features.Parent.Dto;
+using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.Parent.Query.GetById
 {
  
-        public class GetParentByIdHandler(UserManager<ApplicationUser> _userManager) : IRequestHandler<GetParentByIdQuery, ResponseResult<GetParentByIdDto>>
+        public class GetParentByIdHandler(UserManager<ApplicationUser> _userManager,IUnitOfWork _unitOfWork ,ICurrentUser _currentUser) : IRequestHandler<GetParentByIdQuery, ResponseResult<GetParentByIdDto>>
         {
 
 
@@ -16,38 +17,40 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                 {
                 var lang = request.Language?.ToLower() ?? "ar";
 
-                var entity = await _userManager.Users
-                    .Where(x=>x.Id == request.Id)
-                        .Select(x => new GetParentByIdDto
-                        {
-                            Id= x.Id,
-                            FullName= x.FullName,
-                            CountryCode= x.CountryCode,
-                            PhoneNumber= x.PhoneNumber,
-                            Email= x.Email,
-                            appLanguage =x.appLanguage,
-                            BuildingNumber=x.BuildingNumber,
-                            CityId= x.CityId,
-                            CityName=lang=="en"? x.City.EnglishName : x.City.ArabicName,
-                            RegionId= x.RegionId,
-                            RegionName= lang == "en" ? x.Region.EnglishName :x.Region.ArabicName,
-                            LKCountryId=x.LKCountryId,
-                            CountryName=lang == "en" ? x.lKCountries.EnglishName : x.lKCountries.ArabicName,
-                            DistrictName=x.DistrictName,
-                            Latitude=x.Latitude,
-                            LocationUrl=x.LocationUrl,
-                            Longitude=x.Longitude,
-                            StreetName  =x.StreetName,
-                            UserType =x.userType,
-                            PhoneNumberConfirmed=x.PhoneNumberConfirmed,
-                            Token=""
-                            
-                        }
+                var userId = string.IsNullOrWhiteSpace(request.Id)
+                    ? _currentUser.Id.ToString()
+                    : request.Id;
 
-                        ).FirstOrDefaultAsync(cancellationToken);
+                var entity = _unitOfWork.Repository<Domain.Entities.Parents.Parent>().GetAllAsTracking(x=>x.UserId== userId)
+                                              .Select(x => new GetParentByIdDto
+                                                {
+                                                    Id = x.User.Id,
+                                                    FullName = x.User.FullName,
+                                                    CountryCode = x.User.CountryCode,
+                                                    PhoneNumber = x.User.PhoneNumber,
+                                                    Email = x.User.Email,
+                                                    appLanguage = x.User.appLanguage,
+                                                    BuildingNumber = x.User.BuildingNumber,
+                                                    CityId = x.User.CityId,
+                                                    CityName = lang == "en" ? x.User.City.EnglishName : x.User.City.ArabicName,
+                                                    RegionId = x.User.RegionId,
+                                                    RegionName = lang == "en" ? x.User.Region.EnglishName : x.User.Region.ArabicName,
+                                                    LKCountryId = x.User.LKCountryId,
+                                                    CountryName = lang == "en" ? x.User.lKCountries.EnglishName : x.User.lKCountries.ArabicName,
+                                                    DistrictName = x.User.DistrictName,
+                                                    Latitude = x.User.Latitude,
+                                                    LocationUrl = x.User.LocationUrl,
+                                                    Longitude = x.User.Longitude,
+                                                    StreetName = x.User.StreetName,
+                                                    UserType = x.User.userType,
+                                                    PhoneNumberConfirmed = x.User.PhoneNumberConfirmed,
+                                                    Token = "",
+                                                    PictureProfilePath=x.PictureProfilePath,
+                                                    EducationalCustodyPath=x.EducationalCustodyPath,
+                                                    RelationshipType = x.RelationshipType,
 
 
-
+                                                }).FirstOrDefault();
 
 
 

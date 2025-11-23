@@ -72,21 +72,18 @@ namespace GradeX.Controllers.Parent
         }
 
         [HttpPut]
-        public async Task<IActionResult> Update(UpdateParentCommand command)
+        public async Task<IActionResult> Update([FromForm] UpdateParentCommand command)
         {
             var result = await _mediator.Send(command);
             return Ok(result);
         }
-        [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetById(Guid id, [FromQuery] string lang = "ar")
+        [HttpGet("GetParentProfile")]
+        public async Task<IActionResult> GetParentProfile([FromQuery] string lang = "ar")
         {
             var result = await _mediator.Send(new GetParentByIdQuery
             {
-                Id = id.ToString(),
                 Language = lang.ToLower()
             });
-
-            
 
             return Ok(result);
         }
