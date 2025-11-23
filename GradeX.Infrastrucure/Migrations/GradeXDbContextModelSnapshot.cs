@@ -467,6 +467,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int?>("Day")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
@@ -493,7 +496,11 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int>("LeaveCategory")
                         .HasColumnType("int");
 
-                    b.Property<string>("Reason")
+                    b.Property<string>("ReasonAr")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ReasonEN")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 

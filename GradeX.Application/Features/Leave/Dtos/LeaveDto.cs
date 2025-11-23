@@ -7,7 +7,9 @@ public class LeaveDto
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public string LeaveCategory { get; set; }
-    public string? Reason { get; set; }
+    public string? ReasonAr { get; set; }
+    public string? ReasonEN { get; set; }
+    public Days? Day { get; set; }
     public string? FileName { get; set; }
     public string? FilePath { get; set; }
     public string CountryNameAR { get; set; }

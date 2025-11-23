@@ -10,8 +10,10 @@ public class LeaveConfiguration : IEntityTypeConfiguration<Leave>
 
         builder.HasKey(l => l.Id);
 
-        builder.Property(l => l.Reason)
+        builder.Property(l => l.ReasonAr)
             .HasMaxLength(500);
+        builder.Property(l => l.ReasonEN)
+        .HasMaxLength(500);
 
         builder.Property(l => l.FileName)
             .HasMaxLength(255);
