@@ -12,6 +12,7 @@ public class LeaveDto
     public Days? Day { get; set; }
     public string? FileName { get; set; }
     public string? FilePath { get; set; }
+    public Guid LKCountryId { get; set; }
     public string CountryNameAR { get; set; }
     public string CountryNameEN { get; set; }
 }

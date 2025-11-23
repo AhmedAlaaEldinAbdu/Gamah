@@ -10,7 +10,8 @@ namespace GradeX.Application.Features.Leaves.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<Leave>()
-                .GetAllAsTracking(request.PageIndex,request.PageSize,ref pagination)
+                .GetAllAsTracking(x => !request.LKCountryId.HasValue || x.LKCountryId == request.LKCountryId
+                                        , request.PageIndex,request.PageSize,ref pagination)
                   .Select(x => new LeaveDto
                   {
                       Id = x.Id,
@@ -22,6 +23,7 @@ namespace GradeX.Application.Features.Leaves.Queries.GetAll
                       ReasonEN = x.ReasonEN,
                       Day = x.Day,
                       LeaveCategory = x.LeaveCategory.ToString(),
+                      LKCountryId= x.LKCountryId,
                       CountryNameAR = x.LKCountry.ArabicName,
                       CountryNameEN = x.LKCountry.EnglishName,
 

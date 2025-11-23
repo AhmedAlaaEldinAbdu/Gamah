@@ -22,7 +22,8 @@ namespace GradeX.Application.Features.Leaves.Queries.GetById
         ReasonEN= x.ReasonEN,
         Day= x.Day,
         LeaveCategory=x.LeaveCategory.ToString(),
-        CountryNameAR=x.LKCountry.ArabicName,
+        LKCountryId = x.LKCountryId,
+        CountryNameAR = x.LKCountry.ArabicName,
         CountryNameEN=x.LKCountry.EnglishName,
 
     })
