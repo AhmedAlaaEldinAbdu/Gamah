@@ -1,11 +1,12 @@
 ﻿using Ardalis.Result;
+using GradeX.Domain.Entities.LookUps.City;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
     public class GetSchoolsByDistanceQuery
-    : IRequest<ResponseResult<GetAllSchoolResponseDto>>
+    : IRequest<ResponseResult<GetAllSchooDistancelResponseDto>>
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
@@ -16,15 +17,19 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public SchoolGender? SchoolGender { get; set; }
         public List<Guid>? LKSchoolStageIds { get; set; }
         public bool IsNearset { get; set; } = true;
+        public string Language { get; set; } = "ar";
+
 
         public class GetSchoolsByDistanceQueryHandler(
             IUnitOfWork _unitOfWork,
             ICurrentUser _currentUser,
             UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager)
-            : IRequestHandler<GetSchoolsByDistanceQuery, ResponseResult<GetAllSchoolResponseDto>>
+            : IRequestHandler<GetSchoolsByDistanceQuery, ResponseResult<GetAllSchooDistancelResponseDto>>
         {
-            public async Task<ResponseResult<GetAllSchoolResponseDto>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
+            public async Task<ResponseResult<GetAllSchooDistancelResponseDto>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
             {
+                            var lang = request.Language?.ToLower() ?? "ar";
+
                 var distanceSetting = _unitOfWork.Repository<Domain.Entities.SystemSetting>()
                     .GetAllAsTracking()
                     .FirstOrDefault()
@@ -44,7 +49,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
 
                     if (user == null || user.Latitude == null || user.Longitude == null)
-                        return ResponseResult<GetAllSchoolResponseDto>.Error("USER_LOCATION_NOT_FOUND");
+                        return ResponseResult<GetAllSchooDistancelResponseDto>.Error("USER_LOCATION_NOT_FOUND");
 
                     userLat = user.Latitude.Value;
                     userLng = user.Longitude.Value;
@@ -85,11 +90,10 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     : nearbySchools.OrderByDescending(x => x.DistanceKm).ToList();
 
                 var result = nearbySchools.Select(s => s.School)
-                    .Select(school => new Dtos.GetAllSchoolDto
+                    .Select(school => new Dtos.GetAllSchoolDistaneDto
                     {
                         Id = school.Id,
-                        NameAr = school.NameAr,
-                        NameEn = school.NameEn,
+                        Name = lang == "en" ? school.NameEn: school.NameAr,
                         AcademicSystemId = school.AcademicSystemId,
                         FoundingDate = school.FoundingDate,
                         Description = school.Description ?? "",
@@ -97,22 +101,21 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         NumberOfStudents = school.NumberOfStudents,
                         NumberOfTeachers = school.NumberOfTeachers,
                         IsCurrentSystem = school.IsCurrentSystem,
-                        LicensesAttachments = school.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentDto
+                        LicensesAttachments = school.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentMobileDto
                         {
                             Id = la.Id,
                             FileName = la.AttachmentName ?? la.FileName,
                             FilePath = la.FileUrl,
                             SchoolId = la.SchoolId
                         }).ToList(),
-                        ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesDto
+                        ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesMobileDto
                         {
                             Id = af.Id,
-                            NameAr = af.LKApplicationFeature.ArabicName ?? "",
-                            NameEn = af.LKApplicationFeature.EnglishName ?? "",
+                            Name = lang == "en" ? af.LKApplicationFeature.EnglishName : af.LKApplicationFeature.ArabicName,
                             LKApplicationFeatureId = af.LKApplicationFeatureId,
                             SchoolId = af.SchoolId
                         }).ToList(),
-                        FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
+                        FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataMobileDto
                         {
                             Id = school.FinancialData.Id,
                             BankName = school.FinancialData.BankName,
@@ -127,7 +130,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         CommunicationOfficer = school.CommunicationOfficer,
                         SchoolStatus = school.SchoolStatus,
                         OtherBranches = school.OtherBranches,
-                        SchoolBranches = school.SchoolBranches.Select(sb => new Dtos.GetAllSchoolBranchesDto
+                        SchoolBranches = school.SchoolBranches.Select(sb => new Dtos.GetAllSchoolBranchesMobileDto
                         {
                             Id = sb.Id,
                             LKCountryId = sb.LKCountryId,
@@ -145,15 +148,16 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                             SchoolSpace = sb.SchoolSpace,
                             SchoolId = sb.SchoolId
                         }).ToList(),
-                        Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
+                        Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesMobileDto
                         {
                             Id = f.Id,
-                            ArabicName = f.ArabicName ?? "",
-                            EnglishName = f.EnglishName ?? "",
+                            Name = lang == "en" ? f.EnglishName : f.ArabicName,
+
+
                             Description = f.Description ?? "",
                             ImageUrl = f.ImageUrl ?? "",
                             SchoolId = f.SchoolId.Value,
-                            LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesDto
+                            LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesMobileDto
                             {
                                 Id = laf.Id,
                                 AttachmentName = laf.AttachmentName ?? laf.FileName,
@@ -165,9 +169,9 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     .ToList();
 
                 if (result == null || !result.Any())
-                    return ResponseResult<GetAllSchoolResponseDto>.Error("NOT_FOUND");
+                    return ResponseResult<GetAllSchooDistancelResponseDto>.Error("NOT_FOUND");
 
-                var response = new GetAllSchoolResponseDto
+                var response = new GetAllSchooDistancelResponseDto
                 {
                     Items = result,
                     TotalItems = pagination.TotalItems,
@@ -176,7 +180,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     PageSize = pagination.PageSize
                 };
 
-                return ResponseResult<GetAllSchoolResponseDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<GetAllSchooDistancelResponseDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
             }
 
             private static double CalculateDistance(double lat1, double lon1, double lat2, double lon2)
