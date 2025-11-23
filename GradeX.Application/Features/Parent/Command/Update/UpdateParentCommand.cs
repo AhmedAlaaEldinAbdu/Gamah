@@ -1,11 +1,6 @@
-﻿using GradeX.Application.Common.Response;
-using GradeX.Application.Features.Parent.Dto;
+﻿using GradeX.Application.Features.Parent.Dto;
 using GradeX.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
 
 namespace GradeX.Application.Features.Parent.Command.Update
 {
@@ -16,7 +11,6 @@ namespace GradeX.Application.Features.Parent.Command.Update
         public Guid LKCountryId { get; set; }
         public AppLanguage appLanguage { get; set; }
         public UserType UserType { get; set; }
-
         public Guid? RegionId { get; set; }
         public Guid? CityId { get; set; }
         public string? DistrictName { get; set; }
@@ -25,5 +19,8 @@ namespace GradeX.Application.Features.Parent.Command.Update
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? LocationUrl { get; set; }
+        public RelationshipType? RelationshipType { get; set; }
+        public IFormFile? PictureProfile { get; set; }
+        public IFormFile? EducationalCustody { get; set; }
     }
 }

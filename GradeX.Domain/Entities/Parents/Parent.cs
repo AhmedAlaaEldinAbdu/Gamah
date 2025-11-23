@@ -6,5 +6,10 @@ namespace GradeX.Domain.Entities.Parents
     {
         public string UserId { get; set;}
         public virtual ApplicationUser User { get; set;}    
+        public RelationshipType? RelationshipType { get; set;}
+        public string? PictureProfilePath { get; set; }
+        public string? EducationalCustodyPath { get; set; }
+
+
     }
 }

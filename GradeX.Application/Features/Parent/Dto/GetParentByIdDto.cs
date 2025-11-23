@@ -29,6 +29,10 @@ namespace GradeX.Application.Features.Parent.Dto
         public double? Longitude { get; set; }
         public string? LocationUrl { get; set; }
         public string? Token {  get; set; }
+
         public bool PhoneNumberConfirmed { get; set; }
+        public RelationshipType? RelationshipType { get; set; }
+        public string? PictureProfilePath { get; set; }
+        public string? EducationalCustodyPath { get; set; }
     }
 }

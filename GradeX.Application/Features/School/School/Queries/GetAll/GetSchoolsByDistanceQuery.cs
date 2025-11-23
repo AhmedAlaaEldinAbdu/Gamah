@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Identity;
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
     public class GetSchoolsByDistanceQuery
-    : IRequest<Result<GetAllSchoolResponseDto>>
+    : IRequest<ResponseResult<GetAllSchoolResponseDto>>
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
@@ -21,9 +21,9 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
             IUnitOfWork _unitOfWork,
             ICurrentUser _currentUser,
             UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager)
-            : IRequestHandler<GetSchoolsByDistanceQuery, Result<GetAllSchoolResponseDto>>
+            : IRequestHandler<GetSchoolsByDistanceQuery, ResponseResult<GetAllSchoolResponseDto>>
         {
-            public async Task<Result<GetAllSchoolResponseDto>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
+            public async Task<ResponseResult<GetAllSchoolResponseDto>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
             {
                 var distanceSetting = _unitOfWork.Repository<Domain.Entities.SystemSetting>()
                     .GetAllAsTracking()
@@ -44,7 +44,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
 
                     if (user == null || user.Latitude == null || user.Longitude == null)
-                        return Result.Error("USER_LOCATION_NOT_FOUND");
+                        return ResponseResult<GetAllSchoolResponseDto>.Error("USER_LOCATION_NOT_FOUND");
 
                     userLat = user.Latitude.Value;
                     userLng = user.Longitude.Value;
@@ -165,7 +165,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     .ToList();
 
                 if (result == null || !result.Any())
-                    return Result.NotFound("NOT_FOUND");
+                    return ResponseResult<GetAllSchoolResponseDto>.Error("NOT_FOUND");
 
                 var response = new GetAllSchoolResponseDto
                 {
@@ -176,7 +176,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     PageSize = pagination.PageSize
                 };
 
-                return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<GetAllSchoolResponseDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
             }
 
             private static double CalculateDistance(double lat1, double lon1, double lat2, double lon2)

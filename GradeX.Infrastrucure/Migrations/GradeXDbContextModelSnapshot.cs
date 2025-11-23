@@ -740,6 +740,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("EducationalCustodyPath")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -748,6 +751,12 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PictureProfilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("RelationshipType")
+                        .HasColumnType("int");
 
                     b.Property<string>("UserId")
                         .IsRequired()

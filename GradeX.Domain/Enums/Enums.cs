@@ -63,3 +63,17 @@ public enum PriceView
     Single = 1,   // فردي
     Group = 2     // مجموعة
 }
+public enum RelationshipType
+{
+    Father = 1,            // الأب
+    Mother = 2,            // الأم
+    Brother = 3,           // الأخ
+    Sister = 4,            // الأخت
+    GrandFather = 5,       // الجد
+    GrandMother = 6,      // الجدة
+    UncleFromFather = 7,  // العم
+    UncleFromMother = 8,  // الخال
+    AuntFromFather = 9,   // العمة
+    AuntFromMother = 10,   // الخالة
+
+}
