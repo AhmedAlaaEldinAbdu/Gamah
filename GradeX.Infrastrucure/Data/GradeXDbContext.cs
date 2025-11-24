@@ -48,12 +48,26 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.School.FinancialData> FinancialDatas { get; set; }
     public DbSet<Leave> Leaves { get; set; }
     public DbSet<SchoolStage> SchoolStages { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisement> JobAdvertisements { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementCountry> JobAdvertisementCountries { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementQualification> JobAdvertisementQualifications { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementLanguage> JobAdvertisementLanguages { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementGrade> JobAdvertisementGrades { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
     #endregion
     #region LookUps
     public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKApplicationFeatures> LKApplicationFeatures { get; set; }
     public DbSet<LKFacilities> LKFacilities { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKSchoolStage> LKSchoolStages { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKJobBenefit> LKJobBenefits { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKLanguage> LKLanguages { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKLanguageLevel> LKLanguageLevels { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKQualification> LKQualifications { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKAdministrativePosition> LKAdministrativePositions { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKTeacherLevel> LKTeacherLevels { get; set; }
     public DbSet<City> Citys { get; set; }
     public DbSet<Region> Regions { get; set; }
 

@@ -22,6 +22,38 @@ public enum UserType
     Parent=3,  
 
 }
+public enum QualificationType
+{
+    Administrative = 1, // إداري
+    Teaching = 2        // تعليمي
+}
+
+public enum NoticePeriod
+{
+    Immediately = 1,
+    DeterminDate = 2
+}
+public enum Nationality
+{
+    All =1,
+    DeterminNationality = 2
+}
+public enum Salary
+{
+    Later = 1,
+    Approximate = 2
+}
+public enum TeacherGender
+{
+    Male = 1,
+    Female = 2,
+    Both = 3
+}
+public enum WorkShedule
+{
+    FullTime = 1,
+    BartTime = 2
+}
 
 //public enum AcademicSystemType
 //{

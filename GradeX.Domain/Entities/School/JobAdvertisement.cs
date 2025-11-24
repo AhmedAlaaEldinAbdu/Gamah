@@ -1,0 +1,39 @@
+﻿namespace GradeX.Domain.Entities.School
+{
+    public class JobAdvertisement : BaseAuditableEntity
+    {
+        public QualificationType QualificationType { get; set; } //نوع الوظيفة
+        public Guid MaterialId { get; set; }
+        public virtual Material Material { get; set; } //التخصص
+        public string? JobDescription { get; set; }
+        public string? JobResponsibilities { get; set; }
+        public NoticePeriod NoticePeriod { get; set; }
+        public DateTime? NoticePeriodDate { get; set; } 
+        public DateTime AdvertisementStartDate { get; set; }
+        public DateTime AdvertisementEndDate { get; set; }
+        public Nationality Nationality { get; set; }
+        public Salary Salary { get; set; }
+        public int? MinimumSalary { get; set; }
+        public int? MaximumSalary { get; set; }
+        public TeacherGender TeacherGender { get; set; }
+        public int YearsExperience { get; set; }
+        public WorkShedule WorkShedule { get; set; } //نوع الدوام
+        public TimeSpan WorkStartTime { get; set; }
+        public TimeSpan WorkEndTime { get; set; }
+        public string TechnicalSkills { get; set; }
+        public string PersonalSkills { get; set; }
+        public Guid LKAdministrativePositionId { get; set; }
+        public virtual LKAdministrativePosition LKAdministrativePosition { get; set; }
+        public Guid LKTeacherLevelId { get; set; }
+        public virtual LKTeacherLevel LKTeacherLevel { get; set; }
+        public virtual ICollection<JobAdvertisementGrade> JobAdvertisementGrade { get; set; } = new HashSet<JobAdvertisementGrade>();
+        public virtual ICollection<JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; } = new HashSet<JobAdvertismentMaterial>(); //المواد الي هيدرسها
+        public virtual ICollection<JobAdvertisementCountry> JobAdvertisementCountries { get; set; } = new HashSet<JobAdvertisementCountry>(); //لتحديد الجنسيات
+        public virtual ICollection<JobAdvertisementQualification> JobAdvertisementQualifications { get; set; } = new HashSet<JobAdvertisementQualification>(); //المؤهل الدراسي
+        public virtual ICollection<JobAdvertisementSchoolStage> JobAdvertisementSchoolStage { get; set; } = new HashSet<JobAdvertisementSchoolStage>();
+        public virtual ICollection<JobAdvertisementLanguage> JobAdvertisementLanguages { get; set; } = new HashSet<JobAdvertisementLanguage>(); // اللغات
+        public virtual ICollection<JobAdvertisementJobBenefit> JobAdvertisementLKJobBenefit { get; set; } = new HashSet<JobAdvertisementJobBenefit>(); //المزايا
+
+
+    }
+}
