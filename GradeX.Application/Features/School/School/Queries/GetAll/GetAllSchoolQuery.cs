@@ -22,19 +22,33 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         {
             var repo = _unitOfWork.Repository<Domain.Entities.School.School>();
 
-            var query = repo.GetAllAsNoTracking(s =>
-                !s.IsDeleted &&
-                ( string.IsNullOrWhiteSpace(request.SearchTerm) ||
-                    s.NameAr.Contains(request.SearchTerm) ||
-                    s.NameEn.Contains(request.SearchTerm)) &&
-                ( !request.AcademicSystemId.HasValue ||
-                    s.AcademicSystemId == request.AcademicSystemId ) &&
-                ( !request.LKCountryId.HasValue ||
-                    s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
-                ( string.IsNullOrWhiteSpace(request.Region) ||
-                    s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
-                ( string.IsNullOrWhiteSpace(request.Neighborhood) ||
-                    s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood)));
+            var pagination = new PaginationResultDto();
+
+            var query = repo.GetAll(
+                s =>
+                   !s.IsDeleted &&
+                   (string.IsNullOrWhiteSpace(request.SearchTerm)
+                       || s.NameAr.Contains(request.SearchTerm)
+                       || s.NameEn.Contains(request.SearchTerm)) &&
+                   (!request.AcademicSystemId.HasValue
+                       || s.AcademicSystemId == request.AcademicSystemId) &&
+                   (!request.LKCountryId.HasValue
+                       || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
+                   (string.IsNullOrWhiteSpace(request.Region)
+                       || s.SchoolBranches.Any(sb => sb.Region == request.Region)) &&
+                   (string.IsNullOrWhiteSpace(request.Neighborhood)
+                       || s.SchoolBranches.Any(sb => sb.Neighborhood == request.Neighborhood)) &&
+                   (request.SchoolStatuses == null
+                       || request.SchoolStatuses.Count == 0
+                       || request.SchoolStatuses.Contains(s.SchoolStatus)),
+
+                request.PageIndex,
+                request.PageSize,
+                ref pagination,
+                orderBy: x => x.Created,
+                descending: true
+            );
+
 
             if (request.SchoolStatuses != null && request.SchoolStatuses.Any())
             {

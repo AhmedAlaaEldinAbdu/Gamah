@@ -15,5 +15,6 @@ namespace GradeX.Domain.Entities.LookUps
         public virtual ICollection<SchoolBranches> SchoolBranches { get; set; } = new List<SchoolBranches>();
         public virtual ICollection<ApplicationUser> Users { get; set; } = new List<ApplicationUser>();
         public virtual ICollection<AcademicSystemCountry> AcademicSystemCountry { get; set; } = new List<AcademicSystemCountry>();
+        public virtual ICollection<JobAdvertisementCountry> JobAdvertisementCountries { get; set; } = new HashSet<JobAdvertisementCountry>();
     }
 }

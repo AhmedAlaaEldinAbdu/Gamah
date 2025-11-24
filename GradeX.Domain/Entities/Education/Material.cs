@@ -8,6 +8,7 @@ namespace GradeX.Domain.Entities.Education
         public MaterialLevel MaterialLevel { get; set; }
         public virtual ICollection<MaterialStage> MaterialStages { get; set; } = new HashSet<MaterialStage>();
         public virtual ICollection<BookGrade> BookGrades { get; set; } = new HashSet<BookGrade>();
+        public virtual ICollection<JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; } = new HashSet<JobAdvertismentMaterial>();
 
 
     }

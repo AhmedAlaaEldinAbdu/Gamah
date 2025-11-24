@@ -5,6 +5,6 @@
         public bool IsSeed { get; set; }
         public virtual ICollection<SchoolStage> SchoolStages { get; set; } = new HashSet<SchoolStage>();
         public virtual ICollection<MaterialStage> MaterialStages { get; set; } = new HashSet<MaterialStage>();
-
+        public virtual ICollection<JobAdvertisementSchoolStage> JobAdvertisementSchoolStage { get; set; } = new HashSet<JobAdvertisementSchoolStage>();
     }
 }

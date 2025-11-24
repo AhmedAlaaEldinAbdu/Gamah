@@ -1,0 +1,32 @@
+﻿[
+  {
+    "Id": "509caf8a-7ad0-40c2-902d-37638eb7c401",
+    "ArabicName": "اللغة العربية",
+    "EnglishName": "Arabic",
+    "IsSeed": true
+  },
+  {
+    "Id": "4625541f-308c-4931-b8be-4e4ed51ce85d",
+    "ArabicName": "اللغة الإنجليزية",
+    "EnglishName": "English",
+    "IsSeed": true
+  },
+  {
+    "Id": "75ab9a3d-545d-446e-a603-55eda31bf41d",
+    "ArabicName": "اللغة الفرنسية",
+    "EnglishName": "French",
+    "IsSeed": true
+  },
+  {
+    "Id": "e23c665d-0f7d-487c-92b5-c997410dbe17",
+    "ArabicName": "اللغة الإسبانية",
+    "EnglishName": "Spanish",
+    "IsSeed": true
+  },
+  {
+    "Id": "9dd17633-d020-4c11-acb4-5c636970e22c",
+    "ArabicName": "اللغة الألمانية",
+    "EnglishName": "German",
+    "IsSeed": true
+  }
+]
