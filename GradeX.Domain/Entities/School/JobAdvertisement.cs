@@ -28,7 +28,7 @@
         public virtual LKTeacherLevel LKTeacherLevel { get; set; }
         public virtual ICollection<JobAdvertisementGrade> JobAdvertisementGrade { get; set; } = new HashSet<JobAdvertisementGrade>();
         public virtual ICollection<JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; } = new HashSet<JobAdvertismentMaterial>(); //المواد الي هيدرسها
-        public virtual ICollection<JobAdvertisementCountry> JobAdvertisementCountries { get; set; } = new HashSet<JobAdvertisementCountry>(); //لتحديد الجنسيات
+        public virtual ICollection<JobAdvertisementCountry>? JobAdvertisementCountries { get; set; } = new HashSet<JobAdvertisementCountry>(); //لتحديد الجنسيات
         public virtual ICollection<JobAdvertisementQualification> JobAdvertisementQualifications { get; set; } = new HashSet<JobAdvertisementQualification>(); //المؤهل الدراسي
         public virtual ICollection<JobAdvertisementSchoolStage> JobAdvertisementSchoolStage { get; set; } = new HashSet<JobAdvertisementSchoolStage>();
         public virtual ICollection<JobAdvertisementLanguage> JobAdvertisementLanguages { get; set; } = new HashSet<JobAdvertisementLanguage>(); // اللغات
