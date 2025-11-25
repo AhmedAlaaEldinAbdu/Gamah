@@ -13,55 +13,55 @@
     "IsSeed": true
   },
   {
-    "Id": "c3e7f6g3-3333-4f3c-9e78-345678901003",
-    "ArabicName": "بكالوريوس لغة عربية + دبلوم تربوي",
+    "Id": "c3e7f6e3-3333-4f3c-9e78-345678901003",
+    "ArabicName": "بكالوريوس لغة عربية ,دبلوم تربوي",
     "EnglishName": "Bachelor of Arabic Language + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "d4f8g7h4-4444-4f4d-0f89-456789012004",
-    "ArabicName": "بكالوريوس لغة إنجليزية + دبلوم تربوي",
+    "Id": "807fc4d4-3139-4667-ba16-cdf2b86eb4bf",
+    "ArabicName": "بكالوريوس لغة إنجليزية ,دبلوم تربوي",
     "EnglishName": "Bachelor of English Language + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "e5g9h8i5-5555-4f5e-1g90-567890123005",
-    "ArabicName": "بكالوريوس رياضيات + دبلوم تربوي",
+    "Id": "44234bf7-571c-466e-9c10-48e2d3ab19ef",
+    "ArabicName": "بكالوريوس رياضيات ,دبلوم تربوي",
     "EnglishName": "Bachelor of Mathematics + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "f6h0i9j6-6666-4f6f-2h01-678901234006",
-    "ArabicName": "بكالوريوس علوم + دبلوم تربوي",
+    "Id": "6f120d51-6782-45f2-b557-dc5273dd8baf",
+    "ArabicName": "بكالوريوس علوم ,دبلوم تربوي",
     "EnglishName": "Bachelor of Science + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "g7i1j0k7-7777-4f7g-3i12-789012345007",
-    "ArabicName": "بكالوريوس موسيقى + دبلوم تربوي",
+    "Id": "fdc21ea3-528b-40a6-96a9-c379d17dde26",
+    "ArabicName": "بكالوريوس موسيقى ,دبلوم تربوي",
     "EnglishName": "Bachelor of Music + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "h7i2j1k8-8888-4f8h-4j23-890123456014",
-    "ArabicName": "بكالوريوس فنون + دبلوم تربوي",
+    "Id": "58d5a31a-e24e-49ae-81d8-c3045ca4cdc5",
+    "ArabicName": "بكالوريوس فنون ,دبلوم تربوي",
     "EnglishName": "Bachelor of Arts + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "i7j3k2l9-9999-4f9i-5k34-901234567015",
-    "ArabicName": "بكالوريوس تربية رياضية + دبلوم تربوي",
+    "Id": "a5b22a94-e520-4acd-90f3-7f9d1d61ca6d",
+    "ArabicName": "بكالوريوس تربية رياضية ,دبلوم تربوي",
     "EnglishName": "Bachelor of Physical Education + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "j7k4l3m0-aaaa-4f0j-6l45-012345678016",
-    "ArabicName": "بكالوريوس حاسب آلي + دبلوم تربوي",
+    "Id": "55dd0342-68e5-4a02-90fc-58d4a2907ded",
+    "ArabicName": "بكالوريوس حاسب آلي ,دبلوم تربوي",
     "EnglishName": "Bachelor of Computer Science + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "k7l5m4n1-bbbb-4f1k-7m56-123456789017",
+    "Id": "149c1776-f97e-4973-b46c-1b3623ea0581",
     "ArabicName": "دبلوم تربوي عام",
     "EnglishName": "General Educational Diploma",
     "IsSeed": true
@@ -69,37 +69,37 @@
 
   //مؤهلات إدارية
   {
-    "Id": "l2n6o5p2-cccc-4f2l-8n67-234567890012",
+    "Id": "1128d01e-cabe-4322-8449-1bec4fd60fc4",
     "ArabicName": "بكالوريوس إدارة أعمال",
     "EnglishName": "Bachelor of Business Administration",
     "IsSeed": true
   },
   {
-    "Id": "m3o7p6q3-dddd-4f3m-9o78-345678901013",
+    "Id": "11a47212-ea01-4dc6-ba86-37a83c4c5ab3",
     "ArabicName": "بكالوريوس محاسبة",
     "EnglishName": "Bachelor of Accounting",
     "IsSeed": true
   },
   {
-    "Id": "n4p8q7r4-eeee-4f4n-0p89-456789012018",
+    "Id": "d83b0c86-b509-4a78-90ed-d337164d2037",
     "ArabicName": "بكالوريوس مكتبات ومعلومات",
     "EnglishName": "Bachelor of Library and Information Science",
     "IsSeed": true
   },
   {
-    "Id": "o5q9r8s5-ffff-4f5o-1q90-567890123019",
+    "Id": "6ff1a949-42f7-4432-a945-c221577c8a82",
     "ArabicName": "بكالوريوس علم النفس / خدمة اجتماعية",
     "EnglishName": "Bachelor of Psychology / Social Work",
     "IsSeed": true
   },
   {
-    "Id": "p6r0s9t6-gggg-4f6p-2r01-678901234020",
+    "Id": "b4609646-d855-48b4-85b2-08bb2db543c6",
     "ArabicName": "دبلوم إدارة مكتبية",
     "EnglishName": "Diploma in Office Management",
     "IsSeed": true
   },
   {
-    "Id": "q7s1t0u7-hhhh-4f7q-3s12-789012345021",
+    "Id": "e2db105d-fb7e-42f3-8a4b-b14ba5b43fc3",
     "ArabicName": "دبلوم حاسب آلي",
     "EnglishName": "Diploma in Computer Science",
     "IsSeed": true

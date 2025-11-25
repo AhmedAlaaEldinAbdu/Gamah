@@ -25,6 +25,12 @@ public class GradeXDbContextSeeding
             await SeedApplicationFeatures(_GradeXDbContext);
             await SeedFacalities(_GradeXDbContext);
             await SeedSchoolStages(_GradeXDbContext);
+            await SeedLanguages(_GradeXDbContext);
+            await SeedLanguageLevels(_GradeXDbContext);
+            await SeedJobBenefits(_GradeXDbContext);
+            await SeedAdministrativePositions(_GradeXDbContext);
+            await SeedTeacherlevels(_GradeXDbContext);
+            await SeedLKQualifications(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -181,6 +187,236 @@ public class GradeXDbContextSeeding
                     {
                         existingschoolStage.ArabicName = schoolStage.ArabicName;
                         existingschoolStage.EnglishName = schoolStage.EnglishName;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+    private static async Task SeedLanguages(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKLanguagesSeedData.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKLanguage>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var entity in entities)
+                {
+                    var existingEntity = await _GradeXDbContext.LKLanguages
+                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+
+                    if (existingEntity == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKLanguages.Add(entity);
+                    }
+                    else
+                    {
+                        existingEntity.ArabicName = entity.ArabicName;
+                        existingEntity.EnglishName = entity.EnglishName;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+    private static async Task SeedLanguageLevels(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKLanguageLevelSeedData.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKLanguageLevel>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var entity in entities)
+                {
+                    var existingEntity = await _GradeXDbContext.LKLanguageLevels
+                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+
+                    if (existingEntity == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKLanguageLevels.Add(entity);
+                    }
+                    else
+                    {
+                        existingEntity.ArabicName = entity.ArabicName;
+                        existingEntity.EnglishName = entity.EnglishName;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+    private static async Task SeedJobBenefits(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKJobBenefitSeedData.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKJobBenefit>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var entity in entities)
+                {
+                    var existingEntity = await _GradeXDbContext.LKJobBenefits
+                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+
+                    if (existingEntity == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKJobBenefits.Add(entity);
+                    }
+                    else
+                    {
+                        existingEntity.ArabicName = entity.ArabicName;
+                        existingEntity.EnglishName = entity.EnglishName;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+    private static async Task SeedAdministrativePositions(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKAdministrativePositionSeedData.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKAdministrativePosition>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var entity in entities)
+                {
+                    var existingEntity = await _GradeXDbContext.LKAdministrativePositions
+                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+
+                    if (existingEntity == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKAdministrativePositions.Add(entity);
+                    }
+                    else
+                    {
+                        existingEntity.ArabicName = entity.ArabicName;
+                        existingEntity.EnglishName = entity.EnglishName;
+                        existingEntity.QualificationType = entity.QualificationType;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+    private static async Task SeedTeacherlevels(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKTeacherLevelSeedData.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKTeacherLevel>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var entity in entities)
+                {
+                    var existingEntity = await _GradeXDbContext.LKTeacherLevels
+                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+
+                    if (existingEntity == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKTeacherLevels.Add(entity);
+                    }
+                    else
+                    {
+                        existingEntity.ArabicName = entity.ArabicName;
+                        existingEntity.EnglishName = entity.EnglishName;
+                        existingEntity.QualificationType = entity.QualificationType;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+    private static async Task SeedLKQualifications(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKQualificationSeedData.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKQualification>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var entity in entities)
+                {
+                    var existingEntity = await _GradeXDbContext.LKQualifications
+                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+
+                    if (existingEntity == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKQualifications.Add(entity);
+                    }
+                    else
+                    {
+                        existingEntity.ArabicName = entity.ArabicName;
+                        existingEntity.EnglishName = entity.EnglishName;
                     }
                 }
 

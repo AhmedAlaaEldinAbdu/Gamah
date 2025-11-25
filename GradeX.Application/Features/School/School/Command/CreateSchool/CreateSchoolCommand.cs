@@ -62,7 +62,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 }
 
                 //مميزات التطبيق
-                if (request.createSchoolDto.ApplicationFeaturesId != null && request.createSchoolDto.ApplicationFeaturesId.Any())
+                if (request.createSchoolDto.ApplicationFeaturesId?.Any() == true)
                 {
                     foreach (var featureId in request.createSchoolDto.ApplicationFeaturesId)
                     {
@@ -84,7 +84,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 }
 
                 //تراخيص او شهادات المدرسة
-                if (request.createSchoolDto.LicensesAttachments != null && request.createSchoolDto.LicensesAttachments.Any())
+                if (request.createSchoolDto.LicensesAttachments?.Any() == true)
                 {
                     foreach (var attachment in request.createSchoolDto.LicensesAttachments)
                     {
@@ -105,7 +105,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 }
 
                 //مرافق المدرسة
-                if (request.createSchoolDto.Facilities != null && request.createSchoolDto.Facilities.Any())
+                if (request.createSchoolDto.Facilities?.Any() == true)
                 {
                     foreach (var facilityDto in request.createSchoolDto.Facilities)
                     {
@@ -157,7 +157,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                             };
                         }
                         //رفع تصاريح او شهادات المباني
-                        if (facilityDto.LicensesAttachmentFacilitiesDto != null && facilityDto.LicensesAttachmentFacilitiesDto.Any())
+                        if (facilityDto.LicensesAttachmentFacilitiesDto?.Any() == true)
                         {
                             foreach (var attach in facilityDto.LicensesAttachmentFacilitiesDto)
                             {
