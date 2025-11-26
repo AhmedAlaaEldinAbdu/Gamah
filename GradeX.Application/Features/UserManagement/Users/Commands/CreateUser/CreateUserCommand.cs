@@ -47,6 +47,7 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
                 Email = request.Email,
                 FullName = request.FullName,
                 PhoneNumber = request.PhoneNumber,
+                LKCountryId=request.LKCountryId,
                 EmailConfirmed = true,
                 PhoneNumberConfirmed = true
             };
@@ -68,6 +69,7 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
                 FullName = user.FullName,
                 Email = user.Email,
                 PhoneNumber = user.PhoneNumber,
+                LKCountryId=user.LKCountryId,
                 Roles = new List<string> { role.Name }
             };
 
