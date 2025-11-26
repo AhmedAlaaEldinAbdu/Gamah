@@ -146,3 +146,8 @@ public enum IdentityType
     MilitaryId = 4,      // الهوية العسكرية
     ResidenceId = 5      // إقامة للأجانب
 }
+
+public enum TransferDuration
+{
+  TwoWeeks =1,
+}
