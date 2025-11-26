@@ -1,0 +1,20 @@
+﻿[
+  {
+    "Id": "a91ddc94-1c0e-4bb1-b1cd-1ef8cc0e32c7",
+    "ArabicName": "توفير وسائل نقل",
+    "EnglishName": "Transportation Provided",
+    "IsSeed": true
+  },
+  {
+    "Id": "b7e39a33-f8d8-4ea2-aad6-7f884944c8c1",
+    "ArabicName": "الرعاية الصحية",
+    "EnglishName": "Health Care",
+    "IsSeed": true
+  },
+  {
+    "Id": "c4f7b82b-6309-4bdb-a23d-92c5663d81eb",
+    "ArabicName": "توفير سكن",
+    "EnglishName": "Housing Provided",
+    "IsSeed": true
+  }
+]
