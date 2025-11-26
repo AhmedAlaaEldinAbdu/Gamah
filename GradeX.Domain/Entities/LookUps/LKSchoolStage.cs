@@ -1,8 +1,12 @@
-﻿namespace GradeX.Domain.Entities.LookUps
+﻿using GradeX.Domain.Entities.Teachers;
+
+namespace GradeX.Domain.Entities.LookUps
 {
     public class LKSchoolStage : BaseLookupEntity
     {
         public bool IsSeed { get; set; }
+        public virtual ICollection<ExperainceStage> ExperainceStages { get; set; } = new HashSet<ExperainceStage>();
+
         public virtual ICollection<SchoolStage> SchoolStages { get; set; } = new HashSet<SchoolStage>();
         public virtual ICollection<MaterialStage> MaterialStages { get; set; } = new HashSet<MaterialStage>();
         public virtual ICollection<JobAdvertisementSchoolStage> JobAdvertisementSchoolStage { get; set; } = new HashSet<JobAdvertisementSchoolStage>();

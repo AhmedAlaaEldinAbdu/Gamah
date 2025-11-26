@@ -64,7 +64,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.LookUps.LKSchoolStage> LKSchoolStages { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKJobBenefit> LKJobBenefits { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKLanguage> LKLanguages { get; set; }
-    public DbSet<GradeX.Domain.Entities.LookUps.LKLanguageLevel> LKLanguageLevels { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKLevel> LKLanguageLevels { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKQualification> LKQualifications { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKAdministrativePosition> LKAdministrativePositions { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKTeacherLevel> LKTeacherLevels { get; set; }
@@ -90,7 +90,17 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public DbSet<SystemSetting> SystemSettings { get; set; }
 
-
+    #region Teacher
+    public DbSet<GradeX.Domain.Entities.Teachers.Teacher> Teachers { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherLanguage> TeacherLanguages { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherMaterial> TeacherMaterials { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TechnicalApp> TechnicalApps { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TechnicalSkill> TechnicalSkills { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TrainingCourse> TrainingCourses { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.ExperainceAttachment> ExperainceAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.ExperainceStage> ExperainceStages { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.Experaince> Experainces { get; set; }
+    #endregion
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
 
