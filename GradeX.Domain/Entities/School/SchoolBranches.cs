@@ -1,4 +1,6 @@
-﻿namespace GradeX.Domain.Entities.School
+﻿using GradeX.Domain.Entities.Teachers;
+
+namespace GradeX.Domain.Entities.School
 {
     public class SchoolBranches : BaseAuditableEntity
     {
@@ -20,5 +22,7 @@
         public string? Address { get; set; } //Full address
         public Guid SchoolId { get; set; }
         public virtual School School { get; set; }
+        public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
+
     }
 }
