@@ -10,5 +10,19 @@ namespace GradeX.Domain.Entities.School
         public Guid? TeacherId { get; set; }
         public virtual Teacher? Teacher { get; set; }
 
+        public WorkShedule WorkShedule { get; set; }
+
+        public Guid LKSchoolStageId { get; set; }
+        public virtual LKSchoolStage LKSchoolStage { get; set; }
+
+        public bool UseProfileResume { get; set; }
+        public string? ResumeFile { get; set; }
+
+        public bool WorksInAnotherSchool { get; set; }
+
+        public TransferDuration? TransferDuration { get; set; }
+        
+        public int ExperienceYears { get; set; }
+
     }
 }
