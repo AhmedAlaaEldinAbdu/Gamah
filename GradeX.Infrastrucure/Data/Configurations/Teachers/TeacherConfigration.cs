@@ -32,9 +32,9 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
                 .HasForeignKey(t => t.SchoolBrancheId)
                 .OnDelete(DeleteBehavior.SetNull);
 
-            builder.HasOne(t => t.lKCountries)
+            builder.HasOne(t => t.Nationality)
                 .WithMany()
-                .HasForeignKey(t => t.LKCountryId)
+                .HasForeignKey(t => t.NationalityId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(t => t.LKAdministrativePosition)
@@ -80,7 +80,6 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
 
             // Properties configuration
             builder.Property(t => t.IdentityNumber)
-                .IsRequired()
                 .HasMaxLength(50);
 
             builder.Property(t => t.DraivingLicenseNumber)

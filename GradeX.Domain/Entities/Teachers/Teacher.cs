@@ -10,16 +10,16 @@ namespace GradeX.Domain.Entities.Teachers
         public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
         public QualificationType Job {  get; set; }
         public DateTime BerthDate { get; set; }
-        public Guid LKCountryId { get; set; }
-        public virtual LKCountries lKCountries { get; set; }
+        public Guid NationalityId { get; set; }
+        public virtual LKCountries Nationality { get; set; }
         public Guid? LKAdministrativePositionId { get; set; }
         public virtual LKAdministrativePosition? LKAdministrativePosition { get; set; }
         public Guid? LKTeacherLevelId { get; set; }
         public virtual LKTeacherLevel? LKTeacherLevel { get; set; }
         public virtual ICollection<TeacherMaterial> TeacherMaterials { get; set; } = new HashSet<TeacherMaterial>();
 
-        public IdentityType IdentityType { get; set; }
-        public string IdentityNumber { get; set; }
+        public IdentityType? IdentityType { get; set; }
+        public string? IdentityNumber { get; set; }
 
         public string?  DraivingLicenseNumber { get; set; }
         public SocialStatus? SocialStatus{ get; set; }

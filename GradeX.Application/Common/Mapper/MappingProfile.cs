@@ -18,6 +18,7 @@ namespace GradeX.Application.Common.Mapper
             LanguageMapping();
             LKQualificationMapping();
             InterviewMapping();
+            TeacherMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)

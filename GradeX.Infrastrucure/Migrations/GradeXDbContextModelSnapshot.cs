@@ -2038,11 +2038,10 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("IdentityNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int>("IdentityType")
+                    b.Property<int?>("IdentityType")
                         .HasColumnType("int");
 
                     b.Property<string>("Indrodaction")
@@ -2065,9 +2064,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid?>("LKCountriesId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("LKCountryId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid?>("LKTeacherLevelId")
                         .HasColumnType("uniqueidentifier");
 
@@ -2075,6 +2071,9 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("NationalityId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("ResumeFile")
@@ -2102,9 +2101,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LKCountriesId");
 
-                    b.HasIndex("LKCountryId");
-
                     b.HasIndex("LKTeacherLevelId");
+
+                    b.HasIndex("NationalityId");
 
                     b.HasIndex("SchoolBrancheId");
 
@@ -3323,16 +3322,16 @@ namespace GradeX.Infrastructure.Migrations
                         .WithMany("Teachers")
                         .HasForeignKey("LKCountriesId");
 
-                    b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "lKCountries")
-                        .WithMany()
-                        .HasForeignKey("LKCountryId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKTeacherLevel", "LKTeacherLevel")
                         .WithMany()
                         .HasForeignKey("LKTeacherLevelId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "Nationality")
+                        .WithMany()
+                        .HasForeignKey("NationalityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
                         .WithMany()
@@ -3352,11 +3351,11 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("LKTeacherLevel");
 
+                    b.Navigation("Nationality");
+
                     b.Navigation("SchoolBranches");
 
                     b.Navigation("User");
-
-                    b.Navigation("lKCountries");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Teachers.TeacherLanguage", b =>

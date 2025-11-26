@@ -84,7 +84,7 @@ public enum SchoolStatus
     Accept = 1, //مقبول
     Reject = 2, //مرفوض
     Pending = 3, //قيد المراجعة
-    Deleted = 4 //محذوف
+    Deleted = 4, //محذوف
 }
 public enum SchoolGender
 {

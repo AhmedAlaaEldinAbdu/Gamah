@@ -9,5 +9,6 @@ namespace GradeX.Domain.Entities.School
 
         public Guid? TeacherId { get; set; }
         public virtual Teacher? Teacher { get; set; }
+
     }
 }
