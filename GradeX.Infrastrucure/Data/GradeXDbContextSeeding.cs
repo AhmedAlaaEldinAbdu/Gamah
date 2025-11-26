@@ -242,7 +242,7 @@ public class GradeXDbContextSeeding
             Path.Combine("SeedData", "LKLanguageLevelSeedData.json")
         );
 
-        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKLanguageLevel>>(entityDataAsJson);
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKLevel>>(entityDataAsJson);
 
         if (entities != null && entities.Any())
         {

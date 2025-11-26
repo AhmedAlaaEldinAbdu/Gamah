@@ -9,6 +9,6 @@
         public virtual LKLanguage LKLanguage { get; set; }
 
         public Guid LKLanguageLevelId { get; set; }
-        public virtual LKLanguageLevel LKLanguageLevel { get; set; }
+        public virtual LKLevel LKLanguageLevel { get; set; }
     }
 }

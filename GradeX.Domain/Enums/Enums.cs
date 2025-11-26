@@ -43,11 +43,24 @@ public enum Salary
     Later = 1,
     Approximate = 2
 }
+public enum QualificationStudyType
+{
+    Academic = 1,     // أكاديمي
+    Professional = 2  // مهني
+}
+
 public enum TeacherGender
 {
     Male = 1,
     Female = 2,
     Both = 3
+}
+public enum SocialStatus
+{
+    Single = 1,        // أعزب / آنسة
+    Married = 2,       // متزوج / متزوجة
+    Divorced = 3,      // مطلق / مطلقة
+    Widowed = 4        // أرمل / أرملة
 }
 public enum WorkShedule
 {
@@ -120,3 +133,11 @@ public enum Days
     Saturday = 7
 }
 
+public enum IdentityType
+{
+    NationalId = 1,      // الرقم القومي
+    Passport = 2,        // جواز السفر
+    DrivingLicense = 3,  // رخصة القيادة
+    MilitaryId = 4,      // الهوية العسكرية
+    ResidenceId = 5      // إقامة للأجانب
+}

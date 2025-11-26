@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities.Books;
+using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Domain.Entities.Education
 {
@@ -9,6 +10,7 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<MaterialStage> MaterialStages { get; set; } = new HashSet<MaterialStage>();
         public virtual ICollection<BookGrade> BookGrades { get; set; } = new HashSet<BookGrade>();
         public virtual ICollection<JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; } = new HashSet<JobAdvertismentMaterial>();
+        public virtual ICollection<TeacherMaterial> TeacherMaterials { get; set; } = new HashSet<TeacherMaterial>();
 
 
     }
