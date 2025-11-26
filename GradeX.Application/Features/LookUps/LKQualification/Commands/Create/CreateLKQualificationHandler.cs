@@ -1,0 +1,27 @@
+﻿using GradeX.Application.Features.LKQualifications.Queries.GetById;
+
+namespace GradeX.Application.Features.LKQualifications.Commands.Create
+
+{
+    public class CreateLKQualificationHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateLKQualificationCommand, ResponseResult<LKQualificationDto>>
+    {
+
+
+        public async Task<ResponseResult<LKQualificationDto>> Handle(CreateLKQualificationCommand request, CancellationToken cancellationToken)
+        {
+
+
+            var entity = _mapper.Map<LKQualification>(request.Dto);
+
+
+            await _unitOfWork.LKRepository<LKQualification>().AddAsync(entity);
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
+            var dto = await _mediator.Send(new GetLKQualificationByIdQuery { Id = entity.Id });
+
+            return ResponseResult<LKQualificationDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+        }
+    }
+
+}
