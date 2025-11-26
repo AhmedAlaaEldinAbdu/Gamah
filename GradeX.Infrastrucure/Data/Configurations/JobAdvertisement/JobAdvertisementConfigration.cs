@@ -47,6 +47,10 @@ namespace GradeX.Infrastructure.Data.Configurations.JobAdvertisement
                    .HasForeignKey(x => x.LKTeacherLevelId)
                    .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasOne(x => x.SchoolBranches)
+                .WithMany(p => p.JobAdvertisement)
+                .HasForeignKey(x => x.SchoolBranchesId)
+                .OnDelete(DeleteBehavior.Restrict);
             // Optional text fields
             builder.Property(x => x.JobDescription).HasMaxLength(2000);
             builder.Property(x => x.JobResponsibilities).HasMaxLength(2000);

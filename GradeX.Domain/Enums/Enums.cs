@@ -4,6 +4,11 @@ public enum LeaveCategory
     Static = 1, 
     Official = 2  
 }
+public enum InterViewType
+{
+    online = 1,
+    offline = 2
+}
 public enum PermissionType
 {
     Users = 1,

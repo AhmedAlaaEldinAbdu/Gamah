@@ -1,7 +1,10 @@
-﻿namespace GradeX.Domain.Entities.School
+﻿using GradeX.Domain.Entities.Teachers;
+
+namespace GradeX.Domain.Entities.School
 {
     public class JobAdvertisement : BaseAuditableEntity
     {
+        public string? Name { get; set; } 
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
         public Guid MaterialId { get; set; }
         public virtual Material Material { get; set; } //التخصص
@@ -33,6 +36,10 @@
         public virtual ICollection<JobAdvertisementSchoolStage> JobAdvertisementSchoolStage { get; set; } = new HashSet<JobAdvertisementSchoolStage>();
         public virtual ICollection<JobAdvertisementLanguage> JobAdvertisementLanguages { get; set; } = new HashSet<JobAdvertisementLanguage>(); // اللغات
         public virtual ICollection<JobAdvertisementJobBenefit> JobAdvertisementLKJobBenefit { get; set; } = new HashSet<JobAdvertisementJobBenefit>(); //المزايا
+        public virtual ICollection<ApplicationsJobAdvertisement> ApplicationsJobAdvertisements { get; set; } = new HashSet<ApplicationsJobAdvertisement>(); //المزايا
+        public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>(); 
+        public Guid SchoolBranchesId { get; set; }
+        public virtual SchoolBranches SchoolBranches { get; set; }
 
 
     }

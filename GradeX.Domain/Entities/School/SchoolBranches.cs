@@ -23,6 +23,7 @@ namespace GradeX.Domain.Entities.School
         public Guid SchoolId { get; set; }
         public virtual School School { get; set; }
         public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
-
+        public virtual ICollection<JobAdvertisement> JobAdvertisement { get; set; } = new HashSet<JobAdvertisement>();
+        public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>();
     }
 }

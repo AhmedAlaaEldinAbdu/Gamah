@@ -17,6 +17,7 @@ namespace GradeX.Application.Common.Mapper
             BookMapping();
             LanguageMapping();
             LKQualificationMapping();
+            InterviewMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)
