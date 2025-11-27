@@ -14,6 +14,8 @@ namespace GradeX.Application.Features.Materials.Queries.GetById
                             .Select(x => new MaterialDto
                             {
                                 Id = x.Id,
+                                Name = x.Name,
+                                NameEn = x.NameEn,
                                 MaterialLevel = x.MaterialLevel,
                                 SchoolStages = x.MaterialStages.Select(sc => new SchoolStagesDto
                                 {

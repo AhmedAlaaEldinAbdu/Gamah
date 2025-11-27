@@ -4,7 +4,8 @@ namespace GradeX.Domain.Entities.School
 {
     public class JobAdvertisement : BaseAuditableEntity
     {
-        public string? Name { get; set; } 
+        public string? Name { get; set; }
+        public string? NameEn { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
         public Guid MaterialId { get; set; }
         public virtual Material Material { get; set; } //التخصص
