@@ -1,4 +1,6 @@
-﻿namespace GradeX.Domain.Entities.Education
+﻿using GradeX.Domain.Entities.Teachers;
+
+namespace GradeX.Domain.Entities.Education
 {
     public class Classroom : BaseAuditableEntity
     {
@@ -13,6 +15,8 @@
         public int StudentNumber { get; set; }
         public string? Note { get; set; }
         public string? ImagePath { get; set; }
+        public virtual ICollection<TeacherAssignmentClassroom> Classrooms { get; set; }
+           = new HashSet<TeacherAssignmentClassroom>();
 
 
 

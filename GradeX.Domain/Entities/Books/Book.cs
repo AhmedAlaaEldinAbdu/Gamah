@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Common;
+using GradeX.Domain.Entities.Teachers;
 using GradeX.Domain.Enums;
 
 namespace GradeX.Domain.Entities.Books
@@ -28,5 +29,7 @@ namespace GradeX.Domain.Entities.Books
         }
         public Guid BookGradeId { get; set; }
         public virtual BookGrade BookGrade {  get; set; }
+        public virtual ICollection<TeacherAssignmentBook> Books { get; set; }
+         = new HashSet<TeacherAssignmentBook>();
     }
 }
