@@ -18,6 +18,8 @@
                       {
                           Id = x.Id,
                           MaterialLevel = x.MaterialLevel,
+                          Name= x.Name,
+                          NameEn=x.NameEn,
                           SchoolStages = x.MaterialStages.Select(sc => new SchoolStagesDto
                           {
                               Id = sc.Id,

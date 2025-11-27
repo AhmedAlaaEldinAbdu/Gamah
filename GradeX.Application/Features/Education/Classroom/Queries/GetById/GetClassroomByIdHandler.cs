@@ -14,16 +14,19 @@ namespace GradeX.Application.Features.Classrooms.Queries.GetById
                             .Select(x => new ClassroomDto
                             {
                                 Id = x.Id,
-                                Name= x.Name,
+                                Name = x.Name,
+                                NameEn = x.NameEn,
                                 AcademicSystemId = x.AcademicSystemId,
-                                AcademicSystemName=x.AcademicSystem.NameAr,
+                                AcademicSystemName = x.AcademicSystem.NameAr,
                                 Alias = x.Alias,
-                                CreationDate=x.Created,
-                                GradeId=x.GradeId,
-                                GradeName=x.Grade.NameAr,
-                                ImagePath=x.ImagePath,
-                                Note=x.Note,
-                                StudentNumber=x.StudentNumber,
+                                AliasEn = x.AliasEn,
+                                CreationDate = x.Created,
+                                GradeId = x.GradeId,
+                                GradeName = x.Grade.NameAr,
+                                ImagePath = x.ImagePath,
+                                Note = x.Note,
+                                NoteEn = x.NoteEn,
+                                StudentNumber = x.StudentNumber,
 
                             })
                             .FirstOrDefaultAsync(cancellationToken);

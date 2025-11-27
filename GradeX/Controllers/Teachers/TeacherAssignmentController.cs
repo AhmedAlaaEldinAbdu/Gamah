@@ -5,6 +5,7 @@ using GradeX.Application.Features.TeacherAssignments.Commands.Delete;
 using GradeX.Application.Features.TeacherAssignments.Commands.Update;
 using GradeX.Application.Features.TeacherAssignments.Queries.GetAll;
 using GradeX.Application.Features.TeacherAssignments.Queries.GetById;
+using GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllTeacherClass;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -15,6 +16,14 @@ public class TeacherAssignmentController : BaseController
     /// </summary>
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] GetAllTeacherAssignmentsQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
+
+    [HttpGet("GetAllTeacherClass")]
+    public async Task<IActionResult> GetAllTeacherClass([FromQuery] GetAllTeacherClassQuery Query)
     {
         var result = await _mediator.Send(Query);
 

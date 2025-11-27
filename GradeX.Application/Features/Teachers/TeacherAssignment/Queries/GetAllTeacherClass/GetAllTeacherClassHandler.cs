@@ -26,7 +26,7 @@ namespace GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllT
                                         .Sum(c => c.StudentNumber),
                                     MaterailCount = t.TeacherAssignments.Select(a => a.MaterialId).Distinct().Count(),
                                     BookCount = t.TeacherAssignments
-                                        .SelectMany(a => a.Books)
+                                        .SelectMany(a => a.Books)   
                                         .Select(b => b.BookId)
                                         .Distinct()
                                         .Count(),
