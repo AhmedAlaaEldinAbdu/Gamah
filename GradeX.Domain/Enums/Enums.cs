@@ -151,3 +151,12 @@ public enum TransferDuration
 {
   TwoWeeks =1,
 }
+
+public enum ApplicationStatus
+{
+    Accept = 1, //مقبول
+    Reject = 2, //مرفوض
+    Pending = 3, //قيد المراجعة
+    Deleted = 4, //محذوف
+    Archived =5, //مؤرشف
+}

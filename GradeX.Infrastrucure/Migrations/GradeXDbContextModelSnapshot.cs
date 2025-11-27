@@ -947,6 +947,9 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int?>("ApplicationStatus")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -962,7 +965,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("JobAdvertisementId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("LKSchoolStageId")
+                    b.Property<Guid?>("LKSchoolStageId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("LastModified")
@@ -2941,8 +2944,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
                         .WithMany("ApplicationsJobAdvertisements")
                         .HasForeignKey("LKSchoolStageId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
                         .WithMany("ApplicationsJobAdvertisements")
