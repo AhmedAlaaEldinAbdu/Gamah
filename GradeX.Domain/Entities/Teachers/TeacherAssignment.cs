@@ -10,6 +10,8 @@ namespace GradeX.Domain.Entities.Teachers
     {
         public Guid TeacherId { get; set; }
         public virtual Teacher Teacher { get; set; }
+        public Guid MaterialId { get; set; }
+        public virtual Material Material { get; set;}
 
         public Guid GradeId { get; set; }
         public virtual Grade Grade { get; set; }
