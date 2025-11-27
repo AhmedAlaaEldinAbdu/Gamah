@@ -21,7 +21,6 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto
         public bool WorksInAnotherSchool { get; set; }
 
         public TransferDuration? TransferDuration { get; set; }
-        public ApplicationStatus? ApplicationStatus { get; set; }
 
         public int ExperienceYears { get; set; }
     }

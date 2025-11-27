@@ -1,11 +1,8 @@
 ﻿
-
-using Ardalis.Result;
-using GradeX.Application.Common.Response;
 using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Features.School.JobAdvertisment.Dto;
+using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById;
+using GradeX.Application.Features.School.JobAdvertisment.Queries.GetById;
 using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Command.Create
@@ -17,7 +14,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Comman
         {
             var entity = _mapper.Map<Domain.Entities.School.ApplicationsJobAdvertisement>(request.dto);
 
-
+            entity.ApplicationStatus = ApplicationStatus.Pending;
             if (request.dto.ResumeFile != null)
             {
 
@@ -36,7 +33,8 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Comman
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return ResponseResult<ApplicationsJobAdvertisementDto>.Success( new ApplicationsJobAdvertisementDto{Id = entity.Id});
+            var result = await _mediator.Send(new GetApplicationsJobAdvertisementByIdQuery (entity.Id));
+            return ResponseResult<ApplicationsJobAdvertisementDto>.Success( result.Data);
         }
     }
 }
