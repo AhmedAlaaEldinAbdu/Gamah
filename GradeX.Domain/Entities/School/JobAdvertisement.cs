@@ -23,13 +23,12 @@ namespace GradeX.Domain.Entities.School
         public WorkShedule WorkShedule { get; set; } //نوع الدوام
         public TimeSpan WorkStartTime { get; set; }
         public TimeSpan WorkEndTime { get; set; }
-        public Guid LKAdministrativePositionId { get; set; }
-        public virtual LKAdministrativePosition LKAdministrativePosition { get; set; }
-        public Guid LKTeacherLevelId { get; set; }
-        public virtual LKTeacherLevel LKTeacherLevel { get; set; }
+        public Guid? LKAdministrativePositionId { get; set; }
+        public virtual LKAdministrativePosition? LKAdministrativePosition { get; set; }
+        public Guid? LKTeacherLevelId { get; set; }
+        public virtual LKTeacherLevel? LKTeacherLevel { get; set; }
         public virtual ICollection<JobAdvertismentTechnicalSkills> JobAdvertismentTechnicalSkills { get; set; } = new HashSet<JobAdvertismentTechnicalSkills>();
         public virtual ICollection<JobAdvertismentPersonalSkills> JobAdvertismentPersonalSkills { get; set; } = new HashSet<JobAdvertismentPersonalSkills>();
-        public virtual ICollection<JobAdvertisementGrade> JobAdvertisementGrade { get; set; } = new HashSet<JobAdvertisementGrade>();
         public virtual ICollection<JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; } = new HashSet<JobAdvertismentMaterial>(); //المواد الي هيدرسها
         public virtual ICollection<JobAdvertisementCountry>? JobAdvertisementCountries { get; set; } = new HashSet<JobAdvertisementCountry>(); //لتحديد الجنسيات
         public virtual ICollection<JobAdvertisementQualification> JobAdvertisementQualifications { get; set; } = new HashSet<JobAdvertisementQualification>(); //المؤهل الدراسي

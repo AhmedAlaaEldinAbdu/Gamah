@@ -14,6 +14,10 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetById
                             .Select(x => new JobAdvertismentDto
                             {
                                 Id = x.Id,
+                                Name = x.Name,
+                                SchoolBranchId = x.SchoolBranchesId,
+                                SchoolNameAr = x.SchoolBranches.School.NameAr,
+                                SchoolNameEn = x.SchoolBranches.School.NameEn,
                                 QualificationType = x.QualificationType,
                                 MaterialId = x.MaterialId,
                                 MaterialNameAr = x.Material.Name,
@@ -44,19 +48,12 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetById
                                     PersonalSkillId = ps.PersonalSkillsId,
                                     PersonalSkillName = ps.PersonalSkills.Name
                                 }).ToList() ?? new List<JobAdvertismentPersonalSkillsDto>(),
-                                LKAdministrativePositionId = x.LKAdministrativePositionId,
-                                LKAdministrativePositionNameAr = x.LKAdministrativePosition.ArabicName,
-                                LKAdministrativePositionNameEn = x.LKAdministrativePosition.EnglishName,
-                                LKTeacherLevelId = x.LKTeacherLevelId,
-                                LKTeacherLevelNameAr = x.LKTeacherLevel.ArabicName,
-                                LKTeacherLevelNameEn = x.LKTeacherLevel.EnglishName,
-                                JobAdvertisementGradeDto = x.JobAdvertisementGrade.Select(g => new JobAdvertisementGradeDto
-                                {
-                                    Id = g.Id,
-                                    GradeId = g.GradeId,
-                                    GradeNameAr = g.Grade.NameAr ?? "",
-                                    GradeNameEn = g.Grade.NameEn ?? ""
-                                }).ToList() ?? new List<JobAdvertisementGradeDto>(),
+                                LKAdministrativePositionId = x.LKAdministrativePositionId ?? Guid.Empty,
+                                LKAdministrativePositionNameAr = x.LKAdministrativePosition.ArabicName ?? "",
+                                LKAdministrativePositionNameEn = x.LKAdministrativePosition.EnglishName ?? "",
+                                LKTeacherLevelId = x.LKTeacherLevelId ?? Guid.Empty,
+                                LKTeacherLevelNameAr = x.LKTeacherLevel.ArabicName ?? "",
+                                LKTeacherLevelNameEn = x.LKTeacherLevel.EnglishName ?? "",
                                 JobAdvertisementCountryDto = x.JobAdvertisementCountries.Select(c => new JobAdvertisementCountryDto
                                 {
                                     Id = c.Id,

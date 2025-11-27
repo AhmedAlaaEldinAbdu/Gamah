@@ -62,9 +62,6 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
             }
             #endregion
 
-            SyncCollection(job.JobAdvertisementGrade, dto.JobAdvertisementGradeDto ?? Enumerable.Empty<CreateJobAdvertisementGradeDto>(),
-                db => db.GradeId, dto => dto.GradeId, dto => new JobAdvertisementGrade { GradeId = dto.GradeId });
-
             SyncCollection(job.JobAdvertismentMaterials, dto.JobAdvertismentMaterialDto ?? Enumerable.Empty<CreateJobAdvertismentMaterialDto>(),
                 db => db.MaterialId, dto => dto.MaterialId, dto => new JobAdvertismentMaterial { MaterialId = dto.MaterialId });
 

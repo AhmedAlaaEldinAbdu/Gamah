@@ -21,11 +21,10 @@
         public WorkShedule WorkShedule { get; set; } //نوع الدوام
         public TimeSpan WorkStartTime { get; set; }
         public TimeSpan WorkEndTime { get; set; }
-        public Guid LKAdministrativePositionId { get; set; }
-        public Guid LKTeacherLevelId { get; set; }
+        public Guid? LKAdministrativePositionId { get; set; }
+        public Guid? LKTeacherLevelId { get; set; }
         public ICollection<CreateJobAdvertismentTechnicalSkillsDto> JobAdvertismentTechnicalSkillsDto { get; set; } = new List<CreateJobAdvertismentTechnicalSkillsDto>();
         public ICollection<CreateJobAdvertismentPersonalSkillsDto> JobAdvertismentPersonalSkillsDto { get; set; } = new List<CreateJobAdvertismentPersonalSkillsDto>();
-        public ICollection<CreateJobAdvertisementGradeDto> JobAdvertisementGradeDto { get; set; } = new List<CreateJobAdvertisementGradeDto>();
         public ICollection<CreateJobAdvertismentMaterialDto> JobAdvertismentMaterialDto { get; set; } = new List<CreateJobAdvertismentMaterialDto>();
         public ICollection<CreateJobAdvertisementCountryDto> JobAdvertisementCountryDto { get; set; } = new List<CreateJobAdvertisementCountryDto>();
         public ICollection<CreateJobAdvertisementQualificationDto> JobAdvertisementQualificationDto { get; set; } = new List<CreateJobAdvertisementQualificationDto>();
@@ -40,10 +39,6 @@
     public class CreateJobAdvertismentPersonalSkillsDto
     {
         public string PersonalSkillName { get; set; }
-    }
-    public class CreateJobAdvertisementGradeDto
-    {
-        public Guid GradeId { get; set; }
     }
     public class CreateJobAdvertismentMaterialDto
     {

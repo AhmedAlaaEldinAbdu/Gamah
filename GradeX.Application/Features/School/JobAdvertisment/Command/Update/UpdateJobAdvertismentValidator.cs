@@ -1,4 +1,6 @@
-﻿using GradeX.Application.Features.School.JobAdvertisment.Dto;
+﻿using FluentValidation;
+using GradeX.Application.Features.School.JobAdvertisment.Dto;
+using GradeX.Domain.Enums;
 
 namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
 {
@@ -10,123 +12,132 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
         {
             _unitOfWork = unitOfWork;
 
+            RuleFor(x => x.requestDto)
+                .NotNull().WithMessage("UpdateJobAdvertismentDtoIsRequired")
+                .DependentRules(() =>
+                {
+                    // اسم الإعلان
+                    RuleFor(x => x.requestDto.Name)
+                        .NotEmpty().WithMessage("JobNameIsRequired");
 
-            When(x => x.requestDto != null, () =>
-            {
-                RuleFor(x => x.requestDto.Name)
-                    .NotEmpty().WithMessage("JobNameIsRequired");
+                    // الفرع
+                    RuleFor(x => x.requestDto.SchoolBranchId)
+                        .NotEmpty().WithMessage("SchoolBranchIsRequired")
+                        .MustAsync(async (id, _) =>
+                            await _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>()
+                                .ExistsAsync(id))
+                        .WithMessage("InvalidSchoolBranchId");
 
-                RuleFor(x => x.requestDto.SchoolBranchId)
-                    .NotEmpty().WithMessage("SchoolBranchIsRequired")
-                    .MustAsync(async (id, cancellation) =>
-                    {
-                        return await _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>()
-                            .ExistsAsync(id);
-                    }).WithMessage("InvalidSchoolBranchId");
+                    // المادة الأساسية
+                    RuleFor(x => x.requestDto.MaterialId)
+                        .NotEmpty().WithMessage("MaterialIdIsRequired")
+                        .MustAsync(async (id, _) =>
+                            await _unitOfWork.Repository<Domain.Entities.Education.Material>()
+                                .ExistsAsync(id))
+                        .WithMessage("InvalidMaterialId");
 
-                RuleFor(x => x.requestDto.MaterialId)
-                    .NotEmpty().WithMessage("MaterialIdIsRequired")
-                    .MustAsync(async (id, cancellation) =>
-                    {
-                        return await _unitOfWork.Repository<Domain.Entities.Education.Material>()
-                            .ExistsAsync(id);
-                    }).WithMessage("InvalidMaterialId");
+                    // المواد المضافة
+                    RuleForEach(x => x.requestDto.JobAdvertismentMaterialDto)
+                        .ChildRules(mat =>
+                        {
+                            mat.RuleFor(m => m.MaterialId)
+                                .NotEmpty().WithMessage("MaterialIsRequired")
+                                .MustAsync(async (id, _) =>
+                                    await _unitOfWork.Repository<Domain.Entities.Education.Material>()
+                                        .ExistsAsync(id))
+                                .WithMessage("InvalidMaterialId");
+                        })
+                        .When(x => x.requestDto.JobAdvertismentMaterialDto != null)
+                        .OverridePropertyName("JobAdvertismentMaterialDto");
 
-                RuleForEach(x => x.requestDto.JobAdvertismentMaterialDto)
-                    .ChildRules(mat =>
-                    {
-                        mat.RuleFor(m => m.MaterialId)
-                            .NotEmpty().WithMessage("MaterialIsRequired")
-                            .MustAsync(async (id, cancellation) =>
-                            {
-                                return await _unitOfWork.Repository<Domain.Entities.Education.Material>()
-                                    .ExistsAsync(id);
-                            })
-                            .WithMessage("InvalidMaterialId");
-                    });
+                    // النوع الإداري
+                    RuleFor(x => x.requestDto.LKAdministrativePositionId)
+                        .NotEmpty().WithMessage("AdministrativePositionIsRequired")
+                        .When(x => x.requestDto.QualificationType == QualificationType.Administrative);
 
+                    RuleFor(x => x.requestDto.LKAdministrativePositionId)
+                        .MustAsync(async (id, _) =>
+                            id.HasValue &&
+                            await _unitOfWork
+                                .LKRepository<Domain.Entities.LookUps.LKAdministrativePosition>()
+                                .ExistsAsync(id.Value))
+                        .When(x =>
+                            x.requestDto.QualificationType == QualificationType.Administrative &&
+                            x.requestDto.LKAdministrativePositionId.HasValue)
+                        .WithMessage("InvalidAdministrativePositionId");
 
-                // لو النوع إداري، AdministrativePosition مطلوب
-                RuleFor(x => x.requestDto.LKAdministrativePositionId)
-                    .NotEmpty().WithMessage("AdministrativePositionIsRequired.")
-                    .MustAsync(async (id, cancellation) =>
-                    {
-                        return await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKAdministrativePosition>()
-                            .ExistsAsync(id);
-                    })
-                    .When(x => x.requestDto.QualificationType == QualificationType.Administrative)
-                    .WithMessage("InvalidAdministrativePositionId");
+                    // النوع التعليمي
+                    RuleFor(x => x.requestDto.LKTeacherLevelId)
+                        .NotEmpty().WithMessage("TeacherLevelIsRequired")
+                        .When(x => x.requestDto.QualificationType == QualificationType.Teaching);
 
-                // لو النوع تعليمي، TeacherLevel مطلوب
-                RuleFor(x => x.requestDto.LKTeacherLevelId)
-                    .NotEmpty().WithMessage("TeacherLevelIsRequired")
-                    .MustAsync(async (id, cancellation) =>
-                    {
-                        return await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKTeacherLevel>()
-                            .ExistsAsync(id);
-                    })
-                    .When(x => x.requestDto.QualificationType == QualificationType.Teaching)
-                    .WithMessage("InvalidTeacherLevelId");
+                    RuleFor(x => x.requestDto.LKTeacherLevelId)
+                        .MustAsync(async (id, _) =>
+                            id.HasValue &&
+                            await _unitOfWork
+                                .LKRepository<Domain.Entities.LookUps.LKTeacherLevel>()
+                                .ExistsAsync(id.Value))
+                        .When(x =>
+                            x.requestDto.QualificationType == QualificationType.Teaching &&
+                            x.requestDto.LKTeacherLevelId.HasValue)
+                        .WithMessage("InvalidTeacherLevelId");
 
+                    // المهارات التقنية
+                    RuleForEach(x => x.requestDto.JobAdvertismentTechnicalSkillsDto)
+                        .ChildRules(ts =>
+                        {
+                            ts.RuleFor(t => t.TechnicalAppName)
+                                .NotEmpty().WithMessage("TechnicalSkillNameIsRequired");
+                        })
+                        .When(x => x.requestDto.JobAdvertismentTechnicalSkillsDto != null)
+                        .OverridePropertyName("JobAdvertismentTechnicalSkillsDto");
 
-                RuleForEach(x => x.requestDto.JobAdvertisementGradeDto ?? Enumerable.Empty<CreateJobAdvertisementGradeDto>())
-                    .ChildRules(grade =>
-                    {
-                        grade.RuleFor(g => g.GradeId)
-                            .NotEmpty().WithMessage("GradeIsRequired")
-                            .MustAsync(async (id, cancellation) =>
-                            {
-                                return await _unitOfWork.Repository<Domain.Entities.Education.Grade>()
-                                    .ExistsAsync(id);
-                            }).WithMessage("InvalidGradeId");
-                    });
+                    // المهارات الشخصية
+                    RuleForEach(x => x.requestDto.JobAdvertismentPersonalSkillsDto)
+                        .ChildRules(ps =>
+                        {
+                            ps.RuleFor(p => p.PersonalSkillName)
+                                .NotEmpty().WithMessage("PersonalSkillNameIsRequired");
+                        })
+                        .When(x => x.requestDto.JobAdvertismentPersonalSkillsDto != null)
+                        .OverridePropertyName("JobAdvertismentPersonalSkillsDto");
 
-                RuleForEach(x => x.requestDto.JobAdvertismentTechnicalSkillsDto ?? Enumerable.Empty<CreateJobAdvertismentTechnicalSkillsDto>())
-                    .ChildRules(ts =>
-                    {
-                        ts.RuleFor(t => t.TechnicalAppName)
-                            .NotEmpty().WithMessage("TechnicalSkillNameIsRequired");
-                    });
+                    // الجنسيات
+                    RuleFor(x => x.requestDto.JobAdvertisementCountryDto)
+                        .NotEmpty()
+                        .When(x => x.requestDto.Nationality == Nationality.DeterminNationality)
+                        .WithMessage("YouMustSelectCountriesWhenNationalityIsDeterminNationality");
 
-                RuleForEach(x => x.requestDto.JobAdvertismentPersonalSkillsDto ?? Enumerable.Empty<CreateJobAdvertismentPersonalSkillsDto>())
-                    .ChildRules(ps =>
-                    {
-                        ps.RuleFor(p => p.PersonalSkillName)
-                            .NotEmpty().WithMessage("PersonalSkillNameIsRequired");
-                    });
+                    // الحد الأدنى للراتب
+                    RuleFor(x => x.requestDto.MinimumSalary)
+                        .NotNull().WithMessage("MinimumSalaryIsRequiredWhenSalaryIsApproximate")
+                        .GreaterThan(0)
+                        .When(x => x.requestDto.Salary == Salary.Approximate);
 
-                RuleFor(x => x.requestDto.JobAdvertisementCountryDto)
-                .NotEmpty()
-                .When(x => x.requestDto.Nationality == Nationality.DeterminNationality)
-                .WithMessage("YouMustSelectCountriesWhenNationalityIsDeterminNationality");
+                    // الحد الأقصى للراتب
+                    RuleFor(x => x.requestDto.MaximumSalary)
+                        .NotNull().WithMessage("MaximumSalaryIsRequiredWhenSalaryIsApproximate")
+                        .GreaterThan(dto => dto.requestDto.MinimumSalary)
+                        .When(x => x.requestDto.Salary == Salary.Approximate)
+                        .WithMessage("MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate");
 
-                RuleFor(x => x.requestDto.MinimumSalary)
-                .NotNull()
-                .GreaterThan(0)
-                .When(x => x.requestDto.Salary == Salary.Approximate)
-                .WithMessage("MinimumSalaryIsRequiredWhenSalaryIsApproximate.");
+                    // فترة الإشعار
+                    RuleFor(x => x.requestDto.NoticePeriodDate)
+                        .NotNull().WithMessage("NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate")
+                        .Must(date => date == null || date >= DateTime.Today)
+                        .When(x => x.requestDto.NoticePeriod == NoticePeriod.DeterminDate)
+                        .WithMessage("NoticePeriodDateCannotBeInThePast");
 
-                RuleFor(x => x.requestDto.MaximumSalary)
-                    .NotNull()
-                    .GreaterThan(dto => dto.requestDto.MinimumSalary)
-                    .When(x => x.requestDto.Salary == Salary.Approximate)
-                    .WithMessage("MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate.");
+                    // تاريخ نهاية الإعلان
+                    RuleFor(x => x.requestDto.AdvertisementEndDate)
+                        .GreaterThan(dto => dto.requestDto.AdvertisementStartDate)
+                        .WithMessage("AdvertisementEndDateMustBeAfterAdvertisementStartDate");
 
-                RuleFor(x => x.requestDto.NoticePeriodDate)
-                .NotNull().WithMessage("NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate")
-                .Must(date => date >= DateTime.Today)
-                .WithMessage("NoticePeriodDateCannotBeInThePast")
-                .When(x => x.requestDto.NoticePeriod == NoticePeriod.DeterminDate);
-
-
-                RuleFor(x => x.requestDto.AdvertisementEndDate)
-                    .GreaterThan(x => x.requestDto.AdvertisementStartDate)
-                    .WithMessage("AdvertisementEndDateMustBeAfterAdvertisementStartDate");
-
-                RuleFor(x => x.requestDto.WorkEndTime)
-                    .GreaterThan(x => x.requestDto.WorkStartTime)
-                    .WithMessage("WorkEndTimeMustBeAfterWorkStartTime");
-            });
+                    // وقت انتهاء العمل
+                    RuleFor(x => x.requestDto.WorkEndTime)
+                        .GreaterThan(dto => dto.requestDto.WorkStartTime)
+                        .WithMessage("WorkEndTimeMustBeAfterWorkStartTime");
+                });
         }
     }
 }

@@ -53,7 +53,6 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertisementQualification> JobAdvertisementQualifications { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementLanguage> JobAdvertisementLanguages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
-    public DbSet<Domain.Entities.School.JobAdvertisementGrade> JobAdvertisementGrades { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
     #endregion

@@ -21,16 +21,16 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
                 SchoolBranchesId = dto.SchoolBranchId,
                 QualificationType = dto.QualificationType,
                 MaterialId = dto.MaterialId,
-                JobDescription = dto.JobDescription,
-                JobResponsibilities = dto.JobResponsibilities,
+                JobDescription = dto.JobDescription ?? "",
+                JobResponsibilities = dto.JobResponsibilities ?? "",
                 NoticePeriod = dto.NoticePeriod,
-                NoticePeriodDate = dto.NoticePeriodDate,
+                NoticePeriodDate = dto.NoticePeriodDate ?? null,
                 AdvertisementStartDate = dto.AdvertisementStartDate,
                 AdvertisementEndDate = dto.AdvertisementEndDate,
                 Nationality = dto.Nationality,
                 Salary = dto.Salary,
-                MinimumSalary = dto.MinimumSalary,
-                MaximumSalary = dto.MaximumSalary,
+                MinimumSalary = dto.MinimumSalary ?? 0,
+                MaximumSalary = dto.MaximumSalary ?? 0,
                 TeacherGender = dto.TeacherGender,
                 YearsExperience = dto.YearsExperience,
                 WorkShedule = dto.WorkShedule,
@@ -54,14 +54,6 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
                 }).ToList() ?? new List<JobAdvertismentPersonalSkills>(),
             };
 
-            foreach (var grade in dto.JobAdvertisementGradeDto ?? Enumerable.Empty<CreateJobAdvertisementGradeDto>())
-            {
-                job.JobAdvertisementGrade.Add(new Domain.Entities.School.JobAdvertisementGrade
-                {
-                    GradeId = grade.GradeId
-                });
-            }
-
             foreach (var mat in dto.JobAdvertismentMaterialDto ?? Enumerable.Empty<CreateJobAdvertismentMaterialDto>())
             {
                 job.JobAdvertismentMaterials.Add(new Domain.Entities.School.JobAdvertismentMaterial
@@ -70,7 +62,6 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
                 });
             }
 
-
             foreach (var c in dto.JobAdvertisementCountryDto ?? Enumerable.Empty<CreateJobAdvertisementCountryDto>())
             {
                 job.JobAdvertisementCountries.Add(new JobAdvertisementCountry
@@ -78,7 +69,6 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
                     LKCountryId = c.LKCountryId
                 });
             }
-
 
             foreach (var q in dto.JobAdvertisementQualificationDto ?? Enumerable.Empty<CreateJobAdvertisementQualificationDto>())
             {

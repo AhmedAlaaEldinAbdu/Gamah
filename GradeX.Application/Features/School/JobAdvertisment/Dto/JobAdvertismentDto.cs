@@ -7,7 +7,8 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public Guid Id { get; set; }
         public string Name { get; set; }
         public Guid SchoolBranchId { get; set; }
-        public string SchoolName { get; set; }
+        public string SchoolNameAr { get; set; }
+        public string SchoolNameEn { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
         public Guid MaterialId { get; set; } //التخصص
         public string MaterialNameAr { get; set; }
@@ -34,7 +35,6 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public string LKTeacherLevelNameEn { get; set; }
         public ICollection<JobAdvertismentTechnicalSkillsDto> JobAdvertismentTechnicalSkillsDto { get; set; } = new List<JobAdvertismentTechnicalSkillsDto>();
         public ICollection<JobAdvertismentPersonalSkillsDto> JobAdvertismentPersonalSkillsDto { get; set; } = new List<JobAdvertismentPersonalSkillsDto>();
-        public ICollection<JobAdvertisementGradeDto> JobAdvertisementGradeDto { get; set; } = new List<JobAdvertisementGradeDto>();
         public ICollection<JobAdvertismentMaterialDto> JobAdvertismentMaterialDto { get; set; } = new List<JobAdvertismentMaterialDto>();
         public ICollection<JobAdvertisementCountryDto>? JobAdvertisementCountryDto { get; set; } = new List<JobAdvertisementCountryDto>();
         public ICollection<JobAdvertisementQualificationDto> JobAdvertisementQualificationDto { get; set; } = new List<JobAdvertisementQualificationDto>();
@@ -54,13 +54,6 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public Guid Id { get; set; }
         public Guid PersonalSkillId { get; set; }
         public string PersonalSkillName { get; set; }
-    }
-    public class JobAdvertisementGradeDto
-    {
-        public Guid Id { get; set; }
-        public Guid GradeId { get; set; }
-        public string GradeNameAr { get; set; }
-        public string GradeNameEn { get; set; }
     }
     public class JobAdvertismentMaterialDto
     {
