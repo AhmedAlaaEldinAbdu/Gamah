@@ -16,13 +16,13 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
 
             // العلاقة مع Teacher (One Teacher -> Many Assignments)
             builder.HasOne(x => x.Teacher)
-                .WithMany() // لو عايز: .WithMany(t => t.Assignments)
+                .WithMany(t => t.TeacherAssignments)
                 .HasForeignKey(x => x.TeacherId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // العلاقة مع Grade (One Grade -> Many Assignments)
             builder.HasOne(x => x.Grade)
-                .WithMany()
+                .WithMany(t => t.TeacherAssignments)
                 .HasForeignKey(x => x.GradeId)
                 .OnDelete(DeleteBehavior.Restrict);
 

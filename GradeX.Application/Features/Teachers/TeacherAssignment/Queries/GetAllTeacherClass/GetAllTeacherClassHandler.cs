@@ -1,4 +1,5 @@
 ﻿using GradeX.Application.Features.Teachers.TeacherAssignment.Dtos;
+using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllTeacherClass
 {
@@ -10,49 +11,71 @@ namespace GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllT
         {
             try
             {
-                var entity = await _unitOfWork.Repository<Teacher>()
+                var teacher = await _unitOfWork.Repository<Teacher>()
                                 .GetAllAsTracking(t => t.Id == request.TeacherId)
-                                .Select(t => new GetAllTeacherClassDto
-                                {
-                                    GradeCount = t.TeacherAssignments.Select(a => a.GradeId).Distinct().Count(),
-                                    ClassRoomCount = t.TeacherAssignments
-                                        .SelectMany(a => a.Classrooms)
-                                        .Select(c => c.ClassroomId)
-                                        .Distinct()
-                                        .Count(),
-                                    StudentCount = t.TeacherAssignments
-                                        .SelectMany(a => a.Classrooms)
-                                        .Select(c => c.Classroom)
-                                        .Sum(c => c.StudentNumber),
-                                    MaterailCount = t.TeacherAssignments.Select(a => a.MaterialId).Distinct().Count(),
-                                    BookCount = t.TeacherAssignments
-                                        .SelectMany(a => a.Books)   
-                                        .Select(b => b.BookId)
-                                        .Distinct()
-                                        .Count(),
+                                .FirstOrDefaultAsync(cancellationToken);
 
-                                    Grades = t.TeacherAssignments
-                                    .Select(a => a.Grade)
-                                    .Distinct()
-                                    .Select(g => new GradeAssinDto
-                                    {
-                                        Id = g.Id,
-                                        Name = g.NameAr,
-                                        ClassRooms = g.Classrooms
-                                            .Where(c => string.IsNullOrEmpty(request.ClassName)
-                                                     || c.Name.Contains(request.ClassName))
-                                            .ToList()
-                                            .Select(c => new ClassAssinDto
-                                            {
-                                                Id = c.Id,
-                                                Name = c.Name
-                                            }).ToList()
-                                    })
-                                    .Where(g => string.IsNullOrEmpty(request.GradeName)
-                                             || g.Name.Contains(request.GradeName))
-                                    .ToList()
-                                                        })
-                            .FirstOrDefaultAsync(cancellationToken);
+                if (teacher == null)
+                    return null;
+
+                var assignments = teacher.TeacherAssignments;
+
+                var entity = new GetAllTeacherClassDto
+                {
+                    GradeCount = assignments
+                        .Select(a => a.GradeId)
+                        .Distinct()
+                        .Count(),
+
+                    ClassRoomCount = assignments
+                        .SelectMany(a => a.Classrooms)
+                        .Select(c => c.ClassroomId)
+                        .Distinct()
+                        .Count(),
+
+                    StudentCount = assignments
+                        .SelectMany(a => a.Classrooms)
+                        .Sum(c => c.Classroom.StudentNumber),
+
+                    MaterailCount = assignments
+                        .Select(a => a.MaterialId)
+                        .Distinct()
+                        .Count(),
+
+                    BookCount = assignments
+                        .SelectMany(a => a.Books)
+                        .Select(b => b.BookId)
+                        .Distinct()
+                        .Count(),
+
+                    Grades = assignments
+                        .Select(a => a.Grade)
+                        .Distinct()
+                        .Where(g => string.IsNullOrEmpty(request.GradeName)
+                                 || g.NameAr.Contains(request.GradeName))
+                        .Select(g => new GradeAssinDto
+                        {
+                            Id = g.Id,
+                            Name = g.NameAr,
+                            NameEN=g.NameEn,
+
+                            ClassRooms = assignments
+                            .SelectMany(a => a.Classrooms)
+                            .Select(a => a.Classroom)
+                            .Distinct()
+                                .Where(c => string.IsNullOrEmpty(request.ClassName)
+                                         || c.Name.Contains(request.ClassName))
+                                .Select(c => new ClassAssinDto
+                                {
+                                    Id = c.Id,
+                                    Name = c.Name,
+                                    NameEN=c.NameEn
+                                    
+                                }).ToList()
+                        }).ToList()
+                };
+
+
 
 
 

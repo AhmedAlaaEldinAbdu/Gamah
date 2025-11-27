@@ -2170,9 +2170,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("GradeId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("GradeId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -2188,20 +2185,13 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("TeacherId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("TeacherId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
 
                     b.HasIndex("GradeId");
 
-                    b.HasIndex("GradeId1");
-
                     b.HasIndex("MaterialId");
 
                     b.HasIndex("TeacherId");
-
-                    b.HasIndex("TeacherId1");
 
                     b.ToTable("TeacherAssignments", (string)null);
                 });
@@ -3512,14 +3502,10 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.Teachers.TeacherAssignment", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
-                        .WithMany()
+                        .WithMany("TeacherAssignments")
                         .HasForeignKey("GradeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.Education.Grade", null)
-                        .WithMany("TeacherAssignments")
-                        .HasForeignKey("GradeId1");
 
                     b.HasOne("GradeX.Domain.Entities.Education.Material", "Material")
                         .WithMany("TeacherAssignments")
@@ -3528,14 +3514,10 @@ namespace GradeX.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
-                        .WithMany()
+                        .WithMany("TeacherAssignments")
                         .HasForeignKey("TeacherId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", null)
-                        .WithMany("TeacherAssignments")
-                        .HasForeignKey("TeacherId1");
 
                     b.Navigation("Grade");
 
