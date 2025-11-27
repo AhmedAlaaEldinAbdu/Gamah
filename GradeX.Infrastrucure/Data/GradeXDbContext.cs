@@ -53,7 +53,6 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertisementQualification> JobAdvertisementQualifications { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementLanguage> JobAdvertisementLanguages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
-    public DbSet<Domain.Entities.School.JobAdvertisementGrade> JobAdvertisementGrades { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
     #endregion
@@ -87,15 +86,13 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.Books.BookGrade> BookGrades { get; set; }
 
     #endregion
-
-    public DbSet<SystemSetting> SystemSettings { get; set; }
-
     #region Teacher
     public DbSet<GradeX.Domain.Entities.Teachers.Teacher> Teachers { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherLanguage> TeacherLanguages { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherMaterial> TeacherMaterials { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TechnicalApp> TechnicalApps { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TechnicalSkill> TechnicalSkills { get; set; }
+    public DbSet<Domain.Entities.Teachers.PersonalSkills> PersonalSkills { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TrainingCourse> TrainingCourses { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.ExperainceAttachment> ExperainceAttachments { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.ExperainceStage> ExperainceStages { get; set; }
@@ -107,6 +104,10 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignment> TeacherAssignments { get; set; }
 
     #endregion
+
+    public DbSet<SystemSetting> SystemSettings { get; set; }
+
+    
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
 

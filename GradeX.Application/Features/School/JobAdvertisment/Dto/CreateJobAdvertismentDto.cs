@@ -1,11 +1,9 @@
-﻿using GradeX.Domain.Entities.LookUps;
-using GradeX.Domain.Enums;
-
-namespace GradeX.Application.Features.School.JobAdvertisment.Dto
+﻿namespace GradeX.Application.Features.School.JobAdvertisment.Dto
 {
     public class CreateJobAdvertismentDto
     {
-        public Guid Id { get; set; }
+        public string Name { get; set; }
+        public Guid SchoolBranchId { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
         public Guid MaterialId { get; set; } //التخصص
         public string? JobDescription { get; set; }
@@ -23,11 +21,10 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public WorkShedule WorkShedule { get; set; } //نوع الدوام
         public TimeSpan WorkStartTime { get; set; }
         public TimeSpan WorkEndTime { get; set; }
-        public string TechnicalSkills { get; set; }
-        public string PersonalSkills { get; set; }
-        public Guid LKAdministrativePositionId { get; set; }
-        public Guid LKTeacherLevelId { get; set; }
-        public ICollection<CreateJobAdvertisementGradeDto> JobAdvertisementGradeDto { get; set; } = new List<CreateJobAdvertisementGradeDto>();
+        public Guid? LKAdministrativePositionId { get; set; }
+        public Guid? LKTeacherLevelId { get; set; }
+        public ICollection<CreateJobAdvertismentTechnicalSkillsDto> JobAdvertismentTechnicalSkillsDto { get; set; } = new List<CreateJobAdvertismentTechnicalSkillsDto>();
+        public ICollection<CreateJobAdvertismentPersonalSkillsDto> JobAdvertismentPersonalSkillsDto { get; set; } = new List<CreateJobAdvertismentPersonalSkillsDto>();
         public ICollection<CreateJobAdvertismentMaterialDto> JobAdvertismentMaterialDto { get; set; } = new List<CreateJobAdvertismentMaterialDto>();
         public ICollection<CreateJobAdvertisementCountryDto> JobAdvertisementCountryDto { get; set; } = new List<CreateJobAdvertisementCountryDto>();
         public ICollection<CreateJobAdvertisementQualificationDto> JobAdvertisementQualificationDto { get; set; } = new List<CreateJobAdvertisementQualificationDto>();
@@ -35,40 +32,37 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public ICollection<CreateJobAdvertisementLanguageDto> JobAdvertisementLanguageDto { get; set; } = new List<CreateJobAdvertisementLanguageDto>();
         public ICollection<CreateJobAdvertisementJobBenefitDto> JobAdvertisementJobBenefitDto { get; set; } = new List<CreateJobAdvertisementJobBenefitDto>();
     }
-    public class CreateJobAdvertisementGradeDto
+    public class CreateJobAdvertismentTechnicalSkillsDto
     {
-        public Guid GradeId { get; set; }
-        public Guid JobAdvertismentId { get; set; }
+        public string TechnicalAppName { get; set; }
+    }
+    public class CreateJobAdvertismentPersonalSkillsDto
+    {
+        public string PersonalSkillName { get; set; }
     }
     public class CreateJobAdvertismentMaterialDto
     {
         public Guid MaterialId { get; set; }
-        public Guid JobAdvertismentId { get; set; }
     }
     public class CreateJobAdvertisementCountryDto
     {
         public Guid LKCountryId { get; set; }
-        public Guid JobAdvertismentId { get; set; }
     }
     public class CreateJobAdvertisementQualificationDto
     {
         public Guid LKQualificationId { get; set; }
-        public Guid JobAdvertismentId { get; set; }
     }
     public class CreateJobAdvertisementSchoolStageDto
     {
         public Guid LKSchoolStageId { get; set; }
-        public Guid JobAdvertismentId { get; set; }
     }
     public class CreateJobAdvertisementLanguageDto
     {
         public Guid LKLanguageId { get; set; }
         public Guid LKLanguageLevelId { get; set; }
-        public Guid JobAdvertismentId { get; set; }
     }
     public class CreateJobAdvertisementJobBenefitDto
     {
         public Guid LKJobBenefitId { get; set; }
-        public Guid JobAdvertismentId { get; set; }
     }
 }

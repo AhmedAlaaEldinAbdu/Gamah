@@ -17,22 +17,26 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
               TeacherId = x.TeacherId,
               TeacherName = x.Teacher.User.FullName,
               GradeId = x.GradeId,
-              GradeName = x.Grade.NameAr, 
-              MaterialId=x.MaterialId,
-              MaterialName=x.Material.Name,
+              GradeNameAR = x.Grade.NameAr,
+              GradeNameEN = x.Grade.NameEn,
+              MaterialId = x.MaterialId,
+              MaterialNameAR = x.Material.Name,
+              MaterialNameEN = x.Material.NameEn,
 
               Classrooms = x.Classrooms
                   .Select(c => new ClassroomsDto
                   {
                       Id = c.Classroom.Id,
-                      Name = c.Classroom.Name
+                      NameAR = c.Classroom.Name,
+                      NameEN =c.Classroom.NameEn,
+                      
                   }).ToList(),
 
               Books = x.Books
                   .Select(b => new BooksDto
                   {
                       Id = b.Book.Id,
-                      Name = b.Book.Name,
+                      NameAR = b.Book.Name,
                   }).ToList()
           })
           .FirstOrDefaultAsync(cancellationToken);

@@ -18,14 +18,17 @@ namespace GradeX.Application.Features.Classrooms.Queries.GetAll
                       {
                           Id = x.Id,
                           Name = x.Name,
+                          NameEn=x.NameEn,
                           AcademicSystemId = x.AcademicSystemId,
                           AcademicSystemName = x.AcademicSystem.NameAr,
                           Alias = x.Alias,
+                          AliasEn=x.AliasEn,
                           CreationDate = x.Created,
                           GradeId = x.GradeId,
                           GradeName = x.Grade.NameAr,
                           ImagePath = x.ImagePath,
                           Note = x.Note,
+                          NoteEn=x.NoteEn,
                           StudentNumber = x.StudentNumber,
 
                       })

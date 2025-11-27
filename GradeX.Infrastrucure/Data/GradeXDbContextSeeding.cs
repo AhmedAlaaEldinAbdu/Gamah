@@ -339,7 +339,6 @@ public class GradeXDbContextSeeding
                     {
                         existingEntity.ArabicName = entity.ArabicName;
                         existingEntity.EnglishName = entity.EnglishName;
-                        existingEntity.QualificationType = entity.QualificationType;
                     }
                 }
 
@@ -378,7 +377,6 @@ public class GradeXDbContextSeeding
                     {
                         existingEntity.ArabicName = entity.ArabicName;
                         existingEntity.EnglishName = entity.EnglishName;
-                        existingEntity.QualificationType = entity.QualificationType;
                     }
                 }
 
