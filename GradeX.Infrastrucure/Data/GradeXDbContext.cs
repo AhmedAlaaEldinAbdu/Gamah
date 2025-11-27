@@ -100,6 +100,12 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Teachers.ExperainceAttachment> ExperainceAttachments { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.ExperainceStage> ExperainceStages { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.Experaince> Experainces { get; set; }
+
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignmentClassroom> TeacherAssignmentClassrooms { get; set; }
+
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignmentBook> TeacherAssignmentBooks { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignment> TeacherAssignments { get; set; }
+
     #endregion
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
