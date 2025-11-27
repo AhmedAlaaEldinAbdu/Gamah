@@ -15,7 +15,7 @@ global using GradeX.Domain.Entities.Education;
 global using GradeX.Domain.Entities.Books;
 global using GradeX.Domain.Entities.LookUps;
 global using GradeX.Domain.Entities.Teachers;
-
+global using GradeX.Domain.Enums;
 
 
 
