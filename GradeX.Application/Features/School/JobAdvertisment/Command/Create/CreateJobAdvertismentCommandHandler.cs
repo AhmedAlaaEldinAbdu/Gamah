@@ -17,107 +17,90 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
 
             var job = new JobAdvertisement
             {
+                Name = dto.Name,
+                SchoolBranchesId = dto.SchoolBranchId,
                 QualificationType = dto.QualificationType,
                 MaterialId = dto.MaterialId,
-                JobDescription = dto.JobDescription,
-                JobResponsibilities = dto.JobResponsibilities,
+                JobDescription = dto.JobDescription ?? "",
+                JobResponsibilities = dto.JobResponsibilities ?? "",
                 NoticePeriod = dto.NoticePeriod,
-                NoticePeriodDate = dto.NoticePeriodDate,
+                NoticePeriodDate = dto.NoticePeriodDate ?? null,
                 AdvertisementStartDate = dto.AdvertisementStartDate,
                 AdvertisementEndDate = dto.AdvertisementEndDate,
                 Nationality = dto.Nationality,
                 Salary = dto.Salary,
-                MinimumSalary = dto.MinimumSalary,
-                MaximumSalary = dto.MaximumSalary,
+                MinimumSalary = dto.MinimumSalary ?? 0,
+                MaximumSalary = dto.MaximumSalary ?? 0,
                 TeacherGender = dto.TeacherGender,
                 YearsExperience = dto.YearsExperience,
                 WorkShedule = dto.WorkShedule,
                 WorkStartTime = dto.WorkStartTime,
                 WorkEndTime = dto.WorkEndTime,
-                TechnicalSkills = dto.TechnicalSkills,
-                PersonalSkills = dto.PersonalSkills,
                 LKAdministrativePositionId = dto.LKAdministrativePositionId,
-                LKTeacherLevelId = dto.LKTeacherLevelId
+                LKTeacherLevelId = dto.LKTeacherLevelId,
+                JobAdvertismentTechnicalSkills = dto.JobAdvertismentTechnicalSkillsDto?.Select(ts => new JobAdvertismentTechnicalSkills
+                {
+                    TechnicalApp = new TechnicalApp
+                    {
+                        Name = ts.TechnicalAppName
+                    }
+                }).ToList() ?? new List<JobAdvertismentTechnicalSkills>(),
+                JobAdvertismentPersonalSkills = dto.JobAdvertismentPersonalSkillsDto?.Select(ps => new JobAdvertismentPersonalSkills
+                {
+                    PersonalSkills = new PersonalSkills
+                    {
+                        Name = ps.PersonalSkillName
+                    }
+                }).ToList() ?? new List<JobAdvertismentPersonalSkills>(),
             };
 
-            if (dto.JobAdvertisementGradeDto?.Any() == true)
+            foreach (var mat in dto.JobAdvertismentMaterialDto ?? Enumerable.Empty<CreateJobAdvertismentMaterialDto>())
             {
-                foreach (var grade in dto.JobAdvertisementGradeDto)
+                job.JobAdvertismentMaterials.Add(new Domain.Entities.School.JobAdvertismentMaterial
                 {
-                    job.JobAdvertisementGrade.Add(new Domain.Entities.School.JobAdvertisementGrade
-                    {
-                        Id = Guid.NewGuid(),
-                        JobAdvertisementId = job.Id,
-                        GradeId = grade.GradeId
-                    });
-                }
+                    MaterialId = mat.MaterialId
+                });
             }
 
-            if (dto.JobAdvertismentMaterialDto?.Any() == true)
+            foreach (var c in dto.JobAdvertisementCountryDto ?? Enumerable.Empty<CreateJobAdvertisementCountryDto>())
             {
-                foreach (var mat in dto.JobAdvertismentMaterialDto)
+                job.JobAdvertisementCountries.Add(new JobAdvertisementCountry
                 {
-                    job.JobAdvertismentMaterials.Add(new Domain.Entities.School.JobAdvertismentMaterial
-                    {
-                        MaterialId = mat.MaterialId
-                    });
-                }
+                    LKCountryId = c.LKCountryId
+                });
             }
 
-            if (dto.JobAdvertisementCountryDto?.Any() == true)
+            foreach (var q in dto.JobAdvertisementQualificationDto ?? Enumerable.Empty<CreateJobAdvertisementQualificationDto>())
             {
-                foreach (var c in dto.JobAdvertisementCountryDto)
+                job.JobAdvertisementQualifications.Add(new JobAdvertisementQualification
                 {
-                    job.JobAdvertisementCountries.Add(new JobAdvertisementCountry
-                    {
-                        LKCountryId = c.LKCountryId
-                    });
-                }
+                    LKQualificationId = q.LKQualificationId
+                });
             }
 
-            if (dto.JobAdvertisementQualificationDto?.Any() == true)
+            foreach (var s in dto.JobAdvertisementSchoolStageDto ?? Enumerable.Empty<CreateJobAdvertisementSchoolStageDto>())
             {
-                foreach (var q in dto.JobAdvertisementQualificationDto)
+                job.JobAdvertisementSchoolStage.Add(new JobAdvertisementSchoolStage
                 {
-                    job.JobAdvertisementQualifications.Add(new JobAdvertisementQualification
-                    {
-                        LKQualificationId = q.LKQualificationId
-                    });
-                }
+                    LKSchoolStageId = s.LKSchoolStageId
+                });
             }
 
-            if (dto.JobAdvertisementSchoolStageDto?.Any()==true)
+            foreach (var l in dto.JobAdvertisementLanguageDto ?? Enumerable.Empty<CreateJobAdvertisementLanguageDto>())
             {
-                foreach (var s in dto.JobAdvertisementSchoolStageDto)
+                job.JobAdvertisementLanguages.Add(new JobAdvertisementLanguage
                 {
-                    job.JobAdvertisementSchoolStage.Add(new JobAdvertisementSchoolStage
-                    {
-                        LKSchoolStageId = s.LKSchoolStageId
-                    });
-                }
+                    LKLanguageId = l.LKLanguageId,
+                    LKLanguageLevelId = l.LKLanguageLevelId
+                });
             }
 
-            if (dto.JobAdvertisementLanguageDto?.Any() == true)
+            foreach (var b in dto.JobAdvertisementJobBenefitDto ?? Enumerable.Empty<CreateJobAdvertisementJobBenefitDto>())
             {
-                foreach (var l in dto.JobAdvertisementLanguageDto)
+                job.JobAdvertisementLKJobBenefit.Add(new JobAdvertisementJobBenefit
                 {
-                    job.JobAdvertisementLanguages.Add(new JobAdvertisementLanguage
-                    {
-                        LKLanguageId = l.LKLanguageId,
-                        LKLanguageLevelId = l.LKLanguageLevelId
-                    });
-                }
-            }
-
-            if (dto.JobAdvertisementJobBenefitDto?.Any() == true)
-            {
-                foreach (var b in dto.JobAdvertisementJobBenefitDto)
-                {
-                    job.JobAdvertisementLKJobBenefit.Add(new JobAdvertisementJobBenefit
-                    {
-                        LKJobBenefitId = b.LKJobBenefitId
-                    });
-                }
+                    LKJobBenefitId = b.LKJobBenefitId
+                });
             }
 
             await _unitOfWork.Repository<JobAdvertisement>().AddAsync(job);
