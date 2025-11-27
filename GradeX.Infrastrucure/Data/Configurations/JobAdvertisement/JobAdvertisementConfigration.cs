@@ -51,11 +51,10 @@ namespace GradeX.Infrastructure.Data.Configurations.JobAdvertisement
                 .WithMany(p => p.JobAdvertisement)
                 .HasForeignKey(x => x.SchoolBranchesId)
                 .OnDelete(DeleteBehavior.Restrict);
+
             // Optional text fields
             builder.Property(x => x.JobDescription).HasMaxLength(2000);
             builder.Property(x => x.JobResponsibilities).HasMaxLength(2000);
-            builder.Property(x => x.TechnicalSkills).HasMaxLength(1000);
-            builder.Property(x => x.PersonalSkills).HasMaxLength(1000);
         }
     }
 }

@@ -17,6 +17,8 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
 
             var job = new JobAdvertisement
             {
+                Name = dto.Name,
+                SchoolBranchesId = dto.SchoolBranchId,
                 QualificationType = dto.QualificationType,
                 MaterialId = dto.MaterialId,
                 JobDescription = dto.JobDescription,
@@ -34,90 +36,81 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
                 WorkShedule = dto.WorkShedule,
                 WorkStartTime = dto.WorkStartTime,
                 WorkEndTime = dto.WorkEndTime,
-                TechnicalSkills = dto.TechnicalSkills,
-                PersonalSkills = dto.PersonalSkills,
                 LKAdministrativePositionId = dto.LKAdministrativePositionId,
-                LKTeacherLevelId = dto.LKTeacherLevelId
+                LKTeacherLevelId = dto.LKTeacherLevelId,
+                JobAdvertismentTechnicalSkills = dto.JobAdvertismentTechnicalSkillsDto?.Select(ts => new JobAdvertismentTechnicalSkills
+                {
+                    TechnicalApp = new TechnicalApp
+                    {
+                        Name = ts.TechnicalAppName
+                    }
+                }).ToList() ?? new List<JobAdvertismentTechnicalSkills>(),
+                JobAdvertismentPersonalSkills = dto.JobAdvertismentPersonalSkillsDto?.Select(ps => new JobAdvertismentPersonalSkills
+                {
+                    PersonalSkills = new PersonalSkills
+                    {
+                        Name = ps.PersonalSkillName
+                    }
+                }).ToList() ?? new List<JobAdvertismentPersonalSkills>(),
             };
 
-            if (dto.JobAdvertisementGradeDto?.Any() == true)
+            foreach (var grade in dto.JobAdvertisementGradeDto ?? Enumerable.Empty<CreateJobAdvertisementGradeDto>())
             {
-                foreach (var grade in dto.JobAdvertisementGradeDto)
+                job.JobAdvertisementGrade.Add(new Domain.Entities.School.JobAdvertisementGrade
                 {
-                    job.JobAdvertisementGrade.Add(new Domain.Entities.School.JobAdvertisementGrade
-                    {
-                        Id = Guid.NewGuid(),
-                        JobAdvertisementId = job.Id,
-                        GradeId = grade.GradeId
-                    });
-                }
+                    GradeId = grade.GradeId
+                });
             }
 
-            if (dto.JobAdvertismentMaterialDto?.Any() == true)
+            foreach (var mat in dto.JobAdvertismentMaterialDto ?? Enumerable.Empty<CreateJobAdvertismentMaterialDto>())
             {
-                foreach (var mat in dto.JobAdvertismentMaterialDto)
+                job.JobAdvertismentMaterials.Add(new Domain.Entities.School.JobAdvertismentMaterial
                 {
-                    job.JobAdvertismentMaterials.Add(new Domain.Entities.School.JobAdvertismentMaterial
-                    {
-                        MaterialId = mat.MaterialId
-                    });
-                }
+                    MaterialId = mat.MaterialId
+                });
             }
 
-            if (dto.JobAdvertisementCountryDto?.Any() == true)
+
+            foreach (var c in dto.JobAdvertisementCountryDto ?? Enumerable.Empty<CreateJobAdvertisementCountryDto>())
             {
-                foreach (var c in dto.JobAdvertisementCountryDto)
+                job.JobAdvertisementCountries.Add(new JobAdvertisementCountry
                 {
-                    job.JobAdvertisementCountries.Add(new JobAdvertisementCountry
-                    {
-                        LKCountryId = c.LKCountryId
-                    });
-                }
+                    LKCountryId = c.LKCountryId
+                });
             }
 
-            if (dto.JobAdvertisementQualificationDto?.Any() == true)
+
+            foreach (var q in dto.JobAdvertisementQualificationDto ?? Enumerable.Empty<CreateJobAdvertisementQualificationDto>())
             {
-                foreach (var q in dto.JobAdvertisementQualificationDto)
+                job.JobAdvertisementQualifications.Add(new JobAdvertisementQualification
                 {
-                    job.JobAdvertisementQualifications.Add(new JobAdvertisementQualification
-                    {
-                        LKQualificationId = q.LKQualificationId
-                    });
-                }
+                    LKQualificationId = q.LKQualificationId
+                });
             }
 
-            if (dto.JobAdvertisementSchoolStageDto?.Any()==true)
+            foreach (var s in dto.JobAdvertisementSchoolStageDto ?? Enumerable.Empty<CreateJobAdvertisementSchoolStageDto>())
             {
-                foreach (var s in dto.JobAdvertisementSchoolStageDto)
+                job.JobAdvertisementSchoolStage.Add(new JobAdvertisementSchoolStage
                 {
-                    job.JobAdvertisementSchoolStage.Add(new JobAdvertisementSchoolStage
-                    {
-                        LKSchoolStageId = s.LKSchoolStageId
-                    });
-                }
+                    LKSchoolStageId = s.LKSchoolStageId
+                });
             }
 
-            if (dto.JobAdvertisementLanguageDto?.Any() == true)
+            foreach (var l in dto.JobAdvertisementLanguageDto ?? Enumerable.Empty<CreateJobAdvertisementLanguageDto>())
             {
-                foreach (var l in dto.JobAdvertisementLanguageDto)
+                job.JobAdvertisementLanguages.Add(new JobAdvertisementLanguage
                 {
-                    job.JobAdvertisementLanguages.Add(new JobAdvertisementLanguage
-                    {
-                        LKLanguageId = l.LKLanguageId,
-                        LKLanguageLevelId = l.LKLanguageLevelId
-                    });
-                }
+                    LKLanguageId = l.LKLanguageId,
+                    LKLanguageLevelId = l.LKLanguageLevelId
+                });
             }
 
-            if (dto.JobAdvertisementJobBenefitDto?.Any() == true)
+            foreach (var b in dto.JobAdvertisementJobBenefitDto ?? Enumerable.Empty<CreateJobAdvertisementJobBenefitDto>())
             {
-                foreach (var b in dto.JobAdvertisementJobBenefitDto)
+                job.JobAdvertisementLKJobBenefit.Add(new JobAdvertisementJobBenefit
                 {
-                    job.JobAdvertisementLKJobBenefit.Add(new JobAdvertisementJobBenefit
-                    {
-                        LKJobBenefitId = b.LKJobBenefitId
-                    });
-                }
+                    LKJobBenefitId = b.LKJobBenefitId
+                });
             }
 
             await _unitOfWork.Repository<JobAdvertisement>().AddAsync(job);

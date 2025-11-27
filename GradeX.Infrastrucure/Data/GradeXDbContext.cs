@@ -87,20 +87,22 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.Books.BookGrade> BookGrades { get; set; }
 
     #endregion
-
-    public DbSet<SystemSetting> SystemSettings { get; set; }
-
     #region Teacher
     public DbSet<GradeX.Domain.Entities.Teachers.Teacher> Teachers { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherLanguage> TeacherLanguages { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherMaterial> TeacherMaterials { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TechnicalApp> TechnicalApps { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TechnicalSkill> TechnicalSkills { get; set; }
+    public DbSet<Domain.Entities.Teachers.PersonalSkills> PersonalSkills { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TrainingCourse> TrainingCourses { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.ExperainceAttachment> ExperainceAttachments { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.ExperainceStage> ExperainceStages { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.Experaince> Experainces { get; set; }
     #endregion
+
+    public DbSet<SystemSetting> SystemSettings { get; set; }
+
+    
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
 

@@ -5,6 +5,9 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
     public class JobAdvertismentDto
     {
         public Guid Id { get; set; }
+        public string Name { get; set; }
+        public Guid SchoolBranchId { get; set; }
+        public string SchoolName { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
         public Guid MaterialId { get; set; } //التخصص
         public string MaterialNameAr { get; set; }
@@ -23,14 +26,14 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public WorkShedule WorkShedule { get; set; } //نوع الدوام
         public TimeSpan WorkStartTime { get; set; }
         public TimeSpan WorkEndTime { get; set; }
-        public string TechnicalSkills { get; set; }
-        public string PersonalSkills { get; set; }
         public Guid LKAdministrativePositionId { get; set; }
         public string LKAdministrativePositionNameAr { get; set; }
         public string LKAdministrativePositionNameEn { get; set; }
         public Guid LKTeacherLevelId { get; set; }
         public string LKTeacherLevelNameAr { get; set; }
         public string LKTeacherLevelNameEn { get; set; }
+        public ICollection<JobAdvertismentTechnicalSkillsDto> JobAdvertismentTechnicalSkillsDto { get; set; } = new List<JobAdvertismentTechnicalSkillsDto>();
+        public ICollection<JobAdvertismentPersonalSkillsDto> JobAdvertismentPersonalSkillsDto { get; set; } = new List<JobAdvertismentPersonalSkillsDto>();
         public ICollection<JobAdvertisementGradeDto> JobAdvertisementGradeDto { get; set; } = new List<JobAdvertisementGradeDto>();
         public ICollection<JobAdvertismentMaterialDto> JobAdvertismentMaterialDto { get; set; } = new List<JobAdvertismentMaterialDto>();
         public ICollection<JobAdvertisementCountryDto>? JobAdvertisementCountryDto { get; set; } = new List<JobAdvertisementCountryDto>();
@@ -38,6 +41,19 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public ICollection<JobAdvertisementSchoolStageDto> JobAdvertisementSchoolStageDto { get; set; } = new List<JobAdvertisementSchoolStageDto>();
         public ICollection<JobAdvertisementLanguageDto> JobAdvertisementLanguageDto { get; set; } = new List<JobAdvertisementLanguageDto>();
         public ICollection<JobAdvertisementJobBenefitDto> JobAdvertisementJobBenefitDto { get; set; } = new List<JobAdvertisementJobBenefitDto>();
+    }
+
+    public class JobAdvertismentTechnicalSkillsDto
+    {
+        public Guid Id { get; set; }
+        public Guid TechnicalAppId { get; set; }
+        public string TechnicalAppName { get; set; }
+    }
+    public class JobAdvertismentPersonalSkillsDto
+    {
+        public Guid Id { get; set; }
+        public Guid PersonalSkillId { get; set; }
+        public string PersonalSkillName { get; set; }
     }
     public class JobAdvertisementGradeDto
     {

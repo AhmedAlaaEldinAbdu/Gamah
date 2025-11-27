@@ -1,8 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Domain.Entities.Education;
-using System.IO;
-
-namespace GradeX.Application.Features.Classrooms.Commands.Create
+﻿namespace GradeX.Application.Features.Classrooms.Commands.Create
 {
     public class CreateClassroomValidator : AbstractValidator<CreateClassroomCommand>
     {
