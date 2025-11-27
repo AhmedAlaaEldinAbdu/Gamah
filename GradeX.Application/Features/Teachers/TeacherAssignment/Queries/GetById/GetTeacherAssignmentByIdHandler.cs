@@ -36,7 +36,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
                   .Select(b => new BooksDto
                   {
                       Id = b.Book.Id,
-                      NameAR = b.Book.Name,
+                      Name = b.Book.Name,
                   }).ToList()
           })
           .FirstOrDefaultAsync(cancellationToken);
