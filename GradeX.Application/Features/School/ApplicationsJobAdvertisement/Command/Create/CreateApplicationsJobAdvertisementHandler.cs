@@ -1,4 +1,5 @@
 ﻿
+using Ardalis.Result;
 using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
 using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById;
 using GradeX.Application.Features.School.JobAdvertisment.Queries.GetById;
@@ -12,10 +13,20 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Comman
     {
         public async Task<ResponseResult<ApplicationsJobAdvertisementDto>> Handle(CreateApplicationsJobAdvertisementCommand request, CancellationToken cancellationToken)
         {
+            var validator = new CreateApplicationsJobAdvertisementValidator(_unitOfWork);
+            var validation = validator.Validate(request.dto);
+            if (!validation.IsValid)
+            {
+                var errorMessage = string.Join(", ", validation.Errors.Select(e => e.ErrorMessage));
+                return ResponseResult<ApplicationsJobAdvertisementDto>.Error(errorMessage);
+
+
+            }
+
             var entity = _mapper.Map<Domain.Entities.School.ApplicationsJobAdvertisement>(request.dto);
 
             entity.ApplicationStatus = ApplicationStatus.Pending;
-            if (request.dto.ResumeFile != null)
+            if (request.dto.ResumeFile != null && !request.dto.UseProfileResume)
             {
 
                 var path = await Upload.UploadFileSmartAsync(
