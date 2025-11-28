@@ -28,5 +28,5 @@ public class ClassroomsDto
 public class BooksDto
 {
     public Guid Id { get; set; }
-    public string NameAR { get; set; }
+    public string Name { get; set; }
 }
