@@ -160,3 +160,12 @@ public enum ApplicationStatus
     Deleted = 4, //محذوف
     Archived =5, //مؤرشف
 }
+
+public enum AttendanceStatus
+{
+    Present =1, // حاضر
+    Absent, // غائب
+    Late, // متأخر 
+    EarlyLeave // خارج مبكر
+}
+

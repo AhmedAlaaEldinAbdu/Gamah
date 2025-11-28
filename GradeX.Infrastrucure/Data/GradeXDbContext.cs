@@ -55,6 +55,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
+    public DbSet<Domain.Entities.School.Attendance> Attendances { get; set; }
     #endregion
     #region LookUps
     public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
