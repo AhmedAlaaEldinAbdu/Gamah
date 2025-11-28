@@ -13,8 +13,13 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
             var pagination = new PaginationResultDto();
 
             var list = _unitOfWork.Repository<Domain.Entities.School.ApplicationsJobAdvertisement>()
-                .GetAllAsTracking(x => x.JobAdvertisementId == request.Request.JobAdvertisementId &&(request.Request.ApplicationStatus != null ? x.ApplicationStatus == request.Request.ApplicationStatus : x.ApplicationStatus == ApplicationStatus.Pending) 
+                .GetAllAsTracking(x =>
+                x.JobAdvertisementId == request.Request.JobAdvertisementId 
+                &&(request.Request.ApplicationStatus != null ? x.ApplicationStatus == request.Request.ApplicationStatus : x.ApplicationStatus == ApplicationStatus.Pending) 
                 && x.IsDeleted == false 
+                &&(string.IsNullOrEmpty( request.Request.Search) || x.Teacher.User.FullName.Contains(request.Request.Search))
+                &&(request.Request.WorkShedule == null || x.WorkShedule == request.Request.WorkShedule)
+                &&(request.Request.NationalityId == null || x.Teacher.NationalityId == request.Request.NationalityId)
                 , request.Request.PageIndex, request.Request.PageSize, ref pagination)
                 .Select(x => new ApplicationsJobAdvertisementDto()
                 {
