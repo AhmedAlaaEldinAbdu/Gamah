@@ -1,0 +1,48 @@
+﻿
+using GradeX.Application.Features.Teachers.Attendance.Dto;
+
+namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
+{
+    public class CreateAttendanceValidator : AbstractValidator<CreateAttendanceDto>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public CreateAttendanceValidator(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+
+            RuleFor(s => s)
+           .Must(s =>
+           {
+               var entity = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.TeacherId).FirstOrDefault();
+
+               return entity != null;
+
+           }).WithMessage("TeacherNotFound")
+          .Must(s =>
+          {
+              var entity = _unitOfWork.Repository<Domain.Entities.School.Attendance>().GetAllAsNoTracking(x => !x.IsDeleted && x.TeacherId == s.TeacherId && x.Date == s.Date).FirstOrDefault();
+
+              return entity == null;
+
+          }).WithMessage("AddedBefore");
+
+
+            RuleFor(x => x.CheckOutTime)
+            .Must((model, checkOut) =>
+            {
+                // لو CheckOutTime = null → مفيش مشكلة
+                if (checkOut == null)
+                    return true;
+
+                // لو CheckInTime = null → مفيش مقارنة يبقى invalid
+                if (model.CheckInTime == null)
+                    return false;
+
+                // الشرط: وقت الخروج أكبر من وقت الدخول
+                return checkOut > model.CheckInTime;
+            })
+            .WithMessage("Check-out time must be greater than check-in time.");
+        }
+    }
+}

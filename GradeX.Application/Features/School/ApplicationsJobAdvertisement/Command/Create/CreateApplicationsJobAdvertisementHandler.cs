@@ -19,8 +19,6 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Comman
             {
                 var errorMessage = string.Join(", ", validation.Errors.Select(e => e.ErrorMessage));
                 return ResponseResult<ApplicationsJobAdvertisementDto>.Error(errorMessage);
-
-
             }
 
             var entity = _mapper.Map<Domain.Entities.School.ApplicationsJobAdvertisement>(request.dto);
@@ -45,7 +43,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Comman
             await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(new GetApplicationsJobAdvertisementByIdQuery (entity.Id));
-            return ResponseResult<ApplicationsJobAdvertisementDto>.Success( result.Data);
+            return ResponseResult<ApplicationsJobAdvertisementDto>.Success( result.Data, "ADDED_SUCCESSFULY");
         }
     }
 }
