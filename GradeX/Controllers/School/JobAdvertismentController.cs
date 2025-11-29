@@ -1,10 +1,10 @@
 ﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Materials.Commands.Create;
-using GradeX.Application.Features.Materials.Commands.Update;
-using GradeX.Application.Features.Materials.Queries.GetById;
+using GradeX.Application.Features.Leaves.Commands.Delete;
 using GradeX.Application.Features.School.JobAdvertisment.Command.Create;
+using GradeX.Application.Features.School.JobAdvertisment.Command.Delete;
 using GradeX.Application.Features.School.JobAdvertisment.Command.Update;
 using GradeX.Application.Features.School.JobAdvertisment.Dto;
+using GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll;
 using GradeX.Application.Features.School.JobAdvertisment.Queries.GetById;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,10 +26,25 @@ namespace GradeX.Controllers.School
             return Ok(result);
         }
 
+        [HttpDelete("{id:guid}")]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            var result = await _mediator.Send(new DeleteJobAdvertismentCommand { Id = id });
+            return Ok(result);
+        }
+
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             var result = await _mediator.Send(new GetJobAdvertismentByIdQuery { Id = id });
+            return Ok(result);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll([FromQuery] GetAllJobAdvertismentBySchoolIdQuery Query)
+        {
+            var result = await _mediator.Send(Query);
+
             return Ok(result);
         }
     }
