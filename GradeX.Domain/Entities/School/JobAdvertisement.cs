@@ -10,7 +10,9 @@ namespace GradeX.Domain.Entities.School
         public Guid MaterialId { get; set; }
         public virtual Material Material { get; set; } //التخصص
         public string? JobDescription { get; set; }
+        public string? JobDescriptionEn { get; set; }
         public string? JobResponsibilities { get; set; }
+        public string? JobResponsibilitiesEn { get; set; }
         public NoticePeriod NoticePeriod { get; set; }
         public DateTime? NoticePeriodDate { get; set; } 
         public DateTime AdvertisementStartDate { get; set; }

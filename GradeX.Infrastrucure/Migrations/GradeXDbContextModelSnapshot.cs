@@ -1135,9 +1135,15 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
 
+                    b.Property<string>("JobDescriptionEn")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("JobResponsibilities")
                         .HasMaxLength(2000)
                         .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("JobResponsibilitiesEn")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid?>("LKAdministrativePositionId")
                         .HasColumnType("uniqueidentifier");
@@ -2154,6 +2160,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("NameEn")
+                        .HasColumnType("nvarchar(max)");
+
                     b.HasKey("Id");
 
                     b.ToTable("PersonalSkills");
@@ -2216,6 +2225,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("NationalityId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PictureProfilePath")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ResumeFile")
                         .HasMaxLength(500)
