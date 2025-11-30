@@ -22,6 +22,8 @@ namespace GradeX.Application.Common.Mapper
             ApplicationsJobAdvertisementMapping();
             LKLevelsMapping();
             LKJobBenefitMapping();
+            LKTeacherLevelMapping();
+            LKAdministrativePositionMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)
