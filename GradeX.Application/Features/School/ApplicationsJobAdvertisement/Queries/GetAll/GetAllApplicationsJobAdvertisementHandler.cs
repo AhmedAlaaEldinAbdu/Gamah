@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
         public async Task<ResponseResult<GetAllApplicationsJobAdvertisementDto>> Handle(GetAllApplicationsJobAdvertisementQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
-
+            var LKQualificationId = request.Request.LKQualificationId ?? Guid.Empty;
             var list = _unitOfWork.Repository<Domain.Entities.School.ApplicationsJobAdvertisement>()
                 .GetAllAsTracking(x =>
                 x.JobAdvertisementId == request.Request.JobAdvertisementId 
@@ -20,6 +20,8 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                 &&(string.IsNullOrEmpty( request.Request.Search) || x.Teacher.User.FullName.Contains(request.Request.Search))
                 &&(request.Request.WorkShedule == null || x.WorkShedule == request.Request.WorkShedule)
                 &&(request.Request.NationalityId == null || x.Teacher.NationalityId == request.Request.NationalityId)
+                &&(request.Request.LKQualificationId == null || x.Teacher.LKQualification.Select(x=> x.Id).ToList().Contains(LKQualificationId))
+                &&(request.Request.ExperienceYears == null || x.ExperienceYears == request.Request.ExperienceYears)
                 , request.Request.PageIndex, request.Request.PageSize, ref pagination)
                 .Select(x => new ApplicationsJobAdvertisementDto()
                 {
@@ -53,8 +55,16 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                     RegionNameEn = x.Teacher.User.Region.EnglishName ??"",
                     StreetName = x.Teacher.User.StreetName ??"",
                     BuildingNumber = x.Teacher.User.BuildingNumber ??"" ,
-                    DistrictName = x.Teacher.User.DistrictName ??""
-                }).ToList();
+                    DistrictName = x.Teacher.User.DistrictName ??"",
+                    lKQualificationDtos = x.Teacher.LKQualification.Where(x => !x.IsDeleted)
+                     .Select(x => new Dto.QualificationDto()
+                     {
+                         ArabicName = x.ArabicName ?? "",
+                         EnglishName = x.EnglishName ?? "",
+                         Id = x.Id,
+                         
+                     }).ToList()
+        }).ToList();
 
 
             if (!list.Any())

@@ -11,5 +11,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto
         public string? Search {  get; set; }
         public WorkShedule? WorkShedule { get; set; }
         public Guid? NationalityId { get; set; }
+        public Guid? LKQualificationId { get; set; }
+        public int? ExperienceYears { get; set; }
     }
 }
