@@ -827,7 +827,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("EnglishName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("GraduationYear")
+                    b.Property<DateTime?>("GraduationYear")
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("IsDeleted")
