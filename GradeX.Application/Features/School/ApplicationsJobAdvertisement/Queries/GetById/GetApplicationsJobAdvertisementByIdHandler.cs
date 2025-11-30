@@ -45,7 +45,14 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                      RegionNameEn = x.Teacher.User.Region.EnglishName ?? "",
                      StreetName = x.Teacher.User.StreetName ?? "",
                      BuildingNumber = x.Teacher.User.BuildingNumber ?? "",
-                     DistrictName = x.Teacher.User.DistrictName ?? ""
+                     DistrictName = x.Teacher.User.DistrictName ?? "",
+                     lKQualificationDtos = x.Teacher.LKQualification.Where(x=> !x.IsDeleted)
+                     .Select(x=> new Dto.QualificationDto()
+                     {
+                         ArabicName = x.ArabicName ??"",
+                         EnglishName = x.EnglishName ??"",
+                         Id = x.Id
+                     }).ToList()
                  }).FirstOrDefault();
 
             if (entity == null)
