@@ -31,6 +31,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                                 SchoolBranchId = x.SchoolBranchesId,
                                 SchoolNameAr = x.SchoolBranches.School.NameAr,
                                 SchoolNameEn = x.SchoolBranches.School.NameEn,
+                                ApplicantsCount = x.ApplicationsJobAdvertisements.Count(),
                                 QualificationType = x.QualificationType,
                                 MaterialId = x.MaterialId,
                                 MaterialNameAr = x.Material.Name,

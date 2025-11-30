@@ -9,6 +9,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public Guid SchoolBranchId { get; set; }
         public string SchoolNameAr { get; set; }
         public string SchoolNameEn { get; set; }
+        public int ApplicantsCount { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
         public Guid MaterialId { get; set; } //التخصص
         public string MaterialNameAr { get; set; }

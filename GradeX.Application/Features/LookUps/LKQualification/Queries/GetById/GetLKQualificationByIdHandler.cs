@@ -13,7 +13,11 @@ namespace GradeX.Application.Features.LKQualifications.Queries.GetById
                             {
                                 Id = x.Id,
                                 NameEn = x.EnglishName,
-                                NameAr = x.ArabicName
+                                NameAr = x.ArabicName,
+                                College = x.College ?? "",
+                                certificateUrl = x.certificateUrl ?? "",
+                                Specialty = x.Specialty ?? "",
+                                GraduationYear = x.GraduationYear ?? null
                             })
                             .FirstOrDefaultAsync(cancellationToken);
 
