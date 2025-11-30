@@ -15,7 +15,11 @@ namespace GradeX.Application.Features.LKQualifications.Queries.GetAll
                       {
                           Id = x.Id,
                           NameAr = x.ArabicName,
-                          NameEn = x.EnglishName
+                          NameEn = x.EnglishName,
+                          College = x.College ?? "",
+                          certificateUrl = x.certificateUrl ?? "",
+                          Specialty = x.Specialty ?? "",
+                          GraduationYear = x.GraduationYear ?? null
                       })
                         .ToList();
 
