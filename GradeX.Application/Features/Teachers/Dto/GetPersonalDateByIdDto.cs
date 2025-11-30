@@ -56,9 +56,11 @@ namespace GradeX.Application.Features.Teachers.Dto
     }
     public class QualificationDto
     {
-        public DateTime GraduationYear { get; set; }
-        public string College { get; set; }
-        public string Specialty { get; set; }
+        public string ArabicName { get; set; }
+        public string EnglishName { get; set; }
+        public DateTime? GraduationYear { get; set; }
+        public string? College { get; set; }
+        public string? Specialty { get; set; }
         public QualificationStudyType? QualificationStudyType { get; set; }
     }
     public class TrainingCourseDto

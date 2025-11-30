@@ -51,6 +51,8 @@ namespace GradeX.Application.Features.Teachers.Query.GetPersonalDateById
                                                   },
                                                   Qualifications = x.LKQualification.Select(x => new QualificationDto
                                                   {
+                                                      ArabicName=x.ArabicName,
+                                                      EnglishName=x.EnglishName,
                                                       College = x.College,
                                                       GraduationYear = x.GraduationYear,
                                                       Specialty = x.Specialty,
