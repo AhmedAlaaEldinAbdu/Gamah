@@ -14,11 +14,10 @@ namespace GradeX.Application.Features.LKQualifications.Queries.GetAll
                       .Select(x => new LKQualificationDto
                       {
                           Id = x.Id,
-
+                          NameAr = x.ArabicName,
+                          NameEn = x.EnglishName
                       })
                         .ToList();
-
-
 
             if (!items.Any())
                 return ResponseResult<GetAllLKQualificationDto>.Error("NOT_FOUND");

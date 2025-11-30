@@ -241,6 +241,5 @@ namespace GradeX.Application.Features.School.School.Validations
 
             return true; 
         }
-
     }
 }

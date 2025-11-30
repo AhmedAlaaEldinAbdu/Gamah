@@ -1,10 +1,9 @@
 ﻿
 namespace GradeX.Application.Features.LKQualifications.Commands.Delete
 {
-    public class DeleteLKQualificationHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteLKQualificationCommand, ResponseResult<Guid>>
+    public class DeleteLKQualificationHandler(IUnitOfWork _unitOfWork)
+        : IRequestHandler<DeleteLKQualificationCommand, ResponseResult<Guid>>
     {
-
-
         public async Task<ResponseResult<Guid>> Handle(DeleteLKQualificationCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.LKRepository<LKQualification>().GetByIdAsync(request.Id);

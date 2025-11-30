@@ -2,10 +2,9 @@
 
 namespace GradeX.Application.Features.LKQualifications.Commands.Update
 {
-    public class UpdateLKQualificationHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateLKQualificationCommand, ResponseResult<LKQualificationDto>>
+    public class UpdateLKQualificationHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator)
+        : IRequestHandler<UpdateLKQualificationCommand, ResponseResult<LKQualificationDto>>
     {
-
-
         public async Task<ResponseResult<LKQualificationDto>> Handle(UpdateLKQualificationCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.LKRepository<LKQualification>().GetByIdAsync(request.Id);
