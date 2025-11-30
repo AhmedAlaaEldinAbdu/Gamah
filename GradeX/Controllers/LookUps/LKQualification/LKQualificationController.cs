@@ -10,9 +10,6 @@ using Microsoft.AspNetCore.Mvc;
 
 public class LKQualificationController : BaseController
 {
-    /// <summary>
-    /// ?? Get all  with pagination
-    /// </summary>
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] GetAllLKQualificationsQuery Query)
     {
@@ -21,9 +18,6 @@ public class LKQualificationController : BaseController
         return Ok(result);
     }
 
-    /// <summary>
-    /// ?? Get  by ID
-    /// </summary>
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)
     {
@@ -31,9 +25,6 @@ public class LKQualificationController : BaseController
         return Ok(result);
     }
 
-    /// <summary>
-    /// ?? Create 
-    /// </summary>
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateLKQualificationDto Dto)
     {
@@ -41,9 +32,6 @@ public class LKQualificationController : BaseController
         return Ok(result);
     }
 
-    /// <summary>
-    /// ?? Update 
-    /// </summary>
     [HttpPut]
     public async Task<IActionResult> Update(Guid Id, [FromBody] CreateLKQualificationDto Dto)
     {
@@ -51,9 +39,6 @@ public class LKQualificationController : BaseController
         return Ok(result);
     }
 
-    /// <summary>
-    /// ?? Delete  by ID
-    /// </summary>
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)
     {

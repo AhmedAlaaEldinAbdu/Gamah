@@ -1,10 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.LKQualifications.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKQualificationByIdQuery, ResponseResult<LKQualificationDto>>
+    public class GetLKQualificationByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKQualificationByIdQuery, ResponseResult<LKQualificationDto>>
     {
-
-
         public async Task<ResponseResult<LKQualificationDto>> Handle(GetLKQualificationByIdQuery request, CancellationToken cancellationToken)
         {
             try
@@ -14,13 +12,10 @@ namespace GradeX.Application.Features.LKQualifications.Queries.GetById
                             .Select(x => new LKQualificationDto
                             {
                                 Id = x.Id,
-
+                                NameEn = x.EnglishName,
+                                NameAr = x.ArabicName
                             })
                             .FirstOrDefaultAsync(cancellationToken);
-
-
-
-
 
 
                 if (entity == null)

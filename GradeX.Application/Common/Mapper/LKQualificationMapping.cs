@@ -5,7 +5,6 @@ namespace GradeX.Application.Common.Mapper
         public void LKQualificationMapping()
         {
             CreateMap<CreateLKQualificationDto, LKQualification>().ReverseMap();
-
         }
     }
 }
