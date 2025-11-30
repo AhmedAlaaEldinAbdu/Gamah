@@ -39,7 +39,9 @@ namespace GradeX.Domain.Entities.Teachers
         public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>(); // المعلم
         public virtual ICollection<Interview> SupervisedInterviews { get; set; } = new HashSet<Interview>(); // المشرف
         public virtual ICollection<TeacherAssignment> TeacherAssignments { get; set; } = new HashSet<TeacherAssignment>(); 
-        public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>(); 
+        public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>();
+        public string? PictureProfilePath { get; set; }
+
 
 
 

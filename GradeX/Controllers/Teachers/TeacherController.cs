@@ -3,6 +3,7 @@ using GradeX.Application.Features.Interviews.Queries.GetAll;
 using GradeX.Application.Features.Parent.Command.Registration;
 using GradeX.Application.Features.Teachers.Command.Registration;
 using GradeX.Application.Features.Teachers.Query.GetAll;
+using GradeX.Application.Features.Teachers.Query.GetPersonalDateById;
 using GradeX.Application.Helpers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -25,6 +26,13 @@ namespace GradeX.Controllers.Teachers
 
         [HttpGet]
         public async Task<IActionResult> GetAll([FromQuery] GetAllTeacherQuery Query)
+        {
+            var result = await _mediator.Send(Query);
+
+            return Ok(result);
+        }
+        [HttpGet("GetPersonalDateById")]
+        public async Task<IActionResult> GetPersonalDateById([FromQuery] GetPersonalDateByIdQuery Query)
         {
             var result = await _mediator.Send(Query);
 
