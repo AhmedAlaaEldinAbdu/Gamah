@@ -2,6 +2,6 @@
 {
     public class CreateClassroomCommand : IRequest<ResponseResult<List<ClassroomDto>>>
     {
-        public List<CreateClassroomDto> Dtos { get; set; } = new();
+        public List<CreateClassroomDto> Dtos { get; set; } = new List<CreateClassroomDto>();
     }
 }

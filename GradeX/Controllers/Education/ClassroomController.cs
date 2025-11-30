@@ -35,9 +35,9 @@ public class ClassroomController : BaseController
     /// ?? Create 
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create([FromForm] List<CreateClassroomDto> Dtos)
+    public async Task<IActionResult> Create([FromBody] CreateClassroomCommand command)
     {
-        var result = await _mediator.Send(new CreateClassroomCommand { Dtos = Dtos });
+        var result = await _mediator.Send(command);
         return Ok(result);
     }
 

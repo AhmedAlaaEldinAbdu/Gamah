@@ -10,7 +10,18 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<Interview>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>     // بحث باسم المعلم
+                    (string.IsNullOrEmpty(request.TeacherName) ||
+                        x.Teacher.User.FullName.Contains(request.TeacherName)) &&
+
+                    // بحث باسم المشرف
+                    (string.IsNullOrEmpty(request.SupervisorName) ||
+                        x.Supervisor.User.FullName.Contains(request.SupervisorName)) &&
+
+                    // بحث بشهر + سنة
+                    (request.Month == null || x.InterviewDate.Month == request.Month) &&
+                    (request.Year == null || x.InterviewDate.Year == request.Year),
+                     request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new InterviewDto
                       {
                           Id = x.Id,

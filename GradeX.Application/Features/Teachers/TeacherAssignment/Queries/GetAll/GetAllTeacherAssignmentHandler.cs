@@ -9,8 +9,28 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetAll
         {
             var pagination = new PaginationResultDto();
 
-            var items = _unitOfWork.Repository<TeacherAssignment>()
-                       .GetAllAsTracking(x=>x.TeacherId==request.TeacherId, request.PageIndex, request.PageSize, ref pagination)
+                                var items = _unitOfWork.Repository<TeacherAssignment>()
+                         .GetAllAsTracking(
+                             a =>
+                                 a.TeacherId == request.TeacherId &&
+
+                                 (string.IsNullOrEmpty(request.TeacherName)
+                                     || a.Teacher.User.FullName.Contains( request.TeacherName)) &&
+
+                                 (request.GrageId == null
+                                     || a.GradeId == request.GrageId) &&
+
+                                 (request.MaterialId == null
+                                     || a.MaterialId == request.MaterialId) &&
+
+                                 (request.ClassId == null
+                                     || a.Classrooms.Any(c => c.Id == request.ClassId)),
+
+                             request.PageIndex,
+                             request.PageSize,
+                             ref pagination
+                         )
+
                      .Select(x => new TeacherAssignmentDto
                      {
                          Id = x.Id,
