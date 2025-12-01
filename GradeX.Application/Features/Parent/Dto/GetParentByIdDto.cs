@@ -10,6 +10,7 @@ namespace GradeX.Application.Features.Parent.Dto
     public class GetParentByIdDto
     {
         public string Id { get; set; }
+        public Guid? ParentId { get; set; }
         public string FullName { get; set; }
         public Guid LKCountryId { get; set; }
         public string CountryName { get; set; }
