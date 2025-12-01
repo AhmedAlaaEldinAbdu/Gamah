@@ -169,3 +169,15 @@ public enum AttendanceStatus
     EarlyLeave // خارج مبكر
 }
 
+public enum InstallmentDistributionType
+{
+    Equal = 1,       // كل الدفعات متساوية
+    Percentage = 2   // لكل دفعة نسبة مختلفة
+}
+
+public enum OfferType
+{
+    Amount = 1,      // قيمة ثابتة
+    Percentage = 2  // نسبة
+}
+

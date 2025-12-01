@@ -56,6 +56,17 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
     public DbSet<Domain.Entities.School.Attendance> Attendances { get; set; }
+    public DbSet<Domain.Entities.School.Offer> Offers { get; set; }
+
+    #region TuitionFees
+    public DbSet<Domain.Entities.School.TuitionFees> TuitionFees { get; set; }
+    public DbSet<Domain.Entities.School.TuitionFeesInstallment> TuitionFeesInstallments { get; set; }
+    public DbSet<Domain.Entities.School.TuitionFeesPaidService> TuitionFeesPaidServices { get; set; }
+    public DbSet<Domain.Entities.School.TuitionFeesPaymentMethod> TuitionFeesPaymentMethods { get; set; }
+    public DbSet<Domain.Entities.School.TuitionFeesService> TuitionFeesServices { get; set; }
+
+
+    #endregion
     #endregion
     #region LookUps
     public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
@@ -68,6 +79,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.LookUps.LKQualification> LKQualifications { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKAdministrativePosition> LKAdministrativePositions { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKTeacherLevel> LKTeacherLevels { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKPaymentMethod> LKPaymentMethods { get; set; }
     public DbSet<City> Citys { get; set; }
     public DbSet<Region> Regions { get; set; }
 
