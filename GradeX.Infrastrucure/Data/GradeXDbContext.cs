@@ -105,7 +105,11 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignment> TeacherAssignments { get; set; }
 
     #endregion
+    #region Student
+    public DbSet<GradeX.Domain.Entities.Students.Student> Students { get; set; }
 
+
+    #endregion
     public DbSet<SystemSetting> SystemSettings { get; set; }
 
     

@@ -25,6 +25,7 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                                               .Select(x => new GetParentByIdDto
                                                 {
                                                     Id = x.User.Id,
+                                                    ParentId=x.Id,
                                                     FullName = x.User.FullName,
                                                     CountryCode = x.User.CountryCode,
                                                     PhoneNumber = x.User.PhoneNumber,
