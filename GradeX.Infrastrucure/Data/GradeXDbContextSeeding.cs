@@ -31,6 +31,7 @@ public class GradeXDbContextSeeding
             await SeedAdministrativePositions(_GradeXDbContext);
             await SeedTeacherlevels(_GradeXDbContext);
             await SeedLKQualifications(_GradeXDbContext);
+            await SeedPaymentMethod(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -483,6 +484,48 @@ public class GradeXDbContextSeeding
             throw ex;
     
         }
+
+
+
     }
 
+
+    private static async Task SeedPaymentMethod(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKPaymentMethodSeedData.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKPaymentMethod>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                foreach (var entity in entities)
+                {
+                    var existingEntity = await _GradeXDbContext.LKPaymentMethods
+                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+
+                    if (existingEntity == null)
+                    {
+                        // لو مش موجود ضيفه
+                        _GradeXDbContext.LKPaymentMethods.Add(entity);
+                    }
+                    else
+                    {
+                        existingEntity.ArabicName = entity.ArabicName;
+                        existingEntity.EnglishName = entity.EnglishName;
+                    }
+                }
+
+                await _GradeXDbContext.SaveChangesAsync();
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
 }
