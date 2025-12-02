@@ -5,6 +5,7 @@ using GradeX.Application.Features.Classrooms.Commands.Delete;
 using GradeX.Application.Features.Classrooms.Commands.Update;
 using GradeX.Application.Features.Classrooms.Queries.GetAll;
 using GradeX.Application.Features.Classrooms.Queries.GetById;
+using GradeX.Application.Features.Education.Classroom.Commands.Create;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -35,12 +36,16 @@ public class ClassroomController : BaseController
     /// ?? Create 
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateClassroomCommand command)
+    public async Task<IActionResult> Create([FromForm] CreateClassroomBulkRequest request)
     {
+        var command = new CreateClassroomCommand
+        {
+            Dtos = request.GetDtos()
+        };
+
         var result = await _mediator.Send(command);
         return Ok(result);
     }
-
 
     /// <summary>
     /// ?? Update 
