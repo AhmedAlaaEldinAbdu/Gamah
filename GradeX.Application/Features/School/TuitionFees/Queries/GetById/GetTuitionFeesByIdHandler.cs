@@ -15,11 +15,13 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
                                                 Id = x.Id,
                                                 SchoolBrancheId = x.SchoolBrancheId,
                                                 LKSchoolStageId = x.LKSchoolStageId,
+                                                LkSchoolStageNameAr = x.LKSchoolStage.ArabicName ??"" ,
+                                                LkSchoolStageNameEn= x.LKSchoolStage.EnglishName ??"",
                                                 TuitionAmount = x.TuitionAmount,
                                                 InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto()
                                                 {
                                                     DistributionType = pl.DistributionType,
-                                                    InstallmentsCount = pl.InstallmentsCount,
+                                                    InstallmentsCount = pl.InstallmentsCount ??0,
                                                     InstallmentDto = pl.Installments.Select(ins => new InstallmentDto()
                                                     {
                                                         DueDate = ins.DueDate,

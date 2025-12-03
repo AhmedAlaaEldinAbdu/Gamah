@@ -1,11 +1,9 @@
 ﻿
 
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById;
+using GradeX.Application.Features.School.TuitionFees.Command.Create.Validation;
 using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetById;
 using GradeX.Domain.Entities.School;
-using NPOI.SS.Formula.Functions;
 
 namespace GradeX.Application.Features.School.TuitionFees.Command.Create
 {
@@ -13,13 +11,21 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
     {
         public async Task<ResponseResult<TuitionFeesDto>> Handle(CreateTuitionFeeCommand request, CancellationToken cancellationToken)
         {
+
+            var validator = new CreateTuitionFeeValidator(_unitOfWork);
+            var validation = validator.Validate(request.Request);
+            if (!validation.IsValid)
+            {
+                var errorMessage = string.Join(", ", validation.Errors.Select(e => e.ErrorMessage));
+                return ResponseResult<TuitionFeesDto>.Error(errorMessage);
+            }
             var entity = new Domain.Entities.School.TuitionFees()
             {
                 TuitionAmount = request.Request.TuitionAmount , 
                 LKSchoolStageId = request.Request.LKSchoolStageId ,
                 SchoolBrancheId = request.Request.SchoolBrancheId ,
             };
-            if(request.Request.TuitionFeesServicesDto.Any())
+            if(request.Request.TuitionFeesServicesDto != null)
             {
                 // اضافة الخدمات التابعه للرسوم الدراسيه
                 foreach (var service in request.Request.TuitionFeesServicesDto)
@@ -34,7 +40,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
                 }
             }
 
-            if (request.Request.TuitionFeesPaidServicesDto.Any())
+            if (request.Request.TuitionFeesPaidServicesDto != null)
             {
                 // اضافة الخدمات المدفوعه
                 foreach (var service in request.Request.TuitionFeesPaidServicesDto)
@@ -48,7 +54,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
                     entity.PaidServices.Add(ser);
                 }
             }
-            if (request.Request.PaymentMethodIds.Any())
+            if (request.Request.PaymentMethodIds != null)
             {
                 // طرق الدفع
                 foreach (var payment in request.Request.PaymentMethodIds)
@@ -62,11 +68,14 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
                 }
             }
 
-            if (request.Request.InstallmentPlansDto.Any())
+            if (request.Request.InstallmentPlansDto != null)
             {
+                
                 //خطط التقسيط
                 foreach (var plan in request.Request.InstallmentPlansDto)
                 {
+                    if (plan.InstallmentsCount <= 0)
+                        return ResponseResult<TuitionFeesDto>.Error("InstallmentsCountMustGreaterTHan0");
                     var installmentPlan = new Domain.Entities.School.InstallmentPlan()
                     {
                          InstallmentsCount = plan.InstallmentsCount,
@@ -76,8 +85,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
 
                     if(plan.DistributionType == InstallmentDistributionType.Percentage && plan.InstallmentDto.Any())
                     {
-                        if (plan.InstallmentsCount <= 0)
-                            return ResponseResult<TuitionFeesDto>.Error("InstallmentsCountMustGreaterTHan0");
+                        
                         foreach (var installment in plan.InstallmentDto)
                         {
                             var inst = new Domain.Entities.School.Installment()
@@ -92,11 +100,11 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
                     {
                         var schoolYearStart = new DateTime(DateTime.Now.Year, 1, 1);
                         var count = plan.InstallmentsCount;
-                        var percentage = 100m / count ??0;
+                        var percentage = 100m / count;
 
                         for (int i = 0; i < count; i++)
                         {
-                            var dueDate = schoolYearStart.AddMonths((12 / count) * i ??0);
+                            var dueDate = schoolYearStart.AddMonths((12 / count) * i);
 
                             installmentPlan.Installments.Add(new Installment
                             {

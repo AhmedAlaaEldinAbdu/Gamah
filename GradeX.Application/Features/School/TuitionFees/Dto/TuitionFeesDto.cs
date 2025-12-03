@@ -9,6 +9,8 @@ namespace GradeX.Application.Features.School.TuitionFees.Dto
         // المصروفات الدراسية الأساسية
         public decimal TuitionAmount { get; set; }
         public Guid? LKSchoolStageId { get; set; }
+        public string? LkSchoolStageNameAr { get; set; }
+        public string? LkSchoolStageNameEn { get; set; }
 
         // خطط التقسيط
         public List<InstallmentPlanDto>? InstallmentPlansDto { get; set; } = new List<InstallmentPlanDto>();

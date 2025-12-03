@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Dto
     public class InstallmentPlanDto
     {
         // الخطه للتقسيط
-        public int? InstallmentsCount { get; set; }  // عدد الدفعات
+        public int InstallmentsCount { get; set; }  // عدد الدفعات
 
         // توزيع الدفعات
         public InstallmentDistributionType? DistributionType { get; set; } // نسب الاستحقاق
