@@ -8,8 +8,10 @@ namespace GradeX.Application.Features.School.Offer.Command.Update
     {
         public UpdateOfferValidator(IUnitOfWork _unitOfWork) 
         {
-            
-            RuleFor(x => x.EndDate).GreaterThan(x => x.StartDate);
+
+            RuleFor(x => x.EndDate)
+                .GreaterThanOrEqualTo(x => x.StartDate)
+                .When(x => x.EndDate != null && x.StartDate != null);
             RuleFor(x => x.NameAr)
                 .NotEmpty().WithMessage("NAME_IS_REQUIRED")
                 .Matches(@"^[\u0600-\u06FF\s]+$")

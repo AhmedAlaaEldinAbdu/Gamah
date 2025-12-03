@@ -2,14 +2,14 @@
 
 namespace GradeX.Domain.Entities.School
 {
-    public class TuitionFeesInstallment : BaseAuditableEntity
+    public class Installment : BaseAuditableEntity
     {
         // القسط 
             public DateTime DueDate { get; set; }
             public decimal Percentage { get; set; }
 
-            public Guid TuitionFeesId { get; set; }
-            public virtual TuitionFees TuitionFees { get; set; }
+            public Guid InstallmentPlanId { get; set; }
+            public virtual InstallmentPlan InstallmentPlan { get; set; }
         
     }
 }
