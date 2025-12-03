@@ -60,10 +60,11 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     #region TuitionFees
     public DbSet<Domain.Entities.School.TuitionFees> TuitionFees { get; set; }
-    public DbSet<Domain.Entities.School.TuitionFeesInstallment> TuitionFeesInstallments { get; set; }
+    public DbSet<Domain.Entities.School.Installment> Installments { get; set; }
     public DbSet<Domain.Entities.School.TuitionFeesPaidService> TuitionFeesPaidServices { get; set; }
     public DbSet<Domain.Entities.School.TuitionFeesPaymentMethod> TuitionFeesPaymentMethods { get; set; }
     public DbSet<Domain.Entities.School.TuitionFeesService> TuitionFeesServices { get; set; }
+    public DbSet<Domain.Entities.School.InstallmentPlan> InstallmentPlans { get; set; }
 
 
     #endregion

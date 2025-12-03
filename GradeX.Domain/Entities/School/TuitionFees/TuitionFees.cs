@@ -12,14 +12,8 @@ namespace GradeX.Domain.Entities.School
         public Guid? LKSchoolStageId { get; set; }
         public virtual LKSchoolStage? LKSchoolStage { get; set; }
 
-
-        // عدد الدفعات إذا كانت طريقة الدفع تقسيط
-        public int? InstallmentsCount { get; set; }
-
-        // توزيع الدفعات
-        public InstallmentDistributionType? DistributionType { get; set; }
-
-        public virtual ICollection<TuitionFeesInstallment>? Installments { get; set; } = new HashSet<TuitionFeesInstallment>();
+        // خطط التقسيط
+        public virtual ICollection<InstallmentPlan>? InstallmentPlans { get; set; } = new HashSet<InstallmentPlan>();
 
         // Services & Activities Relations
         public virtual ICollection<TuitionFeesService>? Services { get; set; } = new HashSet<TuitionFeesService>();

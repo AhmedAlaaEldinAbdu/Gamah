@@ -1,0 +1,68 @@
+﻿
+
+using GradeX.Api.Controllers;
+using GradeX.Application.Features.School.TuitionFees.Command.Create;
+using GradeX.Application.Features.School.TuitionFees.Command.Delete;
+using GradeX.Application.Features.School.TuitionFees.Command.Update;
+using GradeX.Application.Features.School.TuitionFees.Dto;
+using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
+using GradeX.Application.Features.School.TuitionFees.Queries.GetById;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GradeX.Controllers.School
+{
+
+    public class TuitionFeesController : BaseController
+    {
+        /// <summary>
+        /// ?? Get all  with pagination
+        /// </summary>
+        [HttpGet]
+        public async Task<IActionResult> GetAll([FromQuery] GetAllTuitionFeesRequest Query)
+        {
+            var result = await _mediator.Send(new GetAllTuitionFeesQuery(Query));
+
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? Get  by ID
+        /// </summary>
+        [HttpGet("{Id:guid}")]
+        public async Task<IActionResult> GetById(Guid Id)
+        {
+            var result = await _mediator.Send(new GetTuitionFeesByIdQuery(Id));
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? Create 
+        /// </summary>
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] CreateTuitionFeesRequest dto)
+        {
+            var result = await _mediator.Send(new CreateTuitionFeeCommand(dto));
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? Update 
+        /// </summary>
+        [HttpPut]
+        public async Task<IActionResult> Update(Guid Id, [FromBody] CreateTuitionFeesRequest dto)
+        {
+            var result = await _mediator.Send(new UpdateTuitionFeesCommand(Id, dto));
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? Delete  by ID
+        /// </summary>
+        [HttpDelete("{Id:guid}")]
+        public async Task<IActionResult> Delete(Guid Id)
+        {
+            var result = await _mediator.Send(new DeleteTuitionFeesCommand(Id));
+            return Ok(result);
+        }
+    }
+}

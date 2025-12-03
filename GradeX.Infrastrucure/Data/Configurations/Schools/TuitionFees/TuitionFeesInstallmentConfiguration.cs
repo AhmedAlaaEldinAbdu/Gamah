@@ -6,18 +6,18 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GradeX.Infrastructure.Data.Configurations.Schools.TuitionFees
 {
-    public class TuitionFeesInstallmentConfiguration : IEntityTypeConfiguration<TuitionFeesInstallment>
+    public class TuitionFeesInstallmentConfiguration : IEntityTypeConfiguration<Installment>
     {
-        public void Configure(EntityTypeBuilder<TuitionFeesInstallment> builder)
+        public void Configure(EntityTypeBuilder<Installment> builder)
         {
-            builder.ToTable("TuitionFeesInstallments");
+            builder.ToTable("Installments");
 
             // Primary Key
             builder.HasKey(f => f.Id);
 
-            builder.HasOne(la => la.TuitionFees)
+            builder.HasOne(la => la.InstallmentPlan)
                .WithMany(f => f.Installments)
-               .HasForeignKey(la => la.TuitionFeesId)
+               .HasForeignKey(la => la.InstallmentPlanId)
                .OnDelete(DeleteBehavior.Cascade);
         }
     }
