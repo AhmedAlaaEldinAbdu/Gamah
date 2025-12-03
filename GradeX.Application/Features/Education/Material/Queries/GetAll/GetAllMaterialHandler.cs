@@ -9,8 +9,8 @@
             var items = _unitOfWork.Repository<Material>()
                        .GetAll(
                 where : m =>
-                (string.IsNullOrEmpty(request.SearchName) || m.Name.Contains(request.SearchName) &&
-                (!request.Level.HasValue || m.MaterialLevel == request.Level.Value)),
+                (string.IsNullOrEmpty(request.SearchName) || m.Name.Contains(request.SearchName)) &&
+                (!request.Level.HasValue || m.MaterialLevel == request.Level.Value),
                 pageNumber: request.PageIndex, pageSize: request.PageSize, ref pagination,
                 orderBy: g => g.Created,
                 descending: false)

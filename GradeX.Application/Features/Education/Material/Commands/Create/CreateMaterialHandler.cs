@@ -9,6 +9,7 @@ namespace GradeX.Application.Features.Materials.Commands.Create
             var entity = new Material
             {
                 Name = request.Dto.Name,
+                NameEn = request.Dto.NameEn,
                 MaterialLevel = request.Dto.MaterialLevel,
             };
 
