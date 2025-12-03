@@ -3,8 +3,6 @@ namespace GradeX.Application.Features.Materials.Commands.Delete
 {
     public class DeleteMaterialHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteMaterialCommand, ResponseResult<Guid>>
     {
-
-
         public async Task<ResponseResult<Guid>> Handle(DeleteMaterialCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Material>().GetByIdAsync(request.Id);

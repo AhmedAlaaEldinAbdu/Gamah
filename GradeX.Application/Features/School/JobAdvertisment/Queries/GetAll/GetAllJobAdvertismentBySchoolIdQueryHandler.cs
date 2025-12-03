@@ -16,7 +16,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                             .GetAll(
                            where : j => 
                            j.SchoolBranchesId == request.SchoolBranchId &&
-                           //(string.IsNullOrEmpty(request.SearchName) || j.Name.Any(x => x.Contains(request.SearchName))) &&
+                            (string.IsNullOrEmpty(request.SearchName) || j.Name.Contains(request.SearchName)) &&
                             (!request.MaterialId.HasValue || j.MaterialId == request.MaterialId.Value) &&
                             (!request.LKCountryId.HasValue || j.JobAdvertisementCountries.Any(c => c.LKCountryId == request.LKCountryId)) &&
                             (!request.LKSchoolStageId.HasValue || j.JobAdvertisementSchoolStage.Any(c => c.LKSchoolStageId == request.LKSchoolStageId)) &&
