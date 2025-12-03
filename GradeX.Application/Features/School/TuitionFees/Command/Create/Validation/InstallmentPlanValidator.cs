@@ -13,13 +13,13 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create.Validati
                     .NotNull()
                     .WithMessage("Installments list is required when distribution type is Percentage.");
 
-                RuleFor(x => x.InstallmentDto.Count)
-                    .Equal(x => x.InstallmentsCount)
-                    .WithMessage("Installments count must match the number of installment items.");
+                //RuleFor(x => x.InstallmentDto.Count)
+                //    .Equal(x => x.InstallmentsCount)
+                //    .WithMessage("Installments count must match the number of installment items.");
 
-                RuleFor(x => x.InstallmentDto)
-                    .Must(list => list.Sum(i => i.Percentage) == 100)
-                    .WithMessage("Total percentage of installments must equal 100%.");
+                //RuleFor(x => x.InstallmentDto)
+                //    .Must(list => list.Sum(i => i.Percentage) == 100)
+                //    .WithMessage("Total percentage of installments must equal 100%.");
             });
         }
     }

@@ -3,6 +3,7 @@
 using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Command.Create;
 using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
 using GradeX.Application.Features.School.Offer.Dtos;
+using GradeX.Domain.Entities.School;
 
 namespace GradeX.Application.Features.School.Offer.Command.Create
 {
@@ -10,12 +11,11 @@ namespace GradeX.Application.Features.School.Offer.Command.Create
     {
         public async Task<ResponseResult<CreateOfferResponse>> Handle(CreateOfferCommand request, CancellationToken cancellationToken)
         {
-            var validator = new CreateOfferValidator(_unitOfWork);
-            var validation = validator.Validate(request);
-            if (!validation.IsValid)
+            var SchoolBranche = _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.SchoolBrancheId).FirstOrDefault();
+
+            if(SchoolBranche != null)
             {
-                var errorMessage = string.Join(", ", validation.Errors.Select(e => e.ErrorMessage));
-                return ResponseResult<CreateOfferResponse>.Error(errorMessage);
+                return ResponseResult<CreateOfferResponse>.Error("SchoolBrancheNotFound");
             }
             var list = new List<Domain.Entities.School.Offer>();
             foreach (var offer in request.Request)

@@ -94,8 +94,16 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Update
 
                     };
 
-                    if (plan.DistributionType == InstallmentDistributionType.Percentage && plan.InstallmentDto.Any())
+                    if (plan.DistributionType == InstallmentDistributionType.Percentage && plan.InstallmentDto != null)
                     {
+                        if (plan.InstallmentsCount != plan.InstallmentDto.Count)
+                        {
+                            return ResponseResult<TuitionFeesDto>.Error("InstallmentsCountMustMatchtheNumberOfInstallmentItems.");
+                        }
+                        if (plan.InstallmentDto.Sum(x => x.Percentage) != 100)
+                        {
+                            return ResponseResult<TuitionFeesDto>.Error("TotalPercentageofInstallmentsMustEqual100%.");
+                        }
 
                         foreach (var installment in plan.InstallmentDto)
                         {
