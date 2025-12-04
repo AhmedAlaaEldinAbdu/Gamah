@@ -1,9 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.School.JobAdvertisment.Dto;
-using GradeX.Domain.Enums;
-using System.Linq;
-
-namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
+﻿namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
 {
     public class CreateJobAdvertismentValidator : AbstractValidator<CreateJobAdvertismentCommand>
     {
@@ -12,6 +7,36 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
         public CreateJobAdvertismentValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
+
+            RuleFor(x => x.CreateJobAdvertismentDto.Name)
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .Matches(@"^[\u0600-\u06FF\s]+$")
+                .WithMessage("NAME_MUST_BE_ARABIC");
+
+            RuleFor(x => x.CreateJobAdvertismentDto.NameEn)
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("NAME_MUST_BE_ENGLISH");
+
+            RuleFor(x => x.CreateJobAdvertismentDto.JobDescription)
+               .NotEmpty().WithMessage("JobDescription_IS_REQUIRED")
+               .Matches(@"^[\u0600-\u06FF\s]+$")
+               .WithMessage("JobDescription_MUST_BE_ARABIC");
+
+            RuleFor(x => x.CreateJobAdvertismentDto.JobDescriptionEn)
+                .NotEmpty().WithMessage("JobDescriptionEn_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("JobDescriptionEn_MUST_BE_ENGLISH");
+
+            RuleFor(x => x.CreateJobAdvertismentDto.JobResponsibilities)
+               .NotEmpty().WithMessage("JobResponsibilities_IS_REQUIRED")
+               .Matches(@"^[\u0600-\u06FF\s]+$")
+               .WithMessage("JobResponsibilities_MUST_BE_ARABIC");
+
+            RuleFor(x => x.CreateJobAdvertismentDto.JobResponsibilitiesEn)
+                .NotEmpty().WithMessage("JobResponsibilitiesEn_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("JobResponsibilitiesEn_MUST_BE_ENGLISH");
 
             // التأكد إن DTO موجود
             RuleFor(x => x.CreateJobAdvertismentDto)

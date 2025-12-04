@@ -1,8 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.School.JobAdvertisment.Dto;
-using GradeX.Domain.Enums;
-
-namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
+﻿namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
 {
     public class UpdateJobAdvertismentValidator : AbstractValidator<UpdateJobAdvertismentCommand>
     {
@@ -11,6 +7,36 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
         public UpdateJobAdvertismentValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
+
+            RuleFor(x => x.requestDto.Name)
+               .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+               .Matches(@"^[\u0600-\u06FF\s]+$")
+               .WithMessage("NAME_MUST_BE_ARABIC");
+
+            RuleFor(x => x.requestDto.NameEn)
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("NAME_MUST_BE_ENGLISH");
+
+            RuleFor(x => x.requestDto.JobDescription)
+               .NotEmpty().WithMessage("JobDescription_IS_REQUIRED")
+               .Matches(@"^[\u0600-\u06FF\s]+$")
+               .WithMessage("JobDescription_MUST_BE_ARABIC");
+
+            RuleFor(x => x.requestDto.JobDescriptionEn)
+                .NotEmpty().WithMessage("JobDescriptionEn_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("JobDescriptionEn_MUST_BE_ENGLISH");
+
+            RuleFor(x => x.requestDto.JobResponsibilities)
+               .NotEmpty().WithMessage("JobResponsibilities_IS_REQUIRED")
+               .Matches(@"^[\u0600-\u06FF\s]+$")
+               .WithMessage("JobResponsibilities_MUST_BE_ARABIC");
+
+            RuleFor(x => x.requestDto.JobResponsibilitiesEn)
+                .NotEmpty().WithMessage("JobResponsibilitiesEn_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("JobResponsibilitiesEn_MUST_BE_ENGLISH");
 
             RuleFor(x => x.requestDto)
                 .NotNull().WithMessage("UpdateJobAdvertismentDtoIsRequired")

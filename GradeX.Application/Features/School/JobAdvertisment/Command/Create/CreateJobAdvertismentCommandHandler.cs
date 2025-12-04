@@ -18,11 +18,14 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
             var job = new JobAdvertisement
             {
                 Name = dto.Name,
+                NameEn = dto.NameEn,
                 SchoolBranchesId = dto.SchoolBranchId,
                 QualificationType = dto.QualificationType,
                 MaterialId = dto.MaterialId,
                 JobDescription = dto.JobDescription ?? "",
+                JobDescriptionEn = dto.JobDescriptionEn ?? "",
                 JobResponsibilities = dto.JobResponsibilities ?? "",
+                JobResponsibilitiesEn = dto.JobResponsibilitiesEn ?? "",
                 NoticePeriod = dto.NoticePeriod,
                 NoticePeriodDate = dto.NoticePeriodDate ?? null,
                 AdvertisementStartDate = dto.AdvertisementStartDate,

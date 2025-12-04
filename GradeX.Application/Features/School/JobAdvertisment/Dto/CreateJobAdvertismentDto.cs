@@ -3,11 +3,14 @@
     public class CreateJobAdvertismentDto
     {
         public string Name { get; set; }
+        public string NameEn { get; set; }
         public Guid SchoolBranchId { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
         public Guid MaterialId { get; set; } //التخصص
         public string? JobDescription { get; set; }
+        public string? JobDescriptionEn { get; set; }
         public string? JobResponsibilities { get; set; }
+        public string? JobResponsibilitiesEn { get; set; }
         public NoticePeriod NoticePeriod { get; set; }
         public DateTime? NoticePeriodDate { get; set; }
         public DateTime AdvertisementStartDate { get; set; }
