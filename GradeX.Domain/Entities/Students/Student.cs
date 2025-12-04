@@ -23,7 +23,9 @@ namespace GradeX.Domain.Entities.Students
         public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
         public Guid? GradeId { get; set; }
         public virtual Grade? Grade { get; set; }
-        public string? ClassNumber { get; set; }
+        public Guid? ClassroomId { get; set; }
+
+        public virtual Classroom? Classroom { get; set; }
         public Guid ParentId { get; set; }
         public virtual Parent Parent { get; set; }
 
