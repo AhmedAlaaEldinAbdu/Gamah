@@ -21,11 +21,14 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
                 return ResponseResult<JobAdvertismentDto>.Error("JobAdvertisementNotFound");
 
             job.Name = dto.Name;
+            job.NameEn = dto.NameEn;
             job.SchoolBranchesId = dto.SchoolBranchId;
             job.QualificationType = dto.QualificationType;
             job.MaterialId = dto.MaterialId;
             job.JobDescription = dto.JobDescription;
+            job.JobDescriptionEn = job.JobDescriptionEn;
             job.JobResponsibilities = dto.JobResponsibilities;
+            job.JobResponsibilitiesEn = dto.JobResponsibilitiesEn;
             job.NoticePeriod = dto.NoticePeriod;
             job.NoticePeriodDate = dto.NoticePeriodDate;
             job.AdvertisementStartDate = dto.AdvertisementStartDate;

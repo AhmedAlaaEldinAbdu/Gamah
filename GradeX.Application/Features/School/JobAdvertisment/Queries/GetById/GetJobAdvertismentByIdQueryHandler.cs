@@ -15,6 +15,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetById
                             {
                                 Id = x.Id,
                                 Name = x.Name,
+                                NameEn = x.NameEn,
                                 SchoolBranchId = x.SchoolBranchesId,
                                 SchoolNameAr = x.SchoolBranches.School.NameAr,
                                 SchoolNameEn = x.SchoolBranches.School.NameEn,
@@ -22,7 +23,9 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetById
                                 MaterialId = x.MaterialId,
                                 MaterialNameAr = x.Material.Name,
                                 JobDescription = x.JobDescription ?? "",
+                                JobDescriptionEn = x.JobDescriptionEn ?? "",
                                 JobResponsibilities = x.JobResponsibilities ?? "",
+                                JobResponsibilitiesEn = x.JobResponsibilitiesEn ?? "",
                                 NoticePeriod = x.NoticePeriod,
                                 NoticePeriodDate = x.NoticePeriodDate ?? null,
                                 AdvertisementStartDate = x.AdvertisementStartDate,

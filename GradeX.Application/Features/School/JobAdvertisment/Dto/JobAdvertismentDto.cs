@@ -1,11 +1,10 @@
-﻿using GradeX.Domain.Enums;
-
-namespace GradeX.Application.Features.School.JobAdvertisment.Dto
+﻿namespace GradeX.Application.Features.School.JobAdvertisment.Dto
 {
     public class JobAdvertismentDto
     {
         public Guid Id { get; set; }
         public string Name { get; set; }
+        public string NameEn { get; set; }
         public Guid SchoolBranchId { get; set; }
         public string SchoolNameAr { get; set; }
         public string SchoolNameEn { get; set; }
@@ -14,7 +13,9 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Dto
         public Guid MaterialId { get; set; } //التخصص
         public string MaterialNameAr { get; set; }
         public string? JobDescription { get; set; }
+        public string? JobDescriptionEn { get; set; }
         public string? JobResponsibilities { get; set; }
+        public string? JobResponsibilitiesEn { get; set; }
         public NoticePeriod NoticePeriod { get; set; }
         public DateTime? NoticePeriodDate { get; set; }
         public DateTime AdvertisementStartDate { get; set; }
