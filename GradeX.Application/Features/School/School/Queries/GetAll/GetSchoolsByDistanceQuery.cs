@@ -1,5 +1,4 @@
-﻿using GradeX.Domain.Enums;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
@@ -19,9 +18,9 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
 
 
         public class GetSchoolsByDistanceQueryHandler(
-            IUnitOfWork _unitOfWork,
-            ICurrentUser _currentUser,
-            UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager)
+        IUnitOfWork _unitOfWork,
+        ICurrentUser _currentUser,
+        UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager)
             : IRequestHandler<GetSchoolsByDistanceQuery, ResponseResult<GetAllSchooDistancelResponseDto>>
         {
             public async Task<ResponseResult<GetAllSchooDistancelResponseDto>> Handle(GetSchoolsByDistanceQuery request, CancellationToken cancellationToken)
@@ -34,7 +33,6 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     ?.SchoolDistance ?? 0;
 
                 double userLat, userLng;
-
                 if (request.Latitude.HasValue && request.Longitude.HasValue)
                 {
                     userLat = request.Latitude.Value;
@@ -53,159 +51,135 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     userLng = user.Longitude.Value;
                 }
 
-                var pagination = new PaginationResultDto();
-
-                var schoolsQuery = _unitOfWork.Repository<Domain.Entities.School.School>()
+                var allSchools = _unitOfWork.Repository<Domain.Entities.School.School>()
                     .GetAllAsTracking(s => !s.IsDeleted &&
-                        s.SchoolStatus == Domain.Enums.SchoolStatus.Accept &&
+                        s.SchoolStatus == SchoolStatus.Accept &&
                         (!request.AcademicSystemId.HasValue || s.AcademicSystemId == request.AcademicSystemId) &&
                         (!request.SchoolGender.HasValue || s.SchoolGender == request.SchoolGender) &&
                         (request.LKSchoolStageIds == null || !request.LKSchoolStageIds.Any() ||
-                         s.SchoolStages.Any(ss => request.LKSchoolStageIds.Contains(ss.LKSchoolStageId))),
-                        request.PageIndex, request.PageSize, ref pagination);
+                         s.SchoolStages.Any(ss => request.LKSchoolStageIds.Contains(ss.LKSchoolStageId))))
+                    .ToList();
 
-                var nearbySchools = schoolsQuery
-                .AsEnumerable()
-                .Select(school =>
-                {
-                    var branchesWithDistance = school.SchoolBranches
+                var schoolBranchesWithDistance = allSchools
+                    .SelectMany(school => school.SchoolBranches
                         .Where(sb => sb.Latitude.HasValue && sb.Longitude.HasValue)
                         .Select(sb => new
                         {
+                            School = school,
                             Branch = sb,
                             DistanceKm = CalculateDistance(userLat, userLng, sb.Latitude.Value, sb.Longitude.Value)
                         })
-                        .ToList();
-
-                    // ناخد بس الفروع اللي ضمن المسافة
-                    var branchesWithinDistance = branchesWithDistance
                         .Where(x => x.DistanceKm <= distanceSetting)
-                        .ToList();
+                    )
+                    .ToList();
 
-                    if (!branchesWithinDistance.Any())
-                        return null; // مش هنضيف المدرسة لو مفيش فرع ضمن المسافة
+                if (!schoolBranchesWithDistance.Any())
+                    return ResponseResult<GetAllSchooDistancelResponseDto>.Error("NOT_FOUND");
 
-                    // ترتيب الفروع داخل المدرسة حسب IsNearset
-                    branchesWithinDistance = request.IsNearset
-                        ? branchesWithinDistance.OrderBy(x => x.DistanceKm).ToList()
-                        : branchesWithinDistance.OrderByDescending(x => x.DistanceKm).ToList();
+                //ترتيب الفروع حسب IsNearset
+                schoolBranchesWithDistance = request.IsNearset
+                    ? schoolBranchesWithDistance.OrderBy(x => x.DistanceKm).ToList()
+                    : schoolBranchesWithDistance.OrderByDescending(x => x.DistanceKm).ToList();
 
-                    // أقرب أو أبعد فرع نستخدمه لترتيب المدارس
-                    var referenceDistance = branchesWithinDistance.First().DistanceKm;
+                var totalItems = schoolBranchesWithDistance.Count;
+                var totalPages = (int)Math.Ceiling(totalItems / (double)request.PageSize);
 
-                    return new
-                    {
-                        School = school,
-                        BranchesWithinDistance = branchesWithinDistance.Select(x => x.Branch).ToList(),
-                        ReferenceDistance = referenceDistance
-                    };
-                })
-                .Where(x => x != null)
-                .OrderBy(x => request.IsNearset ? x.ReferenceDistance : -x.ReferenceDistance)
-                .ToList();
-
-
-
-                var paginatedSchools = nearbySchools
+                var pagedBranches = schoolBranchesWithDistance
                     .Skip((request.PageIndex - 1) * request.PageSize)
                     .Take(request.PageSize)
                     .ToList();
 
-                var result = paginatedSchools
-                    .Select(s => new Dtos.GetAllSchoolDistaneDto
+                var result = pagedBranches.Select(x => new Dtos.GetAllSchoolDistaneDto
+                {
+                    Id = x.School.Id,
+                    Name = lang == "en" ? x.School.NameEn : x.School.NameAr,
+                    AcademicSystemId = x.School.AcademicSystemId,
+                    FoundingDate = x.School.FoundingDate,
+                    Description = x.School.Description ?? "",
+                    Services = x.School.Services,
+                    NumberOfStudents = x.School.NumberOfStudents,
+                    NumberOfTeachers = x.School.NumberOfTeachers,
+                    IsCurrentSystem = x.School.IsCurrentSystem,
+
+                    LicensesAttachments = x.School.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentMobileDto
                     {
-                        Id = s.School.Id,
-                        Name = lang == "en" ? s.School.NameEn : s.School.NameAr,
-                        AcademicSystemId = s.School.AcademicSystemId,
-                        FoundingDate = s.School.FoundingDate,
-                        Description = s.School.Description ?? "",
-                        Services = s.School.Services,
-                        NumberOfStudents = s.School.NumberOfStudents,
-                        NumberOfTeachers = s.School.NumberOfTeachers,
-                        IsCurrentSystem = s.School.IsCurrentSystem,
+                        Id = la.Id,
+                        FileName = la.AttachmentName ?? la.FileName,
+                        FilePath = la.FileUrl,
+                        SchoolId = la.SchoolId
+                    }).ToList(),
 
-                        LicensesAttachments = s.School.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentMobileDto
+                    ApplicationFeaturesDto = x.School.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesMobileDto
+                    {
+                        Id = af.Id,
+                        Name = lang == "en" ? af.LKApplicationFeature.EnglishName : af.LKApplicationFeature.ArabicName,
+                        LKApplicationFeatureId = af.LKApplicationFeatureId,
+                        SchoolId = af.SchoolId
+                    }).ToList(),
+
+                    FinancialData = x.School.FinancialData != null ? new Dtos.GetAllFinancialDataMobileDto
+                    {
+                        Id = x.School.FinancialData.Id,
+                        BankName = x.School.FinancialData.BankName,
+                        IBAN = x.School.FinancialData.IBAN,
+                        AccountNumber = x.School.FinancialData.AccountNumber,
+                        SchoolId = x.School.FinancialData.SchoolId
+                    } : null,
+
+                    Email = x.School.Email,
+                    WebSite = x.School.WebSite,
+                    PhoneNumber = x.School.PhoneNumber,
+                    LandlineNumber = x.School.LandlineNumber,
+                    CommunicationOfficer = x.School.CommunicationOfficer,
+                    SchoolStatus = x.School.SchoolStatus,
+                    OtherBranches = x.School.OtherBranches,
+
+                    SchoolBranches = new List<Dtos.GetAllSchoolBranchesMobileDto>
+            {
+                new Dtos.GetAllSchoolBranchesMobileDto
+                {
+                    Id = x.Branch.Id,
+                    LKCountryId = x.Branch.LKCountryId,
+                    City = x.Branch.City,
+                    ZipCode = x.Branch.ZipCode,
+                    Latitude = x.Branch.Latitude,
+                    Longitude = x.Branch.Longitude,
+                    Address = x.Branch.Address ?? "",
+                    Neighborhood = x.Branch.Neighborhood,
+                    Region = x.Branch.Region,
+                    Street = x.Branch.Street,
+                    BuildingCount = x.Branch.BuildingCount,
+                    buildingNumber = x.Branch.buildingNumber,
+                    ClassCount = x.Branch.ClassCount,
+                    SchoolSpace = x.Branch.SchoolSpace,
+                    SchoolId = x.Branch.SchoolId
+                }
+            },
+
+                    Facilities = x.School.Facilities.Select(f => new Dtos.GetAllFacilitiesMobileDto
+                    {
+                        Id = f.Id,
+                        Name = lang == "en" ? f.EnglishName : f.ArabicName,
+                        Description = f.Description ?? "",
+                        ImageUrl = f.ImageUrl ?? "",
+                        SchoolId = f.SchoolId.Value,
+                        LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesMobileDto
                         {
-                            Id = la.Id,
-                            FileName = la.AttachmentName ?? la.FileName,
-                            FilePath = la.FileUrl,
-                            SchoolId = la.SchoolId
-                        }).ToList(),
-
-                        ApplicationFeaturesDto = s.School.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesMobileDto
-                        {
-                            Id = af.Id,
-                            Name = lang == "en" ? af.LKApplicationFeature.EnglishName : af.LKApplicationFeature.ArabicName,
-                            LKApplicationFeatureId = af.LKApplicationFeatureId,
-                            SchoolId = af.SchoolId
-                        }).ToList(),
-
-                        FinancialData = s.School.FinancialData != null ? new Dtos.GetAllFinancialDataMobileDto
-                        {
-                            Id = s.School.FinancialData.Id,
-                            BankName = s.School.FinancialData.BankName,
-                            IBAN = s.School.FinancialData.IBAN,
-                            AccountNumber = s.School.FinancialData.AccountNumber,
-                            SchoolId = s.School.FinancialData.SchoolId
-                        } : null,
-
-                        Email = s.School.Email,
-                        WebSite = s.School.WebSite,
-                        PhoneNumber = s.School.PhoneNumber,
-                        LandlineNumber = s.School.LandlineNumber,
-                        CommunicationOfficer = s.School.CommunicationOfficer,
-                        SchoolStatus = s.School.SchoolStatus,
-                        OtherBranches = s.School.OtherBranches,
-
-                        SchoolBranches = s.BranchesWithinDistance
-                            .Select(sb => new Dtos.GetAllSchoolBranchesMobileDto
-                            {
-                                Id = sb.Id,
-                                LKCountryId = sb.LKCountryId,
-                                City = sb.City,
-                                ZipCode = sb.ZipCode,
-                                Latitude = sb.Latitude,
-                                Longitude = sb.Longitude,
-                                Address = sb.Address ?? "",
-                                Neighborhood = sb.Neighborhood,
-                                Region = sb.Region,
-                                Street = sb.Street,
-                                BuildingCount = sb.BuildingCount,
-                                buildingNumber = sb.buildingNumber,
-                                ClassCount = sb.ClassCount,
-                                SchoolSpace = sb.SchoolSpace,
-                                SchoolId = sb.SchoolId
-                            })
-                            .ToList(),
-
-                        Facilities = s.School.Facilities.Select(f => new Dtos.GetAllFacilitiesMobileDto
-                        {
-                            Id = f.Id,
-                            Name = lang == "en" ? f.EnglishName : f.ArabicName,
-                            Description = f.Description ?? "",
-                            ImageUrl = f.ImageUrl ?? "",
-                            SchoolId = f.SchoolId.Value,
-                            LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesMobileDto
-                            {
-                                Id = laf.Id,
-                                AttachmentName = laf.AttachmentName ?? laf.FileName,
-                                AttachmentFile = laf.FileUrl,
-                                LKFacilitiesId = laf.LKFacilitieId
-                            }).ToList()
+                            Id = laf.Id,
+                            AttachmentName = laf.AttachmentName ?? laf.FileName,
+                            AttachmentFile = laf.FileUrl,
+                            LKFacilitiesId = laf.LKFacilitieId
                         }).ToList()
-                    })
-                    .ToList();
-
-                if (!result.Any())
-                    return ResponseResult<GetAllSchooDistancelResponseDto>.Error("NOT_FOUND");
+                    }).ToList()
+                }).ToList();
 
                 var response = new GetAllSchooDistancelResponseDto
                 {
                     Items = result,
-                    TotalItems = pagination.TotalItems,
-                    TotalPages = pagination.TotalPages,
-                    PageIndex = pagination.PageIndex,
-                    PageSize = pagination.PageSize
+                    TotalItems = totalItems,
+                    TotalPages = totalPages,
+                    PageIndex = request.PageIndex,
+                    PageSize = request.PageSize
                 };
 
                 return ResponseResult<GetAllSchooDistancelResponseDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
