@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Teachers;
+﻿using GradeX.Domain.Entities.Students;
+using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Domain.Entities.Education
 {
@@ -22,6 +23,8 @@ namespace GradeX.Domain.Entities.Education
         public string? ImagePath { get; set; }
         public virtual ICollection<TeacherAssignmentClassroom> Classrooms { get; set; }
            = new HashSet<TeacherAssignmentClassroom>();
+        public virtual ICollection<Student> Students { get; set; } = new HashSet<Student>();
+
 
 
 

@@ -20,7 +20,7 @@ public class StudentDto
     public string? SchoolBranches { get; set; }
     public Guid? GradeId { get; set; }
     public string? Grade { get; set; }
-    public string? ClassNumber { get; set; }
+    public string? ClassName { get; set; }
     public Guid ParentId { get; set; }
 
 }
