@@ -75,6 +75,7 @@ namespace GradeX.Application.Features.School.School.Dtos
     public class GetAllSchoolBranchesMobileDto
     {
         public Guid Id { get; set; }
+        public string NameBranch { get; set; }
         public Guid LKCountryId { get; set; }
         public string City { get; set; }
         public string? CodeSchoolCity { get; set; }
@@ -89,6 +90,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
+        public double DistanceKm { get; set; }
         public Guid SchoolId { get; set; }
     }
 }

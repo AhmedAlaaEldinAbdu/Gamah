@@ -139,11 +139,13 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 new Dtos.GetAllSchoolBranchesMobileDto
                 {
                     Id = x.Branch.Id,
+                    NameBranch = $"{(lang == "en" ? x.School.NameEn : x.School.NameAr)} - {x.Branch.City}",
                     LKCountryId = x.Branch.LKCountryId,
                     City = x.Branch.City,
                     ZipCode = x.Branch.ZipCode,
                     Latitude = x.Branch.Latitude,
                     Longitude = x.Branch.Longitude,
+                    DistanceKm = Math.Round(x.DistanceKm, 2),
                     Address = x.Branch.Address ?? "",
                     Neighborhood = x.Branch.Neighborhood,
                     Region = x.Branch.Region,
