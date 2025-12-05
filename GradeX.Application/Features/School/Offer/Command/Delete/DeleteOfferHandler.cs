@@ -12,9 +12,7 @@ namespace GradeX.Application.Features.School.Offer.Command.Delete
             if (entity == null)
                 return ResponseResult<Guid>.Error("NOT_FOUND");
 
-            entity.IsDeleted = true;
-
-            await _unitOfWork.Repository<Domain.Entities.School.Offer>().UpdateAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.School.Offer>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
