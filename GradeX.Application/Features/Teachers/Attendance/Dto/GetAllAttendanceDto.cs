@@ -8,5 +8,6 @@ namespace GradeX.Application.Features.Teachers.Attendance.Dto
 
         public int TotalAttendance {  get; set; }
         public int TotalAbsence { get; set; }
+        public int TotalLate { get; set; }
     }
 }

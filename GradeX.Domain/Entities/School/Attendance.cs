@@ -18,6 +18,8 @@ namespace GradeX.Domain.Entities.School
         public AttendanceStatus Status { get; set; }
         public string? EarlyLeaveReason { get; set; } // سبب الخروج المبكرا
         public TimeSpan? EarlyLeaveTime { get; set; } // وقت الخروج المبكر
-        
+
+        // ⭐ وقت التأخير
+        public TimeSpan? DelayTime { get; set; }
     }
 }

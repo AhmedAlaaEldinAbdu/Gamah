@@ -1057,6 +1057,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
+                    b.Property<TimeSpan?>("DelayTime")
+                        .HasColumnType("time");
+
                     b.Property<string>("EarlyLeaveReason")
                         .HasColumnType("nvarchar(max)");
 
@@ -1971,6 +1974,12 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("Street")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<TimeSpan?>("WorkingHoursFrom")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan?>("WorkingHoursTo")
+                        .HasColumnType("time");
 
                     b.Property<string>("ZipCode")
                         .HasMaxLength(20)

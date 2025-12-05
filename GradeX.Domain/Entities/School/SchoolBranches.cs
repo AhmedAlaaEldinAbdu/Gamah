@@ -21,6 +21,9 @@ namespace GradeX.Domain.Entities.School
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
+        // اوقات العمل
+        public TimeSpan? WorkingHoursFrom { get; set; }
+        public TimeSpan? WorkingHoursTo { get; set; }
         public Guid SchoolId { get; set; }
         public virtual School School { get; set; }
         public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
