@@ -3,6 +3,7 @@ using GradeX.Application.Features.School.School.Command.CreateSchool;
 using GradeX.Application.Features.School.School.Command.CreateSchoolUpdateRequest;
 using GradeX.Application.Features.School.School.Command.UpdateSchool;
 using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
+using GradeX.Application.Features.School.School.Command.UpdateWorkingHours;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
@@ -35,6 +36,13 @@ namespace GradeX.Controllers.School
                 Id = Id,
                 SchoolDto = Dto
             });
+            return Ok(result);
+        }
+
+        [HttpPut("{Id}/WorkingHours")]
+        public async Task<IActionResult> UpdateWorkingHours(Guid Id ,[FromForm] UpdateWorkingHoursRequest dto)
+        {
+            var result = await _mediator.Send(new UpdateWorkingHoursCommand(dto, Id));
             return Ok(result);
         }
 
@@ -137,6 +145,8 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(query);
             return Ok(result);
         }
+
+
 
     }
 }
