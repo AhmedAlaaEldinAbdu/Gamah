@@ -116,8 +116,8 @@ namespace GradeX.Controllers.School
             [FromQuery] bool isNearest = true,
             [FromQuery] string lang = "ar",
             [FromQuery] int pageIndex = 1,
-            [FromQuery] int pageSize = 10
-            )
+            [FromQuery] int pageSize = 10,
+            [FromQuery] string? searchName = null )
         {
 
             var query = new GetSchoolsByDistanceQuery
@@ -130,6 +130,7 @@ namespace GradeX.Controllers.School
                 LKSchoolStageIds = schoolStageIds,
                 PageIndex = pageIndex,
                 PageSize = pageSize,
+                SearchName = searchName,
                 IsNearset = isNearest,
                 Language=lang
             };
@@ -137,6 +138,5 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(query);
             return Ok(result);
         }
-
     }
 }
