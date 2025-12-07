@@ -34,6 +34,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetAll
 
             var totalAttendance = list.Count(x => x.Status == AttendanceStatus.Present );
             var totalAbsence = list.Count(x => x.Status == AttendanceStatus.Absent);
+            var totallLate = list.Count(x => x.Status == AttendanceStatus.Late);
 
             var response = new GetAllAttendanceDto
             {
@@ -44,6 +45,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetAll
                 PageSize = pagination.PageSize ,
                 TotalAbsence= totalAbsence,
                 TotalAttendance= totalAttendance,
+                TotalLate = totallLate
 
             };
 

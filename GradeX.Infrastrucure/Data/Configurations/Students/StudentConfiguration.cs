@@ -60,8 +60,10 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
             builder.Property(s => s.ProfilePicture)
                    .HasMaxLength(255);
 
-            builder.Property(s => s.ClassNumber)
-                   .HasMaxLength(20);
+            builder.HasOne(s => s.Classroom)
+                      .WithMany(s => s.Students)
+                      .HasForeignKey(s => s.ClassroomId)
+                      .OnDelete(DeleteBehavior.SetNull);
 
             // Relationships
             builder.HasOne(s => s.lKCountries)

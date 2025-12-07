@@ -1,6 +1,5 @@
 ﻿
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById;
+
 using GradeX.Application.Features.Teachers.Attendance.Dto;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 
@@ -23,10 +22,11 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
                 TeacherId = request.dto.TeacherId,
                 Date = request.dto.Date,
                 Status = request.dto.Status,
-                CheckInTime =  request.dto.CheckInTime,
+                CheckInTime = request.dto.Status != AttendanceStatus.Late ?   request.dto.CheckInTime : (request.dto.CheckInTime ?? TimeSpan.Zero + request.dto.DelayTime ?? TimeSpan.Zero),
                 CheckOutTime = request.dto.CheckOutTime,
                 EarlyLeaveReason = request.dto.EarlyLeaveReason,
                 EarlyLeaveTime = request.dto.EarlyLeaveTime,
+                DelayTime = request.dto.DelayTime,
                 
             };
 

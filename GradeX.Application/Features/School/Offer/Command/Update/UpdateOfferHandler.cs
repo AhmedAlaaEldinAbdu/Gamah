@@ -8,13 +8,6 @@ namespace GradeX.Application.Features.School.Offer.Command.Update
     {
         public async Task<ResponseResult<OfferDto>> Handle(UpdateOfferCommand request, CancellationToken cancellationToken)
         {
-            var validator = new UpdateOfferValidator(_unitOfWork);
-            var validation = validator.Validate(request.Request);
-            if (!validation.IsValid)
-            {
-                var errorMessage = string.Join(", ", validation.Errors.Select(e => e.ErrorMessage));
-                return ResponseResult<OfferDto>.Error(errorMessage);
-            }
             var entity = await _unitOfWork.Repository<Domain.Entities.School.Offer>().GetByIdAsync(request.Id);
 
             if (entity == null)

@@ -3,9 +3,12 @@ using GradeX.Application.Features.School.School.Command.CreateSchool;
 using GradeX.Application.Features.School.School.Command.CreateSchoolUpdateRequest;
 using GradeX.Application.Features.School.School.Command.UpdateSchool;
 using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
+using GradeX.Application.Features.School.School.Command.UpdateWorkingHours;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
+using GradeX.Application.Features.School.School.Queries.GetFilter;
+using GradeX.Application.Features.Students.Queries.GetAll;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -26,6 +29,16 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(command);
             return Ok(result);
         }
+        /// <summary>
+        /// ?? Get all  with pagination
+        /// </summary>
+        [HttpGet("GetFilterSchool")]
+        public async Task<IActionResult> GetFilterSchool([FromQuery] GetFilterSchoolQuery Query)
+        {
+            var result = await _mediator.Send(Query);
+
+            return Ok(result);
+        }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid Id, [FromForm] SchoolDto Dto)
@@ -35,6 +48,13 @@ namespace GradeX.Controllers.School
                 Id = Id,
                 SchoolDto = Dto
             });
+            return Ok(result);
+        }
+
+        [HttpPut("{Id}/WorkingHours")]
+        public async Task<IActionResult> UpdateWorkingHours(Guid Id ,[FromForm] UpdateWorkingHoursRequest dto)
+        {
+            var result = await _mediator.Send(new UpdateWorkingHoursCommand(dto, Id));
             return Ok(result);
         }
 

@@ -18,7 +18,7 @@ public class CreateStudentDto
     public IFormFile? ProfilePicture { get; set; }
     public Guid? SchoolBrancheId { get; set; }
     public Guid? GradeId { get; set; }
-    public string? ClassNumber { get; set; }
+    public Guid? ClassroomId { get; set; }
     public Guid ParentId { get; set; }
 
 }

@@ -67,6 +67,14 @@ namespace GradeX.Application.Features.Students.Commands.Update
                             .GetAllNoTracking()
                             .AnyAsync(g => g.Id == gradeId, cancellationToken: cancellation);
                     }).WithMessage("Grade not found.");
+                RuleFor(x => x.Dto.ClassroomId)
+        .MustAsync(async (ClassroomId, cancellation) =>
+        {
+            if (ClassroomId == null) return true; // لو مش محدد، يبقى اختياري
+            return await _unitOfWork.Repository<Classroom>()
+                .GetAllNoTracking()
+                .AnyAsync(g => g.Id == ClassroomId, cancellationToken: cancellation);
+        }).WithMessage("Classroom not found.");
 
                 RuleFor(x => x.Dto.DateOfBirth)
                     .NotEmpty().WithMessage("Date of birth is required.")

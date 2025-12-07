@@ -1057,6 +1057,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
+                    b.Property<TimeSpan?>("DelayTime")
+                        .HasColumnType("time");
+
                     b.Property<string>("EarlyLeaveReason")
                         .HasColumnType("nvarchar(max)");
 
@@ -1972,6 +1975,12 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<TimeSpan?>("WorkingHoursFrom")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan?>("WorkingHoursTo")
+                        .HasColumnType("time");
+
                     b.Property<string>("ZipCode")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
@@ -2228,9 +2237,8 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("ClassNumber")
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
+                    b.Property<Guid?>("ClassroomId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
@@ -2310,6 +2318,8 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ClassroomId");
 
                     b.HasIndex("GradeId");
 
@@ -4002,6 +4012,11 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Students.Student", b =>
                 {
+                    b.HasOne("GradeX.Domain.Entities.Education.Classroom", "Classroom")
+                        .WithMany("Students")
+                        .HasForeignKey("ClassroomId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
                         .WithMany("Students")
                         .HasForeignKey("GradeId")
@@ -4023,6 +4038,8 @@ namespace GradeX.Infrastructure.Migrations
                         .WithMany("Students")
                         .HasForeignKey("SchoolBrancheId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Classroom");
 
                     b.Navigation("Grade");
 
@@ -4473,6 +4490,8 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.Education.Classroom", b =>
                 {
                     b.Navigation("Classrooms");
+
+                    b.Navigation("Students");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.Grade", b =>
