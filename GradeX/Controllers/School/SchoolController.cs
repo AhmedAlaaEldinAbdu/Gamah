@@ -7,6 +7,8 @@ using GradeX.Application.Features.School.School.Command.UpdateWorkingHours;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
+using GradeX.Application.Features.School.School.Queries.GetFilter;
+using GradeX.Application.Features.Students.Queries.GetAll;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -25,6 +27,16 @@ namespace GradeX.Controllers.School
             };
 
             var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+        /// <summary>
+        /// ?? Get all  with pagination
+        /// </summary>
+        [HttpGet("GetFilterSchool")]
+        public async Task<IActionResult> GetFilterSchool([FromQuery] GetFilterSchoolQuery Query)
+        {
+            var result = await _mediator.Send(Query);
+
             return Ok(result);
         }
 
