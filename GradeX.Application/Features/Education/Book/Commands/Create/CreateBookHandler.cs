@@ -1,4 +1,4 @@
-﻿using GradeX.Application.Features.Books.Queries.GetById;
+﻿using GradeX.Application.Features.Books.Queries.GetBookGradeById;
 using GradeX.Application.Helpers.UploadHelper;
 using Microsoft.AspNetCore.Hosting;
 
@@ -46,7 +46,7 @@ namespace GradeX.Application.Features.Books.Commands.Create
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var bookDto = await _mediator.Send(new GetBookByIdQuery { Id = book.Id });
+            var bookDto = await _mediator.Send(new GetBookGradeByIdQuery { Id = book.Id });
             return ResponseResult<BookGradeDto>.Success(bookDto.Data, "ADDED_SUCCESSFULLY");
         }
     }

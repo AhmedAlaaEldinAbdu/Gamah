@@ -4,7 +4,8 @@ using GradeX.Application.Features.Books.Commands.Create;
 using GradeX.Application.Features.Books.Commands.Delete;
 using GradeX.Application.Features.Books.Commands.Update;
 using GradeX.Application.Features.Books.Queries.GetAll;
-using GradeX.Application.Features.Books.Queries.GetById;
+using GradeX.Application.Features.Books.Queries.GetBookGradeById;
+using GradeX.Application.Features.Education.Book.Queries.GetBookById;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -24,13 +25,19 @@ public class BookController : BaseController
     /// <summary>
     /// ?? Get  by ID
     /// </summary>
-    [HttpGet("{id:guid}")]
-    public async Task<IActionResult> GetById(Guid id)
+    [HttpGet("{id}/BookGrade")]
+    public async Task<IActionResult> GetBookGradeById(Guid id)
+    {
+        var result = await _mediator.Send(new GetBookGradeByIdQuery { Id = id });
+        return Ok(result);
+    }
+
+    [HttpGet("{id}/Book")]
+    public async Task<IActionResult> GetBookById(Guid id)
     {
         var result = await _mediator.Send(new GetBookByIdQuery { Id = id });
         return Ok(result);
     }
-
     /// <summary>
     /// ?? Create 
     /// </summary>

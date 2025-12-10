@@ -1,9 +1,9 @@
 ﻿
-namespace GradeX.Application.Features.Books.Queries.GetById
+namespace GradeX.Application.Features.Books.Queries.GetBookGradeById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetBookByIdQuery, ResponseResult<BookGradeDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetBookGradeByIdQuery, ResponseResult<BookGradeDto>>
     {
-        public async Task<ResponseResult<BookGradeDto>> Handle(GetBookByIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<BookGradeDto>> Handle(GetBookGradeByIdQuery request, CancellationToken cancellationToken)
         {
             try
             {
