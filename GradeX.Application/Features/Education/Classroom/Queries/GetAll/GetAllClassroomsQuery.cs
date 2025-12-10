@@ -9,7 +9,5 @@ namespace GradeX.Application.Features.Classrooms.Queries.GetAll
         public Guid? AcademicSystemId { get; set; }
         public Guid? GradeId { get; set; }
 
-
-
     }
 }

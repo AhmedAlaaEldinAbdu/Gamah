@@ -8,7 +8,6 @@ using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
 using GradeX.Application.Features.School.School.Queries.GetFilter;
-using GradeX.Application.Features.Students.Queries.GetAll;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -52,7 +51,7 @@ namespace GradeX.Controllers.School
         }
 
         [HttpPut("{Id}/WorkingHours")]
-        public async Task<IActionResult> UpdateWorkingHours(Guid Id ,[FromForm] UpdateWorkingHoursRequest dto)
+        public async Task<IActionResult> UpdateWorkingHours(Guid Id, [FromForm] UpdateWorkingHoursRequest dto)
         {
             var result = await _mediator.Send(new UpdateWorkingHoursCommand(dto, Id));
             return Ok(result);
@@ -117,16 +116,10 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(new GetSchoolByIdQuery { Id = id });
             return Ok(result);
         }
-        [HttpGet("location/filters")]
-        public async Task<IActionResult> GetSchoolLocationFilters()
-        {
-            var result = await _mediator.Send(new GetAllSchoolLocationFiltersQuery());
-            return Ok(result.Value);
-        }
 
         [HttpGet("by-distance")]
         public async Task<IActionResult> GetSchoolsByDistance(
-            
+
             [FromQuery] double? latitude,
             [FromQuery] double? longitude,
             [FromQuery] string? address,
@@ -137,7 +130,7 @@ namespace GradeX.Controllers.School
             [FromQuery] string lang = "ar",
             [FromQuery] int pageIndex = 1,
             [FromQuery] int pageSize = 10,
-            [FromQuery] string? searchName = null )
+            [FromQuery] string? searchName = null)
         {
 
             var query = new GetSchoolsByDistanceQuery
@@ -152,7 +145,7 @@ namespace GradeX.Controllers.School
                 PageSize = pageSize,
                 SearchName = searchName,
                 IsNearset = isNearest,
-                Language=lang
+                Language = lang
             };
 
             var result = await _mediator.Send(query);
