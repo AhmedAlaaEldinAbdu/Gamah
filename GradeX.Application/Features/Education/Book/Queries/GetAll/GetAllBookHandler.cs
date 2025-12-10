@@ -7,18 +7,27 @@ namespace GradeX.Application.Features.Books.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<BookGrade>()
-                .GetAll(
+            .GetAll(
                 where: b =>
-                (string.IsNullOrEmpty(request.SearchName) || b.Books.Any(x => x.Name.Contains(request.SearchName))) &&
-                (!request.GradeId.HasValue || b.GradeId == request.GradeId.Value) &&
-                (!request.MaterialId.HasValue || b.MaterialId == request.MaterialId.Value) &&
-                (!request.Status.HasValue || b.Books.Any(bo => bo.Status == request.Status.Value)),
-                pageNumber: request.PageIndex,pageSize: request.PageSize,ref pagination,
+                    (string.IsNullOrEmpty(request.SearchName) || b.Books.Any(x => x.Name.Contains(request.SearchName))) &&
+                    (!request.GradeId.HasValue || b.GradeId == request.GradeId.Value) &&
+                    (!request.MaterialId.HasValue || b.MaterialId == request.MaterialId.Value) &&
+                    (!request.Status.HasValue ||
+                        b.Books.Any(bo =>
+                            (request.Status.Value == BookStatus.Available && (bo.TotalQuantity - bo.SoldQuantity) > 0) ||
+                            (request.Status.Value == BookStatus.NotAvailable && (bo.TotalQuantity - bo.SoldQuantity) <= 0)
+                        )
+                    ),
+                pageNumber: request.PageIndex,
+                pageSize: request.PageSize,
+                ref pagination,
                 orderBy: g => g.Created,
                 descending: false)
+
                 .Select(x => new BookGradeDto
                 {
                     // بيانات المرحلة والمادة
+                    GradeBookId = x.Id,
                     GradeId = x.GradeId,
                     GradeNameEn = x.Grade != null ? x.Grade.NameEn : null,
                     GradeNameAr = x.Grade != null ? x.Grade.NameAr : null,

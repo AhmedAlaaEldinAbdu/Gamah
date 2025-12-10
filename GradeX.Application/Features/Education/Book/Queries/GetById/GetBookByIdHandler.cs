@@ -12,6 +12,7 @@ namespace GradeX.Application.Features.Books.Queries.GetById
                             .Select(x => new BookGradeDto
                             {
                                 // بيانات المرحلة والمادة
+                                GradeBookId = x.Id,
                                 GradeId = x.GradeId,
                                 GradeNameEn = x.Grade != null ? x.Grade.NameEn : null,
                                 GradeNameAr = x.Grade != null ? x.Grade.NameAr : null,
