@@ -3,6 +3,7 @@ using GradeX.Domain.Enums;
 
 public class BookGradeDto
 {
+    public Guid GradeBookId { get; set; }
     public Guid GradeId { get; set; }
     public string GradeNameAr { get; set; }
     public string GradeNameEn { get; set; }
