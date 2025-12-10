@@ -6,6 +6,7 @@ using GradeX.Application.Features.Classrooms.Commands.Update;
 using GradeX.Application.Features.Classrooms.Queries.GetAll;
 using GradeX.Application.Features.Classrooms.Queries.GetById;
 using GradeX.Application.Features.Education.Classroom.Commands.Create;
+using GradeX.Application.Features.Education.Classroom.Queries.GetAllMobile;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -16,6 +17,14 @@ public class ClassroomController : BaseController
     /// </summary>
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] GetAllClassroomsQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
+
+    [HttpGet("ClassroomMobile")]
+    public async Task<IActionResult> GetAllClassroomMobile([FromQuery] GetAllClassroomMobileQuery Query)
     {
         var result = await _mediator.Send(Query);
 
