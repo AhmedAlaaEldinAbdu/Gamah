@@ -6,7 +6,6 @@ using GradeX.Application.Features.Classrooms.Commands.Update;
 using GradeX.Application.Features.Classrooms.Queries.GetAll;
 using GradeX.Application.Features.Classrooms.Queries.GetById;
 using GradeX.Application.Features.Education.Classroom.Commands.Create;
-using GradeX.Application.Features.Education.Classroom.Queries.GetAllMobile;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -54,7 +53,7 @@ public class ClassroomController : BaseController
     [HttpPut]
     public async Task<IActionResult> Update([FromForm] Guid Id, [FromForm] string ImagePath, [FromForm] CreateClassroomDto Dto)
     {
-        var result = await _mediator.Send(new UpdateClassroomCommand {ImagePath=ImagePath, Id = Id, Dto = Dto });
+        var result = await _mediator.Send(new UpdateClassroomCommand { ImagePath = ImagePath, Id = Id, Dto = Dto });
         return Ok(result);
     }
 
