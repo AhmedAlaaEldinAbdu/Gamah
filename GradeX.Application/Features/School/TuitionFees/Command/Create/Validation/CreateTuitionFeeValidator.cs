@@ -19,11 +19,11 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create.Validati
           }).WithMessage("SchoolBranchesNotFound");
 
 
-            //When(x => x.InstallmentPlansDto != null && x.InstallmentPlansDto.Any(), () =>
-            //{
-            //    RuleForEach(x => x.InstallmentPlansDto)
-            //        .SetValidator(new InstallmentPlanValidator());
-            //});
+            When(x => x.InstallmentPlansDto != null && x.InstallmentPlansDto.Any(), () =>
+            {
+                RuleForEach(x => x.InstallmentPlansDto)
+                    .SetValidator(new InstallmentPlanValidator());
+            });
 
             When(x => x.TuitionFeesServicesDto != null && x.TuitionFeesServicesDto.Any(), () =>
             {

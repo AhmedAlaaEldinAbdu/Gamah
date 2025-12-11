@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Dto
     public class InstallmentDto
     {
         public DateTime DueDate { get; set; }
-        public decimal Percentage { get; set; }
+        public decimal? Percentage { get; set; }
 
     }
 }

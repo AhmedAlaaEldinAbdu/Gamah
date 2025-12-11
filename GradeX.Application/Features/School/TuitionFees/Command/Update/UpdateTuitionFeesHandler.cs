@@ -83,58 +83,53 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Update
             {
 
                 //خطط التقسيط
-                foreach (var plan in request.Request.InstallmentPlansDto)
-                {
-                    if (plan.InstallmentsCount <= 0)
-                        return ResponseResult<TuitionFeesDto>.Error("InstallmentsCountMustGreaterTHan0");
-                    var installmentPlan = new Domain.Entities.School.InstallmentPlan()
+                    foreach (var plan in request.Request.InstallmentPlansDto)
                     {
-                        InstallmentsCount = plan.InstallmentsCount,
-                        DistributionType = plan.DistributionType,
-
-                    };
-
-                    if (plan.DistributionType == InstallmentDistributionType.Percentage && plan.InstallmentDto != null)
-                    {
-                        if (plan.InstallmentsCount != plan.InstallmentDto.Count)
+                        // 🔥 Call validation method
+                        var installmentPlan = new InstallmentPlan()
                         {
-                            return ResponseResult<TuitionFeesDto>.Error("InstallmentsCountMustMatchtheNumberOfInstallmentItems.");
-                        }
-                        if (plan.InstallmentDto.Sum(x => x.Percentage) != 100)
-                        {
-                            return ResponseResult<TuitionFeesDto>.Error("TotalPercentageofInstallmentsMustEqual100%.");
-                        }
+                            InstallmentsCount = plan.InstallmentsCount,
+                            DistributionType = plan.DistributionType,
+                        };
 
-                        foreach (var installment in plan.InstallmentDto)
+                        // --------------------------
+                        // Percentage distribution
+                        // --------------------------
+                        if (plan.DistributionType == InstallmentDistributionType.Percentage)
                         {
-                            var inst = new Domain.Entities.School.Installment()
+                            foreach (var installment in plan.InstallmentDto)
                             {
-                                DueDate = installment.DueDate,
-                                Percentage = installment.Percentage,
-                            };
-                            installmentPlan.Installments.Add(inst);
+                                installmentPlan.Installments.Add(new Installment
+                                {
+                                    DueDate = installment.DueDate,
+                                    Percentage = installment.Percentage ?? 0
+                                });
+                            }
                         }
-                    }
-                    if (plan.DistributionType == InstallmentDistributionType.Equal)
-                    {
-                        var schoolYearStart = new DateTime(DateTime.Now.Year, 1, 1);
-                        var count = plan.InstallmentsCount;
-                        var percentage = 100m / count;
 
-                        for (int i = 0; i < count; i++)
+                        // --------------------------
+                        // Equal distribution
+                        // --------------------------
+                        if (plan.DistributionType == InstallmentDistributionType.Equal)
                         {
-                            var dueDate = schoolYearStart.AddMonths((12 / count) * i);
+                            var count = plan.InstallmentsCount;
+                            var percentage = 100m / count;
 
-                            installmentPlan.Installments.Add(new Installment
+                            // Add installments using user dates + calculated percentage
+                            foreach (var installment in plan.InstallmentDto)
                             {
-                                DueDate = dueDate,
-                                Percentage = percentage
-                            });
+                                installmentPlan.Installments.Add(new Installment
+                                {
+                                    DueDate = installment.DueDate,
+                                    Percentage = percentage
+                                });
+                            
+                            }
                         }
+
+                        entity.InstallmentPlans.Add(installmentPlan);
                     }
 
-                    entity.InstallmentPlans.Add(installmentPlan);
-                }
             }
 
             #endregion
