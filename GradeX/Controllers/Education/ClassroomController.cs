@@ -23,14 +23,6 @@ public class ClassroomController : BaseController
         return Ok(result);
     }
 
-    [HttpGet("ClassroomMobile")]
-    public async Task<IActionResult> GetAllClassroomMobile([FromQuery] GetAllClassroomMobileQuery Query)
-    {
-        var result = await _mediator.Send(Query);
-
-        return Ok(result);
-    }
-
     /// <summary>
     /// ?? Get  by ID
     /// </summary>
