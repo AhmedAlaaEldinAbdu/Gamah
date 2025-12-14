@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.Students.Commands.Update
 
         public async Task<ResponseResult<StudentDto>> Handle(UpdateStudentCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _unitOfWork.Repository<Student>().GetByIdAsync(request.Id);
+            var entity = await _unitOfWork.Repository<Domain.Entities.Students.Student>().GetByIdAsync(request.Id);
 
             if (entity == null)
                 return ResponseResult<StudentDto>.Error("NOT_FOUND");
@@ -23,7 +23,7 @@ namespace GradeX.Application.Features.Students.Commands.Update
                 entity.ProfilePicture = await Upload.UploadImage(request.Dto.ProfilePicture, _hosting, "Students/Images");
             }
 
-            await _unitOfWork.Repository<Student>().UpdateAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Students.Student>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 

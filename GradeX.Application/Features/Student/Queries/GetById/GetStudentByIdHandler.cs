@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.Students.Queries.GetById
 
             try
             {
-                var entity = await _unitOfWork.Repository<Student>()
+                var entity = await _unitOfWork.Repository<Domain.Entities.Students.Student>()
                             .GetAllAsTracking(x => x.Id == request.Id)
                             .Select(x => new StudentDto
                             {

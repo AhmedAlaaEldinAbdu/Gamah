@@ -13,13 +13,13 @@ namespace GradeX.Application.Features.Students.Commands.Create
         {
 
 
-            var entity = _mapper.Map<Student>(request.Dto);
+            var entity = _mapper.Map<Domain.Entities.Students.Student>(request.Dto);
 
             if (request.Dto.ProfilePicture != null)
             {
                 entity.ProfilePicture = await Upload.UploadImage(request.Dto.ProfilePicture, _hosting, "Students/Images");
             }
-            await _unitOfWork.Repository<Student>().AddAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Students.Student>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 

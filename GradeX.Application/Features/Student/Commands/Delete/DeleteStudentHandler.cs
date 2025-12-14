@@ -7,12 +7,12 @@ namespace GradeX.Application.Features.Students.Commands.Delete
 
         public async Task<ResponseResult<Guid>> Handle(DeleteStudentCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _unitOfWork.Repository<Student>().GetByIdAsync(request.Id);
+            var entity = await _unitOfWork.Repository<Domain.Entities.Students.Student>().GetByIdAsync(request.Id);
 
             if (entity == null)
                 return ResponseResult<Guid>.Error("NOT_FOUND");
 
-            await _unitOfWork.Repository<Student>().DeleteAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Students.Student>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
