@@ -10,21 +10,21 @@
                        .GetAllAsTracking()
                       .Select(x => new GetFilterSchoolDto
                       {
-                          SchoolId= x.SchoolId,
-                          SchoolName= $"{(lang == "en" ?x.School.NameEn : x.School.NameAr)} - {x.City}",
-                          Grades =x.School.AcademicSystem.AcademicsystemSubSystem
+                          SchoolId = x.Id,
+                          SchoolName = $"{(lang == "en" ? x.School.NameEn : x.School.NameAr)} - {x.City}",
+                          Grades = x.School.AcademicSystem.AcademicsystemSubSystem
                           .SelectMany(sub => sub.AcademicSubSystem.Grades)
                           .Select(g => new FilterGradeDto
                           {
                               GradeId = g.Id,
                               GradeName = lang == "en" ? g.NameEn : g.NameAr,
-                                       Classrooms = g.Classrooms.Select(c => new FilterClassDto
-                                       {
-                                           ClassId = c.Id,
-                                           ClassName = lang == "en" ? c.NameEn : c.Name,
+                              Classrooms = g.Classrooms.Select(c => new FilterClassDto
+                              {
+                                  ClassId = c.Id,
+                                  ClassName = lang == "en" ? c.NameEn : c.Name,
 
-                                       }).ToList()
-                                   }).ToList()
+                              }).ToList()
+                          }).ToList()
                       })
                         .ToList();
 

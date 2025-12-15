@@ -1,16 +1,15 @@
 ﻿
 namespace GradeX.Application.Features.Students.Queries.GetAll
 {
-    public class GetAllStudentHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllStudentsQuery, ResponseResult<GetAllStudentDto>>
+    public class GetAllStudentHandler(IUnitOfWork _unitOfWork)
+        : IRequestHandler<GetAllStudentsQuery, ResponseResult<GetAllStudentDto>>
     {
-
-
         public async Task<ResponseResult<GetAllStudentDto>> Handle(GetAllStudentsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
             var lang = request.Language?.ToLower() ?? "ar";
 
-            var items = _unitOfWork.Repository<Student>()
+            var items = _unitOfWork.Repository<Domain.Entities.Students.Student>()
                        .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new StudentDto
                       {
@@ -26,8 +25,8 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
                           HasDisability= x.HasDisability,
                           DisabilityType=x.DisabilityType,
                           SchoolBrancheId= x.SchoolBrancheId,
-                          SchoolBranches= lang == "en"?x.SchoolBranches.School.NameEn: x.SchoolBranches.School.NameAr,
-                          EmergencyCountryCode=x.EmergencyCountryCode,
+                          SchoolBranches = $"{(lang == "en" ? x.SchoolBranches.School.NameEn : x.SchoolBranches.School.NameAr)} - {x.SchoolBranches.City}",
+                          EmergencyCountryCode =x.EmergencyCountryCode,
                           EmergencyNumber=x.EmergencyNumber,
                           Grade=lang=="en"?x.Grade.NameEn: x.Grade.NameAr,
                           GradeId=x.GradeId,
@@ -35,11 +34,8 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
                           MotherNumber=x.MotherNumber,
                           ParentId=x.ParentId,
                           ProfilePicture=x.ProfilePicture
-
                       })
                         .ToList();
-
-
 
             if (!items.Any())
                 return ResponseResult<GetAllStudentDto>.Error("NOT_FOUND");

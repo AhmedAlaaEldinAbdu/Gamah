@@ -118,36 +118,8 @@ namespace GradeX.Controllers.School
         }
 
         [HttpGet("by-distance")]
-        public async Task<IActionResult> GetSchoolsByDistance(
-
-            [FromQuery] double? latitude,
-            [FromQuery] double? longitude,
-            [FromQuery] string? address,
-            [FromQuery] Guid? academicSystemId,
-            [FromQuery] SchoolGender? schoolGender,
-            [FromQuery] List<Guid>? schoolStageIds,
-            [FromQuery] bool isNearest = true,
-            [FromQuery] string lang = "ar",
-            [FromQuery] int pageIndex = 1,
-            [FromQuery] int pageSize = 10,
-            [FromQuery] string? searchName = null)
+        public async Task<IActionResult> GetSchoolsByDistance([FromQuery] GetSchoolsByDistanceQuery query)
         {
-
-            var query = new GetSchoolsByDistanceQuery
-            {
-                Latitude = latitude,
-                Longitude = longitude,
-                Address = address,
-                AcademicSystemId = academicSystemId,
-                SchoolGender = schoolGender,
-                LKSchoolStageIds = schoolStageIds,
-                PageIndex = pageIndex,
-                PageSize = pageSize,
-                SearchName = searchName,
-                IsNearset = isNearest,
-                Language = lang
-            };
-
             var result = await _mediator.Send(query);
             return Ok(result);
         }
