@@ -27,6 +27,7 @@ namespace GradeX.Application.Common.Mapper
             StudentMapping();
             OfferMapping();
             MaterialMapping();
+            LKPaymentMethodMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)
