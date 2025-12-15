@@ -34,14 +34,15 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create.Validati
                 RuleFor(x => x.InstallmentDto.Sum(i => i.Percentage))
                     .Equal(100)
                     .WithMessage("Total percentage of installments must equal 100%.");
+
             });
 
             // Equal mode → user must not send percentage values
             When(x => x.DistributionType == InstallmentDistributionType.Equal, () =>
             {
                 RuleForEach(x => x.InstallmentDto)
-                    .Must(i => i.Percentage == 0 || i.Percentage == null)
-                    .WithMessage("Percentage must not be provided when distribution is equal.");
+                    .Must(i => i.Percentage == null)
+                    .WithMessage("Percentage must not be provided when distribution type is Equal.");
             });
 
             // Nested validator

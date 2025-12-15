@@ -6,6 +6,7 @@ using GradeX.Application.Features.School.TuitionFees.Command.Delete;
 using GradeX.Application.Features.School.TuitionFees.Command.Update;
 using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
+using GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetById;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,6 +33,15 @@ namespace GradeX.Controllers.School
         public async Task<IActionResult> GetById(Guid Id)
         {
             var result = await _mediator.Send(new GetTuitionFeesByIdQuery(Id));
+            return Ok(result);
+        }
+        /// <summary>
+        /// ?? Get  by GradeId
+        /// </summary>
+        [HttpGet("{gradId:guid}/{schoolBrancheId:guid}")]
+        public async Task<IActionResult> GetTuitionFeesByGradeId(Guid gradId , Guid schoolBrancheId , [FromQuery] string lang = "ar")
+        {
+            var result = await _mediator.Send(new GetTuitionFeesByGradeIdQuery() {GradeId = gradId , SchoolBrancheId = schoolBrancheId , Language = lang });
             return Ok(result);
         }
 

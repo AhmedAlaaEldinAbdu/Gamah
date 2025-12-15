@@ -16,6 +16,11 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Update
 
             if (entity == null)
                 return ResponseResult<TuitionFeesDto>.Error("NOT_FOUND");
+            var existingEntity = _unitOfWork.Repository<Domain.Entities.School.TuitionFees>().GetAllAsNoTracking(x => x.Id != request.Id && !x.IsDeleted && x.SchoolBrancheId == request.Request.SchoolBrancheId && x.GradeId == request.Request.GradeId).FirstOrDefault();
+            if (existingEntity != null)
+            {
+                return ResponseResult<TuitionFeesDto>.Error("FeesHaveBeenAddedForThisGrade");
+            }
 
             var validator = new CreateTuitionFeeValidator(_unitOfWork);
             var validation = validator.Validate(request.Request);
