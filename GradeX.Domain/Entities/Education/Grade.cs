@@ -16,7 +16,7 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<TeacherAssignment> TeacherAssignments { get; set; } = new HashSet<TeacherAssignment>();
         public virtual ICollection<Student> Students { get; set; } = new HashSet<Student>();
 
-
+        public virtual ICollection<TuitionFees>? TuitionFees { get; set; } = new HashSet<TuitionFees>(); // الرسوم الدراسيه
 
     }
 }

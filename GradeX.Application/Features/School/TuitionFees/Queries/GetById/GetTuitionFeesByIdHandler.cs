@@ -14,9 +14,9 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
                                             {
                                                 Id = x.Id,
                                                 SchoolBrancheId = x.SchoolBrancheId,
-                                                LKSchoolStageId = x.LKSchoolStageId,
-                                                LkSchoolStageNameAr = x.LKSchoolStage.ArabicName ??"" ,
-                                                LkSchoolStageNameEn= x.LKSchoolStage.EnglishName ??"",
+                                                GradeId = x.GradeId,
+                                                GradeNameEn = x.Grade.NameEn ?? "",
+                                                GradeNameAr = x.Grade.NameAr ?? "",
                                                 TuitionAmount = x.TuitionAmount,
                                                 InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto()
                                                 {

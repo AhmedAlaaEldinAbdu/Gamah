@@ -12,16 +12,18 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAll
             var paymentMethod = request.Request.PaymentMethodId ?? Guid.Empty;
             var list = _unitOfWork.Repository<Domain.Entities.School.TuitionFees>()
                                             .GetAll(x => !x.IsDeleted && x.SchoolBrancheId == request.Request.SchoolBrancheId 
-                                            &&(string.IsNullOrEmpty(request.Request.Search) || x.LKSchoolStage.ArabicName.Contains(request.Request.Search) || x.LKSchoolStage.EnglishName.Contains(request.Request.Search))
+                                            &&(string.IsNullOrEmpty(request.Request.Search) 
+                                            || x.Grade.NameAr.Contains(request.Request.Search) || x.Grade.NameEn.Contains(request.Request.Search)
+                                            )
                                             &&(request.Request.PaymentMethodId == null || x.TuitionFeesPaymentMethods.Select(x=> x.PaymentMethodId).ToList().Contains(paymentMethod)),
                                             request.Request.PageIndex, request.Request.PageSize,ref pagination ,orderBy: x=> x.Created ,descending: true)
                                             .Select(x => new TuitionFeesDto()
                                             {
                                                 Id = x.Id,
                                                 SchoolBrancheId = x.SchoolBrancheId,
-                                                LKSchoolStageId = x.LKSchoolStageId,
-                                                LkSchoolStageNameAr = x.LKSchoolStage.ArabicName ?? "",
-                                                LkSchoolStageNameEn = x.LKSchoolStage.EnglishName ?? "",
+                                                GradeId = x.GradeId,
+                                                GradeNameEn = x.Grade.NameEn ?? "",
+                                                GradeNameAr = x.Grade.NameAr ?? "",
                                                 TuitionAmount = x.TuitionAmount,
                                                 InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto()
                                                 {
