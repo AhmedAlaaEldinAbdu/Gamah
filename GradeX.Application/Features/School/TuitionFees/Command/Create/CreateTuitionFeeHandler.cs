@@ -19,6 +19,12 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
                 var errorMessage = string.Join(", ", validation.Errors.Select(e => e.ErrorMessage));
                 return ResponseResult<TuitionFeesDto>.Error(errorMessage);
             }
+            var existingEntity = _unitOfWork.Repository<Domain.Entities.School.TuitionFees>().GetAllAsNoTracking(x => !x.IsDeleted && x.SchoolBrancheId == request.Request.SchoolBrancheId && x.GradeId == request.Request.GradeId).FirstOrDefault();
+            if(existingEntity != null)
+            {
+                return ResponseResult<TuitionFeesDto>.Error("FeesHaveBeenAddedForThisGrade");
+            }
+            
             var entity = new Domain.Entities.School.TuitionFees()
             {
                 TuitionAmount = request.Request.TuitionAmount , 

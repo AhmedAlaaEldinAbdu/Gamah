@@ -16,7 +16,14 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create.Validati
 
               return entity != null;
 
-          }).WithMessage("SchoolBranchesNotFound");
+          }).WithMessage("SchoolBranchesNotFound")
+          .Must(s =>
+          {
+              var entity = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.GradeId).FirstOrDefault();
+
+              return entity != null;
+
+          }).WithMessage("GradeNotFound");
 
 
             When(x => x.InstallmentPlansDto != null && x.InstallmentPlansDto.Any(), () =>
