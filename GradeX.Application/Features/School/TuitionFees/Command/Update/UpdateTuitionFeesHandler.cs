@@ -26,7 +26,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Update
             }
 
             entity.TuitionAmount = request.Request.TuitionAmount;
-            entity.LKSchoolStageId = request.Request.LKSchoolStageId;
+            entity.GradeId = request.Request.GradeId;
             entity.SchoolBrancheId = request.Request.SchoolBrancheId;
 
             #region remove lists

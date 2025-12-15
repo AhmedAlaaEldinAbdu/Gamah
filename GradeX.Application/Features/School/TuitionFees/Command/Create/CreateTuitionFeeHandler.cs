@@ -22,7 +22,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
             var entity = new Domain.Entities.School.TuitionFees()
             {
                 TuitionAmount = request.Request.TuitionAmount , 
-                LKSchoolStageId = request.Request.LKSchoolStageId ,
+                GradeId = request.Request.GradeId ,
                 SchoolBrancheId = request.Request.SchoolBrancheId ,
             };
             if(request.Request.TuitionFeesServicesDto != null)

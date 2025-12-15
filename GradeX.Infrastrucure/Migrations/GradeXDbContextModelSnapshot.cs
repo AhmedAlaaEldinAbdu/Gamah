@@ -2091,11 +2091,11 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("GradeId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
-
-                    b.Property<Guid?>("LKSchoolStageId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("datetime2");
@@ -2111,7 +2111,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LKSchoolStageId");
+                    b.HasIndex("GradeId");
 
                     b.HasIndex("SchoolBrancheId");
 
@@ -3953,9 +3953,9 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.TuitionFees", b =>
                 {
-                    b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
+                    b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
                         .WithMany("TuitionFees")
-                        .HasForeignKey("LKSchoolStageId")
+                        .HasForeignKey("GradeId")
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
@@ -3964,7 +3964,7 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("LKSchoolStage");
+                    b.Navigation("Grade");
 
                     b.Navigation("SchoolBranches");
                 });
@@ -4503,6 +4503,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Students");
 
                     b.Navigation("TeacherAssignments");
+
+                    b.Navigation("TuitionFees");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.Material", b =>
@@ -4606,8 +4608,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("MaterialStages");
 
                     b.Navigation("SchoolStages");
-
-                    b.Navigation("TuitionFees");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKTeacherLevel", b =>

@@ -9,8 +9,8 @@ namespace GradeX.Domain.Entities.School
 
         // المصروفات الدراسية الأساسية
         public decimal TuitionAmount { get; set; }
-        public Guid? LKSchoolStageId { get; set; }
-        public virtual LKSchoolStage? LKSchoolStage { get; set; }
+        public Guid? GradeId { get; set; }
+        public virtual Grade? Grade { get; set; }
 
         // خطط التقسيط
         public virtual ICollection<InstallmentPlan>? InstallmentPlans { get; set; } = new HashSet<InstallmentPlan>();
