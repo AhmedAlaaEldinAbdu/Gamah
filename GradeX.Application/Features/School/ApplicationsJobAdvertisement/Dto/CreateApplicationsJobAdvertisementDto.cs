@@ -23,5 +23,6 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto
         public TransferDuration? TransferDuration { get; set; }
 
         public int ExperienceYears { get; set; }
+        public string? MeetingLink { get; set; }
     }
 }

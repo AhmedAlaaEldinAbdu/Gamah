@@ -1007,6 +1007,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("MeetingLink")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ResumeFile")
                         .HasColumnType("nvarchar(max)");
 
@@ -2664,9 +2667,6 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("MeetingLink")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("SchoolBranchesId")
                         .HasColumnType("uniqueidentifier");

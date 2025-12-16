@@ -47,6 +47,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto
         public ApplicationStatus? ApplicationStatus { get; set; }
 
         public int ExperienceYears { get; set; }
+        public string? MeetingLink { get; set; }
         public List<QualificationDto>? lKQualificationDtos { get; set; }
     }
 
