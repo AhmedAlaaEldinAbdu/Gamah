@@ -13,5 +13,6 @@
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
         public double DistanceKm { get; set; }
+        public decimal TuitionAmount { get; set; }
     }
 }
