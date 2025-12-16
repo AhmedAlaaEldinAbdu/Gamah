@@ -54,16 +54,12 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 }
                 #endregion
 
-                #region Distance Setting
                 var distanceSetting = _unitOfWork
                 .Repository<Domain.Entities.SystemSetting>()
                 .GetAllAsNoTracking(x => true)
                 .Select(x => x.SchoolDistance)
                 .FirstOrDefault();
 
-                #endregion
-
-                #region Branches
                 var branchesQuery = _unitOfWork
                     .Repository<Domain.Entities.School.SchoolBranches>()
                     .GetAllAsNoTracking(b =>
@@ -71,7 +67,6 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         b.Latitude.HasValue &&
                         b.Longitude.HasValue &&
                         b.School.SchoolStatus == SchoolStatus.Accept);
-                #endregion
 
                 #region Filters
                 if (request.AcademicSystemId.HasValue)
@@ -103,11 +98,12 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         b.TuitionFees.Any(tf => tf.TuitionAmount <= request.MaxTuitionAmount.Value));
                 #endregion
 
-                #region Light Projection (SQL)
+                #region Projection 
                 var rawData = branchesQuery
                     .Select(b => new
                     {
                         BranchId = b.Id,
+                        b.CodeSchoolCity,
                         b.City,
                         b.Latitude,
                         b.Longitude,
@@ -116,12 +112,16 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         b.Region,
                         b.Street,
                         SchoolId = b.School.Id,
-                        SchoolName = lang == "en" ? b.School.NameEn : b.School.NameAr
+                        SchoolName = lang == "en" ? b.School.NameEn : b.School.NameAr,
+                        TuitionFee = b.TuitionFees
+                        .OrderBy(tf => tf.TuitionAmount)
+                        .Select(tf => tf.TuitionAmount)
+                        .FirstOrDefault()
                     })
                     .ToList();
                 #endregion
 
-                #region Distance
+                #region Calculate Distance
                 var withDistance = rawData
                     .Select(x => new
                     {
@@ -129,17 +129,15 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         DistanceKm = CalculateDistance(
                             userLat,
                             userLng,
-                            x.Latitude!.Value,
-                            x.Longitude!.Value)
+                            x.Latitude.Value,
+                            x.Longitude.Value)
                     })
                     .Where(x => x.DistanceKm <= distanceSetting);
                 #endregion
 
-                #region Sorting
                 withDistance = request.IsNearset
                     ? withDistance.OrderBy(x => x.DistanceKm)
                     : withDistance.OrderByDescending(x => x.DistanceKm);
-                #endregion
 
                 #region Pagination
                 var totalItems = withDistance.Count();
@@ -156,6 +154,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 {
                     Id = x.Data.BranchId,
                     NameBranch = $"{x.Data.SchoolName} - {x.Data.City}",
+                    CodeSchoolCity = x.Data.CodeSchoolCity,
                     City = x.Data.City,
                     Neighborhood = x.Data.Neighborhood,
                     Region = x.Data.Region,
@@ -163,7 +162,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Latitude = x.Data.Latitude,
                     Longitude = x.Data.Longitude,
                     Address = x.Data.Address,
-                    DistanceKm = x.DistanceKm
+                    DistanceKm = x.DistanceKm,
+                    TuitionAmount = x.Data.TuitionFee
                 }).ToList();
                 #endregion
 
