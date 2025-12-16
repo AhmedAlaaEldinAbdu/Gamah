@@ -153,7 +153,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 var items = page.Select(x => new GetAllSchoolDistaneDto
                 {
                     Id = x.Data.BranchId,
-                    NameBranch = $"{x.Data.SchoolName} - {x.Data.City}",
+                    NameBranch = x.Data.SchoolName,
                     CodeSchoolCity = x.Data.CodeSchoolCity,
                     City = x.Data.City,
                     Neighborhood = x.Data.Neighborhood,

@@ -11,7 +11,7 @@
                       .Select(x => new GetFilterSchoolDto
                       {
                           SchoolId = x.Id,
-                          SchoolName = $"{(lang == "en" ? x.School.NameEn : x.School.NameAr)} - {x.City}",
+                          SchoolName = lang == "en" ? x.School.NameEn : x.School.NameAr,
                           Grades = x.School.AcademicSystem.AcademicsystemSubSystem
                           .SelectMany(sub => sub.AcademicSubSystem.Grades)
                           .Select(g => new FilterGradeDto
