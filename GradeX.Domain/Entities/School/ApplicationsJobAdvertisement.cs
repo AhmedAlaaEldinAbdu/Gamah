@@ -24,6 +24,6 @@ namespace GradeX.Domain.Entities.School
         public ApplicationStatus? ApplicationStatus { get; set; }
         
         public int ExperienceYears { get; set; }
-
+        public string? MeetingLink { get; set; }
     }
 }

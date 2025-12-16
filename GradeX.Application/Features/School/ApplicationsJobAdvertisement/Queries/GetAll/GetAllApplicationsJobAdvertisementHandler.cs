@@ -1,11 +1,8 @@
-﻿
-
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Features.Teachers.Dto;
+﻿using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetAll
 {
-    public class GetAllApplicationsJobAdvertisementHandler(IUnitOfWork _unitOfWork) 
+    public class GetAllApplicationsJobAdvertisementHandler(IUnitOfWork _unitOfWork)
         : IRequestHandler<GetAllApplicationsJobAdvertisementQuery, ResponseResult<GetAllApplicationsJobAdvertisementDto>>
     {
         public async Task<ResponseResult<GetAllApplicationsJobAdvertisementDto>> Handle(GetAllApplicationsJobAdvertisementQuery request, CancellationToken cancellationToken)
@@ -14,14 +11,14 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
             var LKQualificationId = request.Request.LKQualificationId ?? Guid.Empty;
             var list = _unitOfWork.Repository<Domain.Entities.School.ApplicationsJobAdvertisement>()
                 .GetAllAsTracking(x =>
-                x.JobAdvertisementId == request.Request.JobAdvertisementId 
-                &&(request.Request.ApplicationStatus != null ? x.ApplicationStatus == request.Request.ApplicationStatus : x.ApplicationStatus == ApplicationStatus.Pending) 
-                && x.IsDeleted == false 
-                &&(string.IsNullOrEmpty( request.Request.Search) || x.Teacher.User.FullName.Contains(request.Request.Search))
-                &&(request.Request.WorkShedule == null || x.WorkShedule == request.Request.WorkShedule)
-                &&(request.Request.NationalityId == null || x.Teacher.NationalityId == request.Request.NationalityId)
-                &&(request.Request.LKQualificationId == null || x.Teacher.LKQualification.Select(x=> x.Id).ToList().Contains(LKQualificationId))
-                &&(request.Request.ExperienceYears == null || x.ExperienceYears == request.Request.ExperienceYears)
+                x.JobAdvertisementId == request.Request.JobAdvertisementId
+                && (request.Request.ApplicationStatus != null ? x.ApplicationStatus == request.Request.ApplicationStatus : x.ApplicationStatus == ApplicationStatus.Pending)
+                && x.IsDeleted == false
+                && (string.IsNullOrEmpty(request.Request.Search) || x.Teacher.User.FullName.Contains(request.Request.Search))
+                && (request.Request.WorkShedule == null || x.WorkShedule == request.Request.WorkShedule)
+                && (request.Request.NationalityId == null || x.Teacher.NationalityId == request.Request.NationalityId)
+                && (request.Request.LKQualificationId == null || x.Teacher.LKQualification.Select(x => x.Id).ToList().Contains(LKQualificationId))
+                && (request.Request.ExperienceYears == null || x.ExperienceYears == request.Request.ExperienceYears)
                 , request.Request.PageIndex, request.Request.PageSize, ref pagination)
                 .Select(x => new ApplicationsJobAdvertisementDto()
                 {
@@ -48,23 +45,24 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                     NationalityNameAr = x.Teacher.Nationality.ArabicName ?? "",
                     NationalityNameEn = x.Teacher.Nationality.EnglishName ?? "",
                     CityId = x.Teacher.User.CityId,
-                    CityNameAr =  x.Teacher.User.City.ArabicName ??"" ,
-                    CityNameEn =  x.Teacher.User.City.EnglishName ??"" ,
+                    CityNameAr = x.Teacher.User.City.ArabicName ?? "",
+                    CityNameEn = x.Teacher.User.City.EnglishName ?? "",
                     RegionId = x.Teacher.User.RegionId,
-                    RegionNameAr = x.Teacher.User.Region.ArabicName ??"",
-                    RegionNameEn = x.Teacher.User.Region.EnglishName ??"",
-                    StreetName = x.Teacher.User.StreetName ??"",
-                    BuildingNumber = x.Teacher.User.BuildingNumber ??"" ,
-                    DistrictName = x.Teacher.User.DistrictName ??"",
+                    RegionNameAr = x.Teacher.User.Region.ArabicName ?? "",
+                    RegionNameEn = x.Teacher.User.Region.EnglishName ?? "",
+                    StreetName = x.Teacher.User.StreetName ?? "",
+                    BuildingNumber = x.Teacher.User.BuildingNumber ?? "",
+                    DistrictName = x.Teacher.User.DistrictName ?? "",
+                    MeetingLink = x.MeetingLink ?? "",
                     lKQualificationDtos = x.Teacher.LKQualification.Where(x => !x.IsDeleted)
                      .Select(x => new Dto.QualificationDto()
                      {
                          ArabicName = x.ArabicName ?? "",
                          EnglishName = x.EnglishName ?? "",
                          Id = x.Id,
-                         
+
                      }).ToList()
-        }).ToList();
+                }).ToList();
 
 
             if (!list.Any())

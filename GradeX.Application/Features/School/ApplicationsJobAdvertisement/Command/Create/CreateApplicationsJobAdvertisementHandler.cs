@@ -1,14 +1,11 @@
-﻿
-using Ardalis.Result;
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
+﻿using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
 using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById;
-using GradeX.Application.Features.School.JobAdvertisment.Queries.GetById;
 using GradeX.Application.Helpers.UploadHelper;
 using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Command.Create
 {
-    public class CreateApplicationsJobAdvertisementHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator , IWebHostEnvironment _hosting) 
+    public class CreateApplicationsJobAdvertisementHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IWebHostEnvironment _hosting)
         : IRequestHandler<CreateApplicationsJobAdvertisementCommand, ResponseResult<ApplicationsJobAdvertisementDto>>
     {
         public async Task<ResponseResult<ApplicationsJobAdvertisementDto>> Handle(CreateApplicationsJobAdvertisementCommand request, CancellationToken cancellationToken)
@@ -42,8 +39,8 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Comman
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var result = await _mediator.Send(new GetApplicationsJobAdvertisementByIdQuery (entity.Id));
-            return ResponseResult<ApplicationsJobAdvertisementDto>.Success( result.Data, "ADDED_SUCCESSFULY");
+            var result = await _mediator.Send(new GetApplicationsJobAdvertisementByIdQuery(entity.Id));
+            return ResponseResult<ApplicationsJobAdvertisementDto>.Success(result.Data, "ADDED_SUCCESSFULY");
         }
     }
 }

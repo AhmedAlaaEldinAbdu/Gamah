@@ -1,8 +1,4 @@
-﻿
-
-using GradeX.Application.Common.Response;
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Features.School.JobAdvertisment.Dto;
+﻿using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById
 {
@@ -10,33 +6,33 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
     {
         public async Task<ResponseResult<ApplicationsJobAdvertisementDto>> Handle(GetApplicationsJobAdvertisementByIdQuery request, CancellationToken cancellationToken)
         {
-    
+
             var entity = _unitOfWork.Repository<Domain.Entities.School.ApplicationsJobAdvertisement>()
                  .GetAllAsTracking(x => x.Id == request.Id && x.IsDeleted == false)
                  .Select(x => new ApplicationsJobAdvertisementDto()
                  {
                      Id = x.Id,
-                     FullName = x.Teacher.User.FullName ??"" ,
-                     PhoneNumber = x.Teacher.User.PhoneNumber ??"" ,
-                     Email = x.Teacher.User.Email ??"",
+                     FullName = x.Teacher.User.FullName ?? "",
+                     PhoneNumber = x.Teacher.User.PhoneNumber ?? "",
+                     Email = x.Teacher.User.Email ?? "",
                      ApplicationStatus = x.ApplicationStatus,
                      ExperienceYears = x.ExperienceYears,
                      JobAdvertisementId = x.JobAdvertisementId,
-                     ResumeFile = x.UseProfileResume ? x.Teacher.ResumeFile : x.ResumeFile ,
+                     ResumeFile = x.UseProfileResume ? x.Teacher.ResumeFile : x.ResumeFile,
                      WorkShedule = x.WorkShedule,
                      WorksInAnotherSchool = x.WorksInAnotherSchool,
                      TransferDuration = x.TransferDuration,
                      TeacherId = x.TeacherId,
                      UseProfileResume = x.UseProfileResume,
-                    LKCountryId= x.Teacher.User.LKCountryId,
-                    lKCountryNameAr =  x.Teacher.User.lKCountries.ArabicName ??"",
-                    lKCountryNameEn = x.Teacher.User.lKCountries.EnglishName ?? "",
-                    LKSchoolStageId= x.LKSchoolStageId ,
-                    LKSchoolStageNameAr =  x.LKSchoolStage.ArabicName ??"" ,
-                    LKSchoolStageNameEn = x.LKSchoolStage.EnglishName ??"",
-                    NationalityId = x.Teacher.NationalityId ,
-                    NationalityNameAr =  x.Teacher.Nationality.ArabicName ??"" ,
-                    NationalityNameEn= x.Teacher.Nationality.EnglishName ??"" ,
+                     LKCountryId = x.Teacher.User.LKCountryId,
+                     lKCountryNameAr = x.Teacher.User.lKCountries.ArabicName ?? "",
+                     lKCountryNameEn = x.Teacher.User.lKCountries.EnglishName ?? "",
+                     LKSchoolStageId = x.LKSchoolStageId,
+                     LKSchoolStageNameAr = x.LKSchoolStage.ArabicName ?? "",
+                     LKSchoolStageNameEn = x.LKSchoolStage.EnglishName ?? "",
+                     NationalityId = x.Teacher.NationalityId,
+                     NationalityNameAr = x.Teacher.Nationality.ArabicName ?? "",
+                     NationalityNameEn = x.Teacher.Nationality.EnglishName ?? "",
                      CityId = x.Teacher.User.CityId,
                      CityNameAr = x.Teacher.User.City.ArabicName ?? "",
                      CityNameEn = x.Teacher.User.City.EnglishName ?? "",
@@ -46,11 +42,12 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                      StreetName = x.Teacher.User.StreetName ?? "",
                      BuildingNumber = x.Teacher.User.BuildingNumber ?? "",
                      DistrictName = x.Teacher.User.DistrictName ?? "",
-                     lKQualificationDtos = x.Teacher.LKQualification.Where(x=> !x.IsDeleted)
-                     .Select(x=> new Dto.QualificationDto()
+                     MeetingLink = x.MeetingLink ?? "",
+                     lKQualificationDtos = x.Teacher.LKQualification.Where(x => !x.IsDeleted)
+                     .Select(x => new Dto.QualificationDto()
                      {
-                         ArabicName = x.ArabicName ??"",
-                         EnglishName = x.EnglishName ??"",
+                         ArabicName = x.ArabicName ?? "",
+                         EnglishName = x.EnglishName ?? "",
                          Id = x.Id
                      }).ToList()
                  }).FirstOrDefault();
