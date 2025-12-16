@@ -23,6 +23,8 @@ public class InterviewDto
     public DateTime? EndTime { get; set; }
 
     public InterViewType? InterViewType { get; set; }
+    public string? MeetingLink { get; set; }
+
 
 }
 

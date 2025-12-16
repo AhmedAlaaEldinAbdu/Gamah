@@ -120,9 +120,14 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     #endregion
     #region Student
     public DbSet<GradeX.Domain.Entities.Students.Student> Students { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentApplication> StudentApplications { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentApplicationOffer> StudentApplicationOffers { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentApplicationPaidService> StudentApplicationPaidServices { get; set; }
 
 
     #endregion
+
+
     public DbSet<SystemSetting> SystemSettings { get; set; }
 
     

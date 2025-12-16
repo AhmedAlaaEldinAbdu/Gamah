@@ -25,6 +25,8 @@
 
         public InterViewType? InterViewType { get; set; }
 
+        public string? MeetingLink { get; set; }
+
         
 
 

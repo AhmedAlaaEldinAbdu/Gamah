@@ -36,6 +36,7 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
                           StartTime = x.StartTime,
                           EndTime = x.EndTime,
                           InterViewType = x.InterViewType,
+                          MeetingLink=x.MeetingLink,
 
                       })
                         .ToList();

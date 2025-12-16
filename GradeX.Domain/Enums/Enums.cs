@@ -180,4 +180,10 @@ public enum OfferType
     Amount = 1,      // قيمة ثابتة
     Percentage = 2  // نسبة
 }
+ public enum StudentApplicationStatus
+{
+    Accept = 1, //مقبول
+    Reject = 2, //مرفوض
+    Pending = 3, //قيد المراجعة
 
+}

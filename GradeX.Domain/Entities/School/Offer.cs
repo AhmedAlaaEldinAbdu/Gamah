@@ -1,4 +1,6 @@
 ﻿
+using GradeX.Domain.Entities.Students;
+
 namespace GradeX.Domain.Entities.School
 {
     // الخصومات والعروض
@@ -22,5 +24,7 @@ namespace GradeX.Domain.Entities.School
 
         // حالة العرض
         public bool IsActive { get; set; }
+        public virtual ICollection<StudentApplicationOffer> StudentApplicationOffers { get; set; } = new HashSet<StudentApplicationOffer>();
+
     }
 }
