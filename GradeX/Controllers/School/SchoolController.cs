@@ -7,6 +7,7 @@ using GradeX.Application.Features.School.School.Command.UpdateWorkingHours;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
 using GradeX.Application.Features.School.School.Queries.GetById;
+using GradeX.Application.Features.School.School.Queries.GetByIdMobile;
 using GradeX.Application.Features.School.School.Queries.GetFilter;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
@@ -121,6 +122,15 @@ namespace GradeX.Controllers.School
         public async Task<IActionResult> GetSchoolsByDistance([FromQuery] GetSchoolsByDistanceQuery query)
         {
             var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet("school-branches/{schoolBranchId}/mobile")]
+        public async Task<IActionResult> GetSchoolBranchMobileDetails(Guid schoolBranchId)
+        {
+            var result = await _mediator.Send(
+                new GetSchoolByIdMobileQuery { SchoolBranchId = schoolBranchId });
+
             return Ok(result);
         }
     }
