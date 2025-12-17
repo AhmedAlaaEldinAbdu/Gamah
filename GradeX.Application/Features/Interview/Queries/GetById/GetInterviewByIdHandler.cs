@@ -1,10 +1,7 @@
-﻿
-namespace GradeX.Application.Features.Interviews.Queries.GetById
+﻿namespace GradeX.Application.Features.Interviews.Queries.GetById
 {
     public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetInterviewByIdQuery, ResponseResult<InterviewDto>>
     {
-
-
         public async Task<ResponseResult<InterviewDto>> Handle(GetInterviewByIdQuery request, CancellationToken cancellationToken)
         {
             try
@@ -14,7 +11,9 @@ namespace GradeX.Application.Features.Interviews.Queries.GetById
                             .Select(x => new InterviewDto
                             {
                                 Id = x.Id,
-                                SchoolBranchesId= x.SchoolBranchesId,
+                                NameAr = x.NameAr ?? "",
+                                NameEn = x.NameEn ?? "",
+                                SchoolBranchesId = x.SchoolBranchesId,
                                 SupervisorId= x.SupervisorId,
                                 SupervisorName=x.Supervisor.User.FullName,
                                 TeacherId=x.TeacherId,
@@ -24,16 +23,9 @@ namespace GradeX.Application.Features.Interviews.Queries.GetById
                                 InterviewDate=x.InterviewDate,
                                 StartTime=x.StartTime,
                                 EndTime=x.EndTime,
-                                InterViewType=x.InterViewType,
-
-
+                                InterViewType=x.InterViewType
                             })
                             .FirstOrDefaultAsync(cancellationToken);
-
-
-
-
-
 
                 if (entity == null)
                     return ResponseResult<InterviewDto>.Error("NOT_FOUND");
@@ -47,5 +39,4 @@ namespace GradeX.Application.Features.Interviews.Queries.GetById
             }
         }
     }
-
 }

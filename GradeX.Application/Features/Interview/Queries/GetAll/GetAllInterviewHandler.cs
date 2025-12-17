@@ -3,8 +3,6 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
 {
     public class GetAllInterviewHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllInterviewsQuery, ResponseResult<GetAllInterviewDto>>
     {
-
-
         public async Task<ResponseResult<GetAllInterviewDto>> Handle(GetAllInterviewsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
@@ -13,11 +11,9 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
                        .GetAllAsTracking(x=>     // بحث باسم المعلم
                     (string.IsNullOrEmpty(request.TeacherName) ||
                         x.Teacher.User.FullName.Contains(request.TeacherName)) &&
-
                     // بحث باسم المشرف
                     (string.IsNullOrEmpty(request.SupervisorName) ||
                         x.Supervisor.User.FullName.Contains(request.SupervisorName)) &&
-
                     // بحث بشهر + سنة
                     (request.Month == null || x.InterviewDate.Month == request.Month) &&
                     (request.Year == null || x.InterviewDate.Year == request.Year),
@@ -25,6 +21,8 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
                       .Select(x => new InterviewDto
                       {
                           Id = x.Id,
+                          NameAr = x.NameAr ?? "",
+                          NameEn = x.NameEn ?? "",
                           SchoolBranchesId = x.SchoolBranchesId,
                           SupervisorId = x.SupervisorId,
                           SupervisorName = x.Supervisor.User.FullName,
