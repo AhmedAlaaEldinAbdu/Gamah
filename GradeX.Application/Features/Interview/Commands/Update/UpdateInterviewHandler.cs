@@ -4,8 +4,6 @@ namespace GradeX.Application.Features.Interviews.Commands.Update
 {
     public class UpdateInterviewHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateInterviewCommand, ResponseResult<InterviewDto>>
     {
-
-
         public async Task<ResponseResult<InterviewDto>> Handle(UpdateInterviewCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Interview>().GetByIdAsync(request.Id);
@@ -23,8 +21,6 @@ namespace GradeX.Application.Features.Interviews.Commands.Update
             var dto = await _mediator.Send(new GetInterviewByIdQuery { Id = entity.Id });
 
             return ResponseResult<InterviewDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
-
         }
     }
-
 }
