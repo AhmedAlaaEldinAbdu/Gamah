@@ -16,7 +16,8 @@
         public virtual LKPaymentMethod lKPaymentMethod { get; set; }
         public virtual ICollection<StudentApplicationOffer> StudentApplicationOffers { get; set; } = new HashSet<StudentApplicationOffer>();
         public virtual ICollection<StudentApplicationPaidService> StudentAspplicationPaidService { get; set; } = new HashSet<StudentApplicationPaidService>();
-
+        public Guid? InstallmentPlanId { get; set; }
+        public virtual InstallmentPlan? InstallmentPlan { get; set; }
         public double? Total {  get; set; }
 
         // ✅ بيانات ولي الأمر

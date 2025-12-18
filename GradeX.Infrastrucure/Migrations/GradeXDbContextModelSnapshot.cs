@@ -2362,6 +2362,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("HasPreviousSchool")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("InstallmentPlanId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -2408,6 +2411,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("GradeId");
 
+                    b.HasIndex("InstallmentPlanId");
+
                     b.HasIndex("SchoolBrancheId");
 
                     b.HasIndex("StudentId");
@@ -2443,17 +2448,12 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("OfferId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("OfferId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<Guid>("StudentApplicationId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
                     b.HasIndex("OfferId");
-
-                    b.HasIndex("OfferId1");
 
                     b.HasIndex("StudentApplicationId", "OfferId")
                         .IsUnique();
@@ -4219,36 +4219,43 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentApplication", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
-                        .WithMany()
+                        .WithMany("StudentApplications")
                         .HasForeignKey("GradeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.School.InstallmentPlan", "InstallmentPlan")
+                        .WithMany("StudentApplications")
+                        .HasForeignKey("InstallmentPlanId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranche")
-                        .WithMany()
+                        .WithMany("StudentApplications")
                         .HasForeignKey("SchoolBrancheId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
-                        .WithMany()
+                        .WithMany("StudentApplications")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.TuitionFees", "TuitionFees")
-                        .WithMany()
+                        .WithMany("StudentApplications")
                         .HasForeignKey("TuitionFeesId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKPaymentMethod", "lKPaymentMethod")
-                        .WithMany()
+                        .WithMany("StudentApplications")
                         .HasForeignKey("lKPaymentMethodId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Grade");
+
+                    b.Navigation("InstallmentPlan");
 
                     b.Navigation("SchoolBranche");
 
@@ -4262,14 +4269,10 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentApplicationOffer", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.School.Offer", "Offer")
-                        .WithMany()
+                        .WithMany("StudentApplicationOffers")
                         .HasForeignKey("OfferId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.School.Offer", null)
-                        .WithMany("StudentApplicationOffers")
-                        .HasForeignKey("OfferId1");
 
                     b.HasOne("GradeX.Domain.Entities.Students.StudentApplication", "StudentApplication")
                         .WithMany("StudentApplicationOffers")
@@ -4291,7 +4294,7 @@ namespace GradeX.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.TuitionFeesPaidService", "TuitionFeesPaidService")
-                        .WithMany()
+                        .WithMany("StudentAspplicationPaidService")
                         .HasForeignKey("TuitionFeesPaidServiceId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -4751,6 +4754,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Classrooms");
 
+                    b.Navigation("StudentApplications");
+
                     b.Navigation("Students");
 
                     b.Navigation("TeacherAssignments");
@@ -4840,6 +4845,8 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKPaymentMethod", b =>
                 {
+                    b.Navigation("StudentApplications");
+
                     b.Navigation("TuitionFeesPaymentMethods");
                 });
 
@@ -4874,6 +4881,8 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.School.InstallmentPlan", b =>
                 {
                     b.Navigation("Installments");
+
+                    b.Navigation("StudentApplications");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisement", b =>
@@ -4929,6 +4938,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Offers");
 
+                    b.Navigation("StudentApplications");
+
                     b.Navigation("Students");
 
                     b.Navigation("Teachers");
@@ -4944,7 +4955,19 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Services");
 
+                    b.Navigation("StudentApplications");
+
                     b.Navigation("TuitionFeesPaymentMethods");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.TuitionFeesPaidService", b =>
+                {
+                    b.Navigation("StudentAspplicationPaidService");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.Student", b =>
+                {
+                    b.Navigation("StudentApplications");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentApplication", b =>

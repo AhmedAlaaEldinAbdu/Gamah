@@ -20,6 +20,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
                                                 TuitionAmount = x.TuitionAmount,
                                                 InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto()
                                                 {
+                                                    id = pl.Id,
                                                     DistributionType = pl.DistributionType,
                                                     InstallmentsCount = pl.InstallmentsCount ??0,
                                                     InstallmentDto = pl.Installments.Select(ins => new InstallmentDto()
@@ -36,6 +37,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
                                                 }).ToList(),
                                                 TuitionFeesPaidServicesDto = x.PaidServices.Select(ps => new TuitionFeesPaidServiceDto()
                                                 {
+                                                    id = ps.Id,
                                                     Amount = ps.Amount,
                                                     NameAr = ps.NameAr,
                                                     NameEn = ps.NameEn,

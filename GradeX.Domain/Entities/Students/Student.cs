@@ -28,6 +28,8 @@ namespace GradeX.Domain.Entities.Students
         public virtual Classroom? Classroom { get; set; }
         public Guid ParentId { get; set; }
         public virtual Parent Parent { get; set; }
+        public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
+
 
     }
 }

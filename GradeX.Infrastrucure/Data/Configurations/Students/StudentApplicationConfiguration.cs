@@ -29,31 +29,36 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
 
             // Student
             builder.HasOne(x => x.Student)
-                   .WithMany()
+                   .WithMany(x=>x.StudentApplications)
                    .HasForeignKey(x => x.StudentId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             // Grade
             builder.HasOne(x => x.Grade)
-                   .WithMany()
+                   .WithMany(x => x.StudentApplications)
                    .HasForeignKey(x => x.GradeId)
+                   .OnDelete(DeleteBehavior.Restrict);
+            // Grade
+            builder.HasOne(x => x.InstallmentPlan)
+                   .WithMany(x => x.StudentApplications)
+                   .HasForeignKey(x => x.InstallmentPlanId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             // TuitionFees
             builder.HasOne(x => x.TuitionFees)
-                   .WithMany()
+                   .WithMany(x => x.StudentApplications)
                    .HasForeignKey(x => x.TuitionFeesId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             // SchoolBranche
             builder.HasOne(x => x.SchoolBranche)
-                   .WithMany()
+                   .WithMany(x => x.StudentApplications)
                    .HasForeignKey(x => x.SchoolBrancheId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             // Payment Method
             builder.HasOne(x => x.lKPaymentMethod)
-                   .WithMany()
+                   .WithMany(x=>x.StudentApplications)
                    .HasForeignKey(x => x.lKPaymentMethodId)
                    .OnDelete(DeleteBehavior.Restrict);
 

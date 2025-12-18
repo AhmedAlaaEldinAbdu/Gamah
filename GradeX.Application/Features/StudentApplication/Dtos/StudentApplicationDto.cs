@@ -16,6 +16,7 @@ public class StudentApplicationDto
     public string SchoolName { get; set; }
     public Guid lKPaymentMethodId { get; set; }
     public string PaymentMethod {  get; set; }
+    public Guid? InstallmentPlanId { get; set; }
     public List<StudentOffer> Offers { get; set; } = new List<StudentOffer>();
     public List<StudentPaidService> PaidServices { get; set; } = new List<StudentPaidService>();
     public double? Total { get; set; }

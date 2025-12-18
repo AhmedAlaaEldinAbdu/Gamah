@@ -32,7 +32,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
 
             // TuitionFeesPaidService
             builder.HasOne(x => x.Offer)
-                   .WithMany()
+                   .WithMany(x=>x.StudentApplicationOffers)
                    .HasForeignKey(x => x.OfferId)
                    .OnDelete(DeleteBehavior.Restrict);
 

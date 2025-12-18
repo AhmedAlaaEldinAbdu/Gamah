@@ -26,6 +26,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 HasPreviousSchool=request.Dto.HasPreviousSchool,
                 PreviousSchoolName=request.Dto.PreviousSchoolName,
                 GuardianName=request.Dto.GuardianName,
+                InstallmentPlanId=request.Dto.InstallmentPlanId,
                 RelationshipType=request.Dto.RelationshipType,
                 
                 StudentAspplicationPaidService = request.Dto.PaidServiceIds
@@ -40,24 +41,24 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
 
             if (request.Dto.StudentPhoto != null)
             {
-                entity.StudentPhotoPath = await Upload.UploadImage(request.Dto.StudentPhoto, _hosting, "Students/Images");
+                entity.StudentPhotoPath = await Upload.UploadImage(request.Dto.StudentPhoto, _hosting, "StudentApplication/Images");
             }
 
             if (request.Dto.EducationalCustody != null)
             {
-                entity.EducationalCustodyPath = await Upload.UploadImage(request.Dto.EducationalCustody, _hosting, "Students/Images");
+                entity.EducationalCustodyPath = await Upload.UploadImage(request.Dto.EducationalCustody, _hosting, "StudentApplication/Images");
             }
             if (request.Dto.GuardianIdentity != null)
             {
-                entity.GuardianIdentityPath = await Upload.UploadImage(request.Dto.GuardianIdentity, _hosting, "Students/Images");
+                entity.GuardianIdentityPath = await Upload.UploadImage(request.Dto.GuardianIdentity, _hosting, "StudentApplication/Images");
             }
             if (request.Dto.VaccinationCertificate != null)
             {
-                entity.VaccinationCertificatePath = await Upload.UploadImage(request.Dto.VaccinationCertificate, _hosting, "Students/Images");
+                entity.VaccinationCertificatePath = await Upload.UploadImage(request.Dto.VaccinationCertificate, _hosting, "StudentApplication/Images");
             }
             if (request.Dto.LastEducationCertificate != null)
             {
-                entity.LastEducationCertificatePath = await Upload.UploadImage(request.Dto.LastEducationCertificate, _hosting, "Students/Images");
+                entity.LastEducationCertificatePath = await Upload.UploadImage(request.Dto.LastEducationCertificate, _hosting, "StudentApplication/Images");
             }
 
             await _unitOfWork.Repository<StudentApplication>().AddAsync(entity);

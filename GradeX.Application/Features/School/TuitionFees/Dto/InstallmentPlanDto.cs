@@ -5,6 +5,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Dto
 {
     public class InstallmentPlanDto
     {
+        public Guid id { get; set; }
         // الخطه للتقسيط
         public int InstallmentsCount { get; set; }  // عدد الدفعات
 
