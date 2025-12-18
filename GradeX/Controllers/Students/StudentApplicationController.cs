@@ -20,6 +20,13 @@ public class StudentApplicationController : BaseController
 
     //    return Ok(result);
     //}
+    [HttpGet("GetMyStudentApplications")]
+    public async Task<IActionResult> GetMyStudentApplications([FromQuery] GetMyStudentApplicationsQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
 
     /// <summary>
     /// ?? Get  by ID
