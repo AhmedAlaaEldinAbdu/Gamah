@@ -32,6 +32,8 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<Student> Students { get; set; } = new HashSet<Student>();
         public virtual ICollection<TuitionFees>? TuitionFees { get; set; } = new HashSet<TuitionFees>();
         public virtual ICollection<Offer>? Offers { get; set; } = new HashSet<Offer>();
+        public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
+
 
     }
 }

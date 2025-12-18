@@ -1,5 +1,7 @@
 ﻿
 
+using GradeX.Domain.Entities.Students;
+
 namespace GradeX.Domain.Entities.School
 {
     public class TuitionFees : BaseAuditableEntity
@@ -11,6 +13,8 @@ namespace GradeX.Domain.Entities.School
         public decimal TuitionAmount { get; set; }
         public Guid? GradeId { get; set; }
         public virtual Grade? Grade { get; set; }
+        public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
+
 
         // خطط التقسيط
         public virtual ICollection<InstallmentPlan>? InstallmentPlans { get; set; } = new HashSet<InstallmentPlan>();

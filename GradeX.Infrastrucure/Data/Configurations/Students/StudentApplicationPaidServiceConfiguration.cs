@@ -26,9 +26,9 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
                    .OnDelete(DeleteBehavior.Cascade);
 
             // Offer
-            builder.HasOne(x => x.Offer)
-                   .WithMany()
-                   .HasForeignKey(x => x.OfferId)
+            builder.HasOne(x => x.TuitionFeesPaidService)
+                   .WithMany(x=>x.StudentAspplicationPaidService)
+                   .HasForeignKey(x => x.TuitionFeesPaidServiceId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             // =========================
@@ -38,7 +38,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
             builder.HasIndex(x => new
             {
                 x.StudentApplicationId,
-                x.OfferId
+                x.TuitionFeesPaidServiceId
             }).IsUnique();
         }
     }

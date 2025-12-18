@@ -1,4 +1,6 @@
 ﻿
+using GradeX.Domain.Entities.Students;
+
 namespace GradeX.Domain.Entities.School
 {
     public class InstallmentPlan : BaseAuditableEntity
@@ -10,8 +12,9 @@ namespace GradeX.Domain.Entities.School
 
         // توزيع الدفعات
         public InstallmentDistributionType? DistributionType { get; set; }
-
         public virtual ICollection<Installment>? Installments { get; set; } = new HashSet<Installment>(); // النسب والتواريخ لكل دفعه
+
+        public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
        
     }
 }

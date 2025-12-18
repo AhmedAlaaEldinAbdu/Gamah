@@ -1,5 +1,7 @@
 ﻿
 
+using GradeX.Domain.Entities.Students;
+
 namespace GradeX.Domain.Entities.School
 {
     //الخدمات والأنشطة المدفوعة
@@ -12,5 +14,7 @@ namespace GradeX.Domain.Entities.School
 
         public Guid TuitionFeesId { get; set; }
         public virtual TuitionFees TuitionFees { get; set; }
+        public virtual ICollection<StudentApplicationPaidService> StudentAspplicationPaidService { get; set; } = new HashSet<StudentApplicationPaidService>();
+
     }
 }
