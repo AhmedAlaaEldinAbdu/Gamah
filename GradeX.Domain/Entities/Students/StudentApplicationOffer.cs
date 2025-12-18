@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GradeX.Domain.Entities.Students
 {
-    public class StudentApplicationOffer : BaseAuditableEntity
+    public class StudentApplicationPaidService : BaseAuditableEntity
     {
         public Guid TuitionFeesPaidServiceId { get; set; }
         public virtual TuitionFeesPaidService TuitionFeesPaidService { get; set; }

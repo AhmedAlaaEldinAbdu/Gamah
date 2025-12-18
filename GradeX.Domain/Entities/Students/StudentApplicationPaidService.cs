@@ -1,6 +1,6 @@
 ﻿namespace GradeX.Domain.Entities.Students
 {
-    public class StudentApplicationPaidService : BaseAuditableEntity
+    public class StudentApplicationOffer : BaseAuditableEntity
     {
         public Guid OfferId { get; set; }
         public virtual Offer Offer { get; set; }
