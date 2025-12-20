@@ -125,7 +125,7 @@ namespace GradeX.Controllers.School
             return Ok(result);
         }
 
-        [HttpGet("schoolBranchMobile{schoolBranchId}")]
+        [HttpGet("schoolBranchMobile/{schoolBranchId}")]
         public async Task<IActionResult> GetSchoolBranchMobile(Guid schoolBranchId)
         {
             var result = await _mediator.Send(
