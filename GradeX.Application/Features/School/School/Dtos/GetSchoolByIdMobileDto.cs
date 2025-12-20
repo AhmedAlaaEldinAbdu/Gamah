@@ -60,6 +60,8 @@
         public Guid? GradeId { get; set; }
         public string GradeName { get; set; }
         public decimal TuitionAmount { get; set; } // الرسوم الدراسية الأساسية
+        public decimal DiscountValueApplied { get; set; } // قيمة الخصم المطبقة
+        public decimal TuitionAmountAfterDiscount { get; set; } // السعر بعد الخصم
         public ICollection<GetTuitionPaidServiceMobileDto> PaidServices { get; set; }
             = new List<GetTuitionPaidServiceMobileDto>(); // الخدمات غير الشاملة
         public ICollection<GetInstallmentPlanMobileDto> InstallmentPlans { get; set; }
