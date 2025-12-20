@@ -57,10 +57,16 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
                 .WithOne()
                 .HasForeignKey(tm => tm.TeacherId)
                 .OnDelete(DeleteBehavior.Cascade);
+
             builder.HasMany(t => t.LKQualification)
                    .WithOne(lk => lk.Teacher) // لو عندك navigation property
                    .HasForeignKey(lk => lk.TeacherId)
                    .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasOne(t => t.SchoolBranches)
+               .WithMany(sb => sb.Teachers)
+               .HasForeignKey(t => t.SchoolBrancheId)
+               .OnDelete(DeleteBehavior.Cascade);
 
 
             builder.HasMany(t => t.Experainces)

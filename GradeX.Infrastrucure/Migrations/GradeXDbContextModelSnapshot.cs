@@ -2826,9 +2826,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid?>("SchoolBrancheId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("SchoolBranchesId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<int?>("SocialStatus")
                         .HasColumnType("int");
 
@@ -2849,8 +2846,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("NationalityId");
 
                     b.HasIndex("SchoolBrancheId");
-
-                    b.HasIndex("SchoolBranchesId");
 
                     b.HasIndex("UserId");
 
@@ -4423,13 +4418,9 @@ namespace GradeX.Infrastructure.Migrations
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
-                        .WithMany()
-                        .HasForeignKey("SchoolBrancheId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", null)
                         .WithMany("Teachers")
-                        .HasForeignKey("SchoolBranchesId");
+                        .HasForeignKey("SchoolBrancheId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("GradeX.Domain.Entities.UserManagement.ApplicationUser", "User")
                         .WithMany()
