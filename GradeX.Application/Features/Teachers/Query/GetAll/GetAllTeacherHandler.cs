@@ -12,7 +12,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetAll
             var lang = request.Language?.ToLower() ?? "ar";
 
             var items = _unitOfWork.Repository<Teacher>()
-                       .GetAllAsTracking(x=>x.SchoolBrancheId==request.SchoolBranchid,request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>x.SchoolBrancheId==request.SchoolBranchId,request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new GetTeacherByIdDto
                       {
                           Id = x.Id,
