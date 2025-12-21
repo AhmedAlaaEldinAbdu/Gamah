@@ -30,12 +30,12 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Create
                 .WithMessage("CLASSROOM_NOT_FOUND_IN_GRADE");
 
             // 3️⃣ تحقق من وجود المادة في الجريد
-            RuleFor(x => x.Dto.MaterialId)
-                .MustAsync(async (command, materialId, cancellationToken) =>
-                    await _unitOfWork.Repository<BookGrade>()
-                        .GetAllAsNoTracking(bg => bg.Id == materialId && bg.GradeId == command.Dto.GradeId)
-                        .AnyAsync(cancellationToken))
-                .WithMessage("MATERIAL_NOT_FOUND_IN_GRADE");
+            //RuleFor(x => x.Dto.MaterialId)
+            //    .MustAsync(async (command, materialId, cancellationToken) =>
+            //        await _unitOfWork.Repository<BookGrade>()
+            //            .GetAllAsNoTracking(bg => bg.Id == materialId && bg.GradeId == command.Dto.GradeId)
+            //            .AnyAsync(cancellationToken))
+            //    .WithMessage("MATERIAL_NOT_FOUND_IN_GRADE");
 
             // 4️⃣ تحقق من عدم تكرار نفس المدرس لنفس الجريد والمادة
             RuleFor(x => x.Dto)
