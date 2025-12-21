@@ -2879,6 +2879,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("MaterialId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("TeacherId")
                         .HasColumnType("uniqueidentifier");
 
@@ -2887,6 +2890,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("GradeId");
 
                     b.HasIndex("MaterialId");
+
+                    b.HasIndex("SchoolBranchesId");
 
                     b.HasIndex("TeacherId");
 
@@ -4452,6 +4457,11 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("TeacherAssignments")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
                         .WithMany("TeacherAssignments")
                         .HasForeignKey("TeacherId")
@@ -4461,6 +4471,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Grade");
 
                     b.Navigation("Material");
+
+                    b.Navigation("SchoolBranches");
 
                     b.Navigation("Teacher");
                 });
@@ -4938,6 +4950,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("StudentApplications");
 
                     b.Navigation("Students");
+
+                    b.Navigation("TeacherAssignments");
 
                     b.Navigation("Teachers");
 

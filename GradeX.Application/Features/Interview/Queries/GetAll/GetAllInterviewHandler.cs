@@ -16,8 +16,7 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
                         x.Supervisor.User.FullName.Contains(request.SupervisorName)) &&
                     // بحث بشهر + سنة
                     (request.Month == null || x.InterviewDate.Month == request.Month) &&
-                    (request.Year == null || x.InterviewDate.Year == request.Year),
-                     request.PageIndex, request.PageSize, ref pagination)
+                    (request.Year == null || x.InterviewDate.Year == request.Year))
                       .Select(x => new InterviewDto
                       {
                           Id = x.Id,

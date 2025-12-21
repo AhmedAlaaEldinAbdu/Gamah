@@ -1,10 +1,14 @@
 
 public class TeacherAssignmentDto
 {
-
+    public Guid? SchoolBranchesId { get; set; }
     public Guid Id { get; set; }
     public Guid TeacherId { get; set; }
     public string TeacherName { get; set; } 
+    public string CountryCode { get; set; }
+    public string phone { get; set; }
+    public string Email { get; set; }
+
     public Guid GradeId { get; set; }
     public string GradeNameAR { get; set; }
     public string GradeNameEN { get; set; }

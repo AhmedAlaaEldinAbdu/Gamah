@@ -12,7 +12,9 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetAll
                                 var items = _unitOfWork.Repository<TeacherAssignment>()
                          .GetAllAsTracking(
                              a =>
-                                 a.TeacherId == request.TeacherId &&
+                                a.SchoolBranchesId == request.SchoolBranchesId &&
+
+                             (  request.TeacherId==null||  a.TeacherId == request.TeacherId) &&
 
                                  (string.IsNullOrEmpty(request.TeacherName)
                                      || a.Teacher.User.FullName.Contains( request.TeacherName)) &&
@@ -42,6 +44,10 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetAll
                          MaterialId = x.MaterialId,
                          MaterialNameAR = x.Material.Name,
                          MaterialNameEN=x.Material.NameEn,
+                         SchoolBranchesId=x.SchoolBranchesId,
+                         CountryCode=x.Teacher.User.CountryCode,
+                         phone=x.Teacher.User.PhoneNumber,
+                         Email=x.Teacher.User.Email,
 
                          Classrooms = x.Classrooms
                           .Select(c => new ClassroomsDto

@@ -8,6 +8,9 @@ namespace GradeX.Domain.Entities.Teachers
 {
     public class TeacherAssignment : BaseAuditableEntity
     {
+        public Guid? SchoolBranchesId { get; set; }
+        public virtual SchoolBranches? SchoolBranches { get; set; }
+
         public Guid TeacherId { get; set; }
         public virtual Teacher Teacher { get; set; }
         public Guid MaterialId { get; set; }

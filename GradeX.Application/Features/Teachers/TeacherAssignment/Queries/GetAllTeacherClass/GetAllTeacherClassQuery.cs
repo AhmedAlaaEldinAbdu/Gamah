@@ -13,5 +13,6 @@ namespace GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllT
         public string GradeName { get; set; }
         public string ClassName { get; set; }
 
+
     }
 }
