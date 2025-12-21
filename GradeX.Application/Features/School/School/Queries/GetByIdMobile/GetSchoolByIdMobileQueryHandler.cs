@@ -114,6 +114,10 @@ public class GetSchoolByIdMobileQueryHandler(
                         return new GetTuitionFeesMobileDto
                         {
                             TuitionFeesId = tf.Id,
+                            Services = tf.Services
+                                .Select(s => lang == "en" ? s.NameEn : s.NameAr)
+                                .Where(s => !string.IsNullOrEmpty(s))
+                                .ToList(),
                             GradeId = tf.GradeId,
                             GradeName = tf.Grade == null ? null : (lang == "en" ? tf.Grade.NameEn : tf.Grade.NameAr),
                             TuitionAmount = tuitionAmount,

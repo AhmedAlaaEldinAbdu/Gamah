@@ -62,6 +62,7 @@
         public decimal TuitionAmount { get; set; } // الرسوم الدراسية الأساسية
         public decimal DiscountValueApplied { get; set; } // قيمة الخصم المطبقة
         public decimal TuitionAmountAfterDiscount { get; set; } // السعر بعد الخصم
+        public List<string> Services { get; set; } = new List<string>();
         public ICollection<GetTuitionPaidServiceMobileDto> PaidServices { get; set; }
             = new List<GetTuitionPaidServiceMobileDto>(); // الخدمات غير الشاملة
         public ICollection<GetInstallmentPlanMobileDto> InstallmentPlans { get; set; }
