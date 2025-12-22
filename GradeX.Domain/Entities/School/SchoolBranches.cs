@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Students;
+﻿using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Domain.Entities.School
@@ -26,6 +27,7 @@ namespace GradeX.Domain.Entities.School
         public TimeSpan? WorkingHoursTo { get; set; }
         public Guid SchoolId { get; set; }
         public virtual School School { get; set; }
+        public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
         public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
         public virtual ICollection<JobAdvertisement> JobAdvertisement { get; set; } = new HashSet<JobAdvertisement>();
         public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>();
@@ -33,7 +35,5 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<TuitionFees>? TuitionFees { get; set; } = new HashSet<TuitionFees>();
         public virtual ICollection<Offer>? Offers { get; set; } = new HashSet<Offer>();
         public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
-
-
     }
 }
