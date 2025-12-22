@@ -4,6 +4,12 @@ public enum LeaveCategory
     Static = 1, 
     Official = 2  
 }
+public enum MonthlyCalendarDuration
+
+{
+    Day = 1,
+    SpecificTime = 2
+}
 public enum InterViewType
 {
     online = 1,

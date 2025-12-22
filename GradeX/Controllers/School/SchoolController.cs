@@ -125,12 +125,11 @@ namespace GradeX.Controllers.School
             return Ok(result);
         }
 
-        [HttpGet("school-branches/{schoolBranchId}/mobile")]
-        public async Task<IActionResult> GetSchoolBranchMobileDetails(Guid schoolBranchId)
+        [HttpGet("schoolBranchMobile/{schoolBranchId}")]
+        public async Task<IActionResult> GetSchoolBranchMobile(Guid schoolBranchId)
         {
             var result = await _mediator.Send(
                 new GetSchoolByIdMobileQuery { SchoolBranchId = schoolBranchId });
-
             return Ok(result);
         }
     }

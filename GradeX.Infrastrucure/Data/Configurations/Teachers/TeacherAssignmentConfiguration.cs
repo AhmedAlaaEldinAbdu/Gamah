@@ -14,6 +14,10 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
             // المفتاح الأساسي
             builder.HasKey(x => x.Id);
 
+            builder.HasOne(x => x.SchoolBranches)
+            .WithMany(t => t.TeacherAssignments)
+            .HasForeignKey(x => x.SchoolBranchesId)
+            .OnDelete(DeleteBehavior.Restrict);
             // العلاقة مع Teacher (One Teacher -> Many Assignments)
             builder.HasOne(x => x.Teacher)
                 .WithMany(t => t.TeacherAssignments)
