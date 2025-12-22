@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Dto
 {
     public class TeacherAttendsBySchoolBranchIdDto
     {
-        public Guid Id { get; set; }
+        public Guid? Id { get; set; }
         public Guid? TeacherId { get; set; }
         public string TeacherFullName { get; set; }
         public Guid? LKSchoolStageId { get; set; }
@@ -14,16 +14,17 @@ namespace GradeX.Application.Features.Teachers.Attendance.Dto
         public string?  LKSchoolStageNameEn { get; set; }
 
         public List<TecherClassRoomDto>? ClassRooms { get; set; }    = new List<TecherClassRoomDto>();
-        public QualificationType Job {  get; set; }
+        public QualificationType? Job {  get; set; }
 
-        public DateTime Date { get; set; }
+        public DateTime? Date { get; set; }
 
         public TimeSpan? CheckInTime { get; set; }
         public TimeSpan? CheckOutTime { get; set; }
        
 
         // Attendance status (Present, Absent, Late, EarlyLeave)
-        public AttendanceStatus Status { get; set; }
+       // public AttendanceStatus? Status { get; set; }
+        public int Status { get; set; }
         public CreatedBy? CreatedBy { get; set; }
 
     }

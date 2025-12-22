@@ -1,5 +1,6 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Features.Education.Grade.Dtos;
+using GradeX.Domain.Entities.School;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
 {
@@ -11,6 +12,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
         public string? NameEn { get; set; }
         public Guid? AcdemicSubsystemId { get; set; }
         public Guid? AcdemicsystemId { get; set; }
+        public Guid? SchoolBranchId { get; set; }
     }
 
     public class GetAllGradesQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllGradesQuery, Result<GetlAllGradeResponse>>
@@ -18,6 +20,20 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
         public async Task<Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
+            Guid? academicSystemId = null;
+
+            if (request.SchoolBranchId.HasValue)
+            {
+                academicSystemId = await _unitOfWork
+                    .Repository<SchoolBranches>()
+                    .GetAllAsNoTracking(x => x.Id == request.SchoolBranchId.Value)
+                    .Select(x => x.School.AcademicSystemId)
+                    .FirstOrDefaultAsync();
+
+                if (academicSystemId == null)
+                    return Result<GetlAllGradeResponse>.Error("SCHOOL_BRANCH_NOT_FOUND");
+            }
+
 
             var grades = _unitOfWork.Repository<Domain.Entities.Education.Grade>()
          .GetAll(
@@ -26,7 +42,11 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                  (string.IsNullOrEmpty(request.NameEn) || g.NameEn.Contains(request.NameEn)) &&
                  (!request.AcdemicSubsystemId.HasValue || g.AcademicSubSystemId == request.AcdemicSubsystemId.Value) &&
                  (!request.AcdemicsystemId.HasValue ||
-                     g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == request.AcdemicsystemId.Value)),
+                     g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == request.AcdemicsystemId.Value))
+                     && (!academicSystemId.HasValue || g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == academicSystemId))
+
+                     ,
+
 
              pageNumber: request.PageIndex,
              pageSize: request.PageSize,

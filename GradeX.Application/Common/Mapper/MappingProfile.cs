@@ -28,6 +28,7 @@ namespace GradeX.Application.Common.Mapper
             OfferMapping();
             MaterialMapping();
             LKPaymentMethodMapping();
+            MonthlyCalendarMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)

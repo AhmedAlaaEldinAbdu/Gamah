@@ -1,4 +1,8 @@
-﻿namespace GradeX.Application.Features.Classrooms.Queries.GetAll
+﻿using Ardalis.Result;
+using GradeX.Application.Features.Education.Grade.Dtos;
+using GradeX.Domain.Entities.School;
+
+namespace GradeX.Application.Features.Classrooms.Queries.GetAll
 {
     public class GetAllClassroomHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllClassroomsQuery, ResponseResult<GetAllClassroomDto>>
     {
@@ -6,10 +10,26 @@
         {
             var pagination = new PaginationResultDto();
 
+            Guid? academicSystemId = null;
+
+            if (request.SchoolBranchId.HasValue)
+            {
+                academicSystemId = await _unitOfWork
+              .Repository<SchoolBranches>()
+              .GetAllAsTracking(x => x.Id == request.SchoolBranchId.Value)
+              .Select(x => x.School.AcademicSystemId)
+              .FirstOrDefaultAsync(cancellationToken);
+
+                if (academicSystemId == null)
+                    return ResponseResult<GetAllClassroomDto>.Error("SCHOOL_BRANCH_NOT_FOUND");
+            }
+
+
             var items = _unitOfWork.Repository<Classroom>()
                        .GetAllAsTracking(x =>
         (string.IsNullOrEmpty(request.Name) || x.Name.Contains(request.Name)) &&
         (!request.AcademicSystemId.HasValue || x.AcademicSystemId == request.AcademicSystemId.Value) &&
+        (!academicSystemId.HasValue || x.AcademicSystemId == academicSystemId.Value) &&
         (!request.GradeId.HasValue || x.GradeId == request.GradeId.Value), request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new ClassroomDto
                       {

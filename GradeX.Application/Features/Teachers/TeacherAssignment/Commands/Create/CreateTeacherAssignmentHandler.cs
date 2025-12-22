@@ -13,6 +13,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Create
 
             var entity = new TeacherAssignment
             {
+                SchoolBranchesId=request.Dto.SchoolBranchesId,
                 TeacherId = request.Dto.TeacherId,
                 GradeId = request.Dto.GradeId,
                 MaterialId= request.Dto.MaterialId,

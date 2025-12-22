@@ -19,6 +19,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
             entity.TeacherId = request.Dto.TeacherId;
             entity.GradeId = request.Dto.GradeId;
             entity.MaterialId = request.Dto.MaterialId;
+            entity.SchoolBranchesId= request.Dto.SchoolBranchesId;
 
             // ===============================
             // 3) Update Classrooms

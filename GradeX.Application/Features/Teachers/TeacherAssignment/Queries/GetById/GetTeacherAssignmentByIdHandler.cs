@@ -13,6 +13,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
           .GetAllAsTracking(x => x.Id == request.Id)
           .Select(x => new TeacherAssignmentDto
           {
+              SchoolBranchesId=x.SchoolBranchesId,
               Id = x.Id,
               TeacherId = x.TeacherId,
               TeacherName = x.Teacher.User.FullName,
@@ -22,6 +23,9 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
               MaterialId = x.MaterialId,
               MaterialNameAR = x.Material.Name,
               MaterialNameEN = x.Material.NameEn,
+              CountryCode = x.Teacher.User.CountryCode,
+              phone = x.Teacher.User.PhoneNumber,
+              Email = x.Teacher.User.Email,
 
               Classrooms = x.Classrooms
                   .Select(c => new ClassroomsDto

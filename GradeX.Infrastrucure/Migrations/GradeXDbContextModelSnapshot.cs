@@ -130,6 +130,125 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("BookGrades", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Calendar.MonthlyCalendar", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Day")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Duration")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EndTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("StartTime")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolBranchesId");
+
+                    b.ToTable("MonthlyCalendars", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Calendar.MonthlyCalendarClass", b =>
+                {
+                    b.Property<Guid>("MonthlyCalendarId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClassroomId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("MonthlyCalendarId", "ClassroomId");
+
+                    b.HasIndex("ClassroomId");
+
+                    b.ToTable("MonthlyCalendarClasses", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Calendar.MonthlyCalendarGrade", b =>
+                {
+                    b.Property<Guid>("MonthlyCalendarId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("GradeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("MonthlyCalendarId", "GradeId");
+
+                    b.HasIndex("GradeId");
+
+                    b.ToTable("MonthlyCalendarGrades", (string)null);
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicSubSystem", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3023,6 +3142,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("MaterialId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("TeacherId")
                         .HasColumnType("uniqueidentifier");
 
@@ -3031,6 +3153,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("GradeId");
 
                     b.HasIndex("MaterialId");
+
+                    b.HasIndex("SchoolBranchesId");
 
                     b.HasIndex("TeacherId");
 
@@ -3729,6 +3853,55 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Grade");
 
                     b.Navigation("Material");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Calendar.MonthlyCalendar", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("MonthlyCalendar")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("SchoolBranches");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Calendar.MonthlyCalendarClass", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Education.Classroom", "Classroom")
+                        .WithMany("MonthlyCalendarClass")
+                        .HasForeignKey("ClassroomId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Calendar.MonthlyCalendar", "MonthlyCalendar")
+                        .WithMany("MonthlyCalendarClass")
+                        .HasForeignKey("MonthlyCalendarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Classroom");
+
+                    b.Navigation("MonthlyCalendar");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Calendar.MonthlyCalendarGrade", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
+                        .WithMany("MonthlyCalendarGrade")
+                        .HasForeignKey("GradeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Calendar.MonthlyCalendar", "MonthlyCalendar")
+                        .WithMany("MonthlyCalendarGrade")
+                        .HasForeignKey("MonthlyCalendarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Grade");
+
+                    b.Navigation("MonthlyCalendar");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicSystemCountry", b =>
@@ -4660,6 +4833,11 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("TeacherAssignments")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
                         .WithMany("TeacherAssignments")
                         .HasForeignKey("TeacherId")
@@ -4669,6 +4847,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Grade");
 
                     b.Navigation("Material");
+
+                    b.Navigation("SchoolBranches");
 
                     b.Navigation("Teacher");
                 });
@@ -4932,6 +5112,13 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Books");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Calendar.MonthlyCalendar", b =>
+                {
+                    b.Navigation("MonthlyCalendarClass");
+
+                    b.Navigation("MonthlyCalendarGrade");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicSubSystem", b =>
                 {
                     b.Navigation("AcademicsystemSubSystems");
@@ -4952,6 +5139,8 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.Navigation("Classrooms");
 
+                    b.Navigation("MonthlyCalendarClass");
+
                     b.Navigation("Students");
                 });
 
@@ -4960,6 +5149,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("BookGrades");
 
                     b.Navigation("Classrooms");
+
+                    b.Navigation("MonthlyCalendarGrade");
 
                     b.Navigation("StudentApplications");
 
@@ -5152,6 +5343,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("JobAdvertisement");
 
+                    b.Navigation("MonthlyCalendar");
+
                     b.Navigation("Lessons");
 
                     b.Navigation("Offers");
@@ -5159,6 +5352,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("StudentApplications");
 
                     b.Navigation("Students");
+
+                    b.Navigation("TeacherAssignments");
 
                     b.Navigation("Teachers");
 
