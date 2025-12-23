@@ -1,11 +1,6 @@
 ﻿using GradeX.Domain.Entities.Students;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GradeX.Infrastructure.Data.Configurations.Students
 {
@@ -13,10 +8,8 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
     {
         public void Configure(EntityTypeBuilder<Student> builder)
         {
-            // Table name (optional)
             builder.ToTable("Students");
 
-            // Primary key
             builder.HasKey(s => s.Id);
 
             // Properties
@@ -86,7 +79,10 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
                    .HasForeignKey(s => s.ParentId)
                    .OnDelete(DeleteBehavior.Restrict);
 
-           
+            builder.HasMany(w => w.LessonsStudent)
+                .WithOne(s => s.Student)
+                .HasForeignKey(s => s.StudentId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

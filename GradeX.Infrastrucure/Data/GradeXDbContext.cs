@@ -4,6 +4,7 @@ using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.LookUps.City;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.School;
+using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
 using Microsoft.AspNetCore.Identity;
@@ -57,6 +58,9 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
     public DbSet<Domain.Entities.School.Attendance> Attendances { get; set; }
     public DbSet<Domain.Entities.School.Offer> Offers { get; set; }
+    public DbSet<Lessons> Lessons { get; set; }
+    public DbSet<LessonsStudent> LessonsStudent { get; set; }
+    public DbSet<LessonsAttachment> LessonsAttachment { get; set; }
 
     #region TuitionFees
     public DbSet<Domain.Entities.School.TuitionFees> TuitionFees { get; set; }

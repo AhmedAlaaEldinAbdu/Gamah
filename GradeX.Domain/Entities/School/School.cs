@@ -1,4 +1,6 @@
-﻿namespace GradeX.Domain.Entities.School
+﻿using GradeX.Domain.Entities.School.Lesson;
+
+namespace GradeX.Domain.Entities.School
 {
     public class School : BaseAuditableEntity
     {

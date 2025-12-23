@@ -1,10 +1,10 @@
 ﻿using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.Lesson;
 
 namespace GradeX.Domain.Entities.Students
 {
     public class Student : BaseAuditableEntity
     {
-  
         public string FirstName { get; set; }
         public string SecondName { get; set; }
         public string ThirdName { get; set; }
@@ -24,12 +24,10 @@ namespace GradeX.Domain.Entities.Students
         public Guid? GradeId { get; set; }
         public virtual Grade? Grade { get; set; }
         public Guid? ClassroomId { get; set; }
-
         public virtual Classroom? Classroom { get; set; }
         public Guid ParentId { get; set; }
         public virtual Parent Parent { get; set; }
         public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
-
-
+        public virtual ICollection<LessonsStudent> LessonsStudent { get; set; } = new HashSet<LessonsStudent>();
     }
 }
