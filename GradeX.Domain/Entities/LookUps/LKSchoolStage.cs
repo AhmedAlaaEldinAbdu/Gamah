@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Teachers;
+﻿using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Domain.Entities.LookUps
 {
@@ -13,5 +14,6 @@ namespace GradeX.Domain.Entities.LookUps
         public virtual ICollection<ApplicationsJobAdvertisement> ApplicationsJobAdvertisements { get; set; } = new HashSet<ApplicationsJobAdvertisement>(); //المزايا
 
         public virtual ICollection<AcademicCalendarStage> AcademicCalendarStages { get; set; } = new HashSet<AcademicCalendarStage>(); // التقويم الاكاديمي
+        public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); // الحصص
     }
 }

@@ -21,6 +21,6 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools.AcademicCalendar
                 .HasForeignKey(la => la.AcademicAssemblyId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
-    {
+    
     }
 }
