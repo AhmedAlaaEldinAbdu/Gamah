@@ -6,6 +6,7 @@ using GradeX.Application.Features.School.School.Command.UpdateSchoolStatus;
 using GradeX.Application.Features.School.School.Command.UpdateWorkingHours;
 using GradeX.Application.Features.School.School.Dtos;
 using GradeX.Application.Features.School.School.Queries.GetAll;
+using GradeX.Application.Features.School.School.Queries.GetAllSchoolBranch;
 using GradeX.Application.Features.School.School.Queries.GetById;
 using GradeX.Application.Features.School.School.Queries.GetByIdMobile;
 using GradeX.Application.Features.School.School.Queries.GetFilter;
@@ -131,6 +132,12 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(
                 new GetSchoolByIdMobileQuery { SchoolBranchId = schoolBranchId });
             return Ok(result);
+        }
+        [HttpGet("GetSchoolBranches")]
+        public async Task<IActionResult> GetSchoolBranches()
+        {
+                var result = await _mediator.Send(new GetAllSchoolBranchQuery());
+                return Ok(result);
         }
     }
 }

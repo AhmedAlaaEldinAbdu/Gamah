@@ -38,8 +38,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 NationalityId=request.NationalityId,
                 BerthDate=request.BerthDate,
                 Job = request.Job,
-                
-            };
+                SchoolBrancheId = request.ShcoolBranchId,
+                };
             await _unitOfWork.Repository<Teacher>().AddAsync(Teacher);
 
             await _oTPService.ResendOtpAsync(user.Value.PhoneNumber, user.Value.CountryCode);
