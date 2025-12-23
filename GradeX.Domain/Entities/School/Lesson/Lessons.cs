@@ -17,6 +17,16 @@ namespace GradeX.Domain.Entities.School.Lesson
         // عمل الصف
         public int? ClassworkFromPage { get; set; }
         public int? ClassworkToPage { get; set; }
+
+        public TimeSpan? StartTime { get; set; }
+        public TimeSpan? EndTime { get; set; }
+        public DateTime? Date {  get; set; }
+
+        public Guid? LKSchoolStageId { get; set; } 
+        public virtual LKSchoolStage? LKSchoolStage { get; set; }
+
+        public Guid? ClassroomId { get; set; }
+        public virtual Classroom? Classroom { get; set; }
         // الواجب المنزلي
         public int? HomeworkFromPage { get; set; }
         public int? HomeworkToPage { get; set; }
@@ -25,6 +35,6 @@ namespace GradeX.Domain.Entities.School.Lesson
         // إرسال الواجب
         public bool IsHomeworkForAllStudents { get; set; }
         public virtual ICollection<LessonsStudent> LessonsStudent { get; set; } = new HashSet<LessonsStudent>();
-        public virtual ICollection<LessonsAttachment>? Attachments { get; set; }
+        public virtual ICollection<LessonsAttachment>? Attachments { get; set; } = new HashSet<LessonsAttachment>();
     }
 }

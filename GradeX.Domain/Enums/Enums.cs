@@ -193,3 +193,8 @@ public enum OfferType
     Pending = 3, //قيد المراجعة
 
 }
+public enum TimePeriodScope
+{
+    FixedForAllYear = 1,   // ثابت طوال العام الدراسي
+    SpecificDays = 2       // أيام محددة
+}

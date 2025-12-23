@@ -56,6 +56,16 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School.WeeklySchedule
                 .WithOne(a => a.Lessons)
                 .HasForeignKey(a => a.LessonsId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(w => w.LKSchoolStage)
+               .WithMany(w => w.Lessons)
+               .HasForeignKey(w => w.LKSchoolStageId)
+               .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasOne(w => w.Classroom)
+               .WithMany(w => w.Lessons)
+               .HasForeignKey(w => w.ClassroomId)
+               .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

@@ -72,6 +72,18 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
 
     #endregion
+    #region AcademicCalendar 
+    public DbSet<Domain.Entities.School.AcademicCalendar> AcademicCalendars { get; set; }
+    public DbSet<Domain.Entities.School.AcademicAssembly> AcademicAssemblies { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreak> AcademicBreaks { get; set; }
+    public DbSet<Domain.Entities.School.AcademicDaySchedule> AcademicDaySchedules { get; set; }
+    public DbSet<Domain.Entities.School.AcademicDayScheduleDay> AcademicDayScheduleDays { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreakfast> AcademicBreakfasts { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreakDay> AcademicBreakDays { get; set; }
+    public DbSet<Domain.Entities.School.AcademicAssemblyDay> AcademicAssemblyDays { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreakfastDay> AcademicBreakfastDays { get; set; }
+    public DbSet<Domain.Entities.School.AcademicCalendarStage> AcademicCalendarStages { get; set; }
+    #endregion
     #endregion
     #region LookUps
     public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
