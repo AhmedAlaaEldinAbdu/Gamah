@@ -1,0 +1,25 @@
+﻿
+
+using GradeX.Domain.Entities.School;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+namespace GradeX.Infrastructure.Data.Configurations.Schools.AcademicCalendar
+{
+    public class AcademicBreakfastDayConfiguration : IEntityTypeConfiguration<Domain.Entities.School.AcademicBreakfastDay>
+    {
+        public void Configure(EntityTypeBuilder<AcademicBreakfastDay> builder)
+        {
+            builder.ToTable("AcademicBreakfastDay");
+
+            // Primary Key
+            builder.HasKey(la => la.Id);
+
+            // Relationships
+            builder.HasOne(la => la.AcademicBreakfast)
+                .WithMany(f => f.Days)
+                .HasForeignKey(la => la.AcademicBreakfastId)
+                .OnDelete(DeleteBehavior.Cascade);
+        }
+    }
+}
