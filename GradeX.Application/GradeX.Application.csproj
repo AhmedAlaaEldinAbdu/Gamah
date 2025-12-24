@@ -51,7 +51,6 @@
 
   <ItemGroup>
     <Folder Include="Common\Attributes\" />
-    <Folder Include="Features\School\AcademicCalendar\Query\" />
     <Folder Include="Features\UserManagement\Permission\Commands\CreatePermission\" />
     <Folder Include="Features\UserManagement\RolePermissions\Queries\" />
     <Folder Include="Features\UserManagement\Roles\Commands\CreateRole\" />
