@@ -1,0 +1,34 @@
+﻿using GradeX.Api.Controllers;
+using GradeX.Application.Features.School.Lessons.Command.Edit;
+using GradeX.Application.Features.School.Lessons.Command.Insert;
+using GradeX.Application.Features.School.Lessons.Dto;
+using GradeX.Application.Features.School.Lessons.Queries.GetById;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GradeX.Controllers.School.Lessons
+{
+    public class LessonsController : BaseController
+    {
+        [HttpPost]
+        public async Task<IActionResult> Create([FromForm] CreateLessonDto Dto)
+        {
+            var result = await _mediator.Send(new InsertLessonCommand(Dto));
+            return Ok(result);
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> Update(Guid Id, [FromForm] CreateLessonDto Dto)
+        {
+            var command = new EditLessonCommand(Dto, Id);
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(Guid id)
+        {
+            var result = await _mediator.Send(new GetLessonByIdQuery { Id = id });
+            return Ok(result);
+        }
+    }
+}
