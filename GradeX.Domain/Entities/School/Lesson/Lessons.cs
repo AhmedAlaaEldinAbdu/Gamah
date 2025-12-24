@@ -21,10 +21,8 @@ namespace GradeX.Domain.Entities.School.Lesson
         public TimeSpan? StartTime { get; set; }
         public TimeSpan? EndTime { get; set; }
         public DateTime? Date {  get; set; }
-
         public Guid? LKSchoolStageId { get; set; } 
         public virtual LKSchoolStage? LKSchoolStage { get; set; }
-
         public Guid? ClassroomId { get; set; }
         public virtual Classroom? Classroom { get; set; }
         // الواجب المنزلي

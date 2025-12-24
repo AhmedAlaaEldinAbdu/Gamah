@@ -5,7 +5,6 @@ namespace GradeX.Application.Features.School.Lessons.Dto
     public class CreateLessonDto
     {
         public Guid MaterialId { get; set; }
-        public virtual Material Material { get; set; }
         public Guid TeacherId { get; set; }
         public Guid? BookId { get; set; }
         public Guid SchoolBranchesId { get; set; }
@@ -17,6 +16,11 @@ namespace GradeX.Application.Features.School.Lessons.Dto
         public int? HomeworkToPage { get; set; }
         public string? HomeworkDescriptionAr { get; set; }
         public string? HomeworkDescriptionEn { get; set; }
+        public TimeSpan StartTime { get; set; }
+        public TimeSpan EndTime { get; set; }
+        public DateTime Date { get; set; }
+        public Guid LKSchoolStageId { get; set; }
+        public Guid ClassroomId { get; set; }
         // إرسال الواجب
         public bool IsHomeworkForAllStudents { get; set; }
         public virtual ICollection<CreateLessonsStudentDto> LessonsStudent { get; set; } = new HashSet<CreateLessonsStudentDto>();
@@ -29,6 +33,7 @@ namespace GradeX.Application.Features.School.Lessons.Dto
     public class CreateLessonsAttachmentDto
     {
         public string FileName { get; set; }
+        public string OldFile { get; set; }
         public FormFile FileUrl { get; set; }
     }
 }

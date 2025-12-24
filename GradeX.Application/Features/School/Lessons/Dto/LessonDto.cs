@@ -4,7 +4,6 @@
     {
         public Guid Id { get; set; }
         public Guid MaterialId { get; set; }
-        public virtual Material Material { get; set; }
         public Guid TeacherId { get; set; }
         public Guid? BookId { get; set; }
         public Guid SchoolBranchesId { get; set; }
@@ -16,6 +15,11 @@
         public int? HomeworkToPage { get; set; }
         public string? HomeworkDescriptionAr { get; set; }
         public string? HomeworkDescriptionEn { get; set; }
+        public TimeSpan StartTime { get; set; }
+        public TimeSpan EndTime { get; set; }
+        public DateTime Date { get; set; }
+        public Guid LKSchoolStageId { get; set; }
+        public Guid ClassroomId { get; set; }
         // إرسال الواجب
         public bool IsHomeworkForAllStudents { get; set; }
         public virtual ICollection<LessonsStudentDto> LessonsStudent { get; set; } = new HashSet<LessonsStudentDto>();
