@@ -51,6 +51,7 @@
 
   <ItemGroup>
     <Folder Include="Common\Attributes\" />
+    <Folder Include="Features\School\Lessons\Command\Insert\" />
     <Folder Include="Features\UserManagement\Permission\Commands\CreatePermission\" />
     <Folder Include="Features\UserManagement\RolePermissions\Queries\" />
     <Folder Include="Features\UserManagement\Roles\Commands\CreateRole\" />
