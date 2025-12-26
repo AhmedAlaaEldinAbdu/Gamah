@@ -198,3 +198,34 @@ public enum TimePeriodScope
     FixedForAllYear = 1,   // ثابت طوال العام الدراسي
     SpecificDays = 2       // أيام محددة
 }
+public enum TaskType
+{
+    HomeWork = 1,        // واجب
+    Training = 2,        // تدريب
+    Dictation = 3,       // إملاء
+    Quiz = 4,            // اختبار كويز
+    MonthlyExam = 5,     // اختبار شهري
+    MidTermExam = 6      // اختبار ميدتريم
+}
+public enum AssignmentType
+{
+    AllStudents = 1,     // لكل الطلاب
+    SelectedStudents = 2 // طلاب محددين
+}
+public enum SubmissionStatus
+{
+
+}
+public enum CorrectionType
+{
+    Score = 1,      // بالدرجات
+    Evaluation = 2  // بالتقدير
+}
+public enum EvaluationGrade
+{
+    Excellent = 1,  // ممتاز
+    VeryGood = 2,   // جيد جدًا
+    Good = 3,       // جيد
+    Acceptable = 4,// مقبول
+    Weak = 5        // ضعيف
+}
