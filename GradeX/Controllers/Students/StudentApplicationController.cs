@@ -14,7 +14,7 @@ public class StudentApplicationController : BaseController
     /// ?? Get all  with pagination
     /// </summary>
     //[HttpGet]
-    //public async Task<IActionResult> GetAll([FromQuery] GetAllStudentApplicationsQuery Query)
+    //public async SchoolTask<IActionResult> GetAll([FromQuery] GetAllStudentApplicationsQuery Query)
     //{
     //    var result = await _mediator.Send(Query);
 
@@ -52,7 +52,7 @@ public class StudentApplicationController : BaseController
     /// ?? Update 
     /// </summary>
     //[HttpPut]
-    //public async Task<IActionResult> Update(Guid Id, [FromBody] CreateStudentApplicationDto Dto)
+    //public async SchoolTask<IActionResult> Update(Guid Id, [FromBody] CreateStudentApplicationDto Dto)
     //{
     //    var result = await _mediator.Send(new UpdateStudentApplicationCommand { Id = Id, Dto = Dto });
     //    return Ok(result);
@@ -62,7 +62,7 @@ public class StudentApplicationController : BaseController
     /// ?? Delete  by ID
     /// </summary>
     //[HttpDelete("{id:guid}")]
-    //public async Task<IActionResult> Delete(Guid id)
+    //public async SchoolTask<IActionResult> Delete(Guid id)
     //{
     //    var result = await _mediator.Send(new DeleteStudentApplicationCommand { Id = id });
     //    return Ok(result);

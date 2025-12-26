@@ -40,7 +40,7 @@ namespace Services.SharedServices.Auth
         }
 
 
-        //public async Task<ReturnModelDTO> ConfirmResetPasswordAsync(VerifyOtpDTO dto)
+        //public async SchoolTask<ReturnModelDTO> ConfirmResetPasswordAsync(VerifyOtpDTO dto)
 
         //{
         // var opt=  await  _otpService.OtpConsumptionAsync(dto.PhoneNumber, dto.Otp);
