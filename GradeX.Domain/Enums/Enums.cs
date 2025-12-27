@@ -214,7 +214,10 @@ public enum AssignmentType
 }
 public enum SubmissionStatus
 {
-
+    NotSubmitted = 1,      // لم يتم التسليم
+    Submitted = 2,         // تم التسليم
+    Corrected = 3,         // تم التصحيح
+    CorrectionPending = 4  // لم يتم إتاحة التصحيح (أو لم يبدأ بعد)
 }
 public enum CorrectionType
 {

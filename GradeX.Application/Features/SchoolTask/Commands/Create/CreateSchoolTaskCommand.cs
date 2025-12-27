@@ -1,0 +1,27 @@
+﻿
+using Microsoft.AspNetCore.Http;
+
+namespace GradeX.Application.Features.SchoolTasks.Commands.Create
+{
+    public class CreateSchoolTaskCommand : IRequest<ResponseResult<SchoolTaskDto>>
+    {
+        public Guid LKSchoolStageId { get; set; }
+        public Guid ClassroomId { get; set; }
+        public Guid MaterialId { get; set; }
+        public string NameAr { get; set; }
+        public string NameEn { get; set; }
+        public TaskType TaskType { get; set; }
+        public DateTime Date { get; set; }
+        public DateTime DeliveryDate { get; set; }
+        public int? StartPageNumber { get; set; }
+        public int? EndPageNumber { get; set; }
+        public string? DescriptionAr { get; set; }
+        public string? DescriptionEn { get; set; }
+        public AssignmentType AssignmentType { get; set; }
+        public List<IFormFile> Attachment {  get; set; } = new List<IFormFile>();
+        public List<Guid> StudentIds { get; set; } = new List<Guid>();
+
+    }
+}
+
+
