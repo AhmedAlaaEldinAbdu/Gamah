@@ -5,6 +5,7 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
 {
     public class CreateSchoolTaskCommand : IRequest<ResponseResult<SchoolTaskDto>>
     {
+        public Guid SchoolBranchesId { get; set; }
         public Guid LKSchoolStageId { get; set; }
         public Guid ClassroomId { get; set; }
         public Guid MaterialId { get; set; }

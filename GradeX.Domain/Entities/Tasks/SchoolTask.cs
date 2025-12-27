@@ -20,6 +20,8 @@
         public AssignmentType AssignmentType { get; set; }
         public virtual ICollection<TaskStudent> TaskStudents { get; set; } = new HashSet<TaskStudent>();
         public virtual ICollection<SchoolTaskAttachment> Attachments { get; set; } = new HashSet<SchoolTaskAttachment>();
+        public Guid SchoolBranchesId { get; set; }
+        public virtual Domain.Entities.School.SchoolBranches SchoolBranches { get; set; }
 
 
     }

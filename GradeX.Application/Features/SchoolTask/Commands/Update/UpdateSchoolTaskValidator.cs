@@ -1,4 +1,5 @@
 ﻿using GradeX.Application.Features.SchoolTasks.Commands.Update;
+using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Http;
 
 public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskCommand>
@@ -17,6 +18,7 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
             .MustAsync(TaskExists)
             .WithMessage("TASK_NOT_FOUND");
 
+
         // ===============================
         // 1️⃣ Required Fields
         // ===============================
@@ -24,6 +26,11 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
             .NotEmpty().WithMessage("SCHOOL_STAGE_REQUIRED")
             .MustAsync(StageExists)
             .WithMessage("SCHOOL_STAGE_NOT_FOUND");
+
+        RuleFor(x => x.SchoolBranchesId)
+            .NotEmpty().WithMessage("SCHOOL_REQUIRED")
+            .MustAsync(SchoolExists)
+            .WithMessage("SCHOOL_NOT_FOUND");
 
         RuleFor(x => x.ClassroomId)
             .NotEmpty().WithMessage("CLASSROOM_REQUIRED")
@@ -110,6 +117,9 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
     // ===============================
     private async Task<bool> TaskExists(Guid id, CancellationToken ct)
         => await _unitOfWork.Repository<SchoolTask>()
+            .ExistsAsync(x => x.Id == id);
+    private async Task<bool> SchoolExists(Guid id, CancellationToken ct)
+        => await _unitOfWork.Repository<SchoolBranches>()
             .ExistsAsync(x => x.Id == id);
 
     private async Task<bool> StageExists(Guid id, CancellationToken ct)

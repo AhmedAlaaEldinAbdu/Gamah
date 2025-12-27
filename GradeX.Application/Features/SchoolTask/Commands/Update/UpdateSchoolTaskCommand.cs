@@ -6,6 +6,7 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Update
     public class UpdateSchoolTaskCommand : IRequest<ResponseResult<SchoolTaskDto>>
     {
         public Guid Id { get; set; }
+        public Guid SchoolBranchesId { get; set; }
         public Guid LKSchoolStageId { get; set; }
         public Guid ClassroomId { get; set; }
         public Guid MaterialId { get; set; }

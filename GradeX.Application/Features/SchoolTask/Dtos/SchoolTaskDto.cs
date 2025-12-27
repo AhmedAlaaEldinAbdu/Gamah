@@ -19,7 +19,12 @@ public class SchoolTaskDto
     public string? Description { get; set; }
     public AssignmentType AssignmentType { get; set; }
     public List<string> AttachmentUrls { get; set; } = new List<string>();
-    public string TeatcherName { get; set; }   
+    public string TeatcherName { get; set; }
+    public Guid SchoolBranchesId { get; set; }
+    public int TotalTaskNumber { get; set; }
+    public int CorrectTaskNumber { get; set; }
+
+
 
 
 }

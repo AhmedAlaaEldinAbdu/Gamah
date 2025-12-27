@@ -33,6 +33,9 @@ public class UpdateSchoolTaskHandler(
         entity.DescriptionAr = request.DescriptionAr;
         entity.DescriptionEn = request.DescriptionEn;
         entity.AssignmentType = request.AssignmentType;
+        entity.LKSchoolStageId = request.LKSchoolStageId;
+        entity.SchoolBranchesId = request.SchoolBranchesId;
+
 
         // ===============================
         // 2️⃣ Update Attachments

@@ -20,6 +20,13 @@ public class SchoolTaskController : BaseController
 
         return Ok(result);
     }
+    [HttpGet("GetTaskStatusbyId")]
+    public async Task<IActionResult> GetTaskStatusbyId([FromQuery] GetTaskStatusbyIdQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
 
     /// <summary>
     /// ?? Get  by ID
