@@ -1,4 +1,5 @@
 ﻿using GradeX.Application.Features.SchoolTasks.Commands.Create;
+using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Http;
 
 public class CreateSchoolTaskValidator : AbstractValidator<CreateSchoolTaskCommand>
@@ -16,6 +17,10 @@ public class CreateSchoolTaskValidator : AbstractValidator<CreateSchoolTaskComma
             .NotEmpty().WithMessage("SCHOOL_STAGE_REQUIRED")
             .MustAsync(StageExists)
             .WithMessage("SCHOOL_STAGE_NOT_FOUND");
+        RuleFor(x => x.SchoolBranchesId)
+             .NotEmpty().WithMessage("SCHOOL_REQUIRED")
+             .MustAsync(SchoolExists)
+             .WithMessage("SCHOOL_NOT_FOUND");
 
         RuleFor(x => x.ClassroomId)
             .NotEmpty().WithMessage("CLASSROOM_REQUIRED")
@@ -93,6 +98,9 @@ public class CreateSchoolTaskValidator : AbstractValidator<CreateSchoolTaskComma
         => await _unitOfWork.LKRepository<LKSchoolStage>()
             .ExistsAsync(x => x.Id == id);
 
+    private async Task<bool> SchoolExists(Guid id, CancellationToken ct)
+    => await _unitOfWork.Repository<SchoolBranches>()
+        .ExistsAsync(x => x.Id == id);
     private async Task<bool> ClassroomExists(Guid id, CancellationToken ct)
         => await _unitOfWork.Repository<Classroom>()
             .ExistsAsync(x => x.Id == id);

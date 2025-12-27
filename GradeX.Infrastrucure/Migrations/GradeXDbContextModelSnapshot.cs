@@ -3244,6 +3244,9 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
+                    b.Property<Guid>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("StartPageNumber")
                         .HasColumnType("int");
 
@@ -3255,6 +3258,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("LKSchoolStageId");
 
                     b.HasIndex("MaterialId");
+
+                    b.HasIndex("SchoolBranchesId");
 
                     b.HasIndex("ClassroomId", "MaterialId");
 
@@ -5504,11 +5509,19 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("SchoolTasks")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Classroom");
 
                     b.Navigation("LKSchoolStage");
 
                     b.Navigation("Material");
+
+                    b.Navigation("SchoolBranches");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Tasks.SchoolTaskAttachment", b =>
@@ -6283,6 +6296,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("MonthlyCalendar");
 
                     b.Navigation("Offers");
+
+                    b.Navigation("SchoolTasks");
 
                     b.Navigation("StudentApplications");
 

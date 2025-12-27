@@ -16,8 +16,16 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetAll
 
 
             var items = _unitOfWork.Repository<SchoolTask>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
-                      .Select( x => new SchoolTaskDto
+                        .GetAllAsTracking(x =>
+                            (request.SchoolBranchesId == null || x.SchoolBranchesId == request.SchoolBranchesId) &&
+                            (string.IsNullOrEmpty(request.Name) ||
+                                x.NameAr.Contains(request.Name) ||
+                                x.NameEn.Contains(request.Name)) &&
+                            (!request.MaterialId.HasValue || x.MaterialId == request.MaterialId) &&
+                            (!request.TaskType.HasValue || x.TaskType == request.TaskType),
+                            request.PageIndex,
+                            request.PageSize,
+                            ref pagination).Select( x => new SchoolTaskDto
                       {
                           Id = x.Id,
                           Name= lang == "en" ? x.NameEn : x.NameAr,
@@ -35,8 +43,10 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetAll
                           MaterialName= lang == "en" ? x.Material.NameEn : x.Material.Name,
                           TaskType= x.TaskType,
                           AttachmentUrls=x.Attachments.Select(a=>a.FileUrl).ToList(),
-                          TeatcherName= "await userManager.Users.FirstOrDefaultAsync(u => u.Id == x.CreatedById.ToString()).Result.FullName,"
-
+                          SchoolBranchesId=x.SchoolBranchesId,
+                          TeatcherName=  userManager.Users.FirstOrDefault(u => u.Id == x.CreatedById.ToString()).FullName??"",
+                          TotalTaskNumber=x.TaskStudents.Count(),
+                          CorrectTaskNumber=x.TaskStudents.Count(x=>x.SubmissionStatus== SubmissionStatus.Corrected)
 
                       })
                         .ToList();

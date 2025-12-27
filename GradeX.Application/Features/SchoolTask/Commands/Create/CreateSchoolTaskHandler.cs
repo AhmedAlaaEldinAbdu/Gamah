@@ -30,7 +30,8 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
                 EndPageNumber = request.EndPageNumber,
                 DescriptionAr = request.DescriptionAr,
                 DescriptionEn = request.DescriptionEn,
-                AssignmentType = request.AssignmentType
+                AssignmentType = request.AssignmentType,
+                SchoolBranchesId= request.SchoolBranchesId,
             };
 
             await _unitOfWork.Repository<SchoolTask>().AddAsync(schoolTask);
