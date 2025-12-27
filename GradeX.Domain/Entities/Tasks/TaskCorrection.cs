@@ -3,7 +3,7 @@
     public class TaskCorrection : BaseAuditableEntity 
     {
         public Guid TaskStudentId { get; set; }
-        public TaskStudent TaskStudent { get; set; }
+        public virtual TaskStudent TaskStudent { get; set; }
         public CorrectionType CorrectionType { get; set; }
 
         // ===== في حالة الدرجات =====
