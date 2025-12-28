@@ -41,5 +41,7 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
 
         public virtual ICollection<AcademicCalendar> AcademicCalendars { get; set; } = new HashSet<AcademicCalendar>(); // التقويم الاكاديمي
+
+        public virtual ICollection<Preparation>? Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
     }
 }

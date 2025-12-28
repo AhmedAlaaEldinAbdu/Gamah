@@ -28,7 +28,7 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<Student> Students { get; set; } = new HashSet<Student>();
         public virtual ICollection<MonthlyCalendarClass> MonthlyCalendarClass { get; set; } = new HashSet<MonthlyCalendarClass>();
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
-
+        public virtual ICollection<PreparationClassRoom> PreparationClassRooms { get; set; }  // التحضير
 
 
 

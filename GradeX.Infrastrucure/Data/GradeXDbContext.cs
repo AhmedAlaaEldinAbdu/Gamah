@@ -82,7 +82,11 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.AcademicBreakDay> AcademicBreakDays { get; set; }
     public DbSet<Domain.Entities.School.AcademicAssemblyDay> AcademicAssemblyDays { get; set; }
     public DbSet<Domain.Entities.School.AcademicBreakfastDay> AcademicBreakfastDays { get; set; }
-    public DbSet<Domain.Entities.School.AcademicCalendarStage> AcademicCalendarStages { get; set; }
+    #endregion
+    #region Preparation
+    public DbSet<Domain.Entities.School.Preparation> Preparations { get; set; }
+    public DbSet<Domain.Entities.School.PreparationClassRoom> PreparationClassRooms { get; set; }
+    public DbSet<Domain.Entities.School.PreparationAttachment> PreparationAttachments { get; set; }
     #endregion
     #endregion
     #region LookUps

@@ -13,7 +13,8 @@ namespace GradeX.Domain.Entities.School
 
         public int? WeeksCount { get; set; }
         public int? LessonDuration{ get; set; }
-        public virtual ICollection<AcademicCalendarStage> Stages { get; set; }  = new HashSet<AcademicCalendarStage>();
+        public Guid? LKSchoolStageId { get; set; }
+        public virtual LKSchoolStage? LKSchoolStage { get; set; }
         public virtual  ICollection<AcademicDaySchedule> DaySchedules { get; set; } = new HashSet<AcademicDaySchedule>(); // الايام الدراسيه
 
         public virtual ICollection<AcademicBreak> Breaks { get; set; } = new List<AcademicBreak>(); // الراحه

@@ -16,6 +16,12 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
             {
                 return ResponseResult<AcademicCalendarDto>.Error("SchoolBrancheNotFound");
             }
+            var lkStage = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKSchoolStage>().GetAllAsNoTracking(x => x.Id == request.Request.LKSchoolStageId).FirstOrDefault();
+            if (lkStage == null)
+            {
+                return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{request.Request.LKSchoolStageId}");
+            }
+
 
             var academicCalender = new Domain.Entities.School.AcademicCalendar();
 
@@ -24,22 +30,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
             academicCalender.StudyEndDate = request.Request.StudyEndDate;
             academicCalender.WeeksCount = request.Request.WeeksCount;
             academicCalender.LessonDuration = request.Request.LessonDuration;
-            if (request.Request.LKSchoolStageIds != null)
-            {
-                foreach (var stage in request.Request.LKSchoolStageIds)
-                {
-                    var lkStage = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKSchoolStage>().GetAllAsNoTracking(x => x.Id == stage).FirstOrDefault();
-                    if (lkStage == null)
-                    {
-                        return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{stage}");
-                    }
-
-                    academicCalender.Stages.Add(new Domain.Entities.School.AcademicCalendarStage()
-                    {
-                        LKSchoolStageId = stage,
-                    });
-                }
-            }
+            academicCalender.LKSchoolStageId = request.Request.LKSchoolStageId;
             // مواعيد اليوم الدراسي
             if (request.Request.DaySchedules != null)
             {
