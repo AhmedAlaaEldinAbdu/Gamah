@@ -17,7 +17,9 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetAll
 
             var items = _unitOfWork.Repository<SchoolTask>()
                         .GetAllAsTracking(x =>
-                            (request.SchoolBranchesId == null || x.SchoolBranchesId == request.SchoolBranchesId) &&
+                            (!request.SchoolBranchesId.HasValue || x.SchoolBranchesId == request.SchoolBranchesId) &&
+                            (!request.ClassroomId.HasValue || x.ClassroomId == request.ClassroomId) &&
+
                             (string.IsNullOrEmpty(request.Name) ||
                                 x.NameAr.Contains(request.Name) ||
                                 x.NameEn.Contains(request.Name)) &&
