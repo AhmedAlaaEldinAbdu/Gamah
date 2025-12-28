@@ -1,0 +1,32 @@
+
+using Microsoft.AspNetCore.Http;
+
+public class SchoolTaskDto
+{
+    public Guid Id { get; set; }
+    public Guid LKSchoolStageId { get; set; }
+    public string LKSchoolStageName { get; set; }
+    public Guid ClassroomId { get; set; }
+    public string ClassroomName { get; set; }
+    public Guid MaterialId { get; set; }
+    public string MaterialName { get; set; }
+    public string Name { get; set; }
+    public TaskType TaskType { get; set; }
+    public DateTime Date { get; set; }
+    public DateTime DeliveryDate { get; set; }
+    public int? StartPageNumber { get; set; }
+    public int? EndPageNumber { get; set; }
+    public string? Description { get; set; }
+    public AssignmentType AssignmentType { get; set; }
+    public List<string> AttachmentUrls { get; set; } = new List<string>();
+    public string TeatcherName { get; set; }
+    public Guid SchoolBranchesId { get; set; }
+    public int TotalTaskNumber { get; set; }
+    public int CorrectTaskNumber { get; set; }
+
+
+
+
+}
+
+

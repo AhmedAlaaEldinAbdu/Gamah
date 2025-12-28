@@ -1,88 +1,53 @@
-﻿//using GradeX.Application.Features.School.Lessons.Dto;
+﻿using GradeX.Application.Features.School.Lessons.Dto;
 
-//namespace GradeX.Application.Features.School.Lessons.Queries.GetAll
-//{
-//    public class GetAllLessonQueryHandler(IUnitOfWork _unitOfWork)
-//        : IRequestHandler<GetAlLessonQuery, ResponseResult<GetAllLessonsDto>>
-//    {
-//        public async Task<ResponseResult<GetAllLessonsDto>> Handle(GetAlLessonQuery request, CancellationToken cancellationToken)
-//        {
-//            var query = _unitOfWork
-//               .Repository<Domain.Entities.School.Lesson.Lessons>()
-//               .GetAllAsTracking(x => new LessonDto
-//               {
-//                   Id = x.Id,
-//                   Date = x.Date.Value,
-//                   StartTime = x.StartTime.Value,
-//                   EndTime = x.EndTime.Value,
+namespace GradeX.Application.Features.School.Lessons.Queries.GetAll
+{
+    public class GetAllLessonQueryHandler(IUnitOfWork _unitOfWork)
+        : IRequestHandler<GetAlLessonQuery, ResponseResult<GetAllLessonsDto>>
+    {
+        public async Task<ResponseResult<GetAllLessonsDto>> Handle(GetAlLessonQuery request, CancellationToken cancellationToken)
+        {
+            var Lessons = _unitOfWork
+               .Repository<Domain.Entities.School.Lesson.Lessons>()
+               .GetAllAsTracking( l =>
+                (!request.ClassroomId.HasValue || l.ClassroomId == request.ClassroomId.Value) &&
+                (!request.GradeId.HasValue || l.GradeId == request.GradeId.Value) 
+                )
+                .Select(x => new LessonDto
+                {
+                    Id = x.Id,
+                    SchoolBranchesId = x.SchoolBranchesId,
+                    Date = x.Date.Value,
+                    StartTime = x.StartTime.Value,
+                    EndTime = x.EndTime.Value,
+                    MaterialId = x.Material.Id,
+                    MaterialNameAr = x.Material.Name,
+                    MaterialNameEn = x.Material.NameEn,
+                    BookId = x.BookId,
+                    BookName = x.Book != null ? x.Book.Name : null,
+                    TeacherId = x.TeacherId,
+                    TeacherName = x.Teacher.User.FullName,
+                    GradeId = x.GradeId.Value,
+                    GradeNameAr = x.Grade.NameAr,
+                    GradeNameEn = x.Grade.NameEn,
+                    ClassroomId = x.ClassroomId.Value,
+                    ClassroomNameAr = x.Classroom.Name,
+                    ClassroomNameEn = x.Classroom.NameEn,
+                    ClassworkFromPage = x.ClassworkFromPage,
+                    ClassworkToPage = x.ClassworkToPage,
+                    HomeworkDescriptionEn = x.HomeworkDescriptionEn,
+                    HomeworkDescriptionAr = x.HomeworkDescriptionAr,
+                    HomeworkFromPage = x.HomeworkFromPage,
+                    HomeworkToPage = x.HomeworkToPage,
 
-//                   MaterialId = x.Material.Id,
+                }).ToList();
 
-//                   //TeacherId = x.Teacher.User.FullName,
-//                   //ClassroomName = x.Classroom.NameAr,
+            var result = new GetAllLessonsDto
+            {
+                Lessons = Lessons
+            };
 
-//                   HomeworkFromPage = x.HomeworkFromPage,
-//                   HomeworkToPage = x.HomeworkToPage,
-//                   HomeworkDescriptionAr = x.HomeworkDescriptionAr,
-//               })
-//                .ToListAsync(cancellationToken););
-
-//            #region Filters
-
-//            if (request.ClassroomId.HasValue)
-//            {
-//                query = query.Where(x => x.ClassroomId == request.ClassroomId);
-//            }
-
-//            if (request.GradeId.HasValue)
-//            {
-//                query = query.Where(x => x.LKSchoolStageId == request.GradeId);
-//            }
-
-//            #endregion
-
-//            var totalCount = await query.CountAsync(cancellationToken);
-
-//            var lessons = await query
-//                .OrderByDescending(x => x.Date)
-//                .Skip((request.PageIndex - 1) * request.PageSize)
-//                .Take(request.PageSize)
-//                .Select(x => new LessonDto
-//                {
-//                    Id = x.Id,
-//                    Date = x.Date.Value,
-//                    StartTime = x.StartTime.Value,
-//                    EndTime = x.EndTime.Value,
-
-//                    MaterialId = x.Material.Id,
-                   
-//                    TeacherId = x.Teacher.User.FullName,
-//                    ClassroomName = x.Classroom.NameAr,
-
-//                    HomeworkFromPage = x.HomeworkFromPage,
-//                    HomeworkToPage = x.HomeworkToPage,
-//                    HomeworkDescriptionAr = x.HomeworkDescriptionAr,
-
-//                    Attachments = x.Attachments.Select(a => new LessonAttachmentDto
-//                    {
-//                        Id = a.Id,
-//                        FileName = a.FileName,
-//                        FileUrl = a.FileUrl
-//                    }).ToList(),
-
-//                    StudentsCount = x.LessonsStudent.Count
-//                })
-//                .ToListAsync(cancellationToken);
-
-//            var result = new GetAllLessonsDto
-//            {
-//                Items = lessons,
-//                PageIndex = request.PageIndex,
-//                PageSize = request.PageSize,
-//                TotalCount = totalCount
-//            };
-
-//            return ResponseResult<GetAllLessonsDto>.Success(result);
-//        }
-//    }
-//}
+            return ResponseResult<GetAllLessonsDto>.Success(result);
+        }
+    }
+}

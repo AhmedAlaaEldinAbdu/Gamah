@@ -13,8 +13,12 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetById
                 {
                     Id = l.Id,
                     MaterialId = l.MaterialId,
+                    MaterialNameAr = l.Material.Name,
+                    MaterialNameEn = l.Material.NameEn,
                     TeacherId = l.TeacherId,
+                    TeacherName = l.Teacher.User.FullName,
                     BookId = l.BookId.Value,
+                    BookName = l.Book != null ? l.Book.Name : null,
                     SchoolBranchesId = l.SchoolBranchesId,
                     ClassworkFromPage = l.ClassworkFromPage,
                     ClassworkToPage = l.ClassworkToPage,
@@ -25,7 +29,12 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetById
                     StartTime = l.StartTime.Value,
                     EndTime = l.EndTime.Value,
                     Date = l.Date.Value,
+                    GradeId = l.GradeId.Value,
+                    GradeNameAr = l.Grade.NameAr,
+                    GradeNameEn = l.Grade.NameEn,
                     ClassroomId = l.ClassroomId.Value,
+                    ClassroomNameAr = l.Classroom.Name,
+                    ClassroomNameEn = l.Classroom.NameEn,
                     IsHomeworkForAllStudents = l.IsHomeworkForAllStudents,
                     LessonsStudent = l.LessonsStudent.Select(ls => new LessonsStudentDto
                     {

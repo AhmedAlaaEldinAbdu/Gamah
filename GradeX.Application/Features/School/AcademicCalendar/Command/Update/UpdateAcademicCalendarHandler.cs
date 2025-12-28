@@ -21,38 +21,27 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Update
             {
                 return ResponseResult<AcademicCalendarDto>.Error("SchoolBrancheNotFound");
             }
+            var lkStage = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKSchoolStage>().GetAllAsNoTracking(x => x.Id == request.Request.LKSchoolStageId).FirstOrDefault();
+            if (lkStage == null)
+            {
+                return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{request.Request.LKSchoolStageId}");
+            }
 
             entity.SchoolBrancheId = request.Request.SchoolBrancheId;
             entity.StudyStartDate = request.Request.StudyStartDate;
             entity.StudyEndDate = request.Request.StudyEndDate;
             entity.WeeksCount = request.Request.WeeksCount;
             entity.LessonDuration = request.Request.LessonDuration;
+            entity.LKSchoolStageId = request.Request.LKSchoolStageId;
             #region remove lists
             
             entity.Breakfasts.ToList().ForEach(entity => entity.IsDeleted = true);
-            entity.Stages.ToList().ForEach(entity => entity.IsDeleted = true);
             entity.Breaks.ToList().ForEach(entity => entity.IsDeleted = true);
             entity.Assemblies.ToList().ForEach(entity => entity.IsDeleted = true);
             entity.DaySchedules.ToList().ForEach(entity => entity.IsDeleted = true);
             #endregion
             #region Add Lists
-            // المراحل الدراسيه
-            if (request.Request.LKSchoolStageIds != null)
-            {
-                foreach (var stage in request.Request.LKSchoolStageIds)
-                {
-                    var lkStage = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKSchoolStage>().GetAllAsNoTracking(x => x.Id == stage).FirstOrDefault();
-                    if (lkStage == null)
-                    {
-                        return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{stage}");
-                    }
-
-                    entity.Stages.Add(new Domain.Entities.School.AcademicCalendarStage()
-                    {
-                        LKSchoolStageId = stage,
-                    });
-                }
-            }
+           
             // مواعيد اليوم الدراسي
             if (request.Request.DaySchedules != null)
             {

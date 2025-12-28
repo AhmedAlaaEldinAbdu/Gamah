@@ -23,6 +23,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.Edit
             entity.TeacherId = dto.TeacherId;
             entity.BookId = dto.BookId;
             entity.SchoolBranchesId = dto.SchoolBranchesId;
+            entity.GradeId = dto.GradeId;
             entity.ClassworkFromPage = dto.ClassworkFromPage;
             entity.ClassworkToPage = dto.ClassworkToPage;
             entity.HomeworkFromPage = dto.HomeworkFromPage;

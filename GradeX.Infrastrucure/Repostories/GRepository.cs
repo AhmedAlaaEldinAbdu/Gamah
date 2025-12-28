@@ -31,6 +31,14 @@ namespace GradeX.Infrastructure.Repostories
             return await _dbContext.Set<T>().FindAsync(id);
         }
 
+        public async Task<int> CountAsync(
+          Expression<Func<T, bool>> predicate,
+          CancellationToken cancellationToken = default)
+        {
+            return await _dbContext
+                .Set<T>()
+                .CountAsync(predicate, cancellationToken);
+        }
 
         public virtual async Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate)
         {

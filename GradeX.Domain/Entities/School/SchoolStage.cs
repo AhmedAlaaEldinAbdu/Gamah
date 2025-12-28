@@ -6,5 +6,6 @@
         public virtual School School { get; set; }
         public Guid LKSchoolStageId { get; set; }
         public virtual LKSchoolStage LKSchoolStage { get; set; }
+
     }
 }

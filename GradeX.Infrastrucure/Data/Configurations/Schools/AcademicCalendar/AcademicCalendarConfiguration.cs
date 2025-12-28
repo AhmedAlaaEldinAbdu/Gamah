@@ -21,6 +21,11 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools
                 .HasForeignKey(la => la.SchoolBrancheId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasOne(la => la.LKSchoolStage)
+            .WithMany(f => f.AcademicCalendars)
+           .HasForeignKey(la => la.LKSchoolStageId)
+           .OnDelete(DeleteBehavior.SetNull);
+
         }
     }
 }

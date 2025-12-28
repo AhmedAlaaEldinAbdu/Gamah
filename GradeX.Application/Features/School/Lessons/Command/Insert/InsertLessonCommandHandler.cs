@@ -18,6 +18,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
                 TeacherId = dto.TeacherId,
                 BookId = dto.BookId,
                 SchoolBranchesId = dto.SchoolBranchesId,
+                GradeId = dto.GradeId,
                 ClassworkFromPage = dto.ClassworkFromPage,
                 ClassworkToPage = dto.ClassworkToPage,
                 HomeworkFromPage = dto.HomeworkFromPage,

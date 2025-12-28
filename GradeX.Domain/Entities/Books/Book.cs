@@ -26,5 +26,7 @@ namespace GradeX.Domain.Entities.Books
         public virtual BookGrade BookGrade { get; set; }
         public virtual ICollection<TeacherAssignmentBook> Books { get; set; } = new HashSet<TeacherAssignmentBook>();
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
+
+        public virtual ICollection<Preparation> Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
     }
 }
