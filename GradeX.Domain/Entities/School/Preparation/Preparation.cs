@@ -16,7 +16,7 @@ namespace GradeX.Domain.Entities.School
         public virtual LKSchoolStage LKSchoolStage { get; set; }
 
         // الصفوف الدراسية (أكتر من صف)
-        public virtual ICollection<PreparationClassRoom>? PreparationClassRooms { get; set; }
+        public virtual ICollection<PreparationClassRoom>? PreparationClassRooms { get; set; }  = new HashSet<PreparationClassRoom>();
 
         // المادة
         public Guid? MaterialId { get; set; }
@@ -40,6 +40,6 @@ namespace GradeX.Domain.Entities.School
 
 
         // الملفات (اختياري)
-        public virtual ICollection<PreparationAttachment> Attachments { get; set; }
+        public virtual ICollection<PreparationAttachment> Attachments { get; set; } = new HashSet<PreparationAttachment>();
     }
 }

@@ -7,11 +7,12 @@ namespace GradeX.Application.Features.School.Preparation.Dto
     public class CreatePreparationDto
     {
         public Guid SchoolBrancheId { get; set; }
+        public int? PreparationNumber { get; set; }
         public DateTime PreparationDate { get; set; }
 
         public Guid LKSchoolStageId { get; set; }
 
-        public List<Guid> ClassRoomIds { get; set; }
+        public List<Guid> ClassRoomIds { get; set; } = new List<Guid>();
 
         public Guid MaterialId { get; set; }
 
@@ -26,6 +27,6 @@ namespace GradeX.Application.Features.School.Preparation.Dto
         public string ContentAr { get; set; }
         public string ContentEn { get; set; }
 
-        public List<IFormFile>? Attachments { get; set; }
+        public List<IFormFile>? Attachments { get; set; } = new List<IFormFile>();
     }
 }

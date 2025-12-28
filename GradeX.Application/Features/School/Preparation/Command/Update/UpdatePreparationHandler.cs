@@ -54,12 +54,12 @@ namespace GradeX.Application.Features.School.Preparation.Command.Update
                     });
                 }
             }
-            await _unitOfWork.Repository<Domain.Entities.School.Preparation>().AddAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.School.Preparation>().UpdateAsync(entity);
             _unitOfWork.SaveChanges();
             _unitOfWork.Commit();
 
             var result = await _mediator.Send(new GetPreparationByIdQuery(entity.Id));
-            return ResponseResult<PreparationDto>.Success(result.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<PreparationDto>.Success(result.Data, "UPDATED_SUCCESSFULLY");
         }
     }
 }
