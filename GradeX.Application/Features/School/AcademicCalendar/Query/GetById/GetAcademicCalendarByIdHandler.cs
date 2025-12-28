@@ -21,13 +21,9 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetById
                     StudyStartDate = c.StudyStartDate,
                     LessonDuration = c.LessonDuration,
                     WeeksCount = c.WeeksCount,
-                    LKSchoolStages = c.Stages.Select(s => new CalendarStageDto()
-                    {
-                        Id = s.Id,
-                        LKSchoolStageId = s.LKSchoolStageId,
-                        LKSchoolStageNameAr = s.LKSchoolStage.ArabicName,
-                        LKSchoolStageNameEn = s.LKSchoolStage.EnglishName
-                    }).ToList(),
+                    LKSchoolStageId = c.LKSchoolStageId,
+                    LKSchoolStageNameAr= c.LKSchoolStage.ArabicName ??"",
+                    LKSchoolStageNameEn= c.LKSchoolStage.EnglishName ??"",
                     DaySchedules = c.DaySchedules.Select(d => new AcademicDayScheduleDto()
                     {
                         Id = d.Id,
