@@ -25,7 +25,6 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetById
                     StartTime = l.StartTime.Value,
                     EndTime = l.EndTime.Value,
                     Date = l.Date.Value,
-                    LKSchoolStageId = l.LKSchoolStageId.Value,
                     ClassroomId = l.ClassroomId.Value,
                     IsHomeworkForAllStudents = l.IsHomeworkForAllStudents,
                     LessonsStudent = l.LessonsStudent.Select(ls => new LessonsStudentDto

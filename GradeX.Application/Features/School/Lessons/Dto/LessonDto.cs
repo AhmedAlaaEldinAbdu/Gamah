@@ -4,9 +4,15 @@
     {
         public Guid Id { get; set; }
         public Guid MaterialId { get; set; }
+        public string MaterialNameAr { get; set; }
+        public string MaterialNameEn { get; set; }
         public Guid TeacherId { get; set; }
+        public string TeacherNameAr { get; set; }
+        public string TeacherNameEn { get; set; }
         public Guid? BookId { get; set; }
+        public string? BookName { get; set; }
         public Guid SchoolBranchesId { get; set; }
+        
         // عمل الصف
         public int? ClassworkFromPage { get; set; }
         public int? ClassworkToPage { get; set; }
@@ -20,6 +26,8 @@
         public DateTime Date { get; set; }
         public Guid LKSchoolStageId { get; set; }
         public Guid ClassroomId { get; set; }
+        public string ClassroomNameAr { get; set; }
+        public string ClassroomNameEn { get; set; }
         // إرسال الواجب
         public bool IsHomeworkForAllStudents { get; set; }
         public virtual ICollection<LessonsStudentDto> LessonsStudent { get; set; } = new HashSet<LessonsStudentDto>();

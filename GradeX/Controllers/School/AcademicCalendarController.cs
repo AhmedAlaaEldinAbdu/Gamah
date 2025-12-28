@@ -5,10 +5,6 @@ using GradeX.Application.Features.School.AcademicCalendar.Command.Delete;
 using GradeX.Application.Features.School.AcademicCalendar.Command.Update;
 using GradeX.Application.Features.School.AcademicCalendar.Dto;
 using GradeX.Application.Features.School.AcademicCalendar.Query.GetById;
-using GradeX.Application.Features.School.TuitionFees.Command.Create;
-using GradeX.Application.Features.School.TuitionFees.Command.Delete;
-using GradeX.Application.Features.School.TuitionFees.Command.Update;
-using GradeX.Application.Features.School.TuitionFees.Dto;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School

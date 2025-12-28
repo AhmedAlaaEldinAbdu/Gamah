@@ -32,7 +32,6 @@ namespace GradeX.Application.Features.School.Lessons.Command.Edit
             entity.StartTime = dto.StartTime;
             entity.EndTime = dto.EndTime;
             entity.Date = dto.Date;
-            entity.LKSchoolStageId = dto.LKSchoolStageId;
             entity.ClassroomId = dto.ClassroomId;
             entity.IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents;
             entity.LessonsStudent = dto.LessonsStudent?
