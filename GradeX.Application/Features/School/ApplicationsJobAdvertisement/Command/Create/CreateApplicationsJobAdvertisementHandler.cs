@@ -21,7 +21,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Comman
             var entity = _mapper.Map<Domain.Entities.School.ApplicationsJobAdvertisement>(request.dto);
 
             entity.ApplicationStatus = ApplicationStatus.Pending;
-            if (!request.dto.UseProfileResume && request.dto.ResumeFile != null && !request.dto.UseProfileResume)
+            if (request.dto.ResumeFile != null && !request.dto.UseProfileResume)
             {
 
                 var path = await Upload.UploadFileSmartAsync(

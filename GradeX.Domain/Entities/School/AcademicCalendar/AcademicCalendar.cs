@@ -1,6 +1,4 @@
-﻿
-
-namespace GradeX.Domain.Entities.School
+﻿namespace GradeX.Domain.Entities.School
 {
     public class AcademicCalendar : BaseAuditableEntity
     {
@@ -13,9 +11,9 @@ namespace GradeX.Domain.Entities.School
 
         public int? WeeksCount { get; set; }
         public int? LessonDuration{ get; set; }
-        public virtual ICollection<AcademicCalendarStage> Stages { get; set; }  = new HashSet<AcademicCalendarStage>();
+        public Guid? LKSchoolStageId { get; set; }
+        public virtual LKSchoolStage? LKSchoolStage { get; set; }
         public virtual  ICollection<AcademicDaySchedule> DaySchedules { get; set; } = new HashSet<AcademicDaySchedule>(); // الايام الدراسيه
-
         public virtual ICollection<AcademicBreak> Breaks { get; set; } = new List<AcademicBreak>(); // الراحه
         public virtual ICollection<AcademicAssembly> Assemblies { get; set; } = new List<AcademicAssembly>();
         public virtual ICollection<AcademicBreakfast> Breakfasts { get; set; } = new List<AcademicBreakfast>();

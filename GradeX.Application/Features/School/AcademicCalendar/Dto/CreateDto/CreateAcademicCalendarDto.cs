@@ -5,7 +5,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Dto
     public class CreateAcademicCalendarDto
     {
         public Guid SchoolBrancheId { get; set; }
-        public List<Guid> LKSchoolStageIds { get; set; } // المرحله الدراسيه
+        public Guid LKSchoolStageId { get; set; } // المرحله الدراسيه
         public DateTime StudyStartDate { get; set; }
         public DateTime StudyEndDate { get; set; }
 

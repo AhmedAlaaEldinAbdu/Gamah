@@ -14,9 +14,10 @@ namespace GradeX.Domain.Entities.LookUps
         public virtual ICollection<JobAdvertisementSchoolStage> JobAdvertisementSchoolStage { get; set; } = new HashSet<JobAdvertisementSchoolStage>();
         public virtual ICollection<ApplicationsJobAdvertisement> ApplicationsJobAdvertisements { get; set; } = new HashSet<ApplicationsJobAdvertisement>(); //المزايا
 
-        public virtual ICollection<AcademicCalendarStage> AcademicCalendarStages { get; set; } = new HashSet<AcademicCalendarStage>(); // التقويم الاكاديمي
+        public virtual ICollection<AcademicCalendar> AcademicCalendars { get; set; } = new HashSet<AcademicCalendar>(); // التقويم الاكاديمي
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); // الحصص
+        public virtual ICollection<Preparation> Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
         public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>(); 
-
+        //public virtual ICollection<Domain.Entities.School.ac> AcademicCalendarStages { get; set; } = new HashSet<AcademicCalendarStage>(); // التقويم الاكاديمي
     }
 }
