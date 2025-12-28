@@ -35,11 +35,39 @@ namespace GradeX.Application.Features.School.Lessons.Command.Edit
             entity.Date = dto.Date;
             entity.ClassroomId = dto.ClassroomId;
             entity.IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents;
-            entity.LessonsStudent = dto.LessonsStudent?
-                .Select(lsDto => new Domain.Entities.School.Lesson.LessonsStudent
+
+            await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsStudent>()
+                .DeleteRangeAsync(entity.LessonsStudent);
+
+            var studentIds = entity.LessonsStudent ??= new List<Domain.Entities.School.Lesson.LessonsStudent>();
+            if (request.LessonDto.IsHomeworkForAllStudents == true)
             {
-                StudentId = lsDto.StudentId
-            }).ToList();
+                var studentIdList = await _unitOfWork.Repository<Domain.Entities.Students.Student>()
+                    .GetAllAsNoTracking(s => s.ClassroomId == request.LessonDto.ClassroomId)
+                    .Select(s => s.Id)
+                    .ToListAsync(cancellationToken);
+
+                foreach (var studentId in studentIdList)
+                {
+                    entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
+                    {
+                        StudentId = studentId
+                    });
+                }
+            }
+            else
+            {
+                if (dto.LessonsStudent != null)
+                {
+                    foreach (var lsDto in dto.LessonsStudent)
+                    {
+                        entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
+                        {
+                            StudentId = lsDto.StudentId
+                        });
+                    }
+                }
+            }
 
             var existingAttachments = entity.Attachments.ToList();
 

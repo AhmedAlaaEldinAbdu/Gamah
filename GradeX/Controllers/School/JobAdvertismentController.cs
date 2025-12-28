@@ -1,5 +1,4 @@
 ﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Leaves.Commands.Delete;
 using GradeX.Application.Features.School.JobAdvertisment.Command.Create;
 using GradeX.Application.Features.School.JobAdvertisment.Command.Delete;
 using GradeX.Application.Features.School.JobAdvertisment.Command.Update;
@@ -13,14 +12,20 @@ namespace GradeX.Controllers.School
     public class JobAdvertismentController : BaseController
     {
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateJobAdvertismentDto Dto)
+        public async Task<IActionResult> Create([FromForm] CreateJobAdvertismentDto dto)
         {
-            var result = await _mediator.Send(new CreateJobAdvertismentCommand { CreateJobAdvertismentDto = Dto });
+            var command = new CreateJobAdvertismentCommand
+            {
+                CreateJobAdvertismentDto = dto
+            };
+
+            var result = await _mediator.Send(command);
             return Ok(result);
         }
 
+
         [HttpPut]
-        public async Task<IActionResult> Update(Guid Id, [FromBody] CreateJobAdvertismentDto Dto)
+        public async Task<IActionResult> Update(Guid Id, [FromForm] CreateJobAdvertismentDto Dto)
         {
             var result = await _mediator.Send(new UpdateJobAdvertismentCommand { Id = Id, requestDto = Dto });
             return Ok(result);
