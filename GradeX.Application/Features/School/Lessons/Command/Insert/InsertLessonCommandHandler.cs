@@ -18,6 +18,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
                 TeacherId = dto.TeacherId,
                 BookId = dto.BookId,
                 SchoolBranchesId = dto.SchoolBranchesId,
+                GradeId = dto.GradeId,
                 ClassworkFromPage = dto.ClassworkFromPage,
                 ClassworkToPage = dto.ClassworkToPage,
                 HomeworkFromPage = dto.HomeworkFromPage,
@@ -27,7 +28,6 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
                 StartTime = dto.StartTime,
                 EndTime = dto.EndTime,
                 Date = dto.Date,
-                LKSchoolStageId = dto.LKSchoolStageId,
                 ClassroomId = dto.ClassroomId,
                 IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents,
                 LessonsStudent = dto.LessonsStudent?.Select(lsDto => new Domain.Entities.School.Lesson.LessonsStudent

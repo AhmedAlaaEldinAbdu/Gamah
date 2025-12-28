@@ -17,12 +17,11 @@ namespace GradeX.Domain.Entities.School.Lesson
         // عمل الصف
         public int? ClassworkFromPage { get; set; }
         public int? ClassworkToPage { get; set; }
-
         public TimeSpan? StartTime { get; set; }
         public TimeSpan? EndTime { get; set; }
         public DateTime? Date {  get; set; }
-        public Guid? LKSchoolStageId { get; set; } 
-        public virtual LKSchoolStage? LKSchoolStage { get; set; }
+        public Guid? GradeId { get; set; }
+        public virtual Grade Grade { get; set; }
         public Guid? ClassroomId { get; set; }
         public virtual Classroom? Classroom { get; set; }
         // الواجب المنزلي

@@ -1,9 +1,4 @@
 ﻿using GradeX.Application.Features.School.Lessons.Dto;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GradeX.Application.Features.School.Lessons.Command.Edit
 {

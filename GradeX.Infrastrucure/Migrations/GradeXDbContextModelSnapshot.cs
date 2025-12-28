@@ -2108,6 +2108,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<TimeSpan?>("EndTime")
                         .HasColumnType("time");
 
+                    b.Property<Guid?>("GradeId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("HomeworkDescriptionAr")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
@@ -2156,6 +2159,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("BookId");
 
                     b.HasIndex("ClassroomId");
+
+                    b.HasIndex("GradeId");
 
                     b.HasIndex("LKSchoolStageId");
 
@@ -5217,10 +5222,14 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("ClassroomId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
+                    b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
                         .WithMany("Lessons")
-                        .HasForeignKey("LKSchoolStageId")
+                        .HasForeignKey("GradeId")
                         .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", null)
+                        .WithMany("Lessons")
+                        .HasForeignKey("LKSchoolStageId");
 
                     b.HasOne("GradeX.Domain.Entities.Education.Material", "Material")
                         .WithMany("Lessons")
@@ -5244,7 +5253,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Classroom");
 
-                    b.Navigation("LKSchoolStage");
+                    b.Navigation("Grade");
 
                     b.Navigation("Material");
 
@@ -6220,6 +6229,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("BookGrades");
 
                     b.Navigation("Classrooms");
+
+                    b.Navigation("Lessons");
 
                     b.Navigation("MonthlyCalendarGrade");
 
