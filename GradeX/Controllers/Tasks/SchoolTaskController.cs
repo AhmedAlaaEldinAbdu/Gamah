@@ -27,6 +27,13 @@ public class SchoolTaskController : BaseController
 
         return Ok(result);
     }
+    [HttpGet("GetAllTaskByStudentId")]
+    public async Task<IActionResult> GetAllTaskByStudentId([FromQuery] GetAllTaskByStudentIdQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
 
     /// <summary>
     /// ?? Get  by ID

@@ -1,0 +1,40 @@
+﻿
+namespace GradeX.Application.Features.TaskStudents.Queries.GetById
+{
+    public class GetTaskStudentByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetTaskStudentByIdQuery, ResponseResult<TaskStudentDto>>
+    {
+
+
+        public async Task<ResponseResult<TaskStudentDto>> Handle(GetTaskStudentByIdQuery request, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var entity = await _unitOfWork.Repository<TaskStudent>()
+                            .GetAllAsTracking(x => x.Id == request.Id)
+                            .Select(x => new TaskStudentDto
+                            {
+                                Id = x.Id,
+                                AttachmentUrl=x.Attachments.Select(x => x.FileUrl).ToList(),
+
+                            })
+                            .FirstOrDefaultAsync(cancellationToken);
+
+
+
+
+
+
+                if (entity == null)
+                    return ResponseResult<TaskStudentDto>.Error("NOT_FOUND");
+
+
+                return ResponseResult<TaskStudentDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+
+}
