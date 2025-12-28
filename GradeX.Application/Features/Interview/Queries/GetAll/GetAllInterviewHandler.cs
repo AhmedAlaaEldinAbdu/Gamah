@@ -14,6 +14,8 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
                     // بحث باسم المشرف
                     (string.IsNullOrEmpty(request.SupervisorName) ||
                         x.Supervisor.User.FullName.Contains(request.SupervisorName)) &&
+                          (request.Date == null || x.InterviewDate.Date.Day == request.Date.Value.Day) &&
+
                     // بحث بشهر + سنة
                     (request.Month == null || x.InterviewDate.Month == request.Month) &&
                     (request.Year == null || x.InterviewDate.Year == request.Year))
