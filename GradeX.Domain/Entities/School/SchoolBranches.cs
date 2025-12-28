@@ -1,6 +1,7 @@
 ﻿using GradeX.Domain.Entities.Calendar;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.Students;
+using GradeX.Domain.Entities.Tasks;
 using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Domain.Entities.School
@@ -43,5 +44,7 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<AcademicCalendar> AcademicCalendars { get; set; } = new HashSet<AcademicCalendar>(); // التقويم الاكاديمي
 
         public virtual ICollection<Preparation>? Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
+        public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>();
+
     }
 }

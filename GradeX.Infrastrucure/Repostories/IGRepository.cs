@@ -9,8 +9,12 @@ namespace GradeX.Infrastructure.Repostories
         Task DeleteRangeAsync(ICollection<T> entities);
         Task<T> GetByIdAsync<TKey>(TKey id);
         Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate);
+        Task<int> CountAsync(
+      Expression<Func<T, bool>> predicate,
+      CancellationToken cancellationToken = default);
 
-         Task<bool> ExistsAsync(Guid id);
+
+        Task<bool> ExistsAsync(Guid id);
         IQueryable<T> GetAll<TKey>(
         Expression<Func<T, bool>> where,
         int pageNumber,
