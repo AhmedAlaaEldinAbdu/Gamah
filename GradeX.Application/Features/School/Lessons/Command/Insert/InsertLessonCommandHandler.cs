@@ -29,12 +29,38 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
                 EndTime = dto.EndTime,
                 Date = dto.Date,
                 ClassroomId = dto.ClassroomId,
-                IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents,
-                LessonsStudent = dto.LessonsStudent?.Select(lsDto => new Domain.Entities.School.Lesson.LessonsStudent
-                {
-                    StudentId = lsDto.StudentId
-                }).ToList()
+                IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents
             };
+
+            var studentIds = entity.LessonsStudent ??= new List<Domain.Entities.School.Lesson.LessonsStudent>();
+            if (request.LessonDto.IsHomeworkForAllStudents == true)
+            {
+                var studentIdList = await _unitOfWork.Repository<Domain.Entities.Students.Student>()
+                    .GetAllAsNoTracking(s => s.ClassroomId == request.LessonDto.ClassroomId)
+                    .Select(s => s.Id)
+                    .ToListAsync(cancellationToken);
+
+                foreach (var studentId in studentIdList)
+                {
+                    entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
+                    {
+                        StudentId = studentId
+                    });
+                }
+            }
+            else
+            {
+                if (dto.LessonsStudent != null)
+                {
+                    foreach (var lsDto in dto.LessonsStudent)
+                    {
+                        entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
+                        {
+                            StudentId = lsDto.StudentId
+                        });
+                    }
+                }
+            }
 
             if (dto.Attachments?.Any() == true)
             {
