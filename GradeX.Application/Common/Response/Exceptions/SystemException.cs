@@ -10,7 +10,7 @@
         /// </summary>
         /// <param name="errors">A list of errors associated with the exception.</param>
         /// <param name="ex">The inner exception that caused this exception.</param>
-        public SystemException(List<Error> errors, Exception ex)
+        public SystemException(Error errors, Exception ex)
             : base(Status.BadRequest, errors, ex)
         {
         }
@@ -21,7 +21,7 @@
         /// <param name="status">The status code of the system exception.</param>
         /// <param name="errors">A list of errors associated with the exception.</param>
         /// <param name="ex">The inner exception that caused this exception.</param>
-        public SystemException(Status status, List<Error> errors, Exception ex = null)
+        public SystemException(Status status, Error errors, Exception ex = null)
             : base(status, errors, ex)
         {
         }

@@ -20,7 +20,7 @@ namespace GradeX.Application.Features.Teachers.Command.Login
             if (!user.IsSuccess)
             {
                 var errors = string.Join(", ", user.Errors);
-                return TeacherResponseResult<GetTeacherByIdDto>.UnAuthenticated(errors);
+               // return TeacherResponseResult<GetTeacherByIdDto>.UnAuthenticated(errors);
             }
             var response = await _mediator.Send(new GetTeacherByIdQuery { Id = Guid.Parse(users.Id) });
 

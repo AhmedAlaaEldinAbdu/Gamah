@@ -1,4 +1,5 @@
-﻿using GradeX.Application.Features.Teachers.Dto;
+﻿using GradeX.Application.Common.Response.Exceptions;
+using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
@@ -104,8 +105,9 @@ namespace GradeX.Application.Features.Teachers.Query.GetPersonalDateById
 
 
 
+
                 if (entity == null)
-                    return ResponseResult<GetPersonalDateByIdDto>.Error("NOT_FOUND");
+                    throw new NotFoundException("Not Found");
 
 
                 return ResponseResult<GetPersonalDateByIdDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");

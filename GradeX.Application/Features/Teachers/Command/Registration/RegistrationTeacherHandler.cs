@@ -1,4 +1,6 @@
-﻿using GradeX.Application.Features.Teachers.Dto;
+﻿using Azure;
+using GradeX.Application.Common.Response.Exceptions;
+using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers;
 using GradeX.Domain.Entities.UserManagement;
@@ -19,7 +21,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             if (!user.IsSuccess)
             {
                 var errors = string.Join(", ", user.Errors);
-                return TeacherResponseResult<GetTeacherByIdDto>.UnAuthenticated(errors);
+                throw new UnauthenticatedException(errors);
             }
 
             try
@@ -55,15 +57,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             {
                 await _userManager.DeleteAsync(user.Value);
 
-                var validationErrors = new List<GradeX.Application.Common.Response.ValidationError>
-                {
-                    new GradeX.Application.Common.Response.ValidationError
-                    {
-                        ErrorMessage = ex.Message
-                    }
-                };
-
-                return TeacherResponseResult<GetTeacherByIdDto>.ValidationError(validationErrors, ex.Message);
+                throw new UnauthenticatedException(ex.Message);
             }
         }
     }

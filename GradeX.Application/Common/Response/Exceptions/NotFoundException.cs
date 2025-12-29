@@ -10,7 +10,15 @@
         /// </summary>
         /// <param name="message">The error message describing the resource that was not found.</param>
         public NotFoundException(string message)
-            : base(Status.NotFound, new List<Error> { new Error(Status.NotFound, message) })
+            : base(Status.NotFound,  
+
+            new Error(
+                message,
+                code: "NOT_FOUND",
+                type: "NotFoundError",
+                details: new List<details>()
+            )
+            )
         {
         }
     }

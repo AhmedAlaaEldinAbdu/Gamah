@@ -11,8 +11,19 @@ namespace GradeX.Application.Common.Response.Exceptions
         /// </summary>
         /// <param name="message">The error message describing the resource that was not found.</param>
         public ForbiddenException(string message)
-            : base(Status.Forbidden, new List<Error> { new Error(Status.Forbidden, message) })
+     : base(
+         Status.Forbidden,
+       
+            new Error(
+                message,
+                code: "FORBIDDEN",
+                type: "AuthorizationError",
+                details: new List<details>()
+            )
+         
+     )
         {
         }
+
     }
 }

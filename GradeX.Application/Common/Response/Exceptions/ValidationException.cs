@@ -9,17 +9,27 @@
         /// Initializes a new instance of the ValidationException class with a list of validation errors.
         /// </summary>
         /// <param name="errors">A list of validation errors.</param>
-        public ValidationException(List<Error> errors)
+        public ValidationException(Error errors)
             : base(Status.UnprocessableEntity, errors)
         {
+
         }
-        public ValidationException(Error error)
-    : base(Status.UnprocessableEntity, error.ErrorMessage)
+
+        public ValidationException(List<details> details)
+             : base(Status.UnprocessableEntity,
+            new Error(
+                details.Select(x=>x.message).FirstOrDefault(),
+                code: "VALIDATION_ERROR",
+                type: "ValidationError",
+                details: details
+            ) )
         {
         }
-        public ValidationException(string errorMessage)
-: base(Status.UnprocessableEntity, errorMessage)
-        {
-        }
+
+        //    public ValidationException(list error)
+        //: base(Status.UnprocessableEntity, error.ErrorMessage)
+        //    {
+        //    }
+
     }
 }
