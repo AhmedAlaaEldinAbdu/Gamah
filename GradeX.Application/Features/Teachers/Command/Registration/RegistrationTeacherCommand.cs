@@ -1,13 +1,11 @@
 ﻿using GradeX.Application.Features.Teachers.Dto;
-using GradeX.Domain.Enums;
 
 namespace GradeX.Application.Features.Teachers.Command.Registration
 {
-    public class RegistrationTeacherCommand : IRequest<ResponseResult<GetTeacherByIdDto>>
+    public class RegistrationTeacherCommand : IRequest<TeacherResponseResult<GetTeacherByIdDto>>
     {
         public string FullName { get; set; }
         public Guid LKCountryId { get; set; }
-        public Guid ShcoolBranchId { get; set; }
         public AppLanguage appLanguage { get; set; }
         public UserType UserType { get; set; }
         public string Email { get; set; }
@@ -16,8 +14,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
         public string Password { get; set; }
         public string ConfiremPassword { get; set; }
         public QualificationType Job { get; set; }
-        public DateTime BerthDate { get; set; }
+        public DateTime BirthDate { get; set; }
         public Guid NationalityId { get; set; }
-
+        public List<Guid> MaterialId { get; set; }
     }
 }

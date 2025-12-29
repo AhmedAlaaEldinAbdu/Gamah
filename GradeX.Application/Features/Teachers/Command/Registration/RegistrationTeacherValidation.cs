@@ -69,7 +69,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 .NotNull().WithMessage("JOB_TYPE_REQUIRED")
                 .IsInEnum().WithMessage("INVALID_JOB_TYPE");
 
-            RuleFor(x => x.BerthDate)
+            RuleFor(x => x.BirthDate)
                 .NotEmpty().WithMessage("BIRTH_DATE_REQUIRED")
                 .LessThan(DateTime.Now).WithMessage("INVALID_BIRTH_DATE_FUTURE");
         }

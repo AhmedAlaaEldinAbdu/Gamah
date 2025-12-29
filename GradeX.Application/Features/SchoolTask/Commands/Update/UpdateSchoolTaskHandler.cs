@@ -71,7 +71,8 @@ public class UpdateSchoolTaskHandler(
         // ===============================
         // 3️⃣ Update Students
         // ===============================
-        entity.TaskStudents.Clear();
+        await _unitOfWork.Repository<TaskStudent>()
+            .DeleteRangeAsync(entity.TaskStudents);
 
         List<Guid> studentIds;
 
