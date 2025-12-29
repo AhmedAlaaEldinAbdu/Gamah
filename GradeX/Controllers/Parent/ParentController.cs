@@ -1,7 +1,4 @@
 ﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Leaves.Commands.Create;
-using GradeX.Application.Features.Leaves.Commands.Update;
-using GradeX.Application.Features.Leaves.Queries.GetById;
 using GradeX.Application.Features.Parent.Command.ChangePasswoed;
 using GradeX.Application.Features.Parent.Command.ConfiremOtp;
 using GradeX.Application.Features.Parent.Command.Login;
@@ -9,12 +6,10 @@ using GradeX.Application.Features.Parent.Command.Registration;
 using GradeX.Application.Features.Parent.Command.ResendOtp;
 using GradeX.Application.Features.Parent.Command.ResetPassword;
 using GradeX.Application.Features.Parent.Command.Update;
-using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Dto;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Parent
@@ -59,7 +54,7 @@ namespace GradeX.Controllers.Parent
         [HttpPost("ChangePassword")]
         public async Task<IActionResult> ChangePassword(ChangePasswordDTO dto)
         {
-            var result = await _mediator.Send(new ChangePasswordCommand {DTO =dto });
+            var result = await _mediator.Send(new ChangePasswordCommand { DTO = dto });
             return Ok(result);
         }
         [AllowAnonymous]
@@ -67,7 +62,7 @@ namespace GradeX.Controllers.Parent
         [HttpPost("ResetPassword")]
         public async Task<IActionResult> ResetPassword(ResetPasswordRequestDTO dto)
         {
-            var result = await _mediator.Send( new ResetPasswordCommand { dTO=dto});
+            var result = await _mediator.Send(new ResetPasswordCommand { dTO = dto });
             return Ok(result);
         }
 
