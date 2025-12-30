@@ -11,18 +11,24 @@
         /// <param name="errors">A list of errors associated with the exception.</param>
         /// <param name="ex">The inner exception that caused this exception.</param>
         public SystemException(Error errors, Exception ex)
-            : base(Status.BadRequest, errors, ex)
+            : base(Status.InternalServerError, errors, ex)
         {
         }
-
-        /// <summary>
-        /// Initializes a new instance of the SystemException class with a custom status, list of errors, and an optional inner exception.
-        /// </summary>
-        /// <param name="status">The status code of the system exception.</param>
-        /// <param name="errors">A list of errors associated with the exception.</param>
-        /// <param name="ex">The inner exception that caused this exception.</param>
-        public SystemException(Status status, Error errors, Exception ex = null)
-            : base(status, errors, ex)
+        public SystemException(string message, Exception ex)
+     : base(
+         Status.InternalServerError,
+         new Error(
+             message,
+             code: "SERVER_ERROR",
+             type: "ServerError",
+             details: new List<details>
+             {
+                new details
+                {
+                    message = ex.Message
+                }
+             }),
+         ex)
         {
         }
     }

@@ -4,8 +4,6 @@ namespace GradeX.Application.Features.Teachers.Query.GetAll
 {
     public class GetAllTeacherHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllTeacherQuery, ResponseResult<GetAllTeacherDto>>
     {
-
-
         public async Task<ResponseResult<GetAllTeacherDto>> Handle(GetAllTeacherQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
@@ -13,7 +11,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetAll
 
             var items = _unitOfWork.Repository<Teacher>()
                        .GetAllAsTracking(x=>x.SchoolBrancheId==request.SchoolBranchId,request.PageIndex, request.PageSize, ref pagination)
-                      .Select(x => new GetTeacherByIdDto
+                      .Select(x => new TeacherDto
                       {
                           Id = x.Id,
                           FullName = x.User.FullName,
@@ -63,5 +61,4 @@ namespace GradeX.Application.Features.Teachers.Query.GetAll
             return ResponseResult<GetAllTeacherDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
         }
     }
-
 }

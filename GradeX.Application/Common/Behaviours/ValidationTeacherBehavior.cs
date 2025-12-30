@@ -2,12 +2,12 @@
 namespace GradeX.Application.Common.Behaviours
 {
 
-    public class ValidationTracherBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
+    public class ValidationTeacherBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
         where TResponse : class
     {
         private readonly IEnumerable<IValidator<TRequest>> _validators;
 
-        public ValidationTracherBehavior(IEnumerable<IValidator<TRequest>> validators)
+        public ValidationTeacherBehavior(IEnumerable<IValidator<TRequest>> validators)
         {
             _validators = validators;
         }
@@ -39,11 +39,7 @@ namespace GradeX.Application.Common.Behaviours
                 var resultType = typeof(TResponse);
                 if (resultType.IsGenericType && resultType.GetGenericTypeDefinition() == typeof(TeacherResponseResult<>))
                 {
-                    //var invalidMethod = resultType.GetMethod("Invalid", new[] { typeof(List<details>), typeof(string) });
-                    //if (invalidMethod != null)
-                    //{
-                        throw new GradeX.Application.Common.Response.Exceptions.ValidationException(validationErrors);
-                    //}
+                    throw new GradeX.Application.Common.Response.Exceptions.ValidationException(validationErrors);
                 }
             }
 

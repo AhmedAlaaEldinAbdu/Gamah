@@ -1,15 +1,15 @@
-﻿using Azure;
-using GradeX.Application.Common.Response.Exceptions;
+﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
+using SystemException = GradeX.Application.Common.Response.Exceptions.SystemException;
 
 namespace GradeX.Application.Features.Teachers.Command.Registration
 {
-    public class RegistrationTeacherHandler(UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork, 
-        IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService) 
+    public class RegistrationTeacherHandler(UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork,
+        IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService)
         : IRequestHandler<RegistrationTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
 
@@ -49,7 +49,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
-                var response = await _mediator.Send(new GetTeacherByIdQuery { Id = Teacher.Id });
+                var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = Teacher.UserId });
 
                 return TeacherResponseResult<GetTeacherByIdDto>.Success(new GetTeacherByIdDto(), "ADDED_SUCCESSFULY");
             }
@@ -57,9 +57,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             {
                 await _userManager.DeleteAsync(user.Value);
 
-                throw new UnauthenticatedException(ex.Message);
+                throw new SystemException("AnErrorOccurred",ex);
             }
         }
     }
-
 }
