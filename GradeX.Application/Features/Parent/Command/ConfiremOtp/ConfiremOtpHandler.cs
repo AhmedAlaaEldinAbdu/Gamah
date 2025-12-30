@@ -14,14 +14,11 @@ using System.Threading.Tasks;
 
 namespace GradeX.Application.Features.Parent.Command.ConfiremOtp
 {
-    public class ConfiremOtpHandler(ITokenService _tokenService, IMediator _mediator, IOTPService _oTPService) : IRequestHandler<ConfiremOtpCommand, ResponseResult<GetParentByIdDto>>
+    public class ConfiremOtpHandler(ITokenService _tokenService, IMediator _mediator, IOTPService _oTPService)
+        : IRequestHandler<ConfiremOtpCommand, ResponseResult<GetParentByIdDto>>
     {
-
-
         public async Task<ResponseResult<GetParentByIdDto>> Handle(ConfiremOtpCommand request, CancellationToken cancellationToken)
         {
-
-
             var user = await _oTPService.OtpConsumptionAsync(request.PhoneNumber,request.CountryCode, request.Otp);
             if (!user.IsSuccess)
             {

@@ -16,9 +16,7 @@
                 message,
                 code: "NOT_FOUND",
                 type: "NotFoundError",
-                details: new List<details>()
-            )
-            )
+                details: new List<details>()))
         {
         }
     }

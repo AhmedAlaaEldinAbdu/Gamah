@@ -242,7 +242,7 @@ public enum Status
     // Client Error Codes (4xx)
     BadRequest = 400,
     NotFound = 404,
-    UnprocessableEntity = 422,
+    InvalidUserInput = 422,
     Unauthorized = 401,
     Forbidden = 403,
     Existing = 711,

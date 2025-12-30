@@ -13,15 +13,12 @@ namespace GradeX.Application.Common.Response.Exceptions
         public ForbiddenException(string message)
      : base(
          Status.Forbidden,
-       
+
             new Error(
                 message,
                 code: "FORBIDDEN",
                 type: "AuthorizationError",
-                details: new List<details>()
-            )
-         
-     )
+                details: new List<details>()))
         {
         }
 

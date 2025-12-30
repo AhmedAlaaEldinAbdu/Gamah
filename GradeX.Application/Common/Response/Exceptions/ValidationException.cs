@@ -10,26 +10,20 @@
         /// </summary>
         /// <param name="errors">A list of validation errors.</param>
         public ValidationException(Error errors)
-            : base(Status.UnprocessableEntity, errors)
+            : base(Status.InvalidUserInput, errors)
         {
 
         }
 
         public ValidationException(List<details> details)
-             : base(Status.UnprocessableEntity,
+             : base(Status.InvalidUserInput,
             new Error(
                 details.Select(x=>x.message).FirstOrDefault(),
                 code: "VALIDATION_ERROR",
                 type: "ValidationError",
-                details: details
-            ) )
+                details: details))
         {
         }
-
-        //    public ValidationException(list error)
-        //: base(Status.UnprocessableEntity, error.ErrorMessage)
-        //    {
-        //    }
 
     }
 }
