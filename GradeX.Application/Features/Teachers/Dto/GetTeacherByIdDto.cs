@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Enums;
-
-namespace GradeX.Application.Features.Teachers.Dto
+﻿namespace GradeX.Application.Features.Teachers.Dto
 {
     public class GetTeacherByIdDto
     {

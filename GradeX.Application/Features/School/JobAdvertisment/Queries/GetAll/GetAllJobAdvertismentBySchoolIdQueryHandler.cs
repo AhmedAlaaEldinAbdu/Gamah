@@ -13,7 +13,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                 var pagination = new PaginationResultDto();
 
                 var entity = _unitOfWork.Repository<Domain.Entities.School.JobAdvertisement>()
-                            .GetAll(
+                            .GetAllAsNoTracking(
                            where : j => 
                            j.SchoolBranchesId == request.SchoolBranchId &&
                             (string.IsNullOrEmpty(request.SearchName) || j.Name.Contains(request.SearchName)) &&
@@ -21,9 +21,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                             (!request.LKCountryId.HasValue || j.JobAdvertisementCountries.Any(c => c.LKCountryId == request.LKCountryId)) &&
                             (!request.LKSchoolStageId.HasValue || j.JobAdvertisementSchoolStage.Any(c => c.LKSchoolStageId == request.LKSchoolStageId)) &&
                             (!request.WorkShedule.HasValue || j.WorkShedule == request.WorkShedule.Value),
-                            pageNumber: request.PageIndex, pageSize: request.PageSize, ref pagination,
-                            orderBy: g => g.Created,
-                            descending: true)
+                            request.PageIndex, pageSize: request.PageSize, ref pagination)
                             .Select(x => new JobAdvertismentDto
                             {
                                 Id = x.Id,
@@ -32,7 +30,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                                 SchoolBranchId = x.SchoolBranchesId,
                                 SchoolNameAr = x.SchoolBranches.School.NameAr,
                                 SchoolNameEn = x.SchoolBranches.School.NameEn,
-                                ApplicantsCount = x.ApplicationsJobAdvertisements.Count(),
+                                ApplicantsCount = 0,
                                 QualificationType = x.QualificationType,
                                 MaterialId = x.MaterialId,
                                 MaterialNameAr = x.Material.Name,
@@ -117,6 +115,22 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                                 }).ToList() ?? new List<JobAdvertisementSchoolStageDto>()
                             })
                             .ToList();
+
+                var jobIds = entity.Select(x => x.Id).ToList();
+
+                var applicantsCount = _unitOfWork.Repository<Domain.Entities.School.ApplicationsJobAdvertisement>()
+                    .GetAllAsNoTracking(x => jobIds.Contains(x.JobAdvertisementId))
+                    .GroupBy(x => x.JobAdvertisementId)
+                    .Select(g => new { JobId = g.Key, Count = g.Count() })
+                    .ToDictionary(x => x.JobId, x => x.Count);
+
+                foreach (var job in entity)
+                {
+                    job.ApplicantsCount =
+                        applicantsCount.TryGetValue(job.Id, out var count)
+                            ? count
+                            : 0;
+                }
 
                 if (entity == null)
                     return ResponseResult<GetAllJobAdvertismentDto>.Error("NOT_FOUND");

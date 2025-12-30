@@ -1,4 +1,5 @@
-﻿using GradeX.Application.Features.Teachers.Dto;
+﻿using GradeX.Application.Common.Response.Exceptions;
+using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 
@@ -53,7 +54,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<GetTeacherByIdDto>.Error("NOT_FOUND");
+                    throw new NotFoundException("Not Found");
 
 
                 return ResponseResult<GetTeacherByIdDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
