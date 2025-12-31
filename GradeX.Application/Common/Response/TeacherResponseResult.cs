@@ -8,7 +8,6 @@
         public T? Data { get; private set; }
 
   
-
         // ================= SUCCESS =================
         public static TeacherResponseResult<T> Success(T data, string message = "SUCCESS")
         {
@@ -19,17 +18,10 @@
                 Data = data
             };
         }
-
-        // ================= VALIDATION =================
-  
-
-     
     }
     public class details
     {
         public string parameter { get; set; } = string.Empty;
         public string message { get; set; } = string.Empty;
     }
-
-    // ================= ERROR TYPES =================
 }

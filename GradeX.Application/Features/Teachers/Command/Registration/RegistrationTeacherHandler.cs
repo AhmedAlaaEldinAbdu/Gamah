@@ -5,6 +5,7 @@ using GradeX.Application.Helpers;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 using SystemException = GradeX.Application.Common.Response.Exceptions.SystemException;
+using ValidationException = GradeX.Application.Common.Response.Exceptions.ValidationException;
 
 namespace GradeX.Application.Features.Teachers.Command.Registration
 {
@@ -20,9 +21,27 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             var user = await _userRegistration.RegisterUserAsync(UserDto);
             if (!user.IsSuccess)
             {
-                var errors = string.Join(", ", user.Errors);
-                throw new UnauthenticatedException(errors);
+                var details = user.Errors.Select(error => new details
+                {
+                    parameter = error switch
+                    {
+                        "PHONE_ALREADY_EXISTS" => "phoneNumber",
+                        "EMAIL_ALREADY_EXISTS" => "email",
+                        _ => "registration"
+                    },
+                    message = error
+                }).ToList();
+
+                throw new ValidationException(
+                    new GradeX.Application.Common.Response.Error(
+                        message: "REGISTRATION_FAILED",
+                        code: "VALIDATION_ERROR",
+                        type: "ValidationError",
+                        details: details
+                    )
+                );
             }
+
 
             try
             {

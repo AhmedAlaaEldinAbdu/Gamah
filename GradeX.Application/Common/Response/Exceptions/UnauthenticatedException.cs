@@ -5,19 +5,18 @@
     /// </summary>
     public class UnauthenticatedException : ApplicationException
     {
-        /// <summary>
-        /// Initializes a new instance of the NotFoundException class with a custom message.
-        /// </summary>
-        /// <param name="message">The error message describing the resource that was not found.</param>
-        public UnauthenticatedException(string message)
-            : base(Status.Unauthorized, 
-            new Error(
-                message,
-                code: "UNAUTHENTICATED",
-                type: "AuthenticationError",
-                details: new List<details>()
-            ) )
+        public UnauthenticatedException(string message, List<details>? errorDetails = null)
+            : base(
+                Status.Unauthorized,
+                new Error(
+                    message,
+                    code: "UNAUTHENTICATED",
+                    type: "AuthenticationError",
+                    details: errorDetails ?? new List<details>()
+                )
+            )
         {
         }
     }
 }
+

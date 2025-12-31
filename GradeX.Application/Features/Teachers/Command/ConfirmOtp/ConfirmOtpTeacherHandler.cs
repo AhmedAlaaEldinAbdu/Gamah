@@ -23,8 +23,20 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
 
             if (!user.IsSuccess)
             {
-                var errors = string.Join(", ", user.Errors);
-                throw new UnauthenticatedException(errors);
+                var error = user.Errors.First();
+
+                var details = new List<details>
+                {
+                    new()
+                    {
+                        parameter = "otp",
+                        message = error
+                    }
+                };
+                throw new UnauthenticatedException(
+                    "OTP_FAILED",
+                    details
+                );
             }
 
             var token = await tokenService.GenerateJwtTokenAsync(user);
