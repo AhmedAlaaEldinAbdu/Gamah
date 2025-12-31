@@ -165,6 +165,7 @@ public enum ApplicationStatus
     Pending = 3, //قيد المراجعة
     Deleted = 4, //محذوف
     Archived =5, //مؤرشف
+    InterviewScheduled = 6 // تم تحديد مقابلة
 }
 
 public enum AttendanceStatus

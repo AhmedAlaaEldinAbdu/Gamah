@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
         public async Task<ResponseResult<GetTuitionFeesByGradeIdDto>> Handle(GetTuitionFeesByGradeIdQuery request, CancellationToken cancellationToken)
         {
             var lang = request.Language?.ToLower() ?? "ar";
-
+            var date = DateTime.Now;
             var entity = _unitOfWork.Repository<Domain.Entities.School.TuitionFees>()
                                             .GetAllAsTracking(x => !x.IsDeleted && x.SchoolBrancheId == request.SchoolBrancheId && x.GradeId == request.GradeId)
                                             .Select(x => new GetTuitionFeesByGradeIdDto()
@@ -48,7 +48,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                                                 {
                                                     Name = lang == "en" ? s.NameEn ?? "" : s.NameAr ?? "",
                                                 }).ToList() ,
-                                                Offers = x.SchoolBranches.Offers.Where(of => of.IsActive).Select(f=> new TuitionFeesOfferDto()
+                                                Offers = x.SchoolBranches.Offers.Where(of => of.IsActive && of.EndDate <= date && of.StartDate >= date).Select(f=> new TuitionFeesOfferDto()
                                                 {
                                                     Id = f.Id,
                                                     Name = lang == "en" ? f.NameEn ??""  : f.NameAr ??"",
