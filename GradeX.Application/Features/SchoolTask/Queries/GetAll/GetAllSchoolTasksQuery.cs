@@ -9,7 +9,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetAll
 
 
         public string? Name { get; set; }
-        public Guid? AcademicYearId { get; set; }
+        public Guid? ClassroomId { get; set; }
         public Guid? MaterialId { get; set; }
         public TaskType? TaskType { get; set; }
         public Guid? SchoolBranchesId { get; set; }

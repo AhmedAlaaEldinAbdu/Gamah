@@ -9,6 +9,7 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
         public string? SupervisorName { get; set; }
         public int? Month { get; set; }
         public int? Year { get; set; }
+        public DateTime? Date { get; set; }
 
 
     }

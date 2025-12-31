@@ -18,6 +18,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
                 TeacherId = dto.TeacherId,
                 BookId = dto.BookId,
                 SchoolBranchesId = dto.SchoolBranchesId,
+                GradeId = dto.GradeId,
                 ClassworkFromPage = dto.ClassworkFromPage,
                 ClassworkToPage = dto.ClassworkToPage,
                 HomeworkFromPage = dto.HomeworkFromPage,
@@ -27,14 +28,39 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
                 StartTime = dto.StartTime,
                 EndTime = dto.EndTime,
                 Date = dto.Date,
-                LKSchoolStageId = dto.LKSchoolStageId,
                 ClassroomId = dto.ClassroomId,
-                IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents,
-                LessonsStudent = dto.LessonsStudent?.Select(lsDto => new Domain.Entities.School.Lesson.LessonsStudent
-                {
-                    StudentId = lsDto.StudentId
-                }).ToList()
+                IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents
             };
+
+            var studentIds = entity.LessonsStudent ??= new List<Domain.Entities.School.Lesson.LessonsStudent>();
+            if (request.LessonDto.IsHomeworkForAllStudents == true)
+            {
+                var studentIdList = await _unitOfWork.Repository<Domain.Entities.Students.Student>()
+                    .GetAllAsNoTracking(s => s.ClassroomId == request.LessonDto.ClassroomId)
+                    .Select(s => s.Id)
+                    .ToListAsync(cancellationToken);
+
+                foreach (var studentId in studentIdList)
+                {
+                    entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
+                    {
+                        StudentId = studentId
+                    });
+                }
+            }
+            else
+            {
+                if (dto.LessonsStudent != null)
+                {
+                    foreach (var lsDto in dto.LessonsStudent)
+                    {
+                        entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
+                        {
+                            StudentId = lsDto.StudentId
+                        });
+                    }
+                }
+            }
 
             if (dto.Attachments?.Any() == true)
             {

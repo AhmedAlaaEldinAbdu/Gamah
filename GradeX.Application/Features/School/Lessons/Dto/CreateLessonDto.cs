@@ -19,7 +19,7 @@ namespace GradeX.Application.Features.School.Lessons.Dto
         public TimeSpan StartTime { get; set; }
         public TimeSpan EndTime { get; set; }
         public DateTime Date { get; set; }
-        public Guid LKSchoolStageId { get; set; }
+        public Guid GradeId { get; set; }
         public Guid ClassroomId { get; set; }
         // إرسال الواجب
         public bool IsHomeworkForAllStudents { get; set; }
@@ -34,6 +34,6 @@ namespace GradeX.Application.Features.School.Lessons.Dto
     {
         public string FileName { get; set; }
         public string OldFile { get; set; }
-        public FormFile FileUrl { get; set; }
+        public IFormFile FileUrl { get; set; }
     }
 }

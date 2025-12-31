@@ -1,10 +1,9 @@
-﻿using GradeX.Domain.Enums;
-
-namespace GradeX.Application.Features.Teachers.Dto
+﻿namespace GradeX.Application.Features.Teachers.Dto
 {
     public class GetTeacherByIdDto
     {
-        public Guid Id { get; set; }
+        public Guid TeacherId { get; set; }
+        public string UserId { get; set; }
         public string FullName { get; set; }
         public Guid LKCountryId { get; set; }
         public string CountryName { get; set; }

@@ -13,6 +13,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetById
                 {
                     Id = x.Id,
                     BookId = x.BookId,
+                    PreparationNumber = x.PreparationNumber,
                     BookName = x.Book.Name,
                     LKSchoolStageId = x.LKSchoolStageId,
                     LKSchoolStageNameAr = x.LKSchoolStage.ArabicName,

@@ -1,6 +1,4 @@
-﻿
-
-using GradeX.Domain.Entities.School;
+﻿using GradeX.Domain.Entities.School;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
