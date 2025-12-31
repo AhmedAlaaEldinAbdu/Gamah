@@ -38,6 +38,7 @@ public class ExceptionHandlingMiddleware
         catch (ApplicationException ex)
         {
             _logger.LogWarning(ex, "Application exception occurred.");
+            context.Response.StatusCode = ex.StatusCode;
 
             context.Response.ContentType = "application/json";
 
@@ -53,6 +54,7 @@ public class ExceptionHandlingMiddleware
             _logger.LogWarning(ex, "Unauthorized access attempt.");
 
             context.Response.ContentType = "application/json";
+            context.Response.StatusCode = (int)HttpStatusCode.Unauthorized;
 
             var response = new ApiResponse<object>(
                 new Error(
@@ -73,6 +75,7 @@ public class ExceptionHandlingMiddleware
             _logger.LogError(ex, "Unhandled server exception.");
 
             context.Response.ContentType = "application/json";
+            context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
 
             var response = new ApiResponse<object>(
                 new Error(

@@ -23,8 +23,16 @@ namespace GradeX.Application.Features.Teachers.Command.Login
 
                 if (!user.IsSuccess)
                 {
-                    var errors = string.Join(", ", user.Errors);
-                    throw new UnauthenticatedException(errors);
+                    var errorDetails = user.Errors.Select(e => new details
+                    {
+                        parameter = "login",
+                        message = e
+                    }).ToList();
+
+                    throw new UnauthenticatedException(
+                        "LOGIN_FAILED",
+                        errorDetails
+                    );
                 }
                 var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = users.Id});
 
@@ -32,9 +40,9 @@ namespace GradeX.Application.Features.Teachers.Command.Login
 
                 return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "LOGIN_SUCCESSFULY");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw new SystemException("AnErrorOccurred",ex);
+                throw;
             }
         }
     }

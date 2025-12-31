@@ -8,14 +8,6 @@
         public class ApiResponse<T>
         {
             /// <summary>
-            /// Indicates if the response is successful (no errors).
-            /// </summary>
-
-            /// <summary>
-            /// Data returned in the response, can be a paginated or non-paginated object.
-            /// </summary>
-
-            /// <summary>
             /// A list of errors if the response failed.
             /// </summary>
             public Error Error { get; set; }
