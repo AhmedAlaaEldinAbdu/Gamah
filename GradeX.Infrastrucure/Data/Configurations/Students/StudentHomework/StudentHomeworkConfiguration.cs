@@ -1,10 +1,4 @@
 ﻿
-
-using GradeX.Domain.Common;
-using GradeX.Domain.Entities.Education;
-using GradeX.Domain.Entities.Parents;
-using GradeX.Domain.Entities.School;
-using GradeX.Domain.Entities.Students;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -37,8 +31,8 @@ namespace GradeX.Infrastructure.Data.Configurations.Students.StudentHomework
 
             builder.HasOne(x => x.Material)
                   .WithMany(x => x.StudentHomeworks)
-                  .HasForeignKey(x => x.Material)
-                  .OnDelete(DeleteBehavior.SetNull);
+                  .HasForeignKey(x => x.MaterialId)
+                  .OnDelete(DeleteBehavior.Cascade);
 
         }
     }
