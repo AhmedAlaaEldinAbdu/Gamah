@@ -13,48 +13,21 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
         IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService)
         : IRequestHandler<RegistrationTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
-
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(RegistrationTeacherCommand request, CancellationToken cancellationToken)
         {
             var UserDto = _mapper.Map<UserRegisterDto>(request);
 
-            var user = await _userRegistration.RegisterUserAsync(UserDto);
-            if (!user.IsSuccess)
-            {
-                var details = user.Errors.Select(error => new details
-                {
-                    parameter = error switch
-                    {
-                        "PHONE_ALREADY_EXISTS" => "phoneNumber",
-                        "EMAIL_ALREADY_EXISTS" => "email",
-                        _ => "registration"
-                    },
-                    message = error
-                }).ToList();
-
-                throw new ValidationException(
-                    new GradeX.Application.Common.Response.Error(
-                        message: "REGISTRATION_FAILED",
-                        code: "VALIDATION_ERROR",
-                        type: "ValidationError",
-                        details: details
-                    )
-                );
-            }
-
+            Teacher Teacher = null;
+            ApplicationUser userValue = null;
 
             try
             {
                 var teacherMaterials = request.MaterialId
-                    .Select(materialId => new Domain.Entities.Teachers.TeacherMaterial
-                    {
-                        MaterialId = materialId
-                    })
+                    .Select(materialId => new Domain.Entities.Teachers.TeacherMaterial { MaterialId = materialId })
                     .ToList();
 
-                var Teacher = new Domain.Entities.Teachers.Teacher
+                Teacher = new Domain.Entities.Teachers.Teacher
                 {
-                    UserId = user.Value.Id,
                     NationalityId = request.NationalityId,
                     BerthDate = request.BirthDate,
                     Job = request.Job,
@@ -62,11 +35,40 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 };
 
                 await _unitOfWork.Repository<Teacher>().AddAsync(Teacher);
+                await _unitOfWork.SaveChangesAsync();
 
-                await _oTPService.ResendOtpAsync(user.Value.PhoneNumber, user.Value.CountryCode);
+                var user = await _userRegistration.RegisterUserAsync(UserDto);
+                userValue = user.Value;
+
+                if (!user.IsSuccess)
+                {
+                    var details = user.Errors.Select(error => new details
+                    {
+                        parameter = error switch
+                        {
+                            "PHONE_ALREADY_EXISTS" => "phoneNumber",
+                            "EMAIL_ALREADY_EXISTS" => "email",
+                            _ => "registration"
+                        },
+                        message = error
+                    }).ToList();
+
+                    throw new ValidationException(
+                        new GradeX.Application.Common.Response.Error(
+                            message: "REGISTRATION_FAILED",
+                            code: "VALIDATION_ERROR",
+                            type: "ValidationError",
+                            details: details
+                        )
+                    );
+                }
+
+                Teacher.UserId = userValue.Id;
 
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
+
+                await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
 
                 var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = Teacher.UserId });
 
@@ -74,9 +76,26 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             }
             catch (Exception ex)
             {
-                await _userManager.DeleteAsync(user.Value);
+                if (userValue != null)
+                {
+                    try
+                    {
+                        await _userManager.DeleteAsync(userValue);
+                    }
+                    catch { }
+                }
 
-                throw new SystemException("AnErrorOccurred",ex);
+                if (Teacher != null)
+                {
+                    try
+                    {
+                        _unitOfWork.Repository<Teacher>().DeleteAsync(Teacher);
+                        await _unitOfWork.SaveChangesAsync();
+                    }
+                    catch { }
+                }
+
+                throw new SystemException("AnErrorOccurred", ex);
             }
         }
     }

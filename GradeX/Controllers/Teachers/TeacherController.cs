@@ -1,9 +1,9 @@
 ﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Parent.Command.ConfiremOtp;
-using GradeX.Application.Features.Student.Queries.GetByParentId;
+using GradeX.Application.Features.Teachers.Command.ChangePassword;
 using GradeX.Application.Features.Teachers.Command.ConfirmOtp;
 using GradeX.Application.Features.Teachers.Command.Login;
 using GradeX.Application.Features.Teachers.Command.Registration;
+using GradeX.Application.Features.Teachers.Command.ResetPassword;
 using GradeX.Application.Features.Teachers.Query.GetAll;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Features.Teachers.Query.GetPersonalDateById;
@@ -35,6 +35,20 @@ namespace GradeX.Controllers.Teachers
         public async Task<IActionResult> ConfiremOtp(ConfirmOtpTeacherCommand command)
         {
             var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+        [HttpPost("ChangePassword")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordDTO dto)
+        {
+            var result = await _mediator.Send(new ChangePasswordTeacherCommand { DTO = dto });
+            return Ok(result);
+        }
+        [AllowAnonymous]
+
+        [HttpPost("ResetPassword")]
+        public async Task<IActionResult> ResetPassword(ResetPasswordRequestDTO dto)
+        {
+            var result = await _mediator.Send(new ResetPasswordTeacherCommand { dTO = dto });
             return Ok(result);
         }
         [HttpGet]
