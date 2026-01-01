@@ -5,7 +5,6 @@ using GradeX.Application.Helpers.Dto;
 using GradeX.Application.Helpers.Interface;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
-using SystemException = GradeX.Application.Common.Response.Exceptions.SystemException;
 
 namespace GradeX.Application.Features.Teachers.Command.Login
 {
@@ -34,7 +33,7 @@ namespace GradeX.Application.Features.Teachers.Command.Login
                         errorDetails
                     );
                 }
-                var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = users.Id});
+                var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = users.Id });
 
                 response.Data.Token = response.Data.PhoneNumberConfirmed ? user.Value : "";
 

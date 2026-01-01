@@ -1,6 +1,4 @@
-﻿using GradeX.Application.Common.Response;
-
-namespace GradeX.Application.Common.Response.Exceptions
+﻿namespace GradeX.Application.Common.Response.Exceptions
 {
     public class ApplicationException : Exception
     {
@@ -19,7 +17,7 @@ namespace GradeX.Application.Common.Response.Exceptions
         {
             StatusCode = (int)status;
             Error = new Error(message, code, type, details);
-            
+
         }
 
         public ApplicationException(

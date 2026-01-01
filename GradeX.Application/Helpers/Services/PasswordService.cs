@@ -33,7 +33,7 @@ namespace Services.SharedServices.Auth
             if (!result.Succeeded)
             {
                 var errors = string.Join("; ", result.Errors.Select(e => e.Description));
-                return Result.Error("ResetPassword.Change.Failed,"+ errors);
+                return Result.Error(errors);
             }
 
             return Result.Success(user);
@@ -88,7 +88,7 @@ namespace Services.SharedServices.Auth
             if (!result.Succeeded)
             {
                 var errors = string.Join("; ", result.Errors.Select(e => e.Description));
-                return Result.Error("ResetPassword.Failed, " + errors);
+                return Result.Error(errors);
             }
 
             return Result.Success(user);
@@ -125,7 +125,7 @@ namespace Services.SharedServices.Auth
             if (!result.Succeeded)
             {
                 var errors = string.Join("; ", result.Errors.Select(e => e.Description));
-                return Result.Error("ResetPassword.Failed, " + errors);
+                return Result.Error(errors);
             }
 
             return Result.Success(user);
