@@ -19,6 +19,8 @@ global using GradeX.Domain.Enums;
 global using GradeX.Domain.Entities.Students;
 global using GradeX.Domain.Entities.Calendar;
 global using  GradeX.Domain.Entities.Tasks;
+global using GradeX.Domain.Entities.Messages;
+
 
 
 

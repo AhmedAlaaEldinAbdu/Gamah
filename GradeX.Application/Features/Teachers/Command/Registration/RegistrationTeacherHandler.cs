@@ -16,11 +16,13 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(RegistrationTeacherCommand request, CancellationToken cancellationToken)
         {
+            await _unitOfWork.BeginTransactionAsync();
             var UserDto = _mapper.Map<UserRegisterDto>(request);
 
             var user = await _userRegistration.RegisterUserAsync(UserDto);
             if (!user.IsSuccess)
             {
+                await _unitOfWork.RollbackAsync();
                 var details = user.Errors.Select(error => new details
                 {
                     parameter = error switch
@@ -74,8 +76,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             }
             catch (Exception ex)
             {
-                await _userManager.DeleteAsync(user.Value);
-
+                await _unitOfWork.RollbackAsync();
                 throw new SystemException("AnErrorOccurred",ex);
             }
         }

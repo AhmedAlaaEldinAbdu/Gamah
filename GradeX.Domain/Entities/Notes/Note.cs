@@ -1,5 +1,4 @@
-﻿using GradeX.Domain.Entities.Messages;
-using GradeX.Domain.Entities.Students;
+﻿using GradeX.Domain.Entities.Students;
 
 namespace GradeX.Domain.Entities.Notes
 {
