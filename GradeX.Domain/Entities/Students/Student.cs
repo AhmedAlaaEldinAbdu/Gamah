@@ -31,5 +31,8 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
         public virtual ICollection<LessonsStudent> LessonsStudent { get; set; } = new HashSet<LessonsStudent>();
         public virtual ICollection<TaskStudent> TaskStudents { get; set; } = new HashSet<TaskStudent>();
+        public virtual ICollection<StudentReminder.StudentReminder> StudentReminders { get; set; } = new HashSet<StudentReminder.StudentReminder>(); // تذكير الطالب
+        public virtual ICollection<StudentHomework.StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework.StudentHomework>(); // واجب الطالب
+
     }
 }

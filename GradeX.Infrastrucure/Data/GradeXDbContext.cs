@@ -144,6 +144,14 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Students.StudentApplicationOffer> StudentApplicationOffers { get; set; }
     public DbSet<GradeX.Domain.Entities.Students.StudentApplicationPaidService> StudentApplicationPaidServices { get; set; }
 
+    #region StudentHomework
+    public DbSet<GradeX.Domain.Entities.Students.StudentHomework.StudentHomework> StudentHomeworks { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentHomework.StudentHomeworkAttachment> StudentHomeworkAttachments { get; set; }
+    #endregion
+    #region StudentReminder
+    public DbSet<GradeX.Domain.Entities.Students.StudentReminder.StudentReminder> StudentReminders { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentReminder.StudentReminderAttachment> StudentReminderAttachments { get; set; }
+    #endregion
 
     #endregion
 
