@@ -42,7 +42,7 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
             var token = await tokenService.GenerateJwtTokenAsync(user);
 
             var response = await mediator.Send(
-                new GetTeacherByIdQuery { UserId = user.Value.Id },
+                new GetTeacherByIdMobileQuery { UserId = user.Value.Id },
                 cancellationToken);
 
             response.Data.Token =

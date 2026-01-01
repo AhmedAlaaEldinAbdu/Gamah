@@ -33,7 +33,7 @@ namespace GradeX.Application.Features.Teachers.Command.Login
                         errorDetails
                     );
                 }
-                var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = users.Id });
+                var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = users.Id });
 
                 response.Data.Token = response.Data.PhoneNumberConfirmed ? user.Value : "";
 

@@ -6,14 +6,14 @@ using SystemException = GradeX.Application.Common.Response.Exceptions.SystemExce
 
 namespace GradeX.Application.Features.Teachers.Query.GetById
 {
-    public class GetTeacherByIdHandler(
+    public class GetTeacherByIdMobileHandler(
         UserManager<ApplicationUser> userManager,
         IUnitOfWork unitOfWork,
         ICurrentUser currentUser)
-        : IRequestHandler<GetTeacherByIdQuery, TeacherResponseResult<GetTeacherByIdDto>>
+        : IRequestHandler<GetTeacherByIdMobileQuery, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
-            GetTeacherByIdQuery request,
+            GetTeacherByIdMobileQuery request,
             CancellationToken cancellationToken)
         {
             try

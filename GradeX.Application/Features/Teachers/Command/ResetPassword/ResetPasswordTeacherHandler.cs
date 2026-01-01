@@ -25,7 +25,7 @@ namespace GradeX.Application.Features.Teachers.Command.ResetPassword
                 );
             }
 
-            var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = user.Value.Id });
+            var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = user.Value.Id });
 
             return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "RESET_PASSWORD_SUCCESSFULY");
         }
