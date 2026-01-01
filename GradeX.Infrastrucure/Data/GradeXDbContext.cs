@@ -156,7 +156,16 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Tasks.TaskSubmissionAttachment> TaskSubmissionAttachments { get; set; }
 
     #endregion
+    #region Message
+    public DbSet<GradeX.Domain.Entities.Messages.Message> Messages { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.MessageTeachers> MessageTeachers { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.MessageAtachment> MessageAtachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.RequestAppointment> RequestAppointment { get; set; }
 
+    public DbSet<GradeX.Domain.Entities.Notes.Note> Notes { get; set; }
+    public DbSet<GradeX.Domain.Entities.Notes.NoteAttachment> NoteAttachments { get; set; }
+
+    #endregion
 
     public DbSet<SystemSetting> SystemSettings { get; set; }
 
