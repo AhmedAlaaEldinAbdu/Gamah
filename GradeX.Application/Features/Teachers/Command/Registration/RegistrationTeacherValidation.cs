@@ -36,6 +36,10 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 .MustAsync(async (command, phone, ct) =>
                     await BeUniquePhone(phone, command.CountryCode, ct))
                 .WithMessage("PHONE_NUMBER_ALREADY_EXISTS");
+                    RuleFor(x => x.MaterialId)
+            .NotNull().WithMessage("MATERIAL_REQUIRED")
+            .Must(x => x.Any()).WithMessage("MATERIAL_REQUIRED")
+            .MustAsync(AreValidMaterials).WithMessage("INVALID_MATERIAL");
 
             RuleFor(x => x.Password)
                 .NotEmpty().WithMessage("PASSWORD_REQUIRED")
@@ -72,6 +76,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             RuleFor(x => x.BirthDate)
                 .NotEmpty().WithMessage("BIRTH_DATE_REQUIRED")
                 .LessThan(DateTime.Now).WithMessage("INVALID_BIRTH_DATE_FUTURE");
+  
+
         }
 
         // ---------------------------------------------
@@ -90,6 +96,22 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             var exists = await _userManager.Users
                 .AnyAsync(u => u.PhoneNumber == phone && u.CountryCode == countryCode, ct);
             return !exists;
+        }
+        private async Task<bool> AreValidMaterials(
+List<Guid> materialIds,
+CancellationToken ct)
+        {
+            if (materialIds == null || !materialIds.Any())
+                return false;
+
+            var repo = _unitOfWork.Repository<Domain.Entities.Education.Material>();
+
+            var count = await repo.GetAllAsNoTracking(m =>
+                    materialIds.Contains(m.Id))
+                .CountAsync(ct);
+
+            // لازم كل الـ Ids تكون موجودة
+            return count == materialIds.Distinct().Count();
         }
 
         private async Task<bool> IsValidCountry(Guid id, CancellationToken ct)
