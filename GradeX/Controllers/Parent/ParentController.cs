@@ -36,7 +36,6 @@ namespace GradeX.Controllers.Parent
             return Ok(result);
         }
         [AllowAnonymous]
-
         [HttpPost("ResendOtp")]
         public async Task<IActionResult> ResendOtp(ResendOtpCommand command)
         {
