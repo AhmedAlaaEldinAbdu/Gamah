@@ -24,7 +24,7 @@ namespace GradeX.Application.Features.Teachers.Command.ChangePassword
                     errorDetails
                 );
             }
-            var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = _currentUser.Id.ToString() });
+            var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = _currentUser.Id.ToString() });
 
 
             return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "CHANGE_PASSWORD_SUCCESSFULY");

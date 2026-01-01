@@ -1,7 +1,4 @@
-﻿
-
-using GradeX.Application.Common.Response;
-using GradeX.Application.Features.Parent.Dto;
+﻿using GradeX.Application.Features.Parent.Dto;
 
 namespace GradeX.Application.Features.Parent.Command.ResendOtp
 {
