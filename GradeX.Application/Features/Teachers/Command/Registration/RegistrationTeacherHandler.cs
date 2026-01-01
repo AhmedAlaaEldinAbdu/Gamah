@@ -70,7 +70,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 
                 var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = Teacher.UserId });
 
-                return TeacherResponseResult<GetTeacherByIdDto>.Success(new GetTeacherByIdDto(), "ADDED_SUCCESSFULY");
+                return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "ADDED_SUCCESSFULY");
             }
             catch (Exception ex)
             {
