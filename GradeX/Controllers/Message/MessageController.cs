@@ -35,9 +35,9 @@ public class MessageController : BaseController
     /// ?? Create 
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateMessageDto Dto)
+    public async Task<IActionResult> Create(CreateMessageCommand command)
     {
-        var result = await _mediator.Send(new CreateMessageCommand { Dto = Dto });
+        var result = await _mediator.Send(command);
         return Ok(result);
     }
 
@@ -45,9 +45,9 @@ public class MessageController : BaseController
     /// ?? Update 
     /// </summary>
     [HttpPut]
-    public async Task<IActionResult> Update(Guid Id, [FromBody] CreateMessageDto Dto)
+    public async Task<IActionResult> Update(UpdateMessageCommand command)
     {
-        var result = await _mediator.Send(new UpdateMessageCommand { Id = Id, Dto = Dto });
+        var result = await _mediator.Send(command);
         return Ok(result);
     }
 

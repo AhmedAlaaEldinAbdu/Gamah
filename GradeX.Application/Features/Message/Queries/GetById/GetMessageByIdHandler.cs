@@ -14,6 +14,24 @@ namespace GradeX.Application.Features.Messages.Queries.GetById
                             .Select(x => new MessageDto
                             {
                                 Id = x.Id,
+                                SchoolBranchesId = x.SchoolBranchesId,
+                                StudentId= x.StudentId,
+                                StudentName=x.Student.FirstName+" "+ x.Student.SecondName + " " + x.Student.ThirdName + " " + x.Student.FourthName,
+                                message=x.message,
+                                Teachers=x.MessageTeachers.Select(t=> new MessageTeacherDto
+                                {
+                                    Id=t.TeacherId,
+                                    Name=t.Teacher.User.FullName,
+                                                                        
+                                }).ToList(),
+                                Atachments=x.MessageAtachments.Select(a=> new MessageAttachmentDto
+                                {
+                                    Id=a.Id,
+                                    FileName=a.fileName,
+                                    FileUrl=a.fileUrl,
+
+                                }).ToList()
+
 
                             })
                             .FirstOrDefaultAsync(cancellationToken);
