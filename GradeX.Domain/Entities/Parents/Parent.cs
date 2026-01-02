@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Students;
+﻿using GradeX.Domain.Entities.Messages;
+using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
 
 namespace GradeX.Domain.Entities.Parents
@@ -11,6 +12,8 @@ namespace GradeX.Domain.Entities.Parents
         public string? PictureProfilePath { get; set; }
         public string? EducationalCustodyPath { get; set; }
         public virtual ICollection<Student> Students { get; set; } = new HashSet<Student>();
+        public virtual ICollection<RequestAppointment> RequestAppointments { get; set; } = new HashSet<RequestAppointment>();
+
 
 
 

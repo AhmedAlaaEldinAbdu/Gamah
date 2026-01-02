@@ -1,4 +1,15 @@
 ﻿namespace GradeX.Domain.Enums;
+
+public enum AppointmentSender
+{
+    Parent = 1,
+    Schcool = 2
+}
+public enum AppointmentReciver
+{
+    Parent = 1,
+    Schcool = 2
+}
 public enum LeaveCategory
 {
     Static = 1, 
@@ -33,6 +44,13 @@ public enum UserType
     Parent=3,  
 
 }
+public enum NoteType
+{
+    Behavioral = 1, // سلوكيًا
+    Academic = 2,   // أكاديميًا
+    Medical = 3     // صحيًا
+}
+
 public enum QualificationType
 {
     Administrative = 1, // إداري
