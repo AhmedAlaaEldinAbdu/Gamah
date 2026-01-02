@@ -490,6 +490,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("LKSchoolStageId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("datetime2");
 
@@ -508,6 +511,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AcademicSubSystemId");
+
+                    b.HasIndex("LKSchoolStageId");
 
                     b.ToTable("Grades");
                 });
@@ -4920,7 +4925,14 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
+                        .WithMany("Grades")
+                        .HasForeignKey("LKSchoolStageId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("AcademicSubSystem");
+
+                    b.Navigation("LKSchoolStage");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.MaterialStage", b =>
@@ -6579,6 +6591,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("ApplicationsJobAdvertisements");
 
                     b.Navigation("ExperainceStages");
+
+                    b.Navigation("Grades");
 
                     b.Navigation("JobAdvertisementSchoolStage");
 

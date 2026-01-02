@@ -6,5 +6,6 @@
         public string NameEn { get; set; }
         public int? age { get; set; }
         public Guid AcademicSubSystemId { get; set; }
+        public Guid? LKSchoolStageId { get; set; }
     }
 }

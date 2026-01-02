@@ -61,7 +61,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
              CreatedDate=x.Created,
              NameEn = x.NameEn,
              AcademicSubSystemGradeId = x.AcademicSubSystemId,
-
+             LKSchoolStageId = x.LKSchoolStageId,
              AcademicSubSystemGradeDto = x.AcademicSubSystem == null
         ? null
         : new AcademicSubSystemGradeDto

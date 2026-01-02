@@ -17,7 +17,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
                 return ResponseResult<GetLessonsByStudentIdResponse>.Error("StudentNotFound");
             }
             var lessons = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
-                .GetAllAsTracking(x => x.GradeId == student.GradeId && x.ClassroomId == student.ClassroomId && x.SchoolBranchesId == student.SchoolBrancheId
+                .GetAllAsTracking(x =>  x.ClassroomId == student.ClassroomId && x.SchoolBranchesId == student.SchoolBrancheId
                 &&(x.Date.Value.Date ==  date.Date))
 
                 .Select(x => new GetStudentLessonsDto()
@@ -33,15 +33,15 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
 
                 }).ToList();
 
-            //var academicCalendar = _unitOfWork.Repository<Domain.Entities.School.AcademicDaySchedule>()
-            //    .GetAllAsTracking(x => x.AcademicCalendar.SchoolBrancheId == student.SchoolBrancheId 
-            //    && student.SchoolBranches.School.SchoolStages.Select(x=> x.LKSchoolStageId).ToList().Contains(x.AcademicCalendar.LKSchoolStageId ?? Guid.Empty)
-            //    && x.Days.Select(x=> x.Day).ToList().Contains((DayOfWeek)date.Day)
-            //    ).FirstOrDefault();
-             
+            var academicCalendar = _unitOfWork.Repository<Domain.Entities.School.AcademicDaySchedule>()
+                .GetAllAsTracking(x => x.AcademicCalendar.SchoolBrancheId == student.SchoolBrancheId
+                && x.AcademicCalendar.LKSchoolStageId == student.Grade.LKSchoolStageId
+                && x.Days.Select(x => x.Day).ToList().Contains((DayOfWeek)date.Day)
+                ).FirstOrDefault();
+
             response.Lessons.AddRange(lessons);
-            //response.DayStartTime = academicCalendar?.DayStartTime;
-            //response.DayEndTime = academicCalendar?.DayEndTime;
+            response.DayStartTime = academicCalendar?.DayStartTime;
+            response.DayEndTime = academicCalendar?.DayEndTime;
 
             return ResponseResult<GetLessonsByStudentIdResponse>.Success(response);
 

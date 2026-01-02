@@ -39,9 +39,9 @@ namespace GradeX.Controllers.School
         /// ?? Get  by GradeId
         /// </summary>
         [HttpGet("{gradId:guid}/{schoolBrancheId:guid}")]
-        public async Task<IActionResult> GetTuitionFeesByGradeId(Guid gradId , Guid schoolBrancheId , [FromQuery] string lang = "ar")
+        public async Task<IActionResult> GetTuitionFeesByGradeId(Guid gradId , Guid schoolBrancheId , [FromQuery] string lang = "ar" , [FromQuery] string? search = "")
         {
-            var result = await _mediator.Send(new GetTuitionFeesByGradeIdQuery() {GradeId = gradId , SchoolBrancheId = schoolBrancheId , Language = lang });
+            var result = await _mediator.Send(new GetTuitionFeesByGradeIdQuery() {GradeId = gradId , SchoolBrancheId = schoolBrancheId , Language = lang  , search = search});
             return Ok(result);
         }
 
