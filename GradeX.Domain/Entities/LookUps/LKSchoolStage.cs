@@ -18,6 +18,7 @@ namespace GradeX.Domain.Entities.LookUps
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); // الحصص
         public virtual ICollection<Preparation> Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
         public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>(); 
+        public virtual ICollection<Grade> Grades { get; set; } = new HashSet<Grade>(); 
         //public virtual ICollection<Domain.Entities.School.ac> AcademicCalendarStages { get; set; } = new HashSet<AcademicCalendarStage>(); // التقويم الاكاديمي
     }
 }

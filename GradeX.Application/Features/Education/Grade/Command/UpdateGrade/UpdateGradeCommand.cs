@@ -9,6 +9,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
         public string NameEn { get; set; }
         public int? age { get; set; }
         public Guid AcademicSubSystemId { get; set; }
+        public Guid? LKSchoolStageId { get; set; }
     }
 
     public class UpdateGradeCommandHandler : IRequestHandler<UpdateGradeCommand, Ardalis.Result.Result<GradeDto>>
