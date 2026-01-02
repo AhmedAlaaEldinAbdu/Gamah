@@ -10,8 +10,7 @@ namespace GradeX.Domain.Entities.Students.StudentReminder
         public Guid? SchoolBrancheId { get; set; }
         public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
         // بيانات التذكير
-        public string DescriptionAr { get; set; }    // نص التذكير
-        public string? DescriptionEn { get; set; }    // نص التذكير
+        public string Description{ get; set; }    // نص التذكير
 
         // التواريخ
         public DateTime? StartDate { get; set; }
