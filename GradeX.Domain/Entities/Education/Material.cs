@@ -1,5 +1,6 @@
 ﻿using GradeX.Domain.Entities.Books;
 using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Students.StudentHomework;
 using GradeX.Domain.Entities.Tasks;
 using GradeX.Domain.Entities.Teachers;
 
@@ -18,6 +19,7 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
         public virtual ICollection<Preparation> Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
         public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>();
+        public virtual ICollection<StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework>(); // واجب الطالب
 
     }
 }
