@@ -35,7 +35,7 @@ public class MessageController : BaseController
     /// ?? Create 
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create(CreateMessageCommand command)
+    public async Task<IActionResult> Create([FromForm] CreateMessageCommand command)
     {
         var result = await _mediator.Send(command);
         return Ok(result);
@@ -45,7 +45,7 @@ public class MessageController : BaseController
     /// ?? Update 
     /// </summary>
     [HttpPut]
-    public async Task<IActionResult> Update(UpdateMessageCommand command)
+    public async Task<IActionResult> Update([FromForm] UpdateMessageCommand command)
     {
         var result = await _mediator.Send(command);
         return Ok(result);

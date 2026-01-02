@@ -20,6 +20,7 @@ global using GradeX.Domain.Entities.Students;
 global using GradeX.Domain.Entities.Calendar;
 global using  GradeX.Domain.Entities.Tasks;
 global using GradeX.Domain.Entities.Messages;
+global using GradeX.Domain.Entities.Notes;
 
 
 
