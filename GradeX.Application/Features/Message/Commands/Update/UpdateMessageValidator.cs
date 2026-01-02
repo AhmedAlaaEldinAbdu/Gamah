@@ -51,8 +51,10 @@ namespace GradeX.Application.Features.Messages.Commands.Update
 
             // Attachments rules
             RuleFor(x => x.Atachments)
-                .Must(list => list == null || list.Count <= 5)
-                .WithMessage("Max 5 attachments are allowed.");
+                .NotNull().WithMessage("Attachments are required.")
+                .Must(list => list.Any()).WithMessage("At least one attachment is required.")
+                .Must(list => list.Count <= 5).WithMessage("Max 5 attachments are allowed.");
+
 
             RuleForEach(x => x.Atachments).ChildRules(file =>
             {
