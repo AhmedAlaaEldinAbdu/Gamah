@@ -13,12 +13,46 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
         IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService)
         : IRequestHandler<RegistrationTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
-
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(RegistrationTeacherCommand request, CancellationToken cancellationToken)
         {
             await _unitOfWork.BeginTransactionAsync();
             var UserDto = _mapper.Map<UserRegisterDto>(request);
 
+            Teacher Teacher = null;
+            ApplicationUser userValue = null;
+
+            try
+            {
+                var teacherMaterials = request.MaterialId
+                    .Select(materialId => new Domain.Entities.Teachers.TeacherMaterial { MaterialId = materialId })
+                    .ToList();
+
+                Teacher = new Domain.Entities.Teachers.Teacher
+                {
+                    NationalityId = request.NationalityId,
+                    BerthDate = request.BirthDate,
+                    Job = request.Job,
+                    TeacherMaterials = teacherMaterials
+                };
+
+                await _unitOfWork.Repository<Teacher>().AddAsync(Teacher);
+                await _unitOfWork.SaveChangesAsync();
+
+                var user = await _userRegistration.RegisterUserAsync(UserDto);
+                userValue = user.Value;
+
+                if (!user.IsSuccess)
+                {
+                    var details = user.Errors.Select(error => new details
+                    {
+                        parameter = error switch
+                        {
+                            "PHONE_ALREADY_EXISTS" => "phoneNumber",
+                            "EMAIL_ALREADY_EXISTS" => "email",
+                            _ => "registration"
+                        },
+                        message = error
+                    }).ToList();
             var user = await _userRegistration.RegisterUserAsync(UserDto);
             if (!user.IsSuccess)
             {
@@ -34,48 +68,49 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                     message = error
                 }).ToList();
 
-                throw new ValidationException(
-                    new GradeX.Application.Common.Response.Error(
-                        message: "REGISTRATION_FAILED",
-                        code: "VALIDATION_ERROR",
-                        type: "ValidationError",
-                        details: details
-                    )
-                );
-            }
+                    throw new ValidationException(
+                        new GradeX.Application.Common.Response.Error(
+                            message: "REGISTRATION_FAILED",
+                            code: "VALIDATION_ERROR",
+                            type: "ValidationError",
+                            details: details
+                        )
+                    );
+                }
 
-
-            try
-            {
-                var teacherMaterials = request.MaterialId
-                    .Select(materialId => new Domain.Entities.Teachers.TeacherMaterial
-                    {
-                        MaterialId = materialId
-                    })
-                    .ToList();
-
-                var Teacher = new Domain.Entities.Teachers.Teacher
-                {
-                    UserId = user.Value.Id,
-                    NationalityId = request.NationalityId,
-                    BerthDate = request.BirthDate,
-                    Job = request.Job,
-                    TeacherMaterials = teacherMaterials
-                };
-
-                await _unitOfWork.Repository<Teacher>().AddAsync(Teacher);
-
-                await _oTPService.ResendOtpAsync(user.Value.PhoneNumber, user.Value.CountryCode);
+                Teacher.UserId = userValue.Id;
 
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
 
-                var response = await _mediator.Send(new GetTeacherByIdQuery { UserId = Teacher.UserId });
+                await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
+
+                var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = Teacher.UserId });
 
                 return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "ADDED_SUCCESSFULY");
             }
             catch (Exception ex)
             {
+                if (userValue != null)
+                {
+                    try
+                    {
+                        await _userManager.DeleteAsync(userValue);
+                    }
+                    catch { }
+                }
+
+                if (Teacher != null)
+                {
+                    try
+                    {
+                        _unitOfWork.Repository<Teacher>().DeleteAsync(Teacher);
+                        await _unitOfWork.SaveChangesAsync();
+                    }
+                    catch { }
+                }
+
+                throw new SystemException("AnErrorOccurred", ex);
                 await _unitOfWork.RollbackAsync();
                 throw new SystemException("AnErrorOccurred",ex);
             }

@@ -13,6 +13,9 @@ namespace GradeX.Domain.Entities.Education
         public int? age { get; set; }
         public Guid AcademicSubSystemId { get; set; }
         public virtual AcademicSubSystem AcademicSubSystem { get; set; }
+
+        public Guid? LKSchoolStageId { get; set; }
+        public virtual LKSchoolStage? LKSchoolStage { get; set; }
         public virtual ICollection<Classroom> Classrooms { get; set; } = new List<Classroom>();
         public virtual ICollection<BookGrade> BookGrades { get; set; } = new HashSet<BookGrade>();
         public virtual ICollection<TeacherAssignment> TeacherAssignments { get; set; } = new HashSet<TeacherAssignment>();

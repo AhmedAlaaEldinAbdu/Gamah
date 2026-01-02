@@ -38,5 +38,8 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
 
 
+        public virtual ICollection<StudentReminder.StudentReminder> StudentReminders { get; set; } = new HashSet<StudentReminder.StudentReminder>(); // تذكير الطالب
+        public virtual ICollection<StudentHomework.StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework.StudentHomework>(); // واجب الطالب
+
     }
 }

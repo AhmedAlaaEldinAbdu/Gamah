@@ -1,5 +1,4 @@
-﻿using GradeX.Application.Common.Response;
-using GradeX.Application.Features.Parent.Dto;
+﻿using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Helpers.Dto;
 
 namespace GradeX.Application.Features.Parent.Command.ResetPassword

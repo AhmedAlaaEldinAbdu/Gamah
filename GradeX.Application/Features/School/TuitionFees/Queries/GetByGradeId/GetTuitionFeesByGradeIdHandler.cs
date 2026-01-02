@@ -12,7 +12,10 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
             var lang = request.Language?.ToLower() ?? "ar";
             var date = DateTime.Now;
             var entity = _unitOfWork.Repository<Domain.Entities.School.TuitionFees>()
-                                            .GetAllAsTracking(x => !x.IsDeleted && x.SchoolBrancheId == request.SchoolBrancheId && x.GradeId == request.GradeId)
+                                            .GetAllAsTracking(x => !x.IsDeleted && x.SchoolBrancheId == request.SchoolBrancheId 
+                                            && x.GradeId == request.GradeId 
+                                            &&(string.IsNullOrEmpty(request.search ) || lang == "en" ? x.Grade.NameEn.Contains(request.search) : x.Grade.NameAr.Contains(request.search))
+                                            )
                                             .Select(x => new GetTuitionFeesByGradeIdDto()
                                             {
                                                 Id = x.Id,

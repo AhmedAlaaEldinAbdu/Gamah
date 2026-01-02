@@ -26,6 +26,11 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools
                    .WithOne(ss => ss.LKSchoolStage)
                    .HasForeignKey(ss => ss.LKSchoolStageId)
                    .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasMany(a => a.Grades)
+            .WithOne(g => g.LKSchoolStage)
+            .HasForeignKey(g => g.LKSchoolStageId)
+            .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }
