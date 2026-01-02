@@ -16,6 +16,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(RegistrationTeacherCommand request, CancellationToken cancellationToken)
         {
             await _unitOfWork.BeginTransactionAsync();
+
             var UserDto = _mapper.Map<UserRegisterDto>(request);
 
             Teacher Teacher = null;
@@ -53,20 +54,6 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                         },
                         message = error
                     }).ToList();
-            var user = await _userRegistration.RegisterUserAsync(UserDto);
-            if (!user.IsSuccess)
-            {
-                await _unitOfWork.RollbackAsync();
-                var details = user.Errors.Select(error => new details
-                {
-                    parameter = error switch
-                    {
-                        "PHONE_ALREADY_EXISTS" => "phoneNumber",
-                        "EMAIL_ALREADY_EXISTS" => "email",
-                        _ => "registration"
-                    },
-                    message = error
-                }).ToList();
 
                     throw new ValidationException(
                         new GradeX.Application.Common.Response.Error(
@@ -91,28 +78,10 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             }
             catch (Exception ex)
             {
-                if (userValue != null)
-                {
-                    try
-                    {
-                        await _userManager.DeleteAsync(userValue);
-                    }
-                    catch { }
-                }
-
-                if (Teacher != null)
-                {
-                    try
-                    {
-                        _unitOfWork.Repository<Teacher>().DeleteAsync(Teacher);
-                        await _unitOfWork.SaveChangesAsync();
-                    }
-                    catch { }
-                }
+            
+                await _unitOfWork.BeginTransactionAsync();
 
                 throw new SystemException("AnErrorOccurred", ex);
-                await _unitOfWork.RollbackAsync();
-                throw new SystemException("AnErrorOccurred",ex);
             }
         }
     }
