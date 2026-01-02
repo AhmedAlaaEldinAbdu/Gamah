@@ -31,6 +31,7 @@ namespace GradeX.Application.Common.Mapper
             MonthlyCalendarMapping();
             PreparationMapping();
             MessageMapping();
+            RequestAppointmentMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)
