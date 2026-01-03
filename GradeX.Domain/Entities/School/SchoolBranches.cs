@@ -1,6 +1,10 @@
 ﻿using GradeX.Domain.Entities.Calendar;
+using GradeX.Domain.Entities.Messages;
+using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.Students;
+using GradeX.Domain.Entities.Students.StudentHomework;
+using GradeX.Domain.Entities.Students.StudentReminder;
 using GradeX.Domain.Entities.Tasks;
 using GradeX.Domain.Entities.Teachers;
 
@@ -45,6 +49,14 @@ namespace GradeX.Domain.Entities.School
 
         public virtual ICollection<Preparation>? Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
         public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>();
+        public virtual ICollection<Message> Messages { get; set; } = new HashSet<Message>();
+        public virtual ICollection<RequestAppointment> RequestAppointments { get; set; } = new HashSet<RequestAppointment>();
+        public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
+
+
+
+        public virtual ICollection<StudentReminder> StudentReminders { get; set; } = new HashSet<StudentReminder>(); // تذكير الطالب
+        public virtual ICollection<StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework>(); // واجب الطالب
 
     }
 }

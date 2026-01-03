@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.School.Lesson;
+﻿using GradeX.Domain.Entities.Messages;
+using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.UserManagement;
 
 namespace GradeX.Domain.Entities.Teachers
@@ -43,6 +44,8 @@ namespace GradeX.Domain.Entities.Teachers
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); 
         public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>();
         public string? PictureProfilePath { get; set; }
+        public virtual ICollection<MessageTeachers> MessageTeachers { get; set; } = new HashSet<MessageTeachers>();
+
 
     }
 }

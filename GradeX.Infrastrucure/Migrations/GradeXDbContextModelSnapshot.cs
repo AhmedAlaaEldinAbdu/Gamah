@@ -490,6 +490,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("LKSchoolStageId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("datetime2");
 
@@ -508,6 +511,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AcademicSubSystemId");
+
+                    b.HasIndex("LKSchoolStageId");
 
                     b.ToTable("Grades");
                 });
@@ -1049,6 +1054,265 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("LKTeacherLevels");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.Message", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("message")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolBranchesId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Messages", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.MessageAtachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("fileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("fileUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MessageId");
+
+                    b.ToTable("MessageAtachments");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.MessageTeachers", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MessageId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.ToTable("MessageTeachers", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.RequestAppointment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AppointmentReciver")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AppointmentSender")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Date");
+
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("SchoolBranchesId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("RequestAppointments", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Notes.Note", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("NoteType")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SchoolBranchesId1")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("note")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NoteType");
+
+                    b.HasIndex("SchoolBranchesId");
+
+                    b.HasIndex("SchoolBranchesId1");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Notes", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Notes.NoteAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("NoteId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("fileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("fileUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NoteId");
+
+                    b.ToTable("NoteAttachments");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.Parent", b =>
@@ -3269,6 +3533,169 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("StudentApplicationPaidServices", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentHomework.StudentHomework", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MaterialId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SchoolBrancheId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MaterialId");
+
+                    b.HasIndex("SchoolBrancheId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("StudentHomeworks", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentHomework.StudentHomeworkAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentHomeworkId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentHomeworkId");
+
+                    b.ToTable("StudentHomeworkAttachments", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentReminder.StudentReminder", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPermanent")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("SchoolBrancheId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolBrancheId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("StudentReminders", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentReminder.StudentReminderAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentReminderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentReminderId");
+
+                    b.ToTable("StudentReminderAttachments", (string)null);
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.SystemSetting", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4757,7 +5184,14 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
+                        .WithMany("Grades")
+                        .HasForeignKey("LKSchoolStageId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("AcademicSubSystem");
+
+                    b.Navigation("LKSchoolStage");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.MaterialStage", b =>
@@ -4830,6 +5264,112 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.Message", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("Messages")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("Messages")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SchoolBranches");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.MessageAtachment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Messages.Message", "Message")
+                        .WithMany("MessageAtachments")
+                        .HasForeignKey("MessageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Message");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.MessageTeachers", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Messages.Message", "Message")
+                        .WithMany("MessageTeachers")
+                        .HasForeignKey("MessageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
+                        .WithMany("MessageTeachers")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Message");
+
+                    b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.RequestAppointment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Parents.Parent", "Parent")
+                        .WithMany("RequestAppointments")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("RequestAppointments")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("RequestAppointments")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Parent");
+
+                    b.Navigation("SchoolBranches");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Notes.Note", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany()
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", null)
+                        .WithMany("Notes")
+                        .HasForeignKey("SchoolBranchesId1");
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("Notes")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SchoolBranches");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Notes.NoteAttachment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Notes.Note", "Note")
+                        .WithMany("NoteAttachments")
+                        .HasForeignKey("NoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Note");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.Parent", b =>
@@ -5660,6 +6200,72 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("TuitionFeesPaidService");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentHomework.StudentHomework", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Education.Material", "Material")
+                        .WithMany("StudentHomeworks")
+                        .HasForeignKey("MaterialId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("StudentHomeworks")
+                        .HasForeignKey("SchoolBrancheId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("StudentHomeworks")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Material");
+
+                    b.Navigation("SchoolBranches");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentHomework.StudentHomeworkAttachment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Students.StudentHomework.StudentHomework", "StudentHomework")
+                        .WithMany("Attachments")
+                        .HasForeignKey("StudentHomeworkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StudentHomework");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentReminder.StudentReminder", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("StudentReminders")
+                        .HasForeignKey("SchoolBrancheId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("StudentReminders")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SchoolBranches");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentReminder.StudentReminderAttachment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Students.StudentReminder.StudentReminder", "StudentReminder")
+                        .WithMany("Attachments")
+                        .HasForeignKey("StudentReminderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StudentReminder");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Tasks.SchoolTask", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.Classroom", "Classroom")
@@ -6257,6 +6863,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("SchoolTasks");
 
+                    b.Navigation("StudentHomeworks");
+
                     b.Navigation("TeacherAssignments");
 
                     b.Navigation("TeacherMaterials");
@@ -6349,6 +6957,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("ExperainceStages");
 
+                    b.Navigation("Grades");
+
                     b.Navigation("JobAdvertisementSchoolStage");
 
                     b.Navigation("Lessons");
@@ -6367,8 +6977,22 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("JobAdvertisements");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Messages.Message", b =>
+                {
+                    b.Navigation("MessageAtachments");
+
+                    b.Navigation("MessageTeachers");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Notes.Note", b =>
+                {
+                    b.Navigation("NoteAttachments");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.Parent", b =>
                 {
+                    b.Navigation("RequestAppointments");
+
                     b.Navigation("Students");
                 });
 
@@ -6479,15 +7103,25 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Lessons");
 
+                    b.Navigation("Messages");
+
                     b.Navigation("MonthlyCalendar");
+
+                    b.Navigation("Notes");
 
                     b.Navigation("Offers");
 
                     b.Navigation("Preparations");
 
+                    b.Navigation("RequestAppointments");
+
                     b.Navigation("SchoolTasks");
 
                     b.Navigation("StudentApplications");
+
+                    b.Navigation("StudentHomeworks");
+
+                    b.Navigation("StudentReminders");
 
                     b.Navigation("Students");
 
@@ -6520,7 +7154,17 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.Navigation("LessonsStudent");
 
+                    b.Navigation("Messages");
+
+                    b.Navigation("Notes");
+
+                    b.Navigation("RequestAppointments");
+
                     b.Navigation("StudentApplications");
+
+                    b.Navigation("StudentHomeworks");
+
+                    b.Navigation("StudentReminders");
 
                     b.Navigation("TaskStudents");
                 });
@@ -6530,6 +7174,16 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("StudentApplicationOffers");
 
                     b.Navigation("StudentAspplicationPaidService");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentHomework.StudentHomework", b =>
+                {
+                    b.Navigation("Attachments");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentReminder.StudentReminder", b =>
+                {
+                    b.Navigation("Attachments");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Tasks.SchoolTask", b =>
@@ -6576,6 +7230,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("LKQualification");
 
                     b.Navigation("Lessons");
+
+                    b.Navigation("MessageTeachers");
 
                     b.Navigation("SupervisedInterviews");
 

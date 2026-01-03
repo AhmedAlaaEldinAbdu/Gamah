@@ -14,6 +14,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(RegistrationTeacherCommand request, CancellationToken cancellationToken)
         {
+            await _unitOfWork.BeginTransactionAsync();
+
             var UserDto = _mapper.Map<UserRegisterDto>(request);
 
             Teacher Teacher = null;
@@ -70,24 +72,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             }
             catch (Exception ex)
             {
-                if (userValue != null)
-                {
-                    try
-                    {
-                        await _userManager.DeleteAsync(userValue);
-                    }
-                    catch { }
-                }
-
-                if (Teacher != null)
-                {
-                    try
-                    {
-                        _unitOfWork.Repository<Teacher>().DeleteAsync(Teacher);
-                        await _unitOfWork.SaveChangesAsync();
-                    }
-                    catch { }
-                }
+            
+                await _unitOfWork.BeginTransactionAsync();
 
                 throw new SystemException("AnErrorOccurred", ex);
             }
