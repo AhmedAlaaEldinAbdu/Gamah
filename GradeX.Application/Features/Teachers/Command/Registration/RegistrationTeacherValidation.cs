@@ -1,8 +1,5 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.Teachers.Command.Registration;
-using GradeX.Domain.Entities.UserManagement;
+﻿using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 namespace GradeX.Application.Features.Teachers.Command.Registration
 {
 
@@ -30,16 +27,21 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 .Matches(@"^\+\d{1,4}$").WithMessage("COUNTRY_CODE_INVALID_FORMAT")
                 .MaximumLength(5).WithMessage("COUNTRY_CODE_MAX_LENGTH_5");
 
+            RuleFor(x => x)
+            .MustAsync(IsCountryCodeMatchCountry)
+            .WithMessage("COUNTRY_CODE_NOT_MATCH_COUNTRY");
+
+
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("PHONE_NUMBER_REQUIRED")
                 .Matches(@"^\d{8,15}$").WithMessage("PHONE_NUMBER_INVALID_FORMAT")
                 .MustAsync(async (command, phone, ct) =>
                     await BeUniquePhone(phone, command.CountryCode, ct))
                 .WithMessage("PHONE_NUMBER_ALREADY_EXISTS");
-                    RuleFor(x => x.MaterialId)
-            .NotNull().WithMessage("MATERIAL_REQUIRED")
-            .Must(x => x.Any()).WithMessage("MATERIAL_REQUIRED")
-            .MustAsync(AreValidMaterials).WithMessage("INVALID_MATERIAL");
+            RuleFor(x => x.MaterialId)
+    .NotNull().WithMessage("MATERIAL_REQUIRED")
+    .Must(x => x.Any()).WithMessage("MATERIAL_REQUIRED")
+    .MustAsync(AreValidMaterials).WithMessage("INVALID_MATERIAL");
 
             RuleFor(x => x.Password)
                 .NotEmpty().WithMessage("PASSWORD_REQUIRED")
@@ -76,8 +78,6 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
             RuleFor(x => x.BirthDate)
                 .NotEmpty().WithMessage("BIRTH_DATE_REQUIRED")
                 .LessThan(DateTime.Now).WithMessage("INVALID_BIRTH_DATE_FUTURE");
-  
-
         }
 
         // ---------------------------------------------
@@ -124,6 +124,22 @@ CancellationToken ct)
         {
             var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
             return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync(ct);
+        }
+        private async Task<bool> IsCountryCodeMatchCountry(
+    RegistrationTeacherCommand command,
+    CancellationToken ct)
+        {
+            var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
+
+            var country = await repo
+                .GetAllAsNoTracking(c => c.Id == command.LKCountryId)
+                .Select(c => new { c.AreaCode })
+                .FirstOrDefaultAsync(ct);
+
+            if (country == null)
+                return false;
+
+            return country.AreaCode == command.CountryCode;
         }
     }
 }

@@ -8,8 +8,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.Teachers.Command.Login
 {
-    public class LoginTeacherHandler(UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork,
-        IMapper _mapper, IMediator _mediator, ILoginService _loginService)
+    public class LoginTeacherHandler(UserManager<ApplicationUser> _userManager, IMediator _mediator, ILoginService _loginService)
         : IRequestHandler<LoginTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(LoginTeacherCommand request, CancellationToken cancellationToken)

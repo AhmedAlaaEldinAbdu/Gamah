@@ -1,5 +1,4 @@
-﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Features.Teachers.Dto;
+﻿using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers;
 using GradeX.Domain.Entities.UserManagement;
@@ -44,15 +43,10 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 
                 if (!user.IsSuccess)
                 {
-                    var details = user.Errors.Select(error => new details
+                    var errorDetails = user.Errors.Select(e => new details
                     {
-                        parameter = error switch
-                        {
-                            "PHONE_ALREADY_EXISTS" => "phoneNumber",
-                            "EMAIL_ALREADY_EXISTS" => "email",
-                            _ => "registration"
-                        },
-                        message = error
+                        parameter = "Registeration",
+                        message = e
                     }).ToList();
 
                     throw new ValidationException(
@@ -60,7 +54,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                             message: "REGISTRATION_FAILED",
                             code: "VALIDATION_ERROR",
                             type: "ValidationError",
-                            details: details
+                            details: errorDetails
                         )
                     );
                 }
