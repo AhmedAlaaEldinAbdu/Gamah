@@ -30,6 +30,11 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 .Matches(@"^\+\d{1,4}$").WithMessage("COUNTRY_CODE_INVALID_FORMAT")
                 .MaximumLength(5).WithMessage("COUNTRY_CODE_MAX_LENGTH_5");
 
+            RuleFor(x => x)
+            .MustAsync(IsCountryCodeMatchCountry)
+            .WithMessage("COUNTRY_CODE_NOT_MATCH_COUNTRY");
+
+
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("PHONE_NUMBER_REQUIRED")
                 .Matches(@"^\d{8,15}$").WithMessage("PHONE_NUMBER_INVALID_FORMAT")
@@ -71,7 +76,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 
             RuleFor(x => x.BirthDate)
                 .NotEmpty().WithMessage("BIRTH_DATE_REQUIRED")
-                .LessThan(DateTime.Now).WithMessage("INVALID_BIRTH_DATE_FUTURE");
+                .LessThan(DateTime.Now)
+                .WithMessage("INVALID_BIRTH_DATE_FUTURE");
         }
 
         // ---------------------------------------------
@@ -102,6 +108,22 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
         {
             var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
             return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync(ct);
+        }
+        private async Task<bool> IsCountryCodeMatchCountry(
+    RegistrationTeacherCommand command,
+    CancellationToken ct)
+        {
+            var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
+
+            var country = await repo
+                .GetAllAsNoTracking(c => c.Id == command.LKCountryId)
+                .Select(c => new { c.AreaCode })
+                .FirstOrDefaultAsync(ct);
+
+            if (country == null)
+                return false;
+
+            return country.AreaCode == command.CountryCode;
         }
     }
 }

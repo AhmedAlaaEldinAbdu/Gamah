@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.Teachers.Command.ResendOtp
 {
-    public class ResendOtpTeacherCommand : IRequest<TeacherResponseResult<GetTeacherByIdDto>>
+    public class ResendOtpTeacherCommand : IRequest<TeacherResponseResult<bool>>
     {
         public string CountryCode { get; set; }
         public string PhoneNumber { get; set; }
