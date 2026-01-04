@@ -18,7 +18,22 @@ namespace GradeX.Application.Features.Teachers.Query.AppConfig
                 .Select(x => new AppConfigCountryDto
                 {
                     Id = x.Id,
-                    Name = lang == "en" ? x.EnglishName : x.ArabicName
+                    Name = lang == "en" ? x.EnglishName : x.ArabicName,
+                     AreaCode = x.AreaCode,
+                    CountryCode = x.CountryCode,
+                    flag = x.flag,
+                    Regions = x.Regions
+                                .Select(region => new AppConfigRegionDto
+                                {
+                                    Id = region.Id,
+                                    Name = lang == "en" ? region.EnglishName : region.ArabicName,
+                                    Cities = region.Cities
+                                        .Select(city => new AppConfigCityDto
+                                        {
+                                            Id = city.Id,
+                                            Name = lang == "en" ? city.EnglishName : city.ArabicName
+                                        }).ToList()
+                                }).ToList()
                 })
                 .ToList();
 
