@@ -6,6 +6,7 @@ using GradeX.Application.Features.Teachers.Command.Login;
 using GradeX.Application.Features.Teachers.Command.Registration;
 using GradeX.Application.Features.Teachers.Command.ResendOtp;
 using GradeX.Application.Features.Teachers.Command.ResetPassword;
+using GradeX.Application.Features.Teachers.Query.AppConfig;
 using GradeX.Application.Features.Teachers.Query.GetAll;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Features.Teachers.Query.GetPersonalDateById;
@@ -75,6 +76,14 @@ namespace GradeX.Controllers.Teachers
         }
         [HttpGet("GetPersonalDateById")]
         public async Task<IActionResult> GetPersonalDateById([FromQuery] GetPersonalDateByIdQuery Query)
+        {
+            var result = await _mediator.Send(Query);
+
+            return Ok(result);
+        }
+        [AllowAnonymous]
+        [HttpGet("AppConfig")]
+        public async Task<IActionResult> AppConfig([FromQuery] GetAppConfigQuery Query)
         {
             var result = await _mediator.Send(Query);
 

@@ -3,8 +3,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using System.Linq.Expressions;
-using System.Threading.Tasks;
 
 using Newtonsoft.Json;
 
@@ -12,7 +10,6 @@ namespace GradeX.Infrastructure.Data;
 
 public class GradeXDbContextSeeding
 {
-
     public static async Task SeedData(GradeXDbContext _GradeXDbContext, string contentRootPath, IConfiguration configuration,
                                         ILogger<GradeXDbContextSeeding> logger, int? retry = 0)
     {
@@ -32,6 +29,7 @@ public class GradeXDbContextSeeding
             await SeedTeacherlevels(_GradeXDbContext);
             await SeedLKQualifications(_GradeXDbContext);
             await SeedPaymentMethod(_GradeXDbContext);
+            await SeedDataMaterials(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -427,69 +425,112 @@ public class GradeXDbContextSeeding
             }
         }
     }
+    private static async Task SeedDataMaterials(GradeXDbContext context)
+    {
+        var jsonPath = Path.Combine("SeedData", "MaterialSeedData.json");
+
+        if (!File.Exists(jsonPath))
+            return;
+
+        var entityDataAsJson = await File.ReadAllTextAsync(jsonPath);
+
+        var entities = JsonConvert
+            .DeserializeObject<List<Domain.Entities.Education.Material>>(entityDataAsJson);
+
+        if (entities == null || !entities.Any())
+            return;
+
+        foreach (var entity in entities)
+        {
+            var existingMaterial = await context.Materials
+                .FirstOrDefaultAsync(m => m.Id == entity.Id);
+
+            if (existingMaterial == null)
+            {
+                context.Materials.Add(new Domain.Entities.Education.Material
+                {
+                    Id = entity.Id,
+                    Name = entity.Name,
+                    NameEn = entity.NameEn,
+                    MaterialLevel = entity.MaterialLevel,
+                    IsSeed = true
+                });
+            }
+            else
+            {
+                existingMaterial.IsSeed = true;
+                existingMaterial.Name = entity.Name;
+                existingMaterial.NameEn = entity.NameEn;
+                existingMaterial.MaterialLevel = entity.MaterialLevel;
+            }
+        }
+
+        await context.SaveChangesAsync();
+    }
     public static async Task SeedSuperAdminAsync(GradeXDbContext context)
     {
-        try { 
-             
-        // التأكد من إنشاء قاعدة البيانات
-        await context.Database.EnsureCreatedAsync();
-
-        // التحقق من وجود الدور SuperAdmin
-        var superAdminRole = await context.Roles.FirstOrDefaultAsync(r => r.Name == "SuperAdmin");
-        if (superAdminRole == null)
+        try
         {
-            superAdminRole = new ApplicationRole
-            {
-                Id = Guid.NewGuid().ToString(),
-                Name = "SuperAdmin",
-                NormalizedName = "SUPERADMIN"
-            };
-            context.Roles.Add(superAdminRole);
-            await context.SaveChangesAsync();
-        }
 
-        // التحقق من وجود المستخدم SuperAdmin
-        var superAdminUser = await context.Users.FirstOrDefaultAsync(u => u.UserName == "superadmin");
-        if (superAdminUser == null)
+            // التأكد من إنشاء قاعدة البيانات
+            await context.Database.EnsureCreatedAsync();
+
+            // التحقق من وجود الدور SuperAdmin
+            var superAdminRole = await context.Roles.FirstOrDefaultAsync(r => r.Name == "SuperAdmin");
+            if (superAdminRole == null)
+            {
+                superAdminRole = new ApplicationRole
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    Name = "SuperAdmin",
+                    NormalizedName = "SUPERADMIN"
+                };
+                context.Roles.Add(superAdminRole);
+                await context.SaveChangesAsync();
+            }
+
+            // التحقق من وجود المستخدم SuperAdmin
+            var superAdminUser = await context.Users.FirstOrDefaultAsync(u => u.UserName == "superadmin");
+            if (superAdminUser == null)
+            {
+                var hasher = new PasswordHasher<ApplicationUser>();
+                superAdminUser = new ApplicationUser
+                {
+                    Id = Guid.NewGuid().ToString(),
+                    UserName = "superadmin",
+                    NormalizedUserName = "SUPERADMIN",
+                    FullName = "System Super Admin",
+                    Email = "superadmin@gradex.com",
+                    NormalizedEmail = "SUPERADMIN@GRADEX.COM",
+                    PhoneNumber = "+201000000000",
+                    Auth0Id = string.Empty,
+                    EmailConfirmed = true,
+                    PhoneNumberConfirmed = true,
+                    PasswordHash = hasher.HashPassword(null, "Admin@123") // 🔒 باسورد مشفر
+                };
+
+                context.Users.Add(superAdminUser);
+                await context.SaveChangesAsync();
+
+                // ربط المستخدم بالدور
+                context.UserRoles.Add(new ApplicationUserRole
+                {
+                    UserId = superAdminUser.Id,
+                    RoleId = superAdminRole.Id
+                });
+
+                await context.SaveChangesAsync();
+            }
+        }
+        catch (Exception ex)
         {
-            var hasher = new PasswordHasher<ApplicationUser>();
-            superAdminUser = new ApplicationUser
-            {
-                Id = Guid.NewGuid().ToString(),
-                UserName = "superadmin",
-                NormalizedUserName = "SUPERADMIN",
-                FullName = "System Super Admin",
-                Email = "superadmin@gradex.com",
-                NormalizedEmail = "SUPERADMIN@GRADEX.COM",
-                PhoneNumber = "+201000000000",
-                Auth0Id = string.Empty,
-                EmailConfirmed = true,
-                PhoneNumberConfirmed = true,
-                PasswordHash = hasher.HashPassword(null, "Admin@123") // 🔒 باسورد مشفر
-            };
-
-            context.Users.Add(superAdminUser);
-            await context.SaveChangesAsync();
-
-            // ربط المستخدم بالدور
-            context.UserRoles.Add(new ApplicationUserRole
-            {
-                UserId = superAdminUser.Id,
-                RoleId = superAdminRole.Id
-            });
-
-            await context.SaveChangesAsync();
-        }
-    } catch (Exception ex) {
             throw ex;
-    
+
         }
 
 
 
     }
-
-
     private static async Task SeedPaymentMethod(GradeXDbContext _GradeXDbContext)
     {
         string entityDataAsJson = File.ReadAllText(
