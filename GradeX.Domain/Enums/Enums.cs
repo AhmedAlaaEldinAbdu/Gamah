@@ -303,4 +303,83 @@ public enum Status
     DataNotFound = 5,
     GeneralError = 99,
     InvalidUsernameOrPassword = 9,
-}   
+}
+
+public enum OfferApplyOn
+{
+    ApplicationFees = 1,
+    TuitionFees = 2,
+    Both = 3
+}
+
+public enum OfferField
+{
+    // ===============================
+    // 🎓 الطالب / الملف الدراسي
+    // ===============================
+
+    StudentId = 1,
+    GradeId = 2,
+    StageId = 3,          // ابتدائي / إعدادي / ثانوي
+    ClassroomId = 4,      // الفصل
+
+    IsNewStudent = 10,
+    HasSibling = 11,
+    SiblingsCount = 12,
+
+    Gender = 13,
+    NationalityId = 14,
+    BirthYear = 15,       // مواليد سنة معينة
+
+
+
+    // ===============================
+    // 💰 المصروفات / الرسوم
+    // ===============================
+
+    TuitionAmount = 50,
+    ApplicationFeesAmount = 51,
+    RemainingAmount = 52,
+
+    InstallmentsCount = 53,
+    IsInstallment = 54,
+
+    PaidAmount = 55,
+
+    // ===============================
+    // 🧾 الخدمات
+    // ===============================
+
+    PaidServiceId = 73,
+
+    // ===============================
+    // 💳 الدفع
+    // ===============================
+
+    PaymentMethodId = 90,        // كاش / فيزا / تحويل
+    PaymentMethodType = 91,      // Cash / Card / Bank (لو عندك enum)
+    PaymentDate = 92,
+    DueDate = 93,
+
+    IsFullPayment = 94,          // دفع كامل
+    IsEarlyPayment = 95,         // دفع قبل ميعاد معين
+
+    AlwaysTrue = 200             // عرض عام بدون شروط
+}
+
+
+public enum OfferOperator
+{
+    Equals = 1,
+    NotEquals = 2,
+
+    GreaterThan = 3,
+    GreaterThanOrEqual = 4,
+    LessThan = 5,
+    LessThanOrEqual = 6,
+
+    In = 7,        // "guid1,guid2"
+    NotIn = 8,
+
+    Between = 9    // "min|max" (للأرقام)
+}

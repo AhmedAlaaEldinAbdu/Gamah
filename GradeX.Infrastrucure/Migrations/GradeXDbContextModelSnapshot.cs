@@ -2613,6 +2613,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<decimal?>("Amount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int>("ApplyOn")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -2634,6 +2637,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("MatchAllConditions")
+                        .HasColumnType("bit");
+
                     b.Property<string>("NameAr")
                         .HasColumnType("nvarchar(max)");
 
@@ -2654,9 +2660,56 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("SchoolBrancheId");
+                    b.HasIndex("SchoolBrancheId", "IsActive", "StartDate", "EndDate");
 
-                    b.ToTable("Offers", (string)null);
+                    b.ToTable("Offers", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Offer_AmountOrPercentage", "([OfferType] = 1 AND [Amount] IS NOT NULL AND [Amount] > 0 AND [Percentage] IS NULL) OR ([OfferType] = 2 AND [Percentage] IS NOT NULL AND [Percentage] > 0 AND [Percentage] <= 100 AND [Amount] IS NULL)");
+
+                            t.HasCheckConstraint("CK_Offer_DateRange", "[StartDate] < [EndDate]");
+                        });
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.OfferCondition", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Field")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OfferId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Operator")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OfferId", "Field");
+
+                    b.ToTable("OfferConditions");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Preparation", b =>
@@ -5864,6 +5917,17 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("SchoolBranches");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.School.OfferCondition", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.Offer", "Offer")
+                        .WithMany("Conditions")
+                        .HasForeignKey("OfferId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Offer");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.School.Preparation", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Books.Book", "Book")
@@ -7066,6 +7130,8 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Offer", b =>
                 {
+                    b.Navigation("Conditions");
+
                     b.Navigation("StudentApplicationOffers");
                 });
 
