@@ -1,14 +1,12 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Features.Teachers.Dto;
-using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers.Interface;
 
 namespace GradeX.Application.Features.Teachers.Command.ResetPassword
 {
     public class ResetPasswordTeacherHandler(IMediator _mediator, IPasswordService _passwordService) :
-        IRequestHandler<ResetPasswordTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
+        IRequestHandler<ResetPasswordTeacherCommand, TeacherResponseResult<bool>>
     {
-        public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(ResetPasswordTeacherCommand request, CancellationToken cancellationToken)
+        public async Task<TeacherResponseResult<bool>> Handle(ResetPasswordTeacherCommand request, CancellationToken cancellationToken)
         {
             var user = await _passwordService.ResetPasswordAsync(request.dTO);
             if (!user.IsSuccess)
@@ -24,10 +22,7 @@ namespace GradeX.Application.Features.Teachers.Command.ResetPassword
                     errorDetails
                 );
             }
-
-            var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = user.Value.Id });
-
-            return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "RESET_PASSWORD_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, "RESET_PASSWORD_SUCCESSFULY");
         }
     }
 }

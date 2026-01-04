@@ -1,9 +1,8 @@
-﻿using GradeX.Application.Features.Teachers.Dto;
-using GradeX.Application.Helpers.Dto;
+﻿using GradeX.Application.Helpers.Dto;
 
 namespace GradeX.Application.Features.Teachers.Command.ChangePassword
 {
-    public class ChangePasswordTeacherCommand : IRequest<TeacherResponseResult<GetTeacherByIdDto>>
+    public class ChangePasswordTeacherCommand : IRequest<TeacherResponseResult<bool>>
     {
         public ChangePasswordDTO DTO { get; set; }
     }

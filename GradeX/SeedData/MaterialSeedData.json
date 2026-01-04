@@ -1,0 +1,135 @@
+﻿[
+  {
+    "id": "0e99c514-1cc8-4e5c-902f-6a99937a4a4f",
+    "Name": "اللغة العربية",
+    "NameEn": "Arabic",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "e9842252-df85-43a9-9b42-6e5cc8862733",
+    "Name": "اللغة الإنجليزية",
+    "NameEn": "English",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "d524cdf2-a719-4063-a312-bce990fbe9e3",
+    "Name": "الرياضيات",
+    "NameEn": "Mathematics",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "99d65258-9317-4d65-814a-dc2063452365",
+    "Name": "العلوم",
+    "NameEn": "Science",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "d1df10a5-a391-4079-8e9f-25f28d84116f",
+    "Name": "الدراسات الاجتماعية",
+    "NameEn": "Social Studies",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "bbde7359-cceb-4103-90cb-2fabe45c18e0",
+    "Name": "التربية الدينية",
+    "NameEn": "Religious Education",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "2edabd66-23b6-4112-993c-a9f6e261b830",
+    "Name": "التربية الوطنية",
+    "NameEn": "National Education",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "b45cb4b3-74a7-4f19-a9fd-ad750b016b7f",
+    "Name": "الحاسب الآلي",
+    "NameEn": "Computer Science",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "a2c29937-001d-490e-9fa0-62cd277fd5e8",
+    "Name": "اللغة الفرنسية",
+    "NameEn": "French",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "de5a0636-aadd-47c8-98e2-27d7351f846b",
+    "Name": "اللغة الألمانية",
+    "NameEn": "German",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "c99b7fbb-fcaa-49f1-99df-27db6f8a9650",
+    "Name": "التربية الفنية",
+    "NameEn": "Art Education",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "f29bc620-0ade-4248-8184-d7d856c90f71",
+    "Name": "التربية الموسيقية",
+    "NameEn": "Music Education",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "33883f72-8545-4370-8aaa-23433935522d",
+    "Name": "التربية الرياضية",
+    "NameEn": "Physical Education",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "7423d696-b114-4fdb-9e94-2d4b31fff376",
+    "Name": "الاقتصاد",
+    "NameEn": "Economics",
+    "MaterialLevel": 1,
+    "IsSeed": true
+  },
+  {
+    "id": "acd14569-f9fa-42c6-afd6-850970e137d8",
+    "Name": "الفلسفة",
+    "NameEn": "Philosophy",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "8ffae7d0-e277-46bd-b91f-0f8c5f3be528",
+    "Name": "علم النفس",
+    "NameEn": "Psychology",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "b0cca146-feae-444f-9401-85b1abe7a36a",
+    "Name": "أحياء",
+    "NameEn": "Biology",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "ee4e51ca-7965-47ab-8edc-4a7bfd140f27",
+    "Name": "كيمياء",
+    "NameEn": "Chemistry",
+    "MaterialLevel": 2,
+    "IsSeed": true
+  },
+  {
+    "id": "e5fc07dd-0ecf-429d-a5b6-d72421070848",
+    "Name": "فيزياء",
+    "NameEn": "Physics",
+    "MaterialLevel": 3,
+    "IsSeed": true
+  }
+]
