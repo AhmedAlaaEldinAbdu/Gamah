@@ -1,12 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using GradeX.Application.Features.Teachers.Dto;
 
 namespace GradeX.Application.Features.Teachers.Command.Edit
 {
-    internal class EditTeacherCommand 
+    public class EditTeacherCommand : IRequest<TeacherResponseResult<GetTeacherByIdDto>>
     {
+        public EditTeacherCommand(Guid id, EditTeacherDto dto)
+        {
+            Id = id;
+            Dto = dto;
+        }
+
+        public Guid Id { get; set; }
+        public EditTeacherDto Dto { get; set; }
     }
 }

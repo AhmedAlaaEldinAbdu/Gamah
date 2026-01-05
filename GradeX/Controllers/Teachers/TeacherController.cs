@@ -1,7 +1,7 @@
 ﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Parent.Command.ResendOtp;
 using GradeX.Application.Features.Teachers.Command.ChangePassword;
 using GradeX.Application.Features.Teachers.Command.ConfirmOtp;
+using GradeX.Application.Features.Teachers.Command.Edit;
 using GradeX.Application.Features.Teachers.Command.Login;
 using GradeX.Application.Features.Teachers.Command.Registration;
 using GradeX.Application.Features.Teachers.Command.ResendOtp;
@@ -25,7 +25,12 @@ namespace GradeX.Controllers.Teachers
             var result = await _mediator.Send(command);
             return Ok(result);
         }
-
+        [HttpPut]
+        public async Task<IActionResult> Edit([FromForm] EditTeacherCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
         [AllowAnonymous]
         [HttpPost("Login")]
         public async Task<IActionResult> Login(LoginRequestDTO Dto)
