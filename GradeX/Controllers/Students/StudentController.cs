@@ -55,7 +55,7 @@ public class StudentController : BaseController
     [HttpPut]
     public async Task<IActionResult> Update([FromForm] Guid Id, [FromForm] string ImagePath, [FromForm] CreateStudentDto Dto)
     {
-        var result = await _mediator.Send(new UpdateStudentCommand { Id = Id,ProfilePicturePath=ImagePath, Dto = Dto });
+        var result = await _mediator.Send(new UpdateStudentCommand { Id = Id, ProfilePicturePath = ImagePath, Dto = Dto });
         return Ok(result);
     }
 

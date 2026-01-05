@@ -3589,6 +3589,61 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("StudentApplicationPaidServices", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentDelegation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CarPlateLetters")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CarPlateNumbers")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("DrivingLicenseImagePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IdentityImagePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MobileNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OtherPersonName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PersonType")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("StudentDelegations", (string)null);
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentHomework.StudentHomework", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6271,6 +6326,17 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("TuitionFeesPaidService");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentDelegation", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("StudentDelegations")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Students.StudentHomework.StudentHomework", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.Material", "Material")
@@ -7246,6 +7312,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("RequestAppointments");
 
                     b.Navigation("StudentApplications");
+
+                    b.Navigation("StudentDelegations");
 
                     b.Navigation("StudentHomeworks");
 
