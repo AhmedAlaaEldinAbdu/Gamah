@@ -7,8 +7,8 @@ namespace GradeX.Domain.Entities.School
         public string? Name { get; set; }
         public string? NameEn { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
-        public Guid MaterialId { get; set; }
-        public virtual Material Material { get; set; } //التخصص
+        public Guid? MaterialId { get; set; }
+        public virtual Material? Material { get; set; } //التخصص
         public string? JobDescription { get; set; }
         public string? JobDescriptionEn { get; set; }
         public string? JobResponsibilities { get; set; }
