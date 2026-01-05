@@ -1,16 +1,11 @@
 ﻿
-
-using GradeX.Application.Features.School.Offer.Dtos;
-
-namespace GradeX.Application.Features.School.Offer.Queries.GetAll
+namespace GradeX.Application.Features.Offers.Queries.GetAll
 {
-    public class GetAllOffersQuery : IRequest<ResponseResult<GetAllOffersDto>>
+    public class GetAllOffersQuery : IRequest<ResponseResult<GetAllOfferDto>>
     {
-        public GetAllOffersRequest Request { get; set; }
+        public int PageIndex { get; set; } = 1;
+        public int PageSize { get; set; } = 10;
 
-        public GetAllOffersQuery(GetAllOffersRequest request)
-        {
-            Request = request;
-        }
+
     }
 }

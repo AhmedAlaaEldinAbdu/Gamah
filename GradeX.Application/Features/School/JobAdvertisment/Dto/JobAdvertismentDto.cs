@@ -10,7 +10,7 @@
         public string SchoolNameEn { get; set; }
         public int ApplicantsCount { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
-        public Guid MaterialId { get; set; } //التخصص
+        public Guid? MaterialId { get; set; } //التخصص
         public string MaterialNameAr { get; set; }
         public string? JobDescription { get; set; }
         public string? JobDescriptionEn { get; set; }

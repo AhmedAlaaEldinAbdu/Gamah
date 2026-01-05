@@ -20,9 +20,14 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
                    .HasForeignKey(e => e.TeacherId)
                    .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasOne(e => e.AcademicSubSystem)
+             .WithMany(t => t.Experainces)
+             .HasForeignKey(e => e.AcademicSubSystemId)
+             .OnDelete(DeleteBehavior.Cascade);
+
             // Relationship with LKTeacherLevel
             builder.HasOne(e => e.LKTeacherLevel)
-                   .WithMany() // نفترض أن LKTeacherLevel ليس له ICollection<Experaince>
+                   .WithMany(t => t.Experainces)
                    .HasForeignKey(e => e.LKTeacherLevelId)
                    .OnDelete(DeleteBehavior.SetNull);
 

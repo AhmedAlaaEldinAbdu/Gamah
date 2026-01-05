@@ -58,6 +58,8 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
     public DbSet<Domain.Entities.School.Attendance> Attendances { get; set; }
     public DbSet<Domain.Entities.School.Offer> Offers { get; set; }
+    public DbSet<Domain.Entities.School.OfferCondition> OfferConditions { get; set; }
+
     public DbSet<Lessons> Lessons { get; set; }
     public DbSet<LessonsStudent> LessonsStudent { get; set; }
     public DbSet<LessonsAttachment> LessonsAttachment { get; set; }

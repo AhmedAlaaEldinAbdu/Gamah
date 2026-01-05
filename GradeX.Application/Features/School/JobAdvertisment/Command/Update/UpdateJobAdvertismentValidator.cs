@@ -55,12 +55,12 @@
                         .WithMessage("InvalidSchoolBranchId");
 
                     // المادة الأساسية
-                    RuleFor(x => x.requestDto.MaterialId)
-                        .NotEmpty().WithMessage("MaterialIdIsRequired")
-                        .MustAsync(async (id, _) =>
-                            await _unitOfWork.Repository<Domain.Entities.Education.Material>()
-                                .ExistsAsync(id))
-                        .WithMessage("InvalidMaterialId");
+                    //RuleFor(x => x.requestDto.MaterialId)
+                    //    .NotEmpty().WithMessage("MaterialIdIsRequired")
+                    //    .MustAsync(async (id, _) =>
+                    //        await _unitOfWork.Repository<Domain.Entities.Education.Material>()
+                    //            .ExistsAsync(id))
+                    //    .WithMessage("InvalidMaterialId");
 
                     // المواد المضافة
                     RuleForEach(x => x.requestDto.JobAdvertismentMaterialDto)

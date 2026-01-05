@@ -25,7 +25,6 @@ namespace GradeX.Application.Common.Mapper
             LKTeacherLevelMapping();
             LKAdministrativePositionMapping();
             StudentMapping();
-            OfferMapping();
             MaterialMapping();
             LKPaymentMethodMapping();
             MonthlyCalendarMapping();
