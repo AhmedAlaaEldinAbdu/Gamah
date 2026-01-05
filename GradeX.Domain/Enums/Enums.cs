@@ -94,7 +94,8 @@ public enum SocialStatus
 public enum WorkShedule
 {
     FullTime = 1,
-    BartTime = 2
+    BartTime = 2,
+    Both=3,
 }
 
 //public enum AcademicSystemType

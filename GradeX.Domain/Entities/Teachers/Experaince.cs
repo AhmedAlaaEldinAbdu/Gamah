@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -12,6 +13,8 @@ namespace GradeX.Domain.Entities.Teachers
         public virtual Teacher Teacher { get; set; }
         public Guid? LKTeacherLevelId { get; set; }
         public virtual LKTeacherLevel? LKTeacherLevel { get; set; }
+        public Guid AcademicSubSystemId { get; set; }
+        public virtual Domain.Entities.Education.AcademicSubSystem? AcademicSubSystem { get; set; }
         public string SchoolName { get; set; }
         public virtual ICollection<ExperainceStage> ExperainceStages { get; set; } = new HashSet<ExperainceStage>();
 

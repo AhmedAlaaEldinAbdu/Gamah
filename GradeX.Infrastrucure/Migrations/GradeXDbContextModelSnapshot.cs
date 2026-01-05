@@ -1988,7 +1988,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("MaterialId")
+                    b.Property<Guid?>("MaterialId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int?>("MaximumSalary")
@@ -4067,6 +4067,9 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("AcademicSubSystemId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -4103,6 +4106,8 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AcademicSubSystemId");
 
                     b.HasIndex("LKTeacherLevelId");
 
@@ -5625,8 +5630,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Education.Material", "Material")
                         .WithMany()
                         .HasForeignKey("MaterialId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
                         .WithMany("JobAdvertisement")
@@ -6430,8 +6434,14 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Teachers.Experaince", b =>
                 {
+                    b.HasOne("GradeX.Domain.Entities.Education.AcademicSubSystem", "AcademicSubSystem")
+                        .WithMany("Experainces")
+                        .HasForeignKey("AcademicSubSystemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKTeacherLevel", "LKTeacherLevel")
-                        .WithMany()
+                        .WithMany("Experainces")
                         .HasForeignKey("LKTeacherLevelId")
                         .OnDelete(DeleteBehavior.SetNull);
 
@@ -6440,6 +6450,8 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("TeacherId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AcademicSubSystem");
 
                     b.Navigation("LKTeacherLevel");
 
@@ -6867,6 +6879,8 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.Navigation("AcademicsystemSubSystems");
 
+                    b.Navigation("Experainces");
+
                     b.Navigation("Grades");
                 });
 
@@ -7038,6 +7052,8 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKTeacherLevel", b =>
                 {
+                    b.Navigation("Experainces");
+
                     b.Navigation("JobAdvertisements");
                 });
 
