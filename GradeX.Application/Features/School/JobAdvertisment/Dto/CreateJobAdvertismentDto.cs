@@ -6,7 +6,7 @@
         public string NameEn { get; set; }
         public Guid SchoolBranchId { get; set; }
         public QualificationType QualificationType { get; set; } //نوع الوظيفة
-        public Guid MaterialId { get; set; } //التخصص
+        public Guid? MaterialId { get; set; } //التخصص
         public string? JobDescription { get; set; }
         public string? JobDescriptionEn { get; set; }
         public string? JobResponsibilities { get; set; }

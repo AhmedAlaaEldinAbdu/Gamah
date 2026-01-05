@@ -18,12 +18,22 @@ namespace GradeX.Domain.Entities.School
 
         // لو النوع نسبة Percentage
         public decimal? Percentage { get; set; }
+        public OfferApplyOn ApplyOn { get; set; } = OfferApplyOn.Both;
 
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
 
+        public bool IsActive { get; set; } = true;
+
+        // true = AND ، false = OR
+        public bool MatchAllConditions { get; set; } = true;
+
+        public virtual ICollection<OfferCondition> Conditions { get; set; }
+            = new HashSet<OfferCondition>();
+
+
+
         // حالة العرض
-        public bool IsActive { get; set; }
         public virtual ICollection<StudentApplicationOffer> StudentApplicationOffers { get; set; } = new HashSet<StudentApplicationOffer>();
 
     }
