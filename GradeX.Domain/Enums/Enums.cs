@@ -94,7 +94,8 @@ public enum SocialStatus
 public enum WorkShedule
 {
     FullTime = 1,
-    BartTime = 2
+    BartTime = 2 ,
+    Both = 3 
 }
 
 //public enum AcademicSystemType
@@ -303,4 +304,17 @@ public enum Status
     DataNotFound = 5,
     GeneralError = 99,
     InvalidUsernameOrPassword = 9,
-}   
+}
+
+
+public enum DelegationPersonType
+{
+    Father = 1,        // والد
+    Mother = 2,        // والدة
+    Driver = 3,        // سائق
+    BuildingGuard = 4,// حارس العقار
+    Nanny = 5,         // مربية
+    Other = 6          // أخرى
+}
+
+

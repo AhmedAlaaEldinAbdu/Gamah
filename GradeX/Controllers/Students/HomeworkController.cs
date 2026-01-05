@@ -1,9 +1,9 @@
 ﻿
 using GradeX.Api.Controllers;
-using GradeX.Application.Features.Student.StudentHomework.Query.GetById;
-using GradeX.Application.Features.Student.StudentHomework.Query.GetByStudentId;
 using GradeX.Application.Features.StudentHomework.Command.Create;
 using GradeX.Application.Features.StudentHomework.Dto;
+using GradeX.Application.Features.StudentHomework.Query.GetById;
+using GradeX.Application.Features.StudentHomework.Query.GetByStudentId;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Students

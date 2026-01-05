@@ -1,6 +1,12 @@
 
 using GradeX.Api.Controllers;
 using GradeX.Application.Features.Student.Queries.GetByParentId;
+using GradeX.Application.Features.StudentDelegation.Command.Create;
+using GradeX.Application.Features.StudentDelegation.Command.Delete;
+using GradeX.Application.Features.StudentDelegation.Command.Update;
+using GradeX.Application.Features.StudentDelegation.Dto;
+using GradeX.Application.Features.StudentDelegation.Query.GetAll;
+using GradeX.Application.Features.StudentDelegation.Query.GetById;
 using GradeX.Application.Features.Students.Commands.Create;
 using GradeX.Application.Features.Students.Commands.Delete;
 using GradeX.Application.Features.Students.Commands.Update;
@@ -15,16 +21,9 @@ public class StudentController : BaseController
     /// ?? Get all  with pagination
     /// </summary>
     [HttpGet]
-    public async Task<IActionResult> GetAll([FromQuery] GetAllStudentsQuery Query)
+    public async Task<IActionResult> GetAll([FromQuery] GetAllStudentDelegationsRequest dto)
     {
-        var result = await _mediator.Send(Query);
-
-        return Ok(result);
-    }
-    [HttpGet("ByParentId")]
-    public async Task<IActionResult> GetStudents([FromQuery] GetByParentIdQuery Query)
-    {
-        var result = await _mediator.Send(Query);
+        var result = await _mediator.Send(new GetAllStudentDelegationsQuery(dto));
 
         return Ok(result);
     }
@@ -35,7 +34,7 @@ public class StudentController : BaseController
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)
     {
-        var result = await _mediator.Send(new GetStudentByIdQuery { Id = id });
+        var result = await _mediator.Send(new GetStudentDelegationByIdQuery(id));
         return Ok(result);
     }
 
@@ -43,9 +42,9 @@ public class StudentController : BaseController
     /// ?? Create 
     /// </summary>
     [HttpPost]
-    public async Task<IActionResult> Create([FromForm] CreateStudentDto Dto)
+    public async Task<IActionResult> Create([FromForm] CreateStudentDelegationDto Dto)
     {
-        var result = await _mediator.Send(new CreateStudentCommand { Dto = Dto });
+        var result = await _mediator.Send(new CreateStudentDelegationCommand(Dto));
         return Ok(result);
     }
 
@@ -53,9 +52,9 @@ public class StudentController : BaseController
     /// ?? Update 
     /// </summary>
     [HttpPut]
-    public async Task<IActionResult> Update([FromForm] Guid Id, [FromForm] string ImagePath, [FromForm] CreateStudentDto Dto)
+    public async Task<IActionResult> Update([FromForm] Guid Id, [FromForm] CreateStudentDelegationDto Dto)
     {
-        var result = await _mediator.Send(new UpdateStudentCommand { Id = Id,ProfilePicturePath=ImagePath, Dto = Dto });
+        var result = await _mediator.Send(new UpdateStudentDelegationCommand(Id , Dto));
         return Ok(result);
     }
 
@@ -65,7 +64,7 @@ public class StudentController : BaseController
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)
     {
-        var result = await _mediator.Send(new DeleteStudentCommand { Id = id });
+        var result = await _mediator.Send(new DeleteStudentDelegationCommand(id));
         return Ok(result);
     }
 }
