@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.StudentDelegation.Query.GetAll
         {
             var pagination = new PaginationResultDto();
             var list = _unitOfWork.Repository<Domain.Entities.Students.StudentDelegation>()
-                    .GetAllAsTracking(x => !x.IsDeleted , request.Request.PageIndex , request.Request.PageSize , ref pagination)
+                    .GetAllAsTracking(x => x.StudentId == request.StudentId , request.Request.PageIndex , request.Request.PageSize , ref pagination)
                     .Select(x => new StudentDelegationDto()
                     {
                         Id = x.Id,

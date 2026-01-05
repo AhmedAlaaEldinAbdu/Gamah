@@ -12,8 +12,8 @@ public enum AppointmentReciver
 }
 public enum LeaveCategory
 {
-    Static = 1, 
-    Official = 2  
+    Static = 1,
+    Official = 2
 }
 public enum MonthlyCalendarDuration
 
@@ -34,14 +34,14 @@ public enum PermissionType
 }
 public enum AppLanguage
 {
-    English=1,
-    Arabic =2
+    English = 1,
+    Arabic = 2
 }
 public enum UserType
 {
-    Admin=1, 
-    Teacher=2,
-    Parent=3,  
+    Admin = 1,
+    Teacher = 2,
+    Parent = 3,
 
 }
 public enum NoteType
@@ -64,7 +64,7 @@ public enum NoticePeriod
 }
 public enum Nationality
 {
-    All =1,
+    All = 1,
     DeterminNationality = 2
 }
 public enum Salary
@@ -94,8 +94,8 @@ public enum SocialStatus
 public enum WorkShedule
 {
     FullTime = 1,
-    BartTime = 2 ,
-    Both = 3 
+    BartTime = 2,
+    Both = 3,
 }
 
 //public enum AcademicSystemType
@@ -174,7 +174,7 @@ public enum IdentityType
 
 public enum TransferDuration
 {
-  TwoWeeks =1,
+    TwoWeeks = 1,
 }
 
 public enum ApplicationStatus
@@ -183,13 +183,13 @@ public enum ApplicationStatus
     Reject = 2, //مرفوض
     Pending = 3, //قيد المراجعة
     Deleted = 4, //محذوف
-    Archived =5, //مؤرشف
+    Archived = 5, //مؤرشف
     InterviewScheduled = 6 // تم تحديد مقابلة
 }
 
 public enum AttendanceStatus
 {
-    Present =1, // حاضر
+    Present = 1, // حاضر
     Absent, // غائب
     Late, // متأخر 
     EarlyLeave // خارج مبكر
@@ -206,7 +206,7 @@ public enum OfferType
     Amount = 1,      // قيمة ثابتة
     Percentage = 2  // نسبة
 }
- public enum StudentApplicationStatus
+public enum StudentApplicationStatus
 {
     Accept = 1, //مقبول
     Reject = 2, //مرفوض
@@ -306,6 +306,84 @@ public enum Status
     InvalidUsernameOrPassword = 9,
 }
 
+public enum OfferApplyOn
+{
+    ApplicationFees = 1,
+    TuitionFees = 2,
+    Both = 3
+}
+
+public enum OfferField
+{
+    // ===============================
+    // 🎓 الطالب / الملف الدراسي
+    // ===============================
+
+    StudentId = 1,
+    GradeId = 2,
+    StageId = 3,          // ابتدائي / إعدادي / ثانوي
+    ClassroomId = 4,      // الفصل
+
+    IsNewStudent = 10,
+    HasSibling = 11,
+    SiblingsCount = 12,
+
+    Gender = 13,
+    NationalityId = 14,
+    BirthYear = 15,       // مواليد سنة معينة
+
+
+
+    // ===============================
+    // 💰 المصروفات / الرسوم
+    // ===============================
+
+    TuitionAmount = 50,
+    ApplicationFeesAmount = 51,
+    RemainingAmount = 52,
+
+    InstallmentsCount = 53,
+    IsInstallment = 54,
+
+    PaidAmount = 55,
+
+    // ===============================
+    // 🧾 الخدمات
+    // ===============================
+
+    PaidServiceId = 73,
+
+    // ===============================
+    // 💳 الدفع
+    // ===============================
+
+    PaymentMethodId = 90,        // كاش / فيزا / تحويل
+    PaymentMethodType = 91,      // Cash / Card / Bank (لو عندك enum)
+    PaymentDate = 92,
+    DueDate = 93,
+
+    IsFullPayment = 94,          // دفع كامل
+    IsEarlyPayment = 95,         // دفع قبل ميعاد معين
+
+    AlwaysTrue = 200             // عرض عام بدون شروط
+}
+
+
+public enum OfferOperator
+{
+    Equals = 1,
+    NotEquals = 2,
+
+    GreaterThan = 3,
+    GreaterThanOrEqual = 4,
+    LessThan = 5,
+    LessThanOrEqual = 6,
+
+    In = 7,        // "guid1,guid2"
+    NotIn = 8,
+
+    Between = 9    // "min|max" (للأرقام)
+}
 
 public enum DelegationPersonType
 {
@@ -316,5 +394,3 @@ public enum DelegationPersonType
     Nanny = 5,         // مربية
     Other = 6          // أخرى
 }
-
-
