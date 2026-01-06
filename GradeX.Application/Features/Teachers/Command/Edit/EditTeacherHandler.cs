@@ -107,7 +107,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             {
                 await qualificationRepo.AddAsync(new TeacherQualification
                 {
-                    Id = q.LKQualificationId,
+                    TeacherId = request.Id,
+                    LKQualificationId = q.LKQualificationId,
                     GraduationYear = q.GraduationYear,
                     College = q.College,
                     Specialty = q.Specialty,
@@ -155,7 +156,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                 {
                     TeacherId = teacher.Id,
                     LKTeacherLevelId = expDto.LKTeacherLevelId,
-                    SchoolName = expDto.SchoolName,
+                    SchoolName = string.IsNullOrEmpty(expDto.SchoolName) ? "N/A" : expDto.SchoolName,
                     AcademicSubSystemId = expDto.AcademicSubSystemId,
                     StartDate = expDto.StartDate,
                     EndDate = expDto.IsPresent != true ? expDto.EndDate : null,

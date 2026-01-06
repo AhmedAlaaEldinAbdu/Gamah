@@ -49,7 +49,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
     public class EditTeacherExperienceDto
     {
         public Guid? LKTeacherLevelId { get; set; }
-        public string SchoolName { get; set; }
+        public string? SchoolName { get; set; }
         public Guid AcademicSubSystemId { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
