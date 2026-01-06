@@ -2,8 +2,6 @@
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.Teachers;
-using MediatR;
 using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Teachers.Command.Edit
@@ -27,47 +25,45 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             if (teacher == null)
                 throw new NotFoundException("Teacher not found");
 
-            var dto = request.Dto;
+            #region UserData
 
-            #region User Data
-
-            teacher.User.FullName = dto.FullName;
-            teacher.User.LKCountryId = dto.LKCountryId;
-            teacher.User.appLanguage = dto.appLanguage;
-            teacher.User.userType = dto.UserType;
-            teacher.User.Email = dto.Email;
-            teacher.User.CountryCode = dto.CountryCode;
-            teacher.User.PhoneNumber = dto.PhoneNumber;
-            teacher.User.CityId = dto.CityId;
-            teacher.User.RegionId = dto.RegionId;
-            teacher.User.DistrictName = dto.DistrictName;
-            teacher.User.StreetName = dto.StreetName;
-            teacher.User.BuildingNumber = dto.BuildingNumber;
-            teacher.User.Latitude = dto.Latitude;
-            teacher.User.Longitude = dto.Longitude;
-            teacher.User.LocationUrl = dto.LocationUrl;
+            teacher.User.FullName = request.FullName;
+            teacher.User.LKCountryId = request.LKCountryId;
+            teacher.User.appLanguage = request.appLanguage;
+            teacher.User.userType = request.UserType;
+            teacher.User.Email = request.Email;
+            teacher.User.CountryCode = request.CountryCode;
+            teacher.User.PhoneNumber = request.PhoneNumber;
+            teacher.User.CityId = request.CityId;
+            teacher.User.RegionId = request.RegionId;
+            teacher.User.DistrictName = request.DistrictName;
+            teacher.User.StreetName = request.StreetName;
+            teacher.User.BuildingNumber = request.BuildingNumber;
+            teacher.User.Latitude = request.Latitude;
+            teacher.User.Longitude = request.Longitude;
+            teacher.User.LocationUrl = request.LocationUrl;
 
             #endregion
 
-            #region Teacher Basic Info
+            #region Teacher
 
-            teacher.Job = dto.Job;
-            teacher.BerthDate = dto.BerthDate;
-            teacher.NationalityId = dto.NationalityId;
-            teacher.Indrodaction = dto.Indrodaction;
-            teacher.SocialStatus = dto.SocialStatus;
-            teacher.IdentityType = dto.IdentityType;
-            teacher.IdentityNumber = dto.IdentityNumber;
+            teacher.Job = request.Job;
+            teacher.BerthDate = request.BerthDate;
+            teacher.NationalityId = request.NationalityId;
+            teacher.Indrodaction = request.Indrodaction;
+            teacher.SocialStatus = request.SocialStatus;
+            teacher.IdentityType = request.IdentityType;
+            teacher.IdentityNumber = request.IdentityNumber;
 
             #endregion
 
-            #region Profile Picture
+            #region ProfilePicture
 
-            if (dto.PictureProfilePath != null)
+            if (request.PictureProfilePath != null)
             {
                 teacher.PictureProfilePath =
                     await Upload.UploadFileSmartAsync(
-                        dto.PictureProfilePath,
+                        request.PictureProfilePath,
                         _hosting,
                         "Teachers/Profile");
             }
@@ -76,14 +72,20 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
             #region Resume & Intro Video
 
-            if (!string.IsNullOrEmpty(dto.ResumeFile))
-                teacher.ResumeFile = dto.ResumeFile;
+            if (request.ResumeFile != null)
+            {
+                teacher.ResumeFile =
+                    await Upload.UploadFileSmartAsync(
+                        request.IntroVideo,
+                        _hosting,
+                        "Teachers/ResumeFile");
+            }
 
-            if (dto.IntroVideo != null)
+            if (request.IntroVideo != null)
             {
                 teacher.IntroVideo =
                     await Upload.UploadFileSmartAsync(
-                        dto.IntroVideo,
+                        request.IntroVideo,
                         _hosting,
                         "Teachers/IntroVideos");
             }
@@ -92,7 +94,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
             #region Qualifications 
 
-            var qualificationRepo = _unitOfWork.LKRepository<LKQualification>();
+            var qualificationRepo = _unitOfWork.Repository<TeacherQualification>();
 
             var oldQualifications = qualificationRepo
                 .GetAllAsTracking(x => x.TeacherId == teacher.Id)
@@ -101,9 +103,9 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             if (oldQualifications.Any())
                 await qualificationRepo.DeleteRangeAsync(oldQualifications);
 
-            foreach (var q in dto.Qualifications)
+            foreach (var q in request.Qualifications)
             {
-                await qualificationRepo.AddAsync(new LKQualification
+                await qualificationRepo.AddAsync(new TeacherQualification
                 {
                     Id = q.LKQualificationId,
                     GraduationYear = q.GraduationYear,
@@ -121,7 +123,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
             #endregion
 
-            #region Experiences (DELETE & ADD)
+            #region Experiences 
 
             var experienceRepo = _unitOfWork.Repository<Experaince>();
             var stageRepo = _unitOfWork.Repository<ExperainceStage>();
@@ -147,15 +149,16 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
             await experienceRepo.DeleteRangeAsync(oldExperiences);
 
-            foreach (var expDto in dto.Experience)
+            foreach (var expDto in request.Experience)
             {
                 var experience = new Experaince
                 {
                     TeacherId = teacher.Id,
                     LKTeacherLevelId = expDto.LKTeacherLevelId,
                     SchoolName = expDto.SchoolName,
+                    AcademicSubSystemId = expDto.AcademicSubSystemId,
                     StartDate = expDto.StartDate,
-                    EndDate = expDto.IsPresent ? null : expDto.EndDate,
+                    EndDate = expDto.IsPresent != true ? expDto.EndDate : null,
                     IsPresent = expDto.IsPresent
                 };
 
@@ -195,7 +198,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
             await languageRepo.DeleteRangeAsync(oldLanguages);
 
-            foreach (var lang in dto.Languages)
+            foreach (var lang in request.Languages)
             {
                 await languageRepo.AddAsync(new TeacherLanguage
                 {
@@ -217,7 +220,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
             await courseRepo.DeleteRangeAsync(oldCourses);
 
-            foreach (var course in dto.Courses)
+            foreach (var course in request.Courses)
             {
                 await courseRepo.AddAsync(new TrainingCourse
                 {

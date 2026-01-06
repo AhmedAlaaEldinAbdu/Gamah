@@ -22,17 +22,15 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
 
             // Relationship with LKLanguage
             builder.HasOne(tl => tl.LKLanguage)
-                   .WithMany() // نفترض أن LKLanguage ليس له ICollection<TeacherLanguage>
+                   .WithMany(t => t.TeacherLanguages) 
                    .HasForeignKey(tl => tl.LKLanguageId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
 
             // Relationship with LKLevel (Language Level)
             builder.HasOne(tl => tl.LKLanguageLevel)
-                   .WithMany() // نفترض أن LKLevel ليس له ICollection<TeacherLanguage>
+                   .WithMany(t => t.TeacherLanguages) 
                    .HasForeignKey(tl => tl.LKLanguageLevelId)
-                   .OnDelete(DeleteBehavior.Restrict);
-
-            // Optional: Configure auditable fields if needed
+                   .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

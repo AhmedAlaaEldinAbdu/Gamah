@@ -19,21 +19,13 @@ namespace GradeX.Domain.Entities.Teachers
         public Guid? LKTeacherLevelId { get; set; }
         public virtual LKTeacherLevel? LKTeacherLevel { get; set; }
         public virtual ICollection<TeacherMaterial> TeacherMaterials { get; set; } = new HashSet<TeacherMaterial>();
-
         public IdentityType? IdentityType { get; set; }
         public string? IdentityNumber { get; set; }
-
         public string?  DraivingLicenseNumber { get; set; }
         public SocialStatus? SocialStatus{ get; set; }
-
         public string? Indrodaction { get; set; }
-        public virtual ICollection<LKQualification> LKQualification { get; set; } = new HashSet<LKQualification>();
         public virtual ICollection<Experaince> Experainces { get; set; } = new HashSet<Experaince>();
         public virtual ICollection<TeacherLanguage> TeacherLanguages { get; set; } = new HashSet<TeacherLanguage>();
-
-        public Guid? TechnicalSkillId { get; set; }
-        public virtual TechnicalSkill? TechnicalSkill { get; set; }
-
         public virtual ICollection<TrainingCourse> TrainingCourses { get; set; } = new HashSet<TrainingCourse>();
         public string? ResumeFile { get; set; }
         public string? IntroVideo { get; set; }
@@ -45,7 +37,6 @@ namespace GradeX.Domain.Entities.Teachers
         public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>();
         public string? PictureProfilePath { get; set; }
         public virtual ICollection<MessageTeachers> MessageTeachers { get; set; } = new HashSet<MessageTeachers>();
-
-
+        public virtual ICollection<TeacherQualification> Qualifications { get; set; } = new HashSet<TeacherQualification>();
     }
 }

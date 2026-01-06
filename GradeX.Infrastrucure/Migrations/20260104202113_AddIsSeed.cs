@@ -14,7 +14,7 @@ namespace GradeX.Infrastructure.Migrations
                 name: "IsSeed",
                 table: "Materials",
                 type: "bit",
-                nullable: false,
+                nullable: true,
                 defaultValue: false);
         }
 

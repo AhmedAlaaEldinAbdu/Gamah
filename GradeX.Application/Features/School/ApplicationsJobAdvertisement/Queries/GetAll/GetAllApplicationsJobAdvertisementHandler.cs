@@ -17,7 +17,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                 && (string.IsNullOrEmpty(request.Request.Search) || x.Teacher.User.FullName.Contains(request.Request.Search))
                 && (request.Request.WorkShedule == null || x.WorkShedule == request.Request.WorkShedule)
                 && (request.Request.NationalityId == null || x.Teacher.NationalityId == request.Request.NationalityId)
-                && (request.Request.LKQualificationId == null || x.Teacher.LKQualification.Select(x => x.Id).ToList().Contains(LKQualificationId))
+                && (request.Request.LKQualificationId == null || x.Teacher.Qualifications.Select(x => x.Id).ToList().Contains(LKQualificationId))
                 && (request.Request.ExperienceYears == null || x.ExperienceYears == request.Request.ExperienceYears)
                 , request.Request.PageIndex, request.Request.PageSize, ref pagination)
                 .Select(x => new ApplicationsJobAdvertisementDto()
@@ -54,11 +54,11 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                     BuildingNumber = x.Teacher.User.BuildingNumber ?? "",
                     DistrictName = x.Teacher.User.DistrictName ?? "",
                     MeetingLink = x.MeetingLink ?? "",
-                    lKQualificationDtos = x.Teacher.LKQualification.Where(x => !x.IsDeleted)
+                    lKQualificationDtos = x.Teacher.Qualifications.Where(x => !x.IsDeleted)
                      .Select(x => new Dto.QualificationDto()
                      {
-                         ArabicName = x.ArabicName ?? "",
-                         EnglishName = x.EnglishName ?? "",
+                         ArabicName = x.LKQualification.ArabicName ?? "",
+                         EnglishName = x.LKQualification.EnglishName ?? "",
                          Id = x.Id,
 
                      }).ToList()

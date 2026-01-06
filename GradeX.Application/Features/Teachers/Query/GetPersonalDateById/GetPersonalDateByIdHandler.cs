@@ -46,10 +46,10 @@ namespace GradeX.Application.Features.Teachers.Query.GetPersonalDateById
                             Longitude = x.User.Longitude,
 
                         },
-                        Qualifications = x.LKQualification.Select(x => new QualificationDto
+                        Qualifications = x.Qualifications.Select(x => new QualificationDto
                         {
-                            ArabicName = x.ArabicName,
-                            EnglishName = x.EnglishName,
+                            ArabicName = x.LKQualification.ArabicName,
+                            EnglishName = x.LKQualification.EnglishName,
                             College = x.College,
                             GraduationYear = x.GraduationYear,
                             Specialty = x.Specialty,
@@ -72,19 +72,10 @@ namespace GradeX.Application.Features.Teachers.Query.GetPersonalDateById
                             EndDate = x.EndDate,
 
                         }).ToList(),
-                        technicalSkill = new TechnicalSkillDto
-                        {
-                            LevelArabicName = x.TechnicalSkill.LKLanguageLevel.ArabicName,
-                            LevelEnglishName = x.TechnicalSkill.LKLanguageLevel.EnglishName,
-                            technicalApps = x.TechnicalSkill.TechnicalApps.Select(a => new TechnicalAppDto
-                            {
-                                Name = a.Name,
-                            }).ToList(),
-                        },
                         attachment = new AttachmentDto
                         {
                             ResumeFile = x.ResumeFile,
-                            QualificationcertificateUrls = x.LKQualification.Select(x => x.certificateUrl).ToList(),
+                           // QualificationcertificateUrls = x.LKQualification.Select(x => x.certificateUrl).ToList(),
                             TrainingCoursecertificateUrls = x.TrainingCourses.Select(x => x.CertificateImage).ToList(),
 
                         }

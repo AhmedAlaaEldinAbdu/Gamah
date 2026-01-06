@@ -126,6 +126,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Teachers.Teacher> Teachers { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherLanguage> TeacherLanguages { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherMaterial> TeacherMaterials { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherQualification> TeacherQualifications { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TechnicalApp> TechnicalApps { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TechnicalSkill> TechnicalSkills { get; set; }
     public DbSet<Domain.Entities.Teachers.PersonalSkills> PersonalSkills { get; set; }

@@ -58,6 +58,8 @@ namespace GradeX.Application.Features.Teachers.Dto
         public Guid? LKTeacherLevelId { get; set; }
         public string? TeacherLevelName { get; set; }
         public string SchoolName { get; set; }
+        public Guid AcademicSubSystemId { get; set; }
+        public string AcademicSubSystemName { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public bool IsPresent { get; set; }

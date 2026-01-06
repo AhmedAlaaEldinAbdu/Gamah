@@ -55,8 +55,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
 
             builder.Property(e => e.IsPresent)
                    .IsRequired();
-
-            // Auditable fields موجودة في BaseAuditableEntity
         }
     }
 }

@@ -30,8 +30,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.LookUps
             builder.Property(c => c.flag)
                 .HasMaxLength(500);
 
-            // Relationships are configured in SchoolBranchesConfiguration
-
             // Indexes
             builder.HasIndex(c => c.EnglishName)
                 .IsUnique();
