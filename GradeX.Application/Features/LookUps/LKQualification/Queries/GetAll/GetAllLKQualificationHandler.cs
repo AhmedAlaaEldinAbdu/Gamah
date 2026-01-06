@@ -1,10 +1,7 @@
-﻿
-namespace GradeX.Application.Features.LKQualifications.Queries.GetAll
+﻿namespace GradeX.Application.Features.LKQualifications.Queries.GetAll
 {
     public class GetAllLKQualificationHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllLKQualificationsQuery, ResponseResult<GetAllLKQualificationDto>>
     {
-
-
         public async Task<ResponseResult<GetAllLKQualificationDto>> Handle(GetAllLKQualificationsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
@@ -15,11 +12,7 @@ namespace GradeX.Application.Features.LKQualifications.Queries.GetAll
                       {
                           Id = x.Id,
                           NameAr = x.ArabicName,
-                          NameEn = x.EnglishName,
-                          College = x.College ?? "",
-                          certificateUrl = x.certificateUrl ?? "",
-                          Specialty = x.Specialty ?? "",
-                          GraduationYear = x.GraduationYear ?? null
+                          NameEn = x.EnglishName
                       })
                         .ToList();
 

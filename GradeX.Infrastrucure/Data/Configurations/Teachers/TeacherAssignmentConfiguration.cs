@@ -8,10 +8,8 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
     {
         public void Configure(EntityTypeBuilder<TeacherAssignment> builder)
         {
-            // اسم الجدول
             builder.ToTable("TeacherAssignments");
 
-            // المفتاح الأساسي
             builder.HasKey(x => x.Id);
 
             builder.HasOne(x => x.SchoolBranches)

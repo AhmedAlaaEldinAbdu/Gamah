@@ -14,11 +14,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
             // Primary Key
             builder.HasKey(ts => ts.Id);
 
-            builder.HasOne(ts => ts.Teacher)
-             .WithOne(t => t.TechnicalSkill)
-             .HasForeignKey<TechnicalSkill>(ts => ts.TeacherId)
-             .OnDelete(DeleteBehavior.Cascade);
-
 
             // Relationship with LKLevel (Language Level)
             builder.HasOne(ts => ts.LKLanguageLevel)

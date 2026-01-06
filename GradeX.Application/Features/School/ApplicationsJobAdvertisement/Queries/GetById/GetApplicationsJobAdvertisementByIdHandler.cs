@@ -43,11 +43,11 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                      BuildingNumber = x.Teacher.User.BuildingNumber ?? "",
                      DistrictName = x.Teacher.User.DistrictName ?? "",
                      MeetingLink = x.MeetingLink ?? "",
-                     lKQualificationDtos = x.Teacher.LKQualification.Where(x => !x.IsDeleted)
+                     lKQualificationDtos = x.Teacher.Qualifications.Where(x => !x.IsDeleted)
                      .Select(x => new Dto.QualificationDto()
                      {
-                         ArabicName = x.ArabicName ?? "",
-                         EnglishName = x.EnglishName ?? "",
+                         ArabicName = x.LKQualification.ArabicName ?? "",
+                         EnglishName = x.LKQualification.EnglishName ?? "",
                          Id = x.Id
                      }).ToList()
                  }).FirstOrDefault();

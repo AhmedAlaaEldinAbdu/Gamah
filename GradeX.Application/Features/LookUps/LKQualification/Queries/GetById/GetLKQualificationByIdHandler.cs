@@ -1,5 +1,4 @@
-﻿
-namespace GradeX.Application.Features.LKQualifications.Queries.GetById
+﻿namespace GradeX.Application.Features.LKQualifications.Queries.GetById
 {
     public class GetLKQualificationByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKQualificationByIdQuery, ResponseResult<LKQualificationDto>>
     {
@@ -13,14 +12,9 @@ namespace GradeX.Application.Features.LKQualifications.Queries.GetById
                             {
                                 Id = x.Id,
                                 NameEn = x.EnglishName,
-                                NameAr = x.ArabicName,
-                                College = x.College ?? "",
-                                certificateUrl = x.certificateUrl ?? "",
-                                Specialty = x.Specialty ?? "",
-                                GraduationYear = x.GraduationYear ?? null
+                                NameAr = x.ArabicName
                             })
                             .FirstOrDefaultAsync(cancellationToken);
-
 
                 if (entity == null)
                     return ResponseResult<LKQualificationDto>.Error("NOT_FOUND");

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GradeX.Domain.Entities.Teachers
+﻿namespace GradeX.Domain.Entities.Teachers
 {
     public class TeacherAssignment : BaseAuditableEntity
     {
@@ -14,7 +8,7 @@ namespace GradeX.Domain.Entities.Teachers
         public Guid TeacherId { get; set; }
         public virtual Teacher Teacher { get; set; }
         public Guid MaterialId { get; set; }
-        public virtual Material Material { get; set;}
+        public virtual Material Material { get; set; }
 
         public Guid GradeId { get; set; }
         public virtual Grade Grade { get; set; }

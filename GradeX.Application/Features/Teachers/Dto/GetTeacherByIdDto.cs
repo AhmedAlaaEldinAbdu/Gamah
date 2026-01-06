@@ -1,4 +1,6 @@
-﻿namespace GradeX.Application.Features.Teachers.Dto
+﻿using Microsoft.AspNetCore.Http;
+
+namespace GradeX.Application.Features.Teachers.Dto
 {
     public class GetTeacherByIdDto
     {
@@ -29,5 +31,69 @@
         public DateTime BerthDate { get; set; }
         public Guid NationalityId { get; set; }
         public string NationalityName { get; set; }
+        public string? Indrodaction { get; set; }
+        public SocialStatus? SocialStatus { get; set; }
+        public IdentityType? IdentityType { get; set; }
+        public string? IdentityNumber { get; set; }
+        public virtual List<GetTeacherLkQualificationDto> Qualifications { get; set; } = new List<GetTeacherLkQualificationDto>();
+        public virtual List<GetTeacherExperienceDto> Experience { get; set; } = new List<GetTeacherExperienceDto>();
+        public virtual List<GetTeacherLanguageDto> Languages { get; set; } = new List<GetTeacherLanguageDto>();
+        public virtual List<GetTeacherCourseDto> Courses { get; set; } = new List<GetTeacherCourseDto>();
+        public string ResumeFile { get; set; }
+        public IFormFile? IntroVideo { get; set; }
+    }
+    public class GetTeacherLkQualificationDto
+    {
+        public Guid Id { get; set; }
+        public Guid LKQualificationId { get; set; }
+        public DateTime? GraduationYear { get; set; }
+        public string College { get; set; }
+        public string Specialty { get; set; }
+        public IFormFile certificateUrl { get; set; }
+        public QualificationStudyType? QualificationStudyType { get; set; }
+    }
+    public class GetTeacherExperienceDto
+    {
+        public Guid Id { get; set; }
+        public Guid? LKTeacherLevelId { get; set; }
+        public string? TeacherLevelName { get; set; }
+        public string SchoolName { get; set; }
+        public Guid AcademicSubSystemId { get; set; }
+        public string AcademicSubSystemName { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
+        public bool IsPresent { get; set; }
+        public virtual List<GetTeacherExperienceStageDto> Stages { get; set; } = new List<GetTeacherExperienceStageDto>();
+        public virtual List<GetTeacherExperienceAttachmentDto> Attachments { get; set; } = new List<GetTeacherExperienceAttachmentDto>();
+    }
+
+    public class GetTeacherExperienceStageDto
+    {
+        public Guid Id { get; set; }
+        public Guid LKSchoolStageId { get; set; }
+        public string? StageName { get; set; }
+    }
+
+    public class GetTeacherExperienceAttachmentDto
+    {
+        public Guid Id { get; set; }
+        public string File { get; set; }
+    }
+    public class GetTeacherLanguageDto
+    {
+        public Guid Id { get; set; }
+        public Guid LKLanguageId { get; set; }
+        public string LKLanguageName { get; set; }
+        public Guid LKLanguageLevelId { get; set; }
+        public string LKLanguageLevelName { get; set; }
+    }
+    public class GetTeacherCourseDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+        public string ProviderName { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public string CertificateImage { get; set; }
     }
 }

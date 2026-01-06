@@ -24,8 +24,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
             builder.Property(ta => ta.Name)
                    .IsRequired()
                    .HasMaxLength(200);
-
-            // Auditable fields are usually configured in BaseAuditableEntity
         }
     }
 }

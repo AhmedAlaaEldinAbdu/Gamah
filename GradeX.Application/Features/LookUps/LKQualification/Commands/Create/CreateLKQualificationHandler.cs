@@ -13,13 +13,7 @@ namespace GradeX.Application.Features.LKQualifications.Commands.Create
         {
             var entity = _mapper.Map<LKQualification>(request.Dto);
 
-
-
             entity.IsSeed = false;
-            if (request.Dto.certificateUrl != null)
-            {
-                entity.certificateUrl = await Upload.UploadFileSmartAsync(request.Dto.certificateUrl, _hosting, "Certificate/URL");
-            }
 
             await _unitOfWork.LKRepository<LKQualification>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();

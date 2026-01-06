@@ -1,12 +1,6 @@
-﻿using GradeX.Domain.Entities.Parents;
-using GradeX.Domain.Entities.Teachers;
+﻿using GradeX.Domain.Entities.Teachers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GradeX.Infrastructure.Data.Configurations.Teachers
 {
@@ -14,10 +8,8 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
     {
         public void Configure(EntityTypeBuilder<Teacher> builder)
         {
-            // Table Name
             builder.ToTable("Teachers");
 
-            // Primary Key
             builder.HasKey(t => t.Id);
 
             // Relationships
@@ -25,64 +17,27 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
             builder.HasOne(t => t.User)
                 .WithMany()
                 .HasForeignKey(t => t.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.SchoolBranches)
-                .WithMany()
+                .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.SchoolBrancheId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.Nationality)
-                .WithMany()
+                .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.NationalityId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.LKAdministrativePosition)
-                .WithMany()
+                .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.LKAdministrativePositionId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.LKTeacherLevel)
-                .WithMany()
+                .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.LKTeacherLevelId)
-                .OnDelete(DeleteBehavior.SetNull);
-
-            builder.HasOne(t => t.TechnicalSkill)
-                .WithMany()
-                .HasForeignKey(t => t.TechnicalSkillId)
-                .OnDelete(DeleteBehavior.SetNull);
-
-            // Collections
-            builder.HasMany(t => t.TeacherMaterials)
-                .WithOne()
-                .HasForeignKey(tm => tm.TeacherId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            builder.HasMany(t => t.LKQualification)
-                   .WithOne(lk => lk.Teacher) // لو عندك navigation property
-                   .HasForeignKey(lk => lk.TeacherId)
-                   .OnDelete(DeleteBehavior.SetNull);
-
-            builder.HasOne(t => t.SchoolBranches)
-               .WithMany(sb => sb.Teachers)
-               .HasForeignKey(t => t.SchoolBrancheId)
-               .OnDelete(DeleteBehavior.Cascade);
-
-
-            builder.HasMany(t => t.Experainces)
-                .WithOne()
-                .HasForeignKey(e => e.TeacherId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            builder.HasMany(t => t.TeacherLanguages)
-                .WithOne()
-                .HasForeignKey(tl => tl.TeacherId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-            builder.HasMany(t => t.TrainingCourses)
-                .WithOne()
-                .HasForeignKey(tc => tc.TeacherId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.NoAction);
 
             // Properties configuration
             builder.Property(t => t.IdentityNumber)
@@ -107,12 +62,11 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
                 .HasConversion<int>(); // Enum to int
 
             builder.Property(t => t.IdentityType)
-                .HasConversion<int>(); // Enum to int
+                .HasConversion<int>();
 
             builder.Property(t => t.Job)
-                .HasConversion<int>(); // Enum to int
+                .HasConversion<int>();
 
-            // Auditable fields are usually configured in BaseAuditableEntity
         }
     }
 }
