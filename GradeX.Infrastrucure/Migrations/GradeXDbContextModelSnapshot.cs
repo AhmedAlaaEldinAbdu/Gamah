@@ -514,7 +514,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LKSchoolStageId");
 
-                    b.ToTable("Grades", (string)null);
+                    b.ToTable("Grades");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.Material", b =>
@@ -739,7 +739,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LKAdministrativePositions", (string)null);
+                    b.ToTable("LKAdministrativePositions");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKApplicationFeatures", b =>
@@ -890,7 +890,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LKJobBenefits", (string)null);
+                    b.ToTable("LKJobBenefits");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKLanguage", b =>
@@ -913,7 +913,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LKLanguages", (string)null);
+                    b.ToTable("LKLanguages");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKLevel", b =>
@@ -936,7 +936,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LKLanguageLevels", (string)null);
+                    b.ToTable("LKLanguageLevels");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKPaymentMethod", b =>
@@ -986,7 +986,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LKQualifications", (string)null);
+                    b.ToTable("LKQualifications");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKSchoolStage", b =>
@@ -1036,7 +1036,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("LKTeacherLevels", (string)null);
+                    b.ToTable("LKTeacherLevels");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Messages.Message", b =>
@@ -1114,7 +1114,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("MessageId");
 
-                    b.ToTable("MessageAtachments", (string)null);
+                    b.ToTable("MessageAtachments");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Messages.MessageTeachers", b =>
@@ -1295,7 +1295,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("NoteId");
 
-                    b.ToTable("NoteAttachments", (string)null);
+                    b.ToTable("NoteAttachments");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.Parent", b =>
@@ -2065,7 +2065,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LKCountryId");
 
-                    b.ToTable("JobAdvertisementCountries", (string)null);
+                    b.ToTable("JobAdvertisementCountries");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisementJobBenefit", b =>
@@ -2101,7 +2101,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LKJobBenefitId");
 
-                    b.ToTable("JobAdvertisementBenefits", (string)null);
+                    b.ToTable("JobAdvertisementBenefits");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisementLanguage", b =>
@@ -2142,7 +2142,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LKLanguageLevelId");
 
-                    b.ToTable("JobAdvertisementLanguages", (string)null);
+                    b.ToTable("JobAdvertisementLanguages");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisementQualification", b =>
@@ -2178,7 +2178,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LKQualificationId");
 
-                    b.ToTable("JobAdvertisementQualifications", (string)null);
+                    b.ToTable("JobAdvertisementQualifications");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisementSchoolStage", b =>
@@ -2214,7 +2214,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LKSchoolStageId");
 
-                    b.ToTable("JobAdvertisementSchoolStages", (string)null);
+                    b.ToTable("JobAdvertisementSchoolStages");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertismentMaterial", b =>
@@ -2250,7 +2250,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("MaterialId");
 
-                    b.ToTable("JobAdvertismentMaterials", (string)null);
+                    b.ToTable("JobAdvertismentMaterials");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertismentPersonalSkills", b =>
@@ -2286,7 +2286,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("PersonalSkillsId");
 
-                    b.ToTable("JobAdvertismentPersonalSkills", (string)null);
+                    b.ToTable("JobAdvertismentPersonalSkills");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertismentTechnicalSkills", b =>
@@ -2322,7 +2322,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("TechnicalAppId");
 
-                    b.ToTable("JobAdvertismentTechnicalSkills", (string)null);
+                    b.ToTable("JobAdvertismentTechnicalSkills");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Lesson.Lessons", b =>
@@ -2454,7 +2454,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("LessonsId");
 
-                    b.ToTable("LessonsAttachment", (string)null);
+                    b.ToTable("LessonsAttachment");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Lesson.LessonsStudent", b =>
@@ -2490,7 +2490,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("LessonsStudent", (string)null);
+                    b.ToTable("LessonsStudent");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.LicensesAttachment", b =>
@@ -2692,7 +2692,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("OfferId", "Field");
 
-                    b.ToTable("OfferConditions", (string)null);
+                    b.ToTable("OfferConditions");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Preparation", b =>
@@ -3150,7 +3150,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("SchoolId")
                         .IsUnique();
 
-                    b.ToTable("SchoolUpdateRequest", (string)null);
+                    b.ToTable("SchoolUpdateRequest");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.TuitionFees", b =>
@@ -3761,7 +3761,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("SystemSettings", (string)null);
+                    b.ToTable("SystemSettings");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Tasks.SchoolTask", b =>
@@ -4274,7 +4274,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("PersonalSkills", (string)null);
+                    b.ToTable("PersonalSkills");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Teachers.Teacher", b =>
@@ -4704,7 +4704,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("TeacherId");
 
-                    b.ToTable("TrainingCourses", (string)null);
+                    b.ToTable("TrainingCourses");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.UserManagement.ApplicationRole", b =>
@@ -4951,7 +4951,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("OtpEntry", (string)null);
+                    b.ToTable("OtpEntry");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.UserManagement.Permission", b =>
@@ -4989,7 +4989,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Permissions", (string)null);
+                    b.ToTable("Permissions");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.UserManagement.RolePermission", b =>
@@ -5025,7 +5025,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("RolePermissions", (string)null);
+                    b.ToTable("RolePermissions");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -6546,28 +6546,28 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKAdministrativePosition", "LKAdministrativePosition")
                         .WithMany("Teachers")
                         .HasForeignKey("LKAdministrativePositionId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKTeacherLevel", "LKTeacherLevel")
                         .WithMany("Teachers")
                         .HasForeignKey("LKTeacherLevelId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "Nationality")
                         .WithMany("Teachers")
                         .HasForeignKey("NationalityId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
                         .WithMany("Teachers")
                         .HasForeignKey("SchoolBrancheId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("GradeX.Domain.Entities.UserManagement.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("LKAdministrativePosition");
 

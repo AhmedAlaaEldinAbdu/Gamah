@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace GradeX.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class AddTeacherQualificatins : Migration
+    public partial class teacheer : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -36,6 +36,10 @@ namespace GradeX.Infrastructure.Migrations
                 table: "TeacherMaterials");
 
             migrationBuilder.DropForeignKey(
+                name: "FK_Teachers_AspNetUsers_UserId",
+                table: "Teachers");
+
+            migrationBuilder.DropForeignKey(
                 name: "FK_Teachers_LKAdministrativePositions_LKAdministrativePositionId",
                 table: "Teachers");
 
@@ -56,12 +60,24 @@ namespace GradeX.Infrastructure.Migrations
                 table: "Teachers");
 
             migrationBuilder.DropForeignKey(
+                name: "FK_TechnicalSkills_Teachers_TeacherId",
+                table: "TechnicalSkills");
+
+            migrationBuilder.DropForeignKey(
                 name: "FK_TrainingCourses_Teachers_TeacherId1",
                 table: "TrainingCourses");
 
             migrationBuilder.DropIndex(
                 name: "IX_TrainingCourses_TeacherId1",
                 table: "TrainingCourses");
+
+            migrationBuilder.DropIndex(
+                name: "IX_TechnicalSkills_TeacherId",
+                table: "TechnicalSkills");
+
+            migrationBuilder.DropIndex(
+                name: "IX_Teachers_LKCountriesId",
+                table: "Teachers");
 
             migrationBuilder.DropPrimaryKey(
                 name: "PK_TeacherMaterials",
@@ -86,6 +102,18 @@ namespace GradeX.Infrastructure.Migrations
             migrationBuilder.DropColumn(
                 name: "TeacherId1",
                 table: "TrainingCourses");
+
+            migrationBuilder.DropColumn(
+                name: "TeacherId",
+                table: "TechnicalSkills");
+
+            migrationBuilder.DropColumn(
+                name: "LKCountriesId",
+                table: "Teachers");
+
+            migrationBuilder.DropColumn(
+                name: "TechnicalSkillId",
+                table: "Teachers");
 
             migrationBuilder.DropColumn(
                 name: "MaterialId1",
@@ -122,16 +150,6 @@ namespace GradeX.Infrastructure.Migrations
             migrationBuilder.DropColumn(
                 name: "certificateUrl",
                 table: "LKQualifications");
-
-            migrationBuilder.RenameColumn(
-                name: "LKCountriesId",
-                table: "Teachers",
-                newName: "TechnicalAppId");
-
-            migrationBuilder.RenameIndex(
-                name: "IX_Teachers_LKCountriesId",
-                table: "Teachers",
-                newName: "IX_Teachers_TechnicalAppId");
 
             migrationBuilder.AddColumn<Guid>(
                 name: "Id",
@@ -174,12 +192,6 @@ namespace GradeX.Infrastructure.Migrations
                 nullable: false,
                 defaultValue: new Guid("00000000-0000-0000-0000-000000000000"));
 
-            migrationBuilder.AddColumn<bool>(
-                name: "IsSeed",
-                table: "Materials",
-                type: "bit",
-                nullable: false,
-                defaultValue: false);
 
             migrationBuilder.AddPrimaryKey(
                 name: "PK_TeacherMaterials",
@@ -222,11 +234,6 @@ namespace GradeX.Infrastructure.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Teachers_TechnicalSkillId",
-                table: "Teachers",
-                column: "TechnicalSkillId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_TeacherMaterials_TeacherId",
                 table: "TeacherMaterials",
                 column: "TeacherId");
@@ -258,49 +265,38 @@ namespace GradeX.Infrastructure.Migrations
                 onDelete: ReferentialAction.Cascade);
 
             migrationBuilder.AddForeignKey(
+                name: "FK_Teachers_AspNetUsers_UserId",
+                table: "Teachers",
+                column: "UserId",
+                principalTable: "AspNetUsers",
+                principalColumn: "Id");
+
+            migrationBuilder.AddForeignKey(
                 name: "FK_Teachers_LKAdministrativePositions_LKAdministrativePositionId",
                 table: "Teachers",
                 column: "LKAdministrativePositionId",
                 principalTable: "LKAdministrativePositions",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                principalColumn: "Id");
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Teachers_LKCountries_NationalityId",
                 table: "Teachers",
                 column: "NationalityId",
                 principalTable: "LKCountries",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                principalColumn: "Id");
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Teachers_LKTeacherLevels_LKTeacherLevelId",
                 table: "Teachers",
                 column: "LKTeacherLevelId",
                 principalTable: "LKTeacherLevels",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.Cascade);
+                principalColumn: "Id");
 
             migrationBuilder.AddForeignKey(
                 name: "FK_Teachers_SchoolBranches_SchoolBrancheId",
                 table: "Teachers",
                 column: "SchoolBrancheId",
                 principalTable: "SchoolBranches",
-                principalColumn: "Id",
-                onDelete: ReferentialAction.SetNull);
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_Teachers_TechnicalApps_TechnicalAppId",
-                table: "Teachers",
-                column: "TechnicalAppId",
-                principalTable: "TechnicalApps",
-                principalColumn: "Id");
-
-            migrationBuilder.AddForeignKey(
-                name: "FK_Teachers_TechnicalSkills_TechnicalSkillId",
-                table: "Teachers",
-                column: "TechnicalSkillId",
-                principalTable: "TechnicalSkills",
                 principalColumn: "Id");
         }
 
@@ -316,6 +312,10 @@ namespace GradeX.Infrastructure.Migrations
                 table: "TeacherLanguages");
 
             migrationBuilder.DropForeignKey(
+                name: "FK_Teachers_AspNetUsers_UserId",
+                table: "Teachers");
+
+            migrationBuilder.DropForeignKey(
                 name: "FK_Teachers_LKAdministrativePositions_LKAdministrativePositionId",
                 table: "Teachers");
 
@@ -331,20 +331,8 @@ namespace GradeX.Infrastructure.Migrations
                 name: "FK_Teachers_SchoolBranches_SchoolBrancheId",
                 table: "Teachers");
 
-            migrationBuilder.DropForeignKey(
-                name: "FK_Teachers_TechnicalApps_TechnicalAppId",
-                table: "Teachers");
-
-            migrationBuilder.DropForeignKey(
-                name: "FK_Teachers_TechnicalSkills_TechnicalSkillId",
-                table: "Teachers");
-
             migrationBuilder.DropTable(
                 name: "TeacherQualifications");
-
-            migrationBuilder.DropIndex(
-                name: "IX_Teachers_TechnicalSkillId",
-                table: "Teachers");
 
             migrationBuilder.DropPrimaryKey(
                 name: "PK_TeacherMaterials",
@@ -378,23 +366,30 @@ namespace GradeX.Infrastructure.Migrations
                 name: "LastModifiedById",
                 table: "TeacherMaterials");
 
-            migrationBuilder.DropColumn(
-                name: "IsSeed",
-                table: "Materials");
-
-            migrationBuilder.RenameColumn(
-                name: "TechnicalAppId",
-                table: "Teachers",
-                newName: "LKCountriesId");
-
-            migrationBuilder.RenameIndex(
-                name: "IX_Teachers_TechnicalAppId",
-                table: "Teachers",
-                newName: "IX_Teachers_LKCountriesId");
+     
 
             migrationBuilder.AddColumn<Guid>(
                 name: "TeacherId1",
                 table: "TrainingCourses",
+                type: "uniqueidentifier",
+                nullable: true);
+
+            migrationBuilder.AddColumn<Guid>(
+                name: "TeacherId",
+                table: "TechnicalSkills",
+                type: "uniqueidentifier",
+                nullable: false,
+                defaultValue: new Guid("00000000-0000-0000-0000-000000000000"));
+
+            migrationBuilder.AddColumn<Guid>(
+                name: "LKCountriesId",
+                table: "Teachers",
+                type: "uniqueidentifier",
+                nullable: true);
+
+            migrationBuilder.AddColumn<Guid>(
+                name: "TechnicalSkillId",
+                table: "Teachers",
                 type: "uniqueidentifier",
                 nullable: true);
 
@@ -463,6 +458,17 @@ namespace GradeX.Infrastructure.Migrations
                 column: "TeacherId1");
 
             migrationBuilder.CreateIndex(
+                name: "IX_TechnicalSkills_TeacherId",
+                table: "TechnicalSkills",
+                column: "TeacherId",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Teachers_LKCountriesId",
+                table: "Teachers",
+                column: "LKCountriesId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_TeacherMaterials_MaterialId1",
                 table: "TeacherMaterials",
                 column: "MaterialId1");
@@ -528,6 +534,14 @@ namespace GradeX.Infrastructure.Migrations
                 principalColumn: "Id");
 
             migrationBuilder.AddForeignKey(
+                name: "FK_Teachers_AspNetUsers_UserId",
+                table: "Teachers",
+                column: "UserId",
+                principalTable: "AspNetUsers",
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
                 name: "FK_Teachers_LKAdministrativePositions_LKAdministrativePositionId",
                 table: "Teachers",
                 column: "LKAdministrativePositionId",
@@ -563,6 +577,14 @@ namespace GradeX.Infrastructure.Migrations
                 table: "Teachers",
                 column: "SchoolBrancheId",
                 principalTable: "SchoolBranches",
+                principalColumn: "Id",
+                onDelete: ReferentialAction.Cascade);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_TechnicalSkills_Teachers_TeacherId",
+                table: "TechnicalSkills",
+                column: "TeacherId",
+                principalTable: "Teachers",
                 principalColumn: "Id",
                 onDelete: ReferentialAction.Cascade);
 

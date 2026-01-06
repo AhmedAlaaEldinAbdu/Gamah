@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GradeX.Infrastructure.Migrations
 {
     [DbContext(typeof(GradeXDbContext))]
-    [Migration("20260106201653_RemoveTechnicalAppSkill")]
-    partial class RemoveTechnicalAppSkill
+    [Migration("20260106215908_teacheer")]
+    partial class teacheer
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -6549,28 +6549,28 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKAdministrativePosition", "LKAdministrativePosition")
                         .WithMany("Teachers")
                         .HasForeignKey("LKAdministrativePositionId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKTeacherLevel", "LKTeacherLevel")
                         .WithMany("Teachers")
                         .HasForeignKey("LKTeacherLevelId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "Nationality")
                         .WithMany("Teachers")
                         .HasForeignKey("NationalityId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
                         .WithMany("Teachers")
                         .HasForeignKey("SchoolBrancheId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("GradeX.Domain.Entities.UserManagement.ApplicationUser", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("LKAdministrativePosition");
 

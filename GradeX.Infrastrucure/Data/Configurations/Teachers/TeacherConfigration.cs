@@ -17,27 +17,27 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
             builder.HasOne(t => t.User)
                 .WithMany()
                 .HasForeignKey(t => t.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.SchoolBranches)
                 .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.SchoolBrancheId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.Nationality)
                 .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.NationalityId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.LKAdministrativePosition)
                 .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.LKAdministrativePositionId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.NoAction);
 
             builder.HasOne(t => t.LKTeacherLevel)
                 .WithMany(t => t.Teachers)
                 .HasForeignKey(t => t.LKTeacherLevelId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.NoAction);
 
             // Properties configuration
             builder.Property(t => t.IdentityNumber)
