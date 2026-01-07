@@ -30,10 +30,10 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
         public SocialStatus? SocialStatus { get; set; }
         public IdentityType? IdentityType { get; set; }
         public string? IdentityNumber { get; set; }
-        public virtual List<EditTeacherLkQualificationDto> Qualifications { get; set; } = new List<EditTeacherLkQualificationDto>();
-        public virtual List<EditTeacherExperienceDto> Experience { get; set; } = new List<EditTeacherExperienceDto>();
-        public virtual List<EditTeacherLanguageDto> Languages { get; set; } = new List<EditTeacherLanguageDto>();
-        public virtual List<EditTeacherCourseDto> Courses { get; set; } = new List<EditTeacherCourseDto>();
+        public virtual List<EditTeacherLkQualificationDto>? Qualifications { get; set; } = new List<EditTeacherLkQualificationDto>();
+        public virtual List<EditTeacherExperienceDto>? Experience { get; set; } = new List<EditTeacherExperienceDto>();
+        public virtual List<EditTeacherLanguageDto>? Languages { get; set; } = new List<EditTeacherLanguageDto>();
+        public virtual List<EditTeacherCourseDto>? Courses { get; set; } = new List<EditTeacherCourseDto>();
         public IFormFile ResumeFile { get; set; }
         public IFormFile? IntroVideo { get; set; }
     }
