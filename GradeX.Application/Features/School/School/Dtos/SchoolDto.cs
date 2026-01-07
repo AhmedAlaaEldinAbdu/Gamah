@@ -25,7 +25,9 @@ namespace GradeX.Application.Features.School.School.Dtos
         public SchoolGender SchoolGender { get; set; }
         public bool OtherBranches { get; set; }
         public List<string>? OldFilePath { get; set; }
-        public List<Guid>? SchoolStageIds { get; set; } 
+        public List<Guid>? SchoolStageIds { get; set; }
+        public List<Guid>? subSystemIds { get; set; }
+
         public virtual ICollection<SchoolBranchesDto> SchoolBranches { get; set; } = new List<SchoolBranchesDto>();
         public virtual ICollection<FacilitiesDto> Facilities { get; set; } = new List<FacilitiesDto>();
         public virtual ICollection<LicensesAttachmentDto> LicensesAttachments { get; set; } = new List<LicensesAttachmentDto>();
