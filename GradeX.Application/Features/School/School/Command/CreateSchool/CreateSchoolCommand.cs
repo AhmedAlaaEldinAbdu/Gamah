@@ -1,9 +1,12 @@
-﻿using GradeX.Application.Features.School.School.Queries.GetById;
+﻿using GradeX.Application.Common.Response;
+using GradeX.Application.Features.School.School.Queries.GetById;
 using GradeX.Application.Helpers.UploadHelper;
+using GradeX.Domain.Entities.Education;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
 using System;
+using System.Reflection.PortableExecutable;
 
 namespace GradeX.Application.Features.School.School.Command.CreateSchool
 {
@@ -23,11 +26,34 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 if (request == null)
                     return Ardalis.Result.Result.Error("NODATA_PROVIDED");
 
+                var oldAcademicSystem = await _unitOfWork.Repository<AcademicSystem>()
+                    .GetAllAsNoTracking(x => x.Id == request.createSchoolDto.AcademicSystemId && !x.IsDeleted)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+     
+
+                // 2) Create NEW academic system with SAME names
+                var newAcademicSystem = new AcademicSystem
+                {
+                    NameAr = oldAcademicSystem.NameAr,
+                    NameEn = oldAcademicSystem.NameEn,
+
+                };
+
+                // 3) Add subsystems (join rows) to the NEW academic system
+                newAcademicSystem.AcademicsystemSubSystem =
+                    (request.createSchoolDto.subSystemIds ?? new List<Guid>())
+                        .Distinct()
+                        .Select(id => new AcademicsystemSubSystem
+                        {
+                            AcademicSubSystemId = id
+                        })
+                        .ToList();
                 var school = new Domain.Entities.School.School
                 {
                     NameAr = request.createSchoolDto.NameAr,
                     NameEn = request.createSchoolDto.NameEn,
-                    AcademicSystemId = request.createSchoolDto.AcademicSystemId,
+                   
                     FoundingDate = request.createSchoolDto.FoundingDate,
                     Description = request.createSchoolDto.Description,
                     Services = request.createSchoolDto.Services,
@@ -41,7 +67,8 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     CommunicationOfficer = request.createSchoolDto.CommunicationOfficer,
                     OtherBranches = request.createSchoolDto.OtherBranches,
                     SchoolStatus = request.createSchoolDto.SchoolStatus,
-                    SchoolGender = request.createSchoolDto.SchoolGender
+                    SchoolGender = request.createSchoolDto.SchoolGender,
+                    AcademicSystem= newAcademicSystem
 
                 };
 
@@ -217,7 +244,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         });
                     }
                 }
-
+                await _unitOfWork.Repository<AcademicSystem>().AddAsync(newAcademicSystem);
                 await _unitOfWork.Repository<Domain.Entities.School.School>().AddAsync(school);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
