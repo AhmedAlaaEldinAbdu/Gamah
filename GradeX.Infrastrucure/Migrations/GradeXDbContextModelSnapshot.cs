@@ -4205,16 +4205,10 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("ExperainceId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("ExperainceId1")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<Guid>("LKSchoolStageId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("LKSchoolStageId1")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("LastModified")
@@ -4227,11 +4221,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("ExperainceId");
 
-                    b.HasIndex("ExperainceId1");
-
                     b.HasIndex("LKSchoolStageId");
-
-                    b.HasIndex("LKSchoolStageId1");
 
                     b.ToTable("ExperainceStages", (string)null);
                 });
@@ -6549,24 +6539,16 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.Teachers.ExperainceStage", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Teachers.Experaince", "Experaince")
-                        .WithMany()
+                        .WithMany("ExperainceStages")
                         .HasForeignKey("ExperainceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GradeX.Domain.Entities.Teachers.Experaince", null)
-                        .WithMany("ExperainceStages")
-                        .HasForeignKey("ExperainceId1");
-
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
-                        .WithMany()
+                        .WithMany("ExperainceStages")
                         .HasForeignKey("LKSchoolStageId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", null)
-                        .WithMany("ExperainceStages")
-                        .HasForeignKey("LKSchoolStageId1");
 
                     b.Navigation("Experaince");
 
