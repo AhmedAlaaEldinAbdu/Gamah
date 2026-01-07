@@ -16,17 +16,15 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Teachers
 
             // Relationship with Experaince
             builder.HasOne(es => es.Experaince)
-                   .WithMany() // نفترض أن Experaince عنده ICollection<ExperainceStage> Stages
+                   .WithMany(e => e.ExperainceStages) 
                    .HasForeignKey(es => es.ExperainceId)
                    .OnDelete(DeleteBehavior.Cascade);
 
             // Relationship with LKSchoolStage
             builder.HasOne(es => es.LKSchoolStage)
-                   .WithMany() // نفترض أن LKSchoolStage ليس له ICollection<ExperainceStage>
+                   .WithMany(e => e.ExperainceStages) 
                    .HasForeignKey(es => es.LKSchoolStageId)
                    .OnDelete(DeleteBehavior.Restrict);
-
-            // Optional: Configure auditable fields if needed
         }
     }
 }
