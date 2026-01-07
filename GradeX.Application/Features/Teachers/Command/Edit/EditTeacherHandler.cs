@@ -76,7 +76,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             {
                 teacher.ResumeFile =
                     await Upload.UploadFileSmartAsync(
-                        request.IntroVideo,
+                        request.ResumeFile,
                         _hosting,
                         "Teachers/ResumeFile");
             }

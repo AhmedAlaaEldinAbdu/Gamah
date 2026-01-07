@@ -131,8 +131,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                             userLng,
                             x.Latitude.Value,
                             x.Longitude.Value)
-                    })
-                    .Where(x => x.DistanceKm <= distanceSetting);
+                    });
+                    //.Where(x => x.DistanceKm <= distanceSetting);
                 #endregion
 
                 withDistance = request.IsNearset

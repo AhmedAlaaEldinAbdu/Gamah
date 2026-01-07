@@ -40,16 +40,16 @@ namespace GradeX.Application.Features.Teachers.Dto
         public virtual List<GetTeacherLanguageDto> Languages { get; set; } = new List<GetTeacherLanguageDto>();
         public virtual List<GetTeacherCourseDto> Courses { get; set; } = new List<GetTeacherCourseDto>();
         public string ResumeFile { get; set; }
-        public IFormFile? IntroVideo { get; set; }
+        public string? IntroVideo { get; set; }
     }
     public class GetTeacherLkQualificationDto
     {
         public Guid Id { get; set; }
         public Guid LKQualificationId { get; set; }
-        public DateTime? GraduationYear { get; set; }
+        public int GraduationYear { get; set; }
         public string College { get; set; }
         public string Specialty { get; set; }
-        public IFormFile certificateUrl { get; set; }
+        public string certificateUrl { get; set; }
         public QualificationStudyType? QualificationStudyType { get; set; }
     }
     public class GetTeacherExperienceDto
