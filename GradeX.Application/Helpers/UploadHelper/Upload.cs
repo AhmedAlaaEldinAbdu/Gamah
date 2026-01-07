@@ -1,32 +1,69 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Error = GradeX.Application.Common.Response.Error;
 
 namespace GradeX.Application.Helpers.UploadHelper
 {
     public static class Upload
     {
-        public static async Task<string> UploadFileSmartAsync(IFormFile file, Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting, string folderName = "General")
+        public static async Task<string> UploadFileSmartAsync(
+    IFormFile file,
+    Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting,
+    string folderName = "General")
         {
             if (file == null || file.Length == 0)
-                return "الملف فارغ.";
-
-            if (file.Length > 10 * 1024 * 1024)
-                return "حجم الملف كبير.";
-
-            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".pdf", ".docx", ".xlsx", ".txt" };
-            var allowedMimeTypes = new[]
-            {
-        "image/jpeg", "image/png", "image/gif",
-        "application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "text/plain"
-    };
+                ThrowUploadValidation("File is empty.");
 
             var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
             var contentType = file.ContentType;
 
-            if (!allowedExtensions.Contains(extension) || !allowedMimeTypes.Contains(contentType))
-                return "نوع الملف غير مسموح.";
+            // تحديد أنواع الملفات
+            var imageExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
+            var imageMimeTypes = new[] { "image/jpeg", "image/png", "image/gif" };
+            var maxImageSize = 10 * 1024 * 1024; // 10 MB
 
+            var documentExtensions = new[] { ".pdf", ".docx", ".xlsx", ".txt" };
+            var documentMimeTypes = new[]
+            {
+                "application/pdf",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "text/plain"
+            };
+            var maxDocumentSize = 20 * 1024 * 1024; // 20 MB
+
+            var videoExtensions = new[] { ".mp4", ".avi", ".mov", ".mkv", ".webm" };
+            var videoMimeTypes = new[]
+            {
+                "video/mp4",
+                "video/x-msvideo", // avi
+                "video/quicktime", // mov
+                "video/x-matroska", // mkv
+                "video/webm"
+            };
+            var maxVideoSize = 200 * 1024 * 1024; // 200 MB
+
+            // تحديد نوع الملف
+            if (imageExtensions.Contains(extension) && imageMimeTypes.Contains(contentType))
+            {
+                if (file.Length > maxImageSize)
+                    ThrowUploadValidation("Image size exceeds the allowed limit of 10 MB.");
+            }
+            else if (documentExtensions.Contains(extension) && documentMimeTypes.Contains(contentType))
+            {
+                if (file.Length > maxDocumentSize)
+                    ThrowUploadValidation("Document size exceeds the allowed limit of 20 MB.");
+            }
+            else if (videoExtensions.Contains(extension) && videoMimeTypes.Contains(contentType))
+            {
+                if (file.Length > maxVideoSize)
+                    ThrowUploadValidation("Video size exceeds the allowed limit of 200 MB.");
+            }
+            else
+            {
+                ThrowUploadValidation("File type is not allowed.");
+            }
+
+            // رفع الملف
             var uploadPath = Path.Combine(hosting.WebRootPath, "Uploads", folderName);
             if (!Directory.Exists(uploadPath))
                 Directory.CreateDirectory(uploadPath);
@@ -41,6 +78,7 @@ namespace GradeX.Application.Helpers.UploadHelper
 
             return Path.Combine("Uploads", folderName, fileName).Replace("\\", "/");
         }
+
 
         private static string GetRandomName()
         {
@@ -72,6 +110,30 @@ namespace GradeX.Application.Helpers.UploadHelper
             }
             return Name;
         }
+        #region Private Helpers
+
+        private static void ThrowUploadValidation(string message)
+        {
+            var errorDetails = new List<details>
+            {
+                new details
+                {
+                    parameter = "UploadFile",
+                    message = message
+                }
+            };
+
+            throw new GradeX.Application.Common.Response.Exceptions.ValidationException(
+                new Error(
+                    message: "UPLOAD_FAILED",
+                    code: "VALIDATION_ERROR",
+                    type: "ValidationError",
+                    details: errorDetails
+                )
+            );
+        }
+
+        #endregion
         public static void DeleteFile(string URL)
         {
             if (File.Exists(URL))
@@ -172,7 +234,5 @@ namespace GradeX.Application.Helpers.UploadHelper
 
 
         }
-
-
     }
 }
