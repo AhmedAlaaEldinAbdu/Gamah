@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<MonthlyCalendar>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x => !request.Date.HasValue || x.Day.Date == request.Date.Value.Date, request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new MonthlyCalendarDto
                       {
                           Id = x.Id,
