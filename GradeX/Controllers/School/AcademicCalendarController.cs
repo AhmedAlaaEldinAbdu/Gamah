@@ -4,6 +4,7 @@ using GradeX.Application.Features.School.AcademicCalendar.Command.Create;
 using GradeX.Application.Features.School.AcademicCalendar.Command.Delete;
 using GradeX.Application.Features.School.AcademicCalendar.Command.Update;
 using GradeX.Application.Features.School.AcademicCalendar.Dto;
+using GradeX.Application.Features.School.AcademicCalendar.Query.GetAll;
 using GradeX.Application.Features.School.AcademicCalendar.Query.GetById;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,10 +13,24 @@ namespace GradeX.Controllers.School
 
     public class AcademicCalendarController : BaseController
     {
+
+        /// <summary>
+        /// ?? GetById 
+        /// </summary>
         [HttpGet("{Id:guid}")]
         public async Task<IActionResult> GetById(Guid Id)
         {
             var result = await _mediator.Send(new GetAcademicCalendarByIdQuery(Id));
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? GetAll 
+        /// </summary>
+        [HttpGet]
+        public async Task<IActionResult> Get(Guid schoolBranchId ,[FromQuery] GetAllAcademicCalendarsRequest request)
+        {
+            var result = await _mediator.Send(new GetAllAcademicCalendarsQuery(schoolBranchId,request));
             return Ok(result);
         }
 
