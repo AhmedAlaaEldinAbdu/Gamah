@@ -6,6 +6,5 @@ namespace GradeX.Application.Helpers.Interface
     public interface ILoginService
     {
         Task<Result<string>> LoginAsync(LoginRequestDTO dto);
-
     }
 }
