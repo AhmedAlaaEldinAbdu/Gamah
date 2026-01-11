@@ -2,7 +2,7 @@
 {
     public class VerifyForgetPasswordResponseDto
     {
-        public string ResetToken { get; set; } = ""; //هنستخدمه ف ال reset password
-        public bool IsSuccess { get; set; }
+        public string ResetToken { get; set; } = ""; 
+        public string UserId { get; set; } = "";
     }
 }

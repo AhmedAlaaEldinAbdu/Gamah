@@ -1,22 +1,57 @@
-﻿namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword
+﻿using FluentValidation;
+using GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword;
+using GradeX.Application.Helpers.Dto;
+
+namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword
 {
-    public class ResetPasswordTeacherValidation : AbstractValidator<ResetPasswordTeacherCommand>
+    public class ResetPasswordTeacherValidation : AbstractValidator<RequestForgetPasswordCommand>
     {
         public ResetPasswordTeacherValidation()
         {
+            RuleFor(x => x.DTO)
+                .NotNull()
+                .WithMessage("DTO is required.");
 
-            RuleFor(x => x.dTO.Password)
-                .NotEmpty().WithMessage("PASSWORD_REQUIRED")
-                .MinimumLength(6).WithMessage("PASSWORD_MIN_LENGTH_6")
-                .Matches(@"[A-Z]").WithMessage("PASSWORD_MUST_CONTAIN_UPPERCASE")
-                .Matches(@"[a-z]").WithMessage("PASSWORD_MUST_CONTAIN_LOWERCASE")
-                .Matches(@"[0-9]").WithMessage("PASSWORD_MUST_CONTAIN_NUMBER")
-                .Matches(@"[\W_]").WithMessage("PASSWORD_MUST_CONTAIN_SPECIAL_CHARACTER");
+            When(x => x.DTO != null, () =>
+            {
+                RuleFor(x => x.DTO)
+                    .Must(dto => HasEmail(dto) ^ HasPhone(dto)) // XOR
+                    .WithMessage("You must provide either Email or PhoneNumber (with CountryCode), but not both.");
 
+                When(x => HasEmail(x.DTO), () =>
+                {
+                    RuleFor(x => x.DTO.Email)
+                        .NotEmpty().WithMessage("Email is required.")
+                        .EmailAddress().WithMessage("Invalid email address.");
+                });
 
-            RuleFor(x => x.dTO.ConfirmPassword)
-                .NotEmpty().WithMessage("CONFIRM_PASSWORD_REQUIRED")
-                .Equal(x => x.dTO.Password).WithMessage("PASSWORDS_DO_NOT_MATCH");
+                When(x => HasPhone(x.DTO), () =>
+                {
+                    RuleFor(x => x.DTO.PhoneNumber)
+                        .NotEmpty().WithMessage("PhoneNumber is required.")
+                        .Matches(@"^\d+$").WithMessage("PhoneNumber must contain digits only.")
+                        .MinimumLength(7).WithMessage("PhoneNumber is too short.")
+                        .MaximumLength(15).WithMessage("PhoneNumber is too long.");
+
+                    RuleFor(x => x.DTO.CountryCode)
+                        .NotEmpty().WithMessage("CountryCode is required when PhoneNumber is provided.")
+                        .Matches(@"^\+\d{1,4}$").WithMessage("Invalid CountryCode format.");
+                });
+
+                // لو حد بعت CountryCode لوحده
+                When(x => !string.IsNullOrWhiteSpace(x.DTO.CountryCode) && string.IsNullOrWhiteSpace(x.DTO.PhoneNumber), () =>
+                {
+                    RuleFor(x => x.DTO.PhoneNumber)
+                        .NotEmpty()
+                        .WithMessage("PhoneNumber is required when CountryCode is provided.");
+                });
+            });
         }
+
+        private static bool HasEmail(RequestForgetPasswordDto dto)
+            => !string.IsNullOrWhiteSpace(dto.Email);
+
+        private static bool HasPhone(RequestForgetPasswordDto dto)
+            => !string.IsNullOrWhiteSpace(dto.PhoneNumber) || !string.IsNullOrWhiteSpace(dto.CountryCode);
     }
 }

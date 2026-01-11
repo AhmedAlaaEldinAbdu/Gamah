@@ -71,6 +71,7 @@ namespace Services.SharedServices.Auth
             {
                 // لو المستخدم ملوش باسورد أساسًا
                 result = await _userManager.AddPasswordAsync(user, dto.Password);
+
             }
 
             if (!result.Succeeded)
@@ -171,11 +172,13 @@ namespace Services.SharedServices.Auth
 
             var user = otpResult.Value;
 
-            var resetJwt = await _tokenService.GenerateJwtTokenAsync(user);
+            var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+
 
             return Result.Success(new VerifyForgetPasswordResponseDto
             {
-                ResetToken = resetJwt
+                ResetToken = resetToken,
+                UserId=user.Id
             });
         }
     }
