@@ -17,7 +17,7 @@ namespace GradeX.Application.Features.Parent.Command.ResetPassword
 
             RuleFor(x => x.dTO.Otp)
                 .NotEmpty().WithMessage("OTP_REQUIRED")
-                .Matches(@"^\d{4}$").WithMessage("OTP_MUST_BE_6_DIGITS");
+                .Matches(@"^\d{4}$").WithMessage("OTP_MUST_BE_4_DIGITS");
 
             RuleFor(x => x.dTO.Password)
                 .NotEmpty().WithMessage("PASSWORD_REQUIRED")

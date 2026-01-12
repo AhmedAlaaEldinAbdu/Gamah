@@ -1,58 +1,59 @@
-﻿using GradeX.Application.Common.Response.Exceptions;
+﻿using Ardalis.Result;
+using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers.Interface;
+using GradeX.Domain.Entities.UserManagement;
+using Microsoft.AspNetCore.Identity;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
 namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword
 {
-    public class ResetPasswordTeacherHandler : IRequestHandler<ResetPasswordTeacherCommand, TeacherResponseResult<bool>>
+    public class ResetPasswordTeacherHandler(IPasswordService passwordService, UserManager<ApplicationUser> _userManager) : IRequestHandler<ResetPasswordTeacherCommand, TeacherResponseResult<bool>>
     {
-        private readonly IPasswordService _passwordService;
+        
 
-        public ResetPasswordTeacherHandler(IPasswordService passwordService)
-        {
-            _passwordService = passwordService;
-        }
+    
 
         public async Task<TeacherResponseResult<bool>> Handle(ResetPasswordTeacherCommand request, CancellationToken cancellationToken)
         {
-            var token = request.dTO.ResetToken;
+  
 
-            if (string.IsNullOrEmpty(token))
+            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.Id==request.dTO.UserId);
+            if (user == null)
+                    throw new NotFoundException("USER_NOT_FOUND");
+
+                var hasPassword = await _userManager.HasPasswordAsync(user);
+
+            IdentityResult result;
+
+            if (hasPassword)
             {
-                throw new UnauthenticatedException(
-                    "RESET_PASSWORD_FAILED",
-                    new List<details> { new details { parameter = "ResetToken", message = "TOKEN_MISSING" } });
+                // في حالة وجود باسورد حالي، استخدم ChangePasswordAsync
+                // بس بما إننا معندناش الباسورد القديم، نقدر نستخدم ResetPasswordToken
+                result = await _userManager.ResetPasswordAsync(user, request.dTO.ResetToken, request.dTO.Password);
+            }
+            else
+            {
+                // لو المستخدم ملوش باسورد أساسًا
+                result = await _userManager.AddPasswordAsync(user, request.dTO.Password);
+
             }
 
-            var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(token);
-
-            // نبحث عن الـ claim الخاص بالـ userId
-            var userId = jwtToken.Claims.FirstOrDefault(c =>
-                c.Type == "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier" ||
-                c.Type == ClaimTypes.NameIdentifier)?.Value;
-
-            if (string.IsNullOrEmpty(userId))
+            if (!result.Succeeded)
             {
-                throw new UnauthenticatedException(
-                    "RESET_PASSWORD_FAILED",
-                    new List<details> { new details { parameter = "ResetToken", message = "INVALID_TOKEN" } });
-            }
-
-            // إعادة تعيين الباسورد
-            var result = await _passwordService.ResetPasswordTeacherAsync(request.dTO, userId);
-
-            if (!result.IsSuccess)
-            {
+             
                 var errorDetails = result.Errors.Select(e => new details
                 {
-                    parameter = "ResetPassword",
-                    message = e
+                    parameter = "RestPassword",
+                    message = e.Description
                 }).ToList();
 
-                throw new UnauthenticatedException("RESET_PASSWORD_FAILED", errorDetails);
-            }
+                throw new UnauthenticatedException(
+                    "RESET_PASSWORD_FAILED",
+                    errorDetails
+                );
 
+            }
             return TeacherResponseResult<bool>.Success(true, "RESET_PASSWORD_SUCCESSFULY");
         }
     }
