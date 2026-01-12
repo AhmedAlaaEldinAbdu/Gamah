@@ -2,10 +2,12 @@
 using GradeX.Application.Features.Teachers.Command.ChangePassword;
 using GradeX.Application.Features.Teachers.Command.ConfirmOtp;
 using GradeX.Application.Features.Teachers.Command.Edit;
+using GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword;
+using GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword;
+using GradeX.Application.Features.Teachers.Command.ForgetPassword.VerifyForgetPassword;
 using GradeX.Application.Features.Teachers.Command.Login;
 using GradeX.Application.Features.Teachers.Command.Registration;
-using GradeX.Application.Features.Teachers.Command.ResendOtp;
-using GradeX.Application.Features.Teachers.Command.ResetPassword;
+using GradeX.Application.Features.Teachers.Command.ResendOtp.ResendPhoneOtp;
 using GradeX.Application.Features.Teachers.Query.AppConfig;
 using GradeX.Application.Features.Teachers.Query.GetAll;
 using GradeX.Application.Features.Teachers.Query.GetById;
@@ -45,9 +47,10 @@ namespace GradeX.Controllers.Teachers
             var result = await _mediator.Send(command);
             return Ok(result);
         }
+
         [AllowAnonymous]
-        [HttpPost("ResendOtp")]
-        public async Task<IActionResult> ResendOtp(ResendOtpTeacherCommand command)
+        [HttpPost("ResendPhoneOtp")]
+        public async Task<IActionResult> ResendPhoneOtp(ResendPhoneOtpTeacherCommand command)
         {
             var result = await _mediator.Send(command);
             return Ok(result);
@@ -58,9 +61,25 @@ namespace GradeX.Controllers.Teachers
             var result = await _mediator.Send(new ChangePasswordTeacherCommand { DTO = dto });
             return Ok(result);
         }
+
+        [AllowAnonymous]
+        [HttpPost("ForgetPassword")]
+        public async Task<IActionResult> ForgetPassword(RequestForgetPasswordDto dto)
+        {
+            var result = await _mediator.Send(new RequestForgetPasswordCommand { DTO = dto });
+            return Ok(result);
+        }
+        [AllowAnonymous]
+        [HttpPost("VerifyForgetPassword")]
+        public async Task<IActionResult> VerifyForgetPassword(VerifyForgetPasswordDto dto)
+        {
+            var result = await _mediator.Send(new VerifyForgetPasswordCommand { DTO = dto });
+            return Ok(result);
+        }
+
         [AllowAnonymous]
         [HttpPost("ResetPassword")]
-        public async Task<IActionResult> ResetPassword(ResetPasswordRequestDTO dto)
+        public async Task<IActionResult> ResetPassword(ResetPasswordTeacherDto dto)
         {
             var result = await _mediator.Send(new ResetPasswordTeacherCommand { dTO = dto });
             return Ok(result);

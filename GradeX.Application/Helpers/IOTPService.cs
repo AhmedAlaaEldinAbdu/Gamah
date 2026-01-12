@@ -11,9 +11,9 @@ namespace GradeX.Application.Helpers
         Task DeleteOtpsAsync(string phone, string CountryCode);
         Task<Result<ApplicationUser>> ResendOtpAsync(string phone, string CountryCode);
         Task<string> OtpForEmailAsync(string Email);
-        Task<Result> OtpEmailConsumptionAsync(string Email, string otp);
+        Task<Result<ApplicationUser>> OtpEmailConsumptionAsync(string Email, string otp);
         Task DeleteEmailOtpsAsync(string Email);
-        Task<Result> ResendEmailOtpAsync(string Email);
+        Task<Result<ApplicationUser>> ResendEmailOtpAsync(string Email);
       
 
 
