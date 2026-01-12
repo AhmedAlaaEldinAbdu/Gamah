@@ -10,7 +10,6 @@ namespace GradeX.Application.Features.Classrooms.Queries.GetAll
         {
             var pagination = new PaginationResultDto();
 
-            Guid? academicSystemId = null;
 
         
 
@@ -19,7 +18,7 @@ namespace GradeX.Application.Features.Classrooms.Queries.GetAll
                        .GetAllAsTracking(x =>
         (string.IsNullOrEmpty(request.Name) || x.Name.Contains(request.Name)) &&
         (!request.AcademicSystemId.HasValue || x.AcademicSystemId == request.AcademicSystemId.Value) &&
-        (!academicSystemId.HasValue || x.AcademicSystemId == academicSystemId.Value) &&
+        (!request.SchoolBranchId.HasValue || x.SchoolBrancheId == request.SchoolBranchId.Value) &&
         (!request.GradeId.HasValue || x.GradeId == request.GradeId.Value), request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new ClassroomDto
                       {
