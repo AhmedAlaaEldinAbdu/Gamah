@@ -4,7 +4,12 @@
     {
         public List<AppConfigCountryDto> Countries { get; set; }
         public List<AppConfigMaterialDto> Materials { get; set; }
-  
+        public List<AppConfigQualificationDto> Qualifications { get; set; }
+        public List<AppConfigTeacherLevelDto> TeacherLevels { get; set; }
+        public List<AppConfigSchoolStageDto> SchoolStages { get; set; }
+        public List<AppConfigAcademicSubSystemDto> AcademicSubSystems { get; set; }
+        public List<AppConfigLanguageLevelDto> LanguageLevels { get; set; }
+        public List<AppConfigLanguageDto> Languages { get; set; }
     }
     public class AppConfigRegionDto
     {
@@ -31,5 +36,34 @@
         public Guid Id { get; set; }
         public string Name { get; set; }
     }
-
+    public class AppConfigQualificationDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+    public class AppConfigTeacherLevelDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+    public class AppConfigSchoolStageDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+    public class AppConfigAcademicSubSystemDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+    public class AppConfigLanguageLevelDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
+    public class AppConfigLanguageDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+    }
 }
