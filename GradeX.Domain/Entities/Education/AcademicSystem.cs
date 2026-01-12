@@ -7,6 +7,8 @@
         public virtual ICollection<AcademicsystemSubSystem> AcademicsystemSubSystem { get; set; } = new List<AcademicsystemSubSystem>();
         public virtual ICollection<AcademicSystemCountry> AcademicSystemCountry { get; set; } = new List<AcademicSystemCountry>();
         public virtual ICollection<Classroom> Classrooms { get; set; } = new List<Classroom>();
+        public virtual ICollection<AcademicSystemSchool> AcademicSystemSchools { get; set; } = new HashSet<AcademicSystemSchool>();
+
 
     }
 }

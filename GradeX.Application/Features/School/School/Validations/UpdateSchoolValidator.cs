@@ -38,9 +38,14 @@ namespace GradeX.Application.Features.School.School.Validations
                 .Matches(@"^[A-Za-z\s]+$")
                 .WithMessage("NAME_MUST_BE_ENGLISH");
             //التحقق من وجود AcademicSystemId
-            RuleFor(x => x.SchoolDto.AcademicSystemId)
-                .MustAsync(AcademicSystemExists)
-                .WithMessage(x => $"AcademicSystemId '{x.SchoolDto.AcademicSystemId}' NOT_FOUND");
+            RuleFor(x => x.SchoolDto.AcademicSystemIds)
+      .NotNull()
+      .WithMessage("ACADEMIC_SYSTEM_IDS_REQUIRED")
+      .Must(ids => ids != null && ids.Any())
+      .WithMessage("ACADEMIC_SYSTEM_IDS_REQUIRED")
+      .MustAsync(AcademicSystemsExist)
+      .WithMessage(x => $"ACADEMIC_SYSTEM_IDS_NOT_FOUND: {string.Join(",", x.SchoolDto.AcademicSystemIds ?? new List<Guid>())}");
+
 
             //التحقق من وجود ApplicationFeaturesId
             RuleFor(x => x.SchoolDto.ApplicationFeaturesId)
@@ -118,13 +123,22 @@ namespace GradeX.Application.Features.School.School.Validations
                 .WithMessage("The combination of NameAr and NameEn must be unique.");
 
         }
-        private async Task<bool> AcademicSystemExists(Guid id, CancellationToken cancellationToken)
+        private async Task<bool> AcademicSystemsExist(List<Guid> ids, CancellationToken cancellationToken)
         {
-            return await _unitOfWork
+            if (ids == null || ids.Count == 0)
+                return true; // أو false حسب منطقك (لو عايزها mandatory خليك مع NotEmpty فوق)
+
+            var uniqueIds = ids.Distinct().ToList();
+
+            var existingCount = await _unitOfWork
                 .Repository<Domain.Entities.Education.AcademicSystem>()
                 .GetAllNoTracking()
-                .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
+                .Where(x => !x.IsDeleted && uniqueIds.Contains(x.Id))
+                .CountAsync(cancellationToken);
+
+            return existingCount == uniqueIds.Count;
         }
+
         private async Task<bool> ApplicationFeaturesExist(List<Guid> ids, CancellationToken cancellationToken)
         {
             if (ids == null || !ids.Any())

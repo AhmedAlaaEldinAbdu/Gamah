@@ -36,6 +36,10 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Education
                 .WithMany(c=>c.Classrooms)
                 .HasForeignKey(c => c.AcademicSystemId)
                 .OnDelete(DeleteBehavior.Restrict);
+            builder.HasOne(c => c.SchoolBranches)
+            .WithMany(c => c.Classrooms)
+            .HasForeignKey(c => c.SchoolBrancheId)
+            .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(c => c.Grade)
                 .WithMany(c => c.Classrooms)

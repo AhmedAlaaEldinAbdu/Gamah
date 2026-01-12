@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                        || s.NameAr.Contains(request.SearchTerm)
                        || s.NameEn.Contains(request.SearchTerm)) &&
                    (!request.AcademicSystemId.HasValue
-                       || s.AcademicSystemId == request.AcademicSystemId) &&
+                       || s.AcademicSystemSchools.Any(x => x.AcademicSystemId == request.AcademicSystemId)) &&
                    (!request.LKCountryId.HasValue
                        || s.SchoolBranches.Any(sb => sb.LKCountryId == request.LKCountryId)) &&
                    (string.IsNullOrWhiteSpace(request.Region)
@@ -69,7 +69,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Id = school.Id,
                     NameAr = school.NameAr,
                     NameEn = school.NameEn,
-                    AcademicSystemId = school.AcademicSystemId,
+                    AcademicSystemId = school.AcademicSystemSchools.Select(x=>x.AcademicSystemId).FirstOrDefault(),
                     FoundingDate = school.FoundingDate,
                     Description = school.Description ?? "",
                     Services = school.Services,

@@ -20,17 +20,20 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
         public async Task<Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
-            Guid? academicSystemId = null;
+            var academicsubSystemIds = new List<Guid>();
 
             if (request.SchoolBranchId.HasValue)
             {
-                academicSystemId = await _unitOfWork
+                academicsubSystemIds = _unitOfWork
                     .Repository<SchoolBranches>()
                     .GetAllAsNoTracking(x => x.Id == request.SchoolBranchId.Value)
-                    .Select(x => x.School.AcademicSystemId)
-                    .FirstOrDefaultAsync();
+                    .SelectMany(x => x.School.AcademicSubSystemSchools)
+                    .Select(x => x.AcademicSubSystemId)
+                    .Distinct()
+                    .ToList();
 
-                if (academicSystemId == null)
+                // ✅ لو مفيش IDs يبقى الفرع مش موجود/مش مرتبط (حسب تصميمك)
+                if (!academicsubSystemIds.Any())
                     return Result<GetlAllGradeResponse>.Error("SCHOOL_BRANCH_NOT_FOUND");
             }
 
@@ -43,9 +46,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                  (!request.AcdemicSubsystemId.HasValue || g.AcademicSubSystemId == request.AcdemicSubsystemId.Value) &&
                  (!request.AcdemicsystemId.HasValue ||
                      g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == request.AcdemicsystemId.Value))
-                     && (!academicSystemId.HasValue || g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == academicSystemId))
-
-                     ,
+                     && (!academicsubSystemIds.Any() ||academicsubSystemIds.Contains(g.AcademicSubSystemId)),
 
 
              pageNumber: request.PageIndex,
