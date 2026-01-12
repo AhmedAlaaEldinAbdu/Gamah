@@ -22,7 +22,7 @@
                 Id = school.Id,
                 NameAr = school.NameAr,
                 NameEn = school.NameEn,
-                AcademicSystemId = school.AcademicSystemId,
+                AcademicSystemId = school.AcademicSystemSchools.Select(x => x.AcademicSystemId).FirstOrDefault(),
                 FoundingDate = school.FoundingDate,
                 Description = school.Description ?? "",
                 Services = school.Services,

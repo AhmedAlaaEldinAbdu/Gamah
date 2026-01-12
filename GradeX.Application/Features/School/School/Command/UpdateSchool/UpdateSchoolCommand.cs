@@ -29,7 +29,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
             school.NameAr = request.SchoolDto.NameAr;
             school.NameEn = request.SchoolDto.NameEn;
-            school.AcademicSystemId = request.SchoolDto.AcademicSystemId;
             school.FoundingDate = request.SchoolDto.FoundingDate;
             school.Description = request.SchoolDto.Description;
             school.Services = request.SchoolDto.Services;
@@ -79,6 +78,26 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                     }
                 }
             }
+
+            await _unitOfWork.Repository<AcademicSubSystemSchool>().DeleteRangeAsync(school.AcademicSubSystemSchools);
+            if (request.SchoolDto.subSystemIds.Any()) 
+            { 
+                school.AcademicSubSystemSchools=request.SchoolDto.subSystemIds.Select(a=> new AcademicSubSystemSchool
+                {
+                    AcademicSubSystemId=a,
+                    SchoolId=school.Id
+                }).ToList();
+            }
+            await _unitOfWork.Repository<AcademicSystemSchool>().DeleteRangeAsync(school.AcademicSystemSchools);
+            if (request.SchoolDto.AcademicSystemIds.Any())
+            {
+                school.AcademicSystemSchools = request.SchoolDto.AcademicSystemIds.Select(a => new AcademicSystemSchool
+                {
+                    AcademicSystemId = a,
+                    SchoolId = school.Id
+                }).ToList();
+            }
+
 
             // Financial Data
             if (request.SchoolDto.FinancialData != null)

@@ -7,7 +7,8 @@ namespace GradeX.Application.Features.School.School.Dtos
     {
         public string NameAr { get; set; }
         public string NameEn { get; set; }
-        public Guid AcademicSystemId { get; set; }
+        public List<Guid> AcademicSystemIds { get; set; }
+
         public DateTime FoundingDate { get; set; }
         public string? Description { get; set; }
         public string Services { get; set; }
