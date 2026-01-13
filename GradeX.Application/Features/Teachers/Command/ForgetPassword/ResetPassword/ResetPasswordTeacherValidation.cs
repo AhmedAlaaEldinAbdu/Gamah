@@ -1,5 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword;
+﻿using GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword;
 using GradeX.Application.Helpers.Dto;
 
 namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword
@@ -15,7 +14,7 @@ namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassw
             When(x => x.DTO != null, () =>
             {
                 RuleFor(x => x.DTO)
-                    .Must(dto => HasEmail(dto) ^ HasPhone(dto)) // XOR
+                    .Must(dto => HasEmail(dto) ^ HasPhone(dto)) 
                     .WithMessage("You must provide either Email or PhoneNumber (with CountryCode), but not both.");
 
                 When(x => HasEmail(x.DTO), () =>

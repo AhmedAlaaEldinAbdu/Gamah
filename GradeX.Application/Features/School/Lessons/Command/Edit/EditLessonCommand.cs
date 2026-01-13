@@ -2,14 +2,12 @@
 
 namespace GradeX.Application.Features.School.Lessons.Command.Edit
 {
-    public class EditLessonCommand : IRequest<ResponseResult<LessonDto>>
+    public class EditLessonCommand : IRequest<ResponseResult<List<LessonDto>>>
     {
-        public EditLessonCommand(CreateLessonDto lessonDto, Guid id)
+        public EditLessonCommand(ICollection<EditLessonDto> lessons)
         {
-            LessonDto = lessonDto;
-            Id = id;
+            Lessons = lessons;
         }
-        public Guid Id { get; set; }
-        public CreateLessonDto LessonDto { get; set; }
+        public ICollection<EditLessonDto> Lessons { get; set; } = new HashSet<EditLessonDto>();
     }
 }

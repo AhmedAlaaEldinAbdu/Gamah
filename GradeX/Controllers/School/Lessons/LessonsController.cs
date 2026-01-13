@@ -20,12 +20,16 @@ namespace GradeX.Controllers.School.Lessons
         }
 
         [HttpPut]
-        public async Task<IActionResult> Update(Guid Id, [FromForm] CreateLessonDto Dto)
+        public async Task<IActionResult> Update([FromForm] List<EditLessonDto> dto)
         {
-            var command = new EditLessonCommand(Dto, Id);
+            var command = new EditLessonCommand(
+                dto 
+            );
+
             var result = await _mediator.Send(command);
             return Ok(result);
         }
+
         [HttpDelete]
         public async Task<IActionResult> Delete(Guid Id)
         {
@@ -46,8 +50,8 @@ namespace GradeX.Controllers.School.Lessons
             return Ok(result);
         }
 
-        [HttpGet("{studentId:guid}")]
-        public async Task<IActionResult> Get(Guid studentId ,[FromQuery] GetLessonsByStudentIdRequest dto)
+        [HttpGet("studentId")]
+        public async Task<IActionResult> GetByStudentId(Guid studentId ,[FromQuery] GetLessonsByStudentIdRequest dto)
         {
             var result = await _mediator.Send(new GetLessonsByStudentIdQuery(dto, studentId));
             return Ok(result);
