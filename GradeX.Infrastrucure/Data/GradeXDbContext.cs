@@ -63,6 +63,10 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Lessons> Lessons { get; set; }
     public DbSet<LessonsStudent> LessonsStudent { get; set; }
     public DbSet<LessonsAttachment> LessonsAttachment { get; set; }
+    public DbSet<AcademicSystemSchool> AcademicSystemSchools { get; set; }
+    public DbSet<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; }
+
+
 
     #region TuitionFees
     public DbSet<Domain.Entities.School.TuitionFees> TuitionFees { get; set; }

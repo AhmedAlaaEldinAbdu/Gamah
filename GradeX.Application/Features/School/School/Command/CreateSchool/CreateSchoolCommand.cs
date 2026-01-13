@@ -26,29 +26,13 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 if (request == null)
                     return Ardalis.Result.Result.Error("NODATA_PROVIDED");
 
-                var oldAcademicSystem = await _unitOfWork.Repository<AcademicSystem>()
-                    .GetAllAsNoTracking(x => x.Id == request.createSchoolDto.AcademicSystemId && !x.IsDeleted)
-                    .FirstOrDefaultAsync(cancellationToken);
+   
 
      
 
-                // 2) Create NEW academic system with SAME names
-                var newAcademicSystem = new AcademicSystem
-                {
-                    NameAr = oldAcademicSystem.NameAr,
-                    NameEn = oldAcademicSystem.NameEn,
+        
 
-                };
-
-                // 3) Add subsystems (join rows) to the NEW academic system
-                newAcademicSystem.AcademicsystemSubSystem =
-                    (request.createSchoolDto.subSystemIds ?? new List<Guid>())
-                        .Distinct()
-                        .Select(id => new AcademicsystemSubSystem
-                        {
-                            AcademicSubSystemId = id
-                        })
-                        .ToList();
+            
                 var school = new Domain.Entities.School.School
                 {
                     NameAr = request.createSchoolDto.NameAr,
@@ -68,8 +52,14 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     OtherBranches = request.createSchoolDto.OtherBranches,
                     SchoolStatus = request.createSchoolDto.SchoolStatus,
                     SchoolGender = request.createSchoolDto.SchoolGender,
-                    AcademicSystem= newAcademicSystem
-
+                   AcademicSystemSchools=request.createSchoolDto.AcademicSystemIds.Select(a=> new AcademicSystemSchool
+                   {
+                       AcademicSystemId=a
+                   }).ToList(),
+                    AcademicSubSystemSchools = request.createSchoolDto.subSystemIds.Select(a => new AcademicSubSystemSchool
+                    {
+                        AcademicSubSystemId = a
+                    }).ToList(),
                 };
 
                 //المراحل التعليمية 
@@ -244,7 +234,6 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         });
                     }
                 }
-                await _unitOfWork.Repository<AcademicSystem>().AddAsync(newAcademicSystem);
                 await _unitOfWork.Repository<Domain.Entities.School.School>().AddAsync(school);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();

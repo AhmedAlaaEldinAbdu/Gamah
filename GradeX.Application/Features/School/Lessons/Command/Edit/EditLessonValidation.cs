@@ -7,31 +7,45 @@
         public EditLessonValidation(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-            RuleFor(x => x.LessonDto.GradeId)
-                .MustAsync(GradeExists)
-                .WithMessage(x => "GradeIdNOT_FOUND");
 
-            RuleFor(x => x.LessonDto.MaterialId)
-                .MustAsync(MaterialExists)
-                .WithMessage(x => "MaterialIdNOT_FOUND");
+            RuleFor(x => x.Lessons)
+                .NotEmpty()
+                .WithMessage("LESSONS_REQUIRED");
 
-            RuleFor(x => x.LessonDto.BookId)
-                .NotNull()
-                .MustAsync(BookExists)
-                .WithMessage(x => "BookIdNOT_FOUND");
+            RuleForEach(x => x.Lessons).ChildRules(lesson =>
+            {
+                lesson.RuleFor(x => x.Id)
+                    .NotEmpty()
+                    .WithMessage("LessonId_REQUIRED");
 
-            RuleFor(x => x.LessonDto.SchoolBranchesId)
-                .MustAsync(SchoolBranchExists)
-                .WithMessage(x => "SchoolBranchIdNOT_FOUND");
+                lesson.RuleFor(x => x.GradeId)
+                    .MustAsync(GradeExists)
+                    .WithMessage("GradeIdNOT_FOUND");
 
-            RuleFor(x => x.LessonDto.ClassroomId)
-                .MustAsync(ClassroomExists)
-                .WithMessage(x => "ClassroomIdNOT_FOUND");
+                lesson.RuleFor(x => x.MaterialId)
+                    .MustAsync(MaterialExists)
+                    .WithMessage("MaterialIdNOT_FOUND");
 
-            RuleFor(x => x.LessonDto.TeacherId)
-                .MustAsync(TeacherExists)
-                .WithMessage(x => "TeacherIdNOT_FOUND");
+                lesson.RuleFor(x => x.BookId)
+                    .MustAsync(BookExists)
+                    .WithMessage("BookIdNOT_FOUND");
+
+                lesson.RuleFor(x => x.SchoolBranchesId)
+                    .MustAsync(SchoolBranchExists)
+                    .WithMessage("SchoolBranchIdNOT_FOUND");
+
+                lesson.RuleFor(x => x.ClassroomId)
+                    .MustAsync(ClassroomExists)
+                    .WithMessage("ClassroomIdNOT_FOUND");
+
+                lesson.RuleFor(x => x.TeacherId)
+                    .MustAsync(TeacherExists)
+                    .WithMessage("TeacherIdNOT_FOUND");
+            });
         }
+
+        #region Exists Checks
+
         private async Task<bool> GradeExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
@@ -39,6 +53,7 @@
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
+
         private async Task<bool> BookExists(Guid? id, CancellationToken cancellationToken)
         {
             if (!id.HasValue)
@@ -49,6 +64,7 @@
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id.Value && !x.IsDeleted, cancellationToken);
         }
+
         private async Task<bool> MaterialExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
@@ -56,6 +72,7 @@
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
+
         private async Task<bool> ClassroomExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
@@ -63,6 +80,7 @@
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
+
         private async Task<bool> TeacherExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
@@ -70,6 +88,7 @@
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
+
         private async Task<bool> SchoolBranchExists(Guid id, CancellationToken cancellationToken)
         {
             return await _unitOfWork
@@ -77,5 +96,7 @@
                 .GetAllNoTracking()
                 .AnyAsync(x => x.Id == id && !x.IsDeleted, cancellationToken);
         }
+
+        #endregion
     }
 }

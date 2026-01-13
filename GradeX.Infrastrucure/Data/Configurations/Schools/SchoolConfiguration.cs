@@ -52,11 +52,11 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             builder.Property(s => s.CommunicationOfficer)
                 .HasMaxLength(100);
 
-            // Relationships
-            builder.HasOne(s => s.AcademicSystem)
-                .WithMany()
-                .HasForeignKey(s => s.AcademicSystemId)
-                .OnDelete(DeleteBehavior.Restrict);
+            //// Relationships
+            //builder.HasMany(s => s.AcademicSystemSchools)
+            //    .WithMany()
+            //    .HasForeignKey(s => s.AcademicSystemId)
+            //    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasMany(s => s.SchoolApplicationFeatures)
                .WithOne(saf => saf.School)
@@ -98,7 +98,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             // Indexes
             builder.HasIndex(s => s.NameAr);
             builder.HasIndex(s => s.NameEn);
-            builder.HasIndex(s => s.AcademicSystemId);
+            //builder.HasIndex(s => s.AcademicSystemId);
             builder.HasIndex(s => s.Email);
             builder.HasIndex(s => s.SchoolStatus);
         }

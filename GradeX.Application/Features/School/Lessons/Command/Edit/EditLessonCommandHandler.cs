@@ -5,115 +5,134 @@ using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.Lessons.Command.Edit
 {
-    public class EditLessonCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator)
-        : IRequestHandler<EditLessonCommand, ResponseResult<LessonDto>>
+    public class EditLessonCommandHandler(
+        IUnitOfWork _unitOfWork,
+        IWebHostEnvironment _hosting,
+        IMediator _mediator)
+        : IRequestHandler<EditLessonCommand, ResponseResult<List<LessonDto>>>
     {
-        public async Task<ResponseResult<LessonDto>> Handle(EditLessonCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<List<LessonDto>>> Handle(
+            EditLessonCommand request,
+            CancellationToken cancellationToken)
         {
-            var dto = request.LessonDto;
+            var resultList = new List<LessonDto>();
 
-            var entity = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
-                .GetAllAsTracking(l => l.Id == request.Id)
-                .FirstOrDefault();
-            if(entity == null)
+            foreach (var dto in request.Lessons)
             {
-                return ResponseResult<LessonDto>.Error("NOT_FOUND");
-            }
-            entity.MaterialId = dto.MaterialId;
-            entity.TeacherId = dto.TeacherId;
-            entity.BookId = dto.BookId;
-            entity.SchoolBranchesId = dto.SchoolBranchesId;
-            entity.GradeId = dto.GradeId;
-            entity.ClassworkFromPage = dto.ClassworkFromPage;
-            entity.ClassworkToPage = dto.ClassworkToPage;
-            entity.HomeworkFromPage = dto.HomeworkFromPage;
-            entity.HomeworkToPage = dto.HomeworkToPage;
-            entity.HomeworkDescriptionAr = dto.HomeworkDescriptionAr;
-            entity.HomeworkDescriptionEn = dto.HomeworkDescriptionEn;
-            entity.StartTime = dto.StartTime;
-            entity.EndTime = dto.EndTime;
-            entity.Date = dto.Date;
-            entity.ClassroomId = dto.ClassroomId;
-            entity.IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents;
+                var entity = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
+                    .GetAllAsTracking(l => l.Id == dto.Id)
+                    .FirstOrDefault();
 
-            await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsStudent>()
-                .DeleteRangeAsync(entity.LessonsStudent);
+                if (entity == null)
+                    continue;
 
-            var studentIds = entity.LessonsStudent ??= new List<Domain.Entities.School.Lesson.LessonsStudent>();
-            if (request.LessonDto.IsHomeworkForAllStudents == true)
-            {
-                var studentIdList = await _unitOfWork.Repository<Domain.Entities.Students.Student>()
-                    .GetAllAsNoTracking(s => s.ClassroomId == request.LessonDto.ClassroomId)
-                    .Select(s => s.Id)
-                    .ToListAsync(cancellationToken);
+                #region UpdateLesson 
+                entity.MaterialId = dto.MaterialId;
+                entity.TeacherId = dto.TeacherId;
+                entity.BookId = dto.BookId;
+                entity.SchoolBranchesId = dto.SchoolBranchesId;
+                entity.GradeId = dto.GradeId;
+                entity.ClassworkFromPage = dto.ClassworkFromPage;
+                entity.ClassworkToPage = dto.ClassworkToPage;
+                entity.HomeworkFromPage = dto.HomeworkFromPage;
+                entity.HomeworkToPage = dto.HomeworkToPage;
+                entity.HomeworkDescriptionAr = dto.HomeworkDescriptionAr;
+                entity.HomeworkDescriptionEn = dto.HomeworkDescriptionEn;
+                entity.StartTime = dto.StartTime;
+                entity.EndTime = dto.EndTime;
+                entity.Date = dto.Date;
+                entity.ClassroomId = dto.ClassroomId;
+                entity.IsHomeworkForAllStudents = dto.IsHomeworkForAllStudents;
+                #endregion
 
-                foreach (var studentId in studentIdList)
+                #region UpdateStudents
+                await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsStudent>()
+                    .DeleteRangeAsync(entity.LessonsStudent);
+
+                entity.LessonsStudent = new List<Domain.Entities.School.Lesson.LessonsStudent>();
+
+                if (dto.IsHomeworkForAllStudents)
                 {
-                    entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
-                    {
-                        StudentId = studentId
-                    });
-                }
-            }
-            else
-            {
-                if (dto.LessonsStudent != null)
-                {
-                    foreach (var lsDto in dto.LessonsStudent)
+                    var studentIds = await _unitOfWork.Repository<Domain.Entities.Students.Student>()
+                        .GetAllAsNoTracking(s => s.ClassroomId == dto.ClassroomId)
+                        .Select(s => s.Id)
+                        .ToListAsync(cancellationToken);
+
+                    foreach (var studentId in studentIds)
                     {
                         entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
                         {
-                            StudentId = lsDto.StudentId
+                            StudentId = studentId
                         });
                     }
                 }
-            }
-
-            var existingAttachments = entity.Attachments.ToList();
-
-            var oldFiles = dto.Attachments?
-                .Where(a => !string.IsNullOrEmpty(a.OldFile))
-                .Select(a => a.OldFile)
-                .ToList() ?? new List<string>();
-
-            var attachmentsToDelete = existingAttachments
-                .Where(e => !oldFiles.Contains(e.FileUrl))
-                .ToList();
-
-            if (attachmentsToDelete.Any())
-            {
-                await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsAttachment>()
-                    .DeleteRangeAsync(attachmentsToDelete);
-            }
-
-            foreach (var attachment in dto.Attachments ?? Enumerable.Empty<CreateLessonsAttachmentDto>())
-            {
-                var path = await Upload.UploadFileSmartAsync(
-                    attachment.FileUrl,
-                    _hosting,
-                    "Lessons/" + Guid.NewGuid() + "Attachments");
-
-                if (path == "نوع الملف غير مسموح." ||
-                    path == "حجم الملف كبير." ||
-                    path == "الملف فارغ.")
+                else if (dto.LessonsStudent?.Any() == true)
                 {
-                    return ResponseResult<LessonDto>.Error(path);
+                    foreach (var student in dto.LessonsStudent)
+                    {
+                        entity.LessonsStudent.Add(new Domain.Entities.School.Lesson.LessonsStudent
+                        {
+                            StudentId = student.StudentId
+                        });
+                    }
                 }
-                entity.Attachments.Add(new Domain.Entities.School.Lesson.LessonsAttachment
+                #endregion
+
+                #region UpdateAttachments
+                var existingAttachments = entity.Attachments.ToList();
+
+                var oldFiles = dto.Attachments?
+                    .Where(a => !string.IsNullOrEmpty(a.OldFile))
+                    .Select(a => a.OldFile)
+                    .ToList() ?? new List<string>();
+
+                var attachmentsToDelete = existingAttachments
+                    .Where(e => !oldFiles.Contains(e.FileUrl))
+                    .ToList();
+
+                if (attachmentsToDelete.Any())
                 {
-                    FileName = attachment.FileName,
-                    FileUrl = path
-                });
+                    await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsAttachment>()
+                        .DeleteRangeAsync(attachmentsToDelete);
+                }
+
+                foreach (var attachment in dto.Attachments ?? Enumerable.Empty<EditLessonsAttachmentDto>())
+                {
+                    if (attachment.FileUrl == null)
+                        continue;
+
+                    var path = await Upload.UploadFileSmartAsync(
+                        attachment.FileUrl,
+                        _hosting,
+                        $"Lessons/{Guid.NewGuid()}Attachments");
+
+                    entity.Attachments.Add(new Domain.Entities.School.Lesson.LessonsAttachment
+                    {
+                        FileName = attachment.FileName,
+                        FileUrl = path
+                    });
+                }
+                #endregion
+
+                await _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
+                    .UpdateAsync(entity);
+
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
+                var lessonResponse = await _mediator.Send(
+                new GetLessonByIdQuery { Id = entity.Id },
+                cancellationToken);
+
+                if (lessonResponse?.Data != null)
+                {
+                    resultList.Add(lessonResponse.Data);
+                }
+
             }
-            
-            await _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>().UpdateAsync(entity);
 
-            await _unitOfWork.SaveChangesAsync();
-            await _unitOfWork.CommitAsync();
-
-            var result = await _mediator.Send(new GetLessonByIdQuery { Id = entity.Id });
-
-            return Ardalis.Result.Result.Success(result, "UPDATED0_SUCCESSFULY");
+            return ResponseResult<List<LessonDto>>
+                .Success(resultList, "UPDATED_SUCCESSFULLY");
         }
     }
 }

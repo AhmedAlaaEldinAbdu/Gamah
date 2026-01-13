@@ -12,7 +12,7 @@
                       {
                           SchoolId = x.Id,
                           SchoolName = lang == "en" ? x.School.NameEn : x.School.NameAr,
-                          Grades = x.School.AcademicSystem.AcademicsystemSubSystem
+                          Grades = x.School.AcademicSubSystemSchools
                           .SelectMany(sub => sub.AcademicSubSystem.Grades)
                           .Select(g => new FilterGradeDto
                           {

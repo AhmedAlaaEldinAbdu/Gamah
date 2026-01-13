@@ -1,4 +1,5 @@
 ﻿using Ardalis.Result;
+using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Dto;
 using GradeX.Application.Helpers.Interface;

@@ -50,11 +50,87 @@ namespace GradeX.Application.Features.Teachers.Query.AppConfig
 
             if (!countries.Any() && !materials.Any())
                 throw new NotFoundException("NOT_FOUND");
+            var qualifications = _unitOfWork
+                .LKRepository<GradeX.Domain.Entities.LookUps.LKQualification>()
+                .GetAllAsNoTracking(x => true)
+                .Select(x => new AppConfigQualificationDto
+                {
+                    Id = x.Id,
+                    Name = lang == "en" ? x.EnglishName : x.ArabicName
+                })
+                .ToList();
+            if (!qualifications.Any())
+                throw new NotFoundException("NOT_FOUND");
+            var teacherLevels = _unitOfWork
+                .LKRepository<GradeX.Domain.Entities.LookUps.LKTeacherLevel>()
+                .GetAllAsNoTracking(x => true)
+                .Select(x => new AppConfigTeacherLevelDto
+                {
+                    Id = x.Id,
+                    Name = lang == "en" ? x.EnglishName : x.ArabicName
+                })
+                .ToList();
+            if (!teacherLevels.Any())
+                throw new NotFoundException("NOT_FOUND");
+            var schoolStages = _unitOfWork
+                .LKRepository<GradeX.Domain.Entities.LookUps.LKSchoolStage>()
+                .GetAllAsNoTracking(x => true)
+                .Select(x => new AppConfigSchoolStageDto
+                {
+                    Id = x.Id,
+                    Name = lang == "en" ? x.EnglishName : x.ArabicName
+                })
+                .ToList();
+            if (!schoolStages.Any())
+                throw new NotFoundException("NOT_FOUND");
+
+            var academicSubSystems = _unitOfWork
+                .Repository<GradeX.Domain.Entities.Education.AcademicSystem>()
+                .GetAllAsNoTracking(x => true)
+                .Select(x => new AppConfigAcademicSubSystemDto
+                {
+                    Id = x.Id,
+                    Name = lang == "en" ? x.NameEn : x.NameAr
+                })
+                .ToList();
+            if (!academicSubSystems.Any())
+                throw new NotFoundException("NOT_FOUND");
+
+            var languageLevels = _unitOfWork
+                .LKRepository<GradeX.Domain.Entities.LookUps.LKLevel>()
+                .GetAllAsNoTracking(x => true)
+                .Select(x => new AppConfigLanguageLevelDto
+                {
+                    Id = x.Id,
+                    Name = lang == "en" ? x.EnglishName : x.ArabicName
+                })
+                .ToList();
+            if (!languageLevels.Any())
+                throw new NotFoundException("NOT_FOUND");
+
+            var languages = _unitOfWork
+                .LKRepository<GradeX.Domain.Entities.LookUps.LKLanguage>()
+                .GetAllAsNoTracking(x => true)
+                .Select(x => new AppConfigLanguageDto
+                {
+                    Id = x.Id,
+                    Name = lang == "en" ? x.EnglishName : x.ArabicName
+                })
+                .ToList();
+            if (!languages.Any())
+                throw new NotFoundException("NOT_FOUND");
+
 
             var response = new GetAppConfigResponse
             {
                 Countries = countries,
-                Materials = materials
+                Materials = materials,
+                Qualifications = qualifications,
+                SchoolStages = schoolStages,
+                TeacherLevels = teacherLevels,
+                AcademicSubSystems = academicSubSystems,
+                LanguageLevels = languageLevels,
+                Languages = languages
             };
 
             return TeacherResponseResult<GetAppConfigResponse>.Success(response, "");

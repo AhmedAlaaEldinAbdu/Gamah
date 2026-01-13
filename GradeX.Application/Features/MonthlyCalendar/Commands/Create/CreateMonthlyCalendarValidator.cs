@@ -95,26 +95,34 @@ namespace GradeX.Application.Features.MonthlyCalendars.Commands.Create
 
         private async Task<bool> GradesBelongToSchool(CreateMonthlyCalendarDto dto, CancellationToken token)
         {
-            if (dto.Grades == null || !dto.Grades.Any())
+            if (dto.Grades == null || dto.Grades.Count == 0)
                 return true;
 
-            var branch =  _unitOfWork.Repository<SchoolBranches>()
-                .GetAllAsTracking(x => x.Id == dto.SchoolBranchesId).FirstOrDefault();
+            var uniqueGradeIds = dto.Grades.Distinct().ToList();
 
-            if (branch == null)
+            // 1) هات SubAcademicSystemIds الخاصة بالمدرسة من خلال الفرع
+            var schoolSubSystemIds = await _unitOfWork.Repository<SchoolBranches>()
+                .GetAllAsNoTracking(b => b.Id == dto.SchoolBranchesId)
+                .SelectMany(b => b.School.AcademicSubSystemSchools.Select(x => x.AcademicSubSystemId))
+                .Distinct()
+                .ToListAsync(token);
+
+            // لو الفرع مش موجود أو المدرسة مش مربوطة بأي SubSystem
+            if (schoolSubSystemIds.Count == 0)
                 return false;
 
-            var academicSystemId = branch.School.AcademicSystemId;
-            var count = _unitOfWork.Repository<Grade>()
-                .GetAllAsTracking(g =>
-                    dto.Grades.Contains(g.Id) &&
-                    g.AcademicSubSystem.AcademicsystemSubSystems
-                        .Any(x => x.AcademicSystemId == academicSystemId)
-                )
-                .Count();
+            // 2) عدّ الجريدز اللي AcademicSubSystemId بتاعها ضمن الليستة
+            var count = await _unitOfWork.Repository<Grade>()
+      .GetAllAsNoTracking(g =>
+          uniqueGradeIds.Contains(g.Id) &&
+          schoolSubSystemIds.Contains(g.AcademicSubSystemId)
+      )
+      .CountAsync(token);
 
-            return count == dto.Grades.Count;
+
+            return count == uniqueGradeIds.Count;
         }
+
 
 
         private async Task<bool> ClassesBelongToBranch(
@@ -124,22 +132,12 @@ namespace GradeX.Application.Features.MonthlyCalendars.Commands.Create
             if (dto.ClassRomms == null || !dto.ClassRomms.Any())
                 return true;
 
-            var branch = await _unitOfWork.Repository<SchoolBranches>()
-                .GetAllAsTracking(x => x.Id == dto.SchoolBranchesId)
-                .Select(x => new
-                {
-                    x.Id,
-                    x.School.AcademicSystemId
-                })
-                .FirstOrDefaultAsync();
-
-            if (branch == null)
-                return false;
+       
 
             var count = await _unitOfWork.Repository<Classroom>()
                 .GetAllAsTracking(c =>
                     dto.ClassRomms.Contains(c.Id) &&
-                    c.AcademicSystemId == branch.AcademicSystemId)
+                    c.SchoolBrancheId == dto.SchoolBranchesId)
                 .CountAsync();
 
             return count == dto.ClassRomms.Count;

@@ -1,12 +1,12 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers;
 
-namespace GradeX.Application.Features.Teachers.Command.ResendOtp
+namespace GradeX.Application.Features.Teachers.Command.ResendOtp.ResendPhoneOtp
 {
-    internal class ResendOtpTeacherHandler(IMediator _mediator, IOTPService _oTPService)
-        : IRequestHandler<ResendOtpTeacherCommand, TeacherResponseResult<bool>>
+    public class ResendPhoneOtpTeacherHandler(IOTPService _oTPService)
+        : IRequestHandler<ResendPhoneOtpTeacherCommand, TeacherResponseResult<bool>>
     {
-        public async Task<TeacherResponseResult<bool>> Handle(ResendOtpTeacherCommand request, CancellationToken cancellationToken)
+        public async Task<TeacherResponseResult<bool>> Handle(ResendPhoneOtpTeacherCommand request, CancellationToken cancellationToken)
         {
             var user = await _oTPService.ResendOtpAsync(request.PhoneNumber, request.CountryCode);
             if (!user.IsSuccess)

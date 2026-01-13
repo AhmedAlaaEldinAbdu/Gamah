@@ -6,8 +6,8 @@ namespace GradeX.Domain.Entities.School
     {
         public string NameAr { get; set; }
         public string? NameEn{ get; set; }
-        public Guid AcademicSystemId { get; set; }
-        public virtual Education.AcademicSystem AcademicSystem { get; set; }
+      //  public Guid AcademicSystemId { get; set; }
+     //   public virtual Education.AcademicSystem AcademicSystem { get; set; }
         public DateTime FoundingDate { get; set; }
         public string? Description { get; set; }
         public string Services { get; set; }
@@ -29,6 +29,9 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<SchoolBranches> SchoolBranches { get; set; } = new HashSet<SchoolBranches>();
         public virtual ICollection<LKFacilities> Facilities { get; set; } = new HashSet<LKFacilities>();
         public virtual ICollection<SchoolStage> SchoolStages { get; set; } = new HashSet<SchoolStage>();
+        public virtual ICollection<AcademicSystemSchool> AcademicSystemSchools { get; set; } = new HashSet<AcademicSystemSchool>();
+        public virtual ICollection<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; } = new HashSet<AcademicSubSystemSchool>();
+
         public virtual SchoolUpdateRequest? SchoolUpdateRequest { get; set; }
 
     }
