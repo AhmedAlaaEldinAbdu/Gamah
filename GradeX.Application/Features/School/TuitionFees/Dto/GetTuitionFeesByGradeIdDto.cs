@@ -21,5 +21,6 @@ namespace GradeX.Application.Features.School.TuitionFees.Dto
         // طرق الدقع 
         public List<PaymentMethodByGradeIdDto>? PaymentMethodIds { get; set; } = new List<PaymentMethodByGradeIdDto>();
         public List<TuitionFeesOfferDto>? Offers { get; set; } = new List<TuitionFeesOfferDto>();
+        public List<TuitionFeesBookDto>? Books { get; set; } = new List<TuitionFeesBookDto>();
     }
 }

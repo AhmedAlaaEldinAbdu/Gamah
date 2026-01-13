@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetAll
             var lang = request.Language?.ToLower() ?? "ar";
 
 
-            var items = _unitOfWork.Repository<SchoolTask>()
+            var items = _unitOfWork.Repository<Domain.Entities.Tasks.SchoolTask>()
                         .GetAllAsTracking(x =>
                             (!request.SchoolBranchesId.HasValue || x.SchoolBranchesId == request.SchoolBranchesId) &&
                             (!request.ClassroomId.HasValue || x.ClassroomId == request.ClassroomId) &&
