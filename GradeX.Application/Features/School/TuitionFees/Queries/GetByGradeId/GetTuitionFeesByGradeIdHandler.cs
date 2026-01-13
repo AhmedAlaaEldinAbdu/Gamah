@@ -74,6 +74,18 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
             if (entity == null)
                 return ResponseResult<GetTuitionFeesByGradeIdDto>.Error("NOT_FOUND");
 
+            var books = _unitOfWork.Repository<Domain.Entities.Books.Book>
+                ().GetAllAsNoTracking(x => x.BookGrade.GradeId == request.GradeId && 
+                 (x.TotalQuantity - x.SoldQuantity) > 0)
+                .Select(x => new TuitionFeesBookDto()
+                {
+                    Name = x.Name,
+                    Code = x.Code,
+                    FileName = x.FileName,
+                    FilePath = x.FilePath,
+                    Price = x.Price
+                }).ToList();
+            entity.Books.AddRange(books);
             // 2) هات Offers للفرع (سارية) + Conditions
             // مهم: Conditions لازم تتجاب. لو Repo مش بيعمل Include تلقائيًا، محتاج طريقة Include عندك.
             var offersQuery = _unitOfWork.Repository<Domain.Entities.School.Offer>()
