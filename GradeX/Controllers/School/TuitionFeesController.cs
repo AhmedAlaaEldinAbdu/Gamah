@@ -8,6 +8,7 @@ using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetById;
+using GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTuitionFeesByBranchId;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School
@@ -44,6 +45,18 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(new GetTuitionFeesByGradeIdQuery() {GradeId = gradId , SchoolBrancheId = schoolBrancheId , Language = lang  , search = search});
             return Ok(result);
         }
+
+        /// <summary>
+        /// ?? Get  by School branch Id (Grades with Fees)
+        /// </summary>
+        [HttpGet("{schoolBrancheId:guid}/grades-fees")]
+        public async Task<IActionResult> GetGradesWithFess(Guid schoolBrancheId, [FromQuery] string lang = "ar", [FromQuery] string? search = "")
+        {
+            var result = await _mediator.Send(new GetGradesWithTuitionFeesByBranchIdQuery(new GetGradesWithTuitionFeesByBranchIdRequest() { Language = lang , SchoolBrancheId = schoolBrancheId , Search = search}));
+
+            return Ok(result);
+        }
+
 
         /// <summary>
         /// ?? Create 
