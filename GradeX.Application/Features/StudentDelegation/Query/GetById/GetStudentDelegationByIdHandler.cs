@@ -21,7 +21,11 @@ namespace GradeX.Application.Features.StudentDelegation.Query.GetById
                          IdentityImagePath = x.IdentityImagePath,
                          MobileNumber = x.MobileNumber,
                          OtherPersonName = x.OtherPersonName,
-                         PersonType = x.PersonType
+                         PersonType = x.PersonType ,
+                         IdentityNumber = x.IdentityNumber,
+                         EndDate = x.EndDate,
+                         StartDate = x.StartDate,
+                         DurationType = x.DurationType,
                      })
                      .FirstOrDefault();
 
