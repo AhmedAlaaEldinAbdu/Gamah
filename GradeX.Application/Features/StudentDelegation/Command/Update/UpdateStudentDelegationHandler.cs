@@ -21,6 +21,10 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Update
             entity.CarPlateNumbers = request.Dto.CarPlateNumbers;
             entity.CarPlateLetters = request.Dto.CarPlateLetters;
             entity.PersonType = request.Dto.PersonType;
+            entity.IdentityNumber = request.Dto.IdentityNumber;
+            entity.DurationType = request.Dto.DurationType;
+            entity.EndDate = request.Dto.EndDate;
+            entity.StartDate = request.Dto.StartDate;
 
             if (request.Dto.IdentityImagePath != null)
             {

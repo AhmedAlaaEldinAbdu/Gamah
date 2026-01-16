@@ -3664,10 +3664,19 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("DrivingLicenseImagePath")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("DurationType")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("FullName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("IdentityImagePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IdentityNumber")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("IsDeleted")
@@ -3687,6 +3696,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<int>("PersonType")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<Guid>("StudentId")
                         .HasColumnType("uniqueidentifier");

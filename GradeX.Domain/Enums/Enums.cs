@@ -394,3 +394,10 @@ public enum DelegationPersonType
     Nanny = 5,         // مربية
     Other = 6          // أخرى
 }
+
+public enum DelegationDurationType
+{
+    Permanent = 1,   // دائم
+    Temporary = 2   // مؤقت
+}
+

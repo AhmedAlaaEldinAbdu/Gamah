@@ -15,6 +15,8 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
             // Primary Key
             builder.HasKey(x => x.Id);
 
+            builder.Property(x => x.MobileNumber)
+               .IsRequired(false);
             // =========================
             // Relationships
             // =========================
