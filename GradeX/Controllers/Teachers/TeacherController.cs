@@ -10,6 +10,7 @@ using GradeX.Application.Features.Teachers.Command.Registration;
 using GradeX.Application.Features.Teachers.Command.ResendOtp.ResendPhoneOtp;
 using GradeX.Application.Features.Teachers.Query.AppConfig;
 using GradeX.Application.Features.Teachers.Query.GetAll;
+using GradeX.Application.Features.Teachers.Query.GetAllJobAdvertismentByDistance;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Features.Teachers.Query.GetPersonalDateById;
 using GradeX.Application.Helpers.Dto;
@@ -108,6 +109,13 @@ namespace GradeX.Controllers.Teachers
         [AllowAnonymous]
         [HttpGet("AppConfig")]
         public async Task<IActionResult> AppConfig([FromQuery] GetAppConfigQuery Query)
+        {
+            var result = await _mediator.Send(Query);
+
+            return Ok(result);
+        }
+        [HttpGet("GetAllJobAdvertismentByDistance")]
+        public async Task<IActionResult> GetAllJobAdvertismentByDistance([FromQuery] GetAllJobAdvertismentByDistanceQuery Query)
         {
             var result = await _mediator.Send(Query);
 
