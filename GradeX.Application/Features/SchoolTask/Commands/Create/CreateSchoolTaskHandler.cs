@@ -16,7 +16,7 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
             // ===============================
             // 1️⃣ Create SchoolTask
             // ===============================
-            var schoolTask = new SchoolTask
+            var schoolTask = new Domain.Entities.Tasks.SchoolTask
             {
                 LKSchoolStageId = request.LKSchoolStageId,
                 ClassroomId = request.ClassroomId,
@@ -34,7 +34,7 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
                 SchoolBranchesId= request.SchoolBranchesId,
             };
 
-            await _unitOfWork.Repository<SchoolTask>().AddAsync(schoolTask);
+            await _unitOfWork.Repository<Domain.Entities.Tasks.SchoolTask>().AddAsync(schoolTask);
 
             // ===============================
             // 2️⃣ Upload Task Attachments

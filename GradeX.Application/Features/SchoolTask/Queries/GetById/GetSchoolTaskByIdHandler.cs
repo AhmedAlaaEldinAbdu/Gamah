@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetById
             {
                 var lang = request.Language?.ToLower() ?? "ar";
 
-                var entity = await _unitOfWork.Repository<SchoolTask>()
+                var entity = await _unitOfWork.Repository<Domain.Entities.Tasks.SchoolTask>()
                             .GetAllAsTracking(x => x.Id == request.Id)
                             .Select(x => new SchoolTaskDto
                             {

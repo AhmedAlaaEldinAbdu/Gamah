@@ -72,7 +72,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 #region Filters
                 if (request.AcademicSystemId.HasValue)
                     branchesQuery = branchesQuery
-                        .Where(b => b.School.AcademicSystemId == request.AcademicSystemId);
+                        .Where(b => b.School.AcademicSystemSchools.Any(x => x.AcademicSystemId == request.AcademicSystemId));
 
                 if (request.SchoolGender.HasValue)
                     branchesQuery = branchesQuery

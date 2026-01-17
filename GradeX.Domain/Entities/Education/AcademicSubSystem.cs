@@ -9,6 +9,9 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<AcademicsystemSubSystem> AcademicsystemSubSystems { get; set; } = new List<AcademicsystemSubSystem>();
         public virtual ICollection<Grade> Grades { get; set; } = new HashSet<Grade>();
         public virtual ICollection<Experaince> Experainces { get; set; } = new HashSet<Experaince>();
+        public virtual ICollection<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; } = new HashSet<AcademicSubSystemSchool>();
+
+
 
 
     }

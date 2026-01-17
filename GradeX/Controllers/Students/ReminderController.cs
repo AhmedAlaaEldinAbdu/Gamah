@@ -1,10 +1,8 @@
 ﻿using GradeX.Api.Controllers;
-
-using GradeX.Application.Features.Student.StudentReminder.Command.Create;
-using GradeX.Application.Features.Student.StudentReminder.Dto;
-using GradeX.Application.Features.Student.StudentReminder.Query.GetById;
-using GradeX.Application.Features.Student.StudentReminder.Query.GetByStudentId;
-
+using GradeX.Application.Features.StudentReminder.Command.Create;
+using GradeX.Application.Features.StudentReminder.Dto;
+using GradeX.Application.Features.StudentReminder.Query.GetById;
+using GradeX.Application.Features.StudentReminder.Query.GetByStudentId;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Students

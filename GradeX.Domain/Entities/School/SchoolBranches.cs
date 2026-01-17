@@ -52,6 +52,8 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<Message> Messages { get; set; } = new HashSet<Message>();
         public virtual ICollection<RequestAppointment> RequestAppointments { get; set; } = new HashSet<RequestAppointment>();
         public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
+        public virtual ICollection<Classroom> Classrooms { get; set; } = new List<Classroom>();
+
 
 
 

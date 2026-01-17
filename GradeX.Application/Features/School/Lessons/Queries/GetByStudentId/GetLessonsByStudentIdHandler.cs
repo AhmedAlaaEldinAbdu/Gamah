@@ -1,5 +1,6 @@
 ﻿
 
+using GradeX.Application.Features.School.AcademicCalendar.Dto.GetDto;
 using GradeX.Application.Features.School.Lessons.Dto;
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
@@ -9,7 +10,8 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
         public async Task<ResponseResult<GetLessonsByStudentIdResponse>> Handle(GetLessonsByStudentIdQuery request, CancellationToken cancellationToken)
         {
             var lang = request.Request.Language?.ToLower() ?? "ar";
-            var date = request.Request.Date ?? DateTime.Now;
+            var date = request.Request.Date?.Date ?? DateTime.Now.Date;
+            var dayOfWeek = date.DayOfWeek;
             var response = new GetLessonsByStudentIdResponse();
             var student = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsTracking(x => x.Id == request.StudentId).FirstOrDefault();
             if (student == null) 
@@ -18,6 +20,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
             }
             var lessons = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
                 .GetAllAsTracking(x =>  x.ClassroomId == student.ClassroomId && x.SchoolBranchesId == student.SchoolBrancheId
+                &&(x.IsHomeworkForAllStudents || x.LessonsStudent.Select(x=> x.StudentId).Contains(request.StudentId))
                 &&(x.Date.Value.Date ==  date.Date))
 
                 .Select(x => new GetStudentLessonsDto()
@@ -32,16 +35,79 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
                     TeacherName= x.Teacher.User.FullName,
 
                 }).ToList();
-
-            var academicCalendar = _unitOfWork.Repository<Domain.Entities.School.AcademicDaySchedule>()
-                .GetAllAsTracking(x => x.AcademicCalendar.SchoolBrancheId == student.SchoolBrancheId
-                && x.AcademicCalendar.LKSchoolStageId == student.Grade.LKSchoolStageId
-                && x.Days.Select(x => x.Day).ToList().Contains((DayOfWeek)date.Day)
-                ).FirstOrDefault();
-
             response.Lessons.AddRange(lessons);
-            response.DayStartTime = academicCalendar?.DayStartTime;
-            response.DayEndTime = academicCalendar?.DayEndTime;
+            #region Academic Calendar
+            var stageId = student.Grade?.LKSchoolStageId ?? Guid.Empty;
+            var calendar = _unitOfWork.Repository<Domain.Entities.School.AcademicCalendar>()
+                .GetAllAsTracking(x =>
+                    x.SchoolBrancheId == student.SchoolBrancheId &&
+                    x.LKSchoolStageId == stageId   &&
+                    date >= x.StudyStartDate.Date &&
+                    date <= x.StudyEndDate.Date)
+                .FirstOrDefault();
+
+            if (calendar == null)
+                return ResponseResult<GetLessonsByStudentIdResponse>.Success(response);
+
+            #endregion
+
+            #region Day Schedule
+
+            var daySchedule = calendar.DaySchedules
+                .FirstOrDefault(x => x.Days.Any(d => d.Day == dayOfWeek));
+
+            response.DayStartTime = daySchedule?.DayStartTime;
+            response.DayEndTime = daySchedule?.DayEndTime;
+
+            #endregion
+
+            #region Breaks
+
+            response.Breaks.AddRange(
+                calendar.Breaks
+                    .Where(b =>
+                        b.TimePeriodScope == TimePeriodScope.FixedForAllYear ||
+                        b.Days.Any(d => d.Day == dayOfWeek))
+                    .Select(b => new TimePeriodDto
+                    {
+                        StartTime = b.StartTime,
+                        EndTime = b.EndTime
+                    })
+            );
+
+            #endregion
+
+            #region Assemblies
+
+            response.Assemblies.AddRange(
+                calendar.Assemblies
+                    .Where(a =>
+                        a.TimePeriodScope == TimePeriodScope.FixedForAllYear ||
+                        a.Days.Any(d => d.Day == dayOfWeek))
+                    .Select(a => new TimePeriodDto
+                    {
+                        StartTime = a.StartTime,
+                        EndTime = a.EndTime
+                    })
+            );
+
+            #endregion
+
+            #region Breakfasts
+
+            response.Breakfasts.AddRange(
+                calendar.Breakfasts
+                    .Where(f =>
+                        f.TimePeriodScope == TimePeriodScope.FixedForAllYear ||
+                        f.Days.Any(d => d.Day == dayOfWeek))
+                    .Select(f => new TimePeriodDto
+                    {
+                        StartTime = f.StartTime,
+                        EndTime = f.EndTime
+                    })
+            );
+
+            #endregion
 
             return ResponseResult<GetLessonsByStudentIdResponse>.Success(response);
 

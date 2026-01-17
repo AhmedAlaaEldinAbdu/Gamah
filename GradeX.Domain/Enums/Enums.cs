@@ -12,8 +12,8 @@ public enum AppointmentReciver
 }
 public enum LeaveCategory
 {
-    Static = 1, 
-    Official = 2  
+    Static = 1,
+    Official = 2
 }
 public enum MonthlyCalendarDuration
 
@@ -34,14 +34,14 @@ public enum PermissionType
 }
 public enum AppLanguage
 {
-    English=1,
-    Arabic =2
+    English = 1,
+    Arabic = 2
 }
 public enum UserType
 {
-    Admin=1, 
-    Teacher=2,
-    Parent=3,  
+    Admin = 1,
+    Teacher = 2,
+    Parent = 3,
 
 }
 public enum NoteType
@@ -64,7 +64,7 @@ public enum NoticePeriod
 }
 public enum Nationality
 {
-    All =1,
+    All = 1,
     DeterminNationality = 2
 }
 public enum Salary
@@ -95,7 +95,7 @@ public enum WorkShedule
 {
     FullTime = 1,
     BartTime = 2,
-    Both=3,
+    Both = 3,
 }
 
 //public enum AcademicSystemType
@@ -174,7 +174,7 @@ public enum IdentityType
 
 public enum TransferDuration
 {
-  TwoWeeks =1,
+    TwoWeeks = 1,
 }
 
 public enum ApplicationStatus
@@ -183,13 +183,13 @@ public enum ApplicationStatus
     Reject = 2, //مرفوض
     Pending = 3, //قيد المراجعة
     Deleted = 4, //محذوف
-    Archived =5, //مؤرشف
+    Archived = 5, //مؤرشف
     InterviewScheduled = 6 // تم تحديد مقابلة
 }
 
 public enum AttendanceStatus
 {
-    Present =1, // حاضر
+    Present = 1, // حاضر
     Absent, // غائب
     Late, // متأخر 
     EarlyLeave // خارج مبكر
@@ -206,7 +206,7 @@ public enum OfferType
     Amount = 1,      // قيمة ثابتة
     Percentage = 2  // نسبة
 }
- public enum StudentApplicationStatus
+public enum StudentApplicationStatus
 {
     Accept = 1, //مقبول
     Reject = 2, //مرفوض
@@ -384,3 +384,20 @@ public enum OfferOperator
 
     Between = 9    // "min|max" (للأرقام)
 }
+
+public enum DelegationPersonType
+{
+    Father = 1,        // والد
+    Mother = 2,        // والدة
+    Driver = 3,        // سائق
+    BuildingGuard = 4,// حارس العقار
+    Nanny = 5,         // مربية
+    Other = 6          // أخرى
+}
+
+public enum DelegationDurationType
+{
+    Permanent = 1,   // دائم
+    Temporary = 2   // مؤقت
+}
+
