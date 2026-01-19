@@ -11,6 +11,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
         {
             var lang = request.Request.Language?.ToLower() ?? "ar";
             var date = request.Request.Date?.Date ?? DateTime.Now.Date;
+            var time = request.Request.Time;
             var dayOfWeek = date.DayOfWeek;
             var response = new GetLessonsByStudentIdResponse();
             var student = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsTracking(x => x.Id == request.StudentId).FirstOrDefault();
@@ -18,23 +19,40 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
             {
                 return ResponseResult<GetLessonsByStudentIdResponse>.Error("StudentNotFound");
             }
-            var lessons = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
-                .GetAllAsTracking(x =>  x.ClassroomId == student.ClassroomId && x.SchoolBranchesId == student.SchoolBrancheId
-                &&(x.IsHomeworkForAllStudents || x.LessonsStudent.Select(x=> x.StudentId).Contains(request.StudentId))
-                &&(x.Date.Value.Date ==  date.Date))
-
-                .Select(x => new GetStudentLessonsDto()
+            var lessonsQuery = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
+                .GetAllAsTracking(x =>
+                    x.ClassroomId == student.ClassroomId &&
+                    x.SchoolBranchesId == student.SchoolBrancheId &&
+                    (x.IsHomeworkForAllStudents ||
+                     x.LessonsStudent.Any(ls => ls.StudentId == request.StudentId)) &&
+                    x.Date.HasValue &&
+                    x.Date.Value.Date == date.Date
+                );
+            if (time.HasValue)
+            {
+                lessonsQuery = lessonsQuery.Where(x =>
+                    x.StartTime.HasValue &&
+                    x.EndTime.HasValue &&
+                    x.StartTime.Value <= time.Value &&
+                    x.EndTime.Value >= time.Value
+                );
+            }
+            var lessons = lessonsQuery
+                .Select(x => new GetStudentLessonsDto
                 {
                     LessonId = x.Id,
                     MaterialId = x.MaterialId,
-                    MaterialName = lang == "en" ? x.Material.NameEn ?? "" : x.Material.Name ?? "",
+                    MaterialName = lang == "en"
+                        ? x.Material.NameEn ?? ""
+                        : x.Material.Name ?? "",
                     StartTime = x.StartTime,
                     EndTime = x.EndTime,
                     Date = x.Date,
                     TeacherId = x.TeacherId,
-                    TeacherName= x.Teacher.User.FullName,
+                    TeacherName = x.Teacher.User.FullName
+                })
+                .ToList();
 
-                }).ToList();
             response.Lessons.AddRange(lessons);
             #region Academic Calendar
             var stageId = student.Grade?.LKSchoolStageId ?? Guid.Empty;
