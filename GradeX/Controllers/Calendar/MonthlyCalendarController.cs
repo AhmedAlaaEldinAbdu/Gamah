@@ -20,6 +20,13 @@ public class MonthlyCalendarController : BaseController
 
         return Ok(result);
     }
+    [HttpGet("GetAllMobile")]
+    public async Task<IActionResult> GetAllMobile([FromQuery] GetAllMonthlyCalendarsMoblieQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
 
     /// <summary>
     /// ?? Get  by ID

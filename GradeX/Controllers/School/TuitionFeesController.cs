@@ -5,6 +5,7 @@ using GradeX.Application.Features.School.TuitionFees.Command.Create;
 using GradeX.Application.Features.School.TuitionFees.Command.Delete;
 using GradeX.Application.Features.School.TuitionFees.Command.Update;
 using GradeX.Application.Features.School.TuitionFees.Dto;
+using GradeX.Application.Features.School.TuitionFees.Queries.CalculationTuitionFees;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetById;
@@ -27,6 +28,13 @@ namespace GradeX.Controllers.School
             return Ok(result);
         }
 
+        [HttpGet("CalculationTuitionFees")]
+        public async Task<IActionResult> CalculationTuitionFees([FromQuery] CalculationTuitionFeesQuery Query)
+        {
+            var result = await _mediator.Send(Query);
+
+            return Ok(result);
+        }
         /// <summary>
         /// ?? Get  by ID
         /// </summary>
