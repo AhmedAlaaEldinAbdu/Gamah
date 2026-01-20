@@ -1,6 +1,7 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.Teachers.Query.GetAllJobAdvertismentByDistance
 {
@@ -12,10 +13,11 @@ namespace GradeX.Application.Features.Teachers.Query.GetAllJobAdvertismentByDist
             TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>>
     {
         public async Task<TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>> Handle(
-     GetAllJobAdvertismentByDistanceQuery request,
-     CancellationToken cancellationToken)
+            GetAllJobAdvertismentByDistanceQuery request,
+            CancellationToken cancellationToken)
         {
             var lang = request.Language?.ToLower() ?? "ar";
+            var nowUtc = DateTime.UtcNow;
 
             #region User Location
             double userLat, userLng;
@@ -41,13 +43,118 @@ namespace GradeX.Application.Features.Teachers.Query.GetAllJobAdvertismentByDist
             }
             #endregion
 
-            #region Branches + Distance (IN MEMORY)
-            var branches = await _unitOfWork.Repository<SchoolBranches>()
+            var pageIndex = request.PageIndex <= 0 ? 1 : request.PageIndex;
+            var pageSize = request.PageSize <= 0 ? 10 : request.PageSize;
+
+            #region 0) Build JobAds query + APPLY ALL AD FILTERS
+            var jobAdsQueryable = _unitOfWork.Repository<JobAdvertisement>()
+                .GetAllAsNoTracking(j => j.AdvertisementEndDate >= nowUtc);
+
+            // SearchName (على اسم الإعلان)
+            if (!string.IsNullOrWhiteSpace(request.SearchName))
+            {
+                var term = request.SearchName.Trim();
+
+                jobAdsQueryable = lang == "en"
+                    ? jobAdsQueryable.Where(j => j.NameEn != null && EF.Functions.Like(j.NameEn, $"%{term}%"))
+                    : jobAdsQueryable.Where(j => j.Name != null && EF.Functions.Like(j.Name, $"%{term}%"));
+            }
+
+            // Material
+            if (request.MateralId.HasValue)
+                jobAdsQueryable = jobAdsQueryable.Where(j => j.MaterialId == request.MateralId.Value);
+
+            // QualificationType
+            if (request.QualificationType.HasValue)
+                jobAdsQueryable = jobAdsQueryable.Where(j => j.QualificationType == request.QualificationType.Value);
+
+            // Gender
+            if (request.Gender.HasValue)
+                jobAdsQueryable = jobAdsQueryable.Where(j => j.TeacherGender == request.Gender.Value);
+
+            // Experience
+            if (request.MinExperience.HasValue)
+                jobAdsQueryable = jobAdsQueryable.Where(j => j.YearsExperience >= request.MinExperience.Value);
+
+            if (request.MaxExperience.HasValue)
+                jobAdsQueryable = jobAdsQueryable.Where(j => j.YearsExperience <= request.MaxExperience.Value);
+
+            // Nationality (عدّل الشرط حسب نوع الحقل عندك)
+        
+            if (request.NationalityId.HasValue)
+            {
+                var natId = request.NationalityId.Value;
+
+                jobAdsQueryable = jobAdsQueryable.Where(j =>
+                    !j.JobAdvertisementCountries.Any() ||
+                    j.JobAdvertisementCountries.Any(c => c.LKCountryId == natId));
+            }
+
+
+            // School stages
+            if (request.SchoolStageIds != null && request.SchoolStageIds.Count > 0)
+            {
+                jobAdsQueryable = jobAdsQueryable.Where(j =>
+                    j.JobAdvertisementSchoolStage.Any(s => request.SchoolStageIds.Contains(s.LKSchoolStageId)));
+            }
+
+            // SubAcadmicSystemIds (عدّل اسم الـ navigation حسب الموديل عندك)
+            if (request.SubAcadmicSystemIds != null && request.SubAcadmicSystemIds.Count > 0)
+            {
+                jobAdsQueryable = jobAdsQueryable.Where(j =>
+                    j.SchoolBranches.School.AcademicSubSystemSchools
+                        .Any(s => request.SubAcadmicSystemIds.Contains(s.AcademicSubSystemId)));
+            }
+
+            #endregion
+
+            #region 1) BranchIds that have ACTIVE Ads (DB) after filters
+            var branchIdsWithActiveAds = await jobAdsQueryable
+                .Select(j => j.SchoolBranchesId)
+                .Distinct()
+                .ToListAsync(cancellationToken);
+
+            if (branchIdsWithActiveAds.Count == 0)
+            {
+                return TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>.Success(
+                    new GetAllJobAdvertismentByDistanceResponse
+                    {
+                        Schools = new List<GetAllJobAdvertismentByDistanceDto>(),
+                        TotalItems = 0,
+                        TotalPages = 0,
+                        PageIndex = pageIndex,
+                        PageSize = pageSize
+                    },
+                    "RETRIEVED_SUCCESSFULLY");
+            }
+            #endregion
+
+            #region 2) Load ONLY accepted branches that have ads (DB) + branch filters (Address, SchoolGender)
+            var branchesQuery = _unitOfWork.Repository<SchoolBranches>()
                 .GetAllAsNoTracking(b =>
                     !b.IsDeleted &&
                     b.Latitude.HasValue &&
                     b.Longitude.HasValue &&
-                    b.School.SchoolStatus == SchoolStatus.Accept)
+                    b.School.SchoolStatus == SchoolStatus.Accept &&
+                    branchIdsWithActiveAds.Contains(b.Id));
+
+            // SchoolGender
+            if (request.SchoolGender.HasValue)
+                branchesQuery = branchesQuery.Where(b => b.School.SchoolGender == request.SchoolGender.Value);
+
+            // Address search (على بيانات الفرع)
+            if (!string.IsNullOrWhiteSpace(request.Address))
+            {
+                var a = request.Address.Trim();
+                branchesQuery = branchesQuery.Where(b =>
+                    (b.City != null && EF.Functions.Like(b.City, $"%{a}%")) ||
+                    (b.Neighborhood != null && EF.Functions.Like(b.Neighborhood, $"%{a}%")) ||
+                    (b.Region != null && EF.Functions.Like(b.Region, $"%{a}%")) ||
+                    (b.Street != null && EF.Functions.Like(b.Street, $"%{a}%")) ||
+                    (b.Address != null && EF.Functions.Like(b.Address, $"%{a}%")));
+            }
+
+            var branches = await branchesQuery
                 .Select(b => new
                 {
                     b.Id,
@@ -63,170 +170,219 @@ namespace GradeX.Application.Features.Teachers.Query.GetAllJobAdvertismentByDist
                 })
                 .ToListAsync(cancellationToken);
 
+            if (branches.Count == 0)
+            {
+                return TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>.Success(
+                    new GetAllJobAdvertismentByDistanceResponse
+                    {
+                        Schools = new List<GetAllJobAdvertismentByDistanceDto>(),
+                        TotalItems = 0,
+                        TotalPages = 0,
+                        PageIndex = pageIndex,
+                        PageSize = pageSize
+                    },
+                    "RETRIEVED_SUCCESSFULLY");
+            }
+            #endregion
+
+            #region 3) Distance (IN MEMORY)
             var branchesWithDistance = branches
                 .Select(b => new
                 {
                     Branch = b,
                     DistanceKm = DistanceHelpers.CalculateDistance(
-                        userLat,
-                        userLng,
-                        b.Latitude!.Value,
-                        b.Longitude!.Value)
+                        userLat, userLng,
+                        b.Latitude!.Value, b.Longitude!.Value)
                 })
                 .ToDictionary(x => x.Branch.Id);
             #endregion
 
-            var branchIds = branchesWithDistance.Keys.ToList();
+            #region 4) Order + Pagination by BRANCH (Distance)
+            var orderedBranchIds = request.IsNearset
+                ? branchesWithDistance.OrderBy(x => x.Value.DistanceKm).Select(x => x.Key)
+                : branchesWithDistance.OrderByDescending(x => x.Value.DistanceKm).Select(x => x.Key);
 
-            #region JobAds FROM DB (PURE SQL)
-            var jobAdsQuery = _unitOfWork.Repository<JobAdvertisement>()
-                .GetAllAsNoTracking(j =>
-                    branchIds.Contains(j.SchoolBranchesId) &&
-                    j.AdvertisementEndDate >= DateTime.UtcNow);
+            var totalItems = branchesWithDistance.Count;
+            var totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
 
-            var totalItems = await jobAdsQuery.CountAsync(cancellationToken);
-
-            var jobAdsFromDb = await jobAdsQuery
-                .ToListAsync(cancellationToken); // 👈 IMPORTANT
-            #endregion
-
-            #region Attach Distance (IN MEMORY)
-            var jobAdsWithDistance = jobAdsFromDb
-                .Select(j => new
-                {
-                    Job = j,
-                    Branch = branchesWithDistance[j.SchoolBranchesId]
-                });
-            #endregion
-
-            #region Order + Pagination
-            var orderedJobAds = request.IsNearset
-                ? jobAdsWithDistance.OrderBy(j => j.Branch.DistanceKm)
-                : jobAdsWithDistance.OrderByDescending(j => j.Branch.DistanceKm);
-
-            var pagedJobAds = orderedJobAds
-                .Skip((request.PageIndex - 1) * request.PageSize)
-                .Take(request.PageSize)
+            var pagedBranchIds = orderedBranchIds
+                .Skip((pageIndex - 1) * pageSize)
+                .Take(pageSize)
                 .ToList();
             #endregion
 
-            #region Group By School
-            var items = pagedJobAds
-                .GroupBy(j => j.Job.SchoolBranchesId)
-                .Select(g =>
+            #region 5) Load JobAds for paged branches only (DB) - reuse same jobAdsQueryable filters
+            var jobAdsFromDb = await jobAdsQueryable
+                .Where(j => pagedBranchIds.Contains(j.SchoolBranchesId))
+                .Include(j => j.LKAdministrativePosition)
+                .Include(j => j.LKTeacherLevel)
+                .Include(j => j.Material)
+                .Include(j => j.JobAdvertismentTechnicalSkills).ThenInclude(t => t.TechnicalApp)
+                .Include(j => j.JobAdvertismentPersonalSkills).ThenInclude(p => p.PersonalSkills)
+                .Include(j => j.JobAdvertisementCountries).ThenInclude(c => c.LKCountries)
+                .Include(j => j.JobAdvertisementQualifications).ThenInclude(q => q.LKQualification)
+                .Include(j => j.JobAdvertisementSchoolStage).ThenInclude(s => s.LKSchoolStage)
+                .Include(j => j.JobAdvertisementLKJobBenefit).ThenInclude(b => b.LKJobBenefit)
+                .Include(j => j.JobAdvertismentMaterials).ThenInclude(m => m.Material)
+                .Include(j => j.JobAdvertisementLanguages).ThenInclude(l => l.LKLanguage)
+                .Include(j => j.JobAdvertisementLanguages).ThenInclude(l => l.LKLanguageLevel)
+                .AsSplitQuery()
+                .ToListAsync(cancellationToken);
+            #endregion
+
+            #region 6) Build DTO (Grouped by Branch)
+            var items = pagedBranchIds
+                .Select(branchId =>
                 {
-                    var branch = branchesWithDistance[g.Key];
+                    var branchInfo = branchesWithDistance[branchId];
+
+                    var branchJobAdsQuery = jobAdsFromDb
+                        .Where(j => j.SchoolBranchesId == branchId);
+
+                    // IsLatestDate => ترتيب الإعلانات داخل الفرع
+                    var branchJobAds = request.IsLatestDate
+                        ? branchJobAdsQuery.OrderByDescending(j => j.AdvertisementStartDate).ToList()
+                        : branchJobAdsQuery.ToList();
 
                     return new GetAllJobAdvertismentByDistanceDto
                     {
-                        SchoolBranchId = g.Key,
-                        SchoolName = branch.Branch.SchoolName ?? "",
-                        City = branch.Branch.City,
-                        CodeSchoolCity = branch.Branch.CodeSchoolCity,
-                        Neighborhood = branch.Branch.Neighborhood,
-                        Region = branch.Branch.Region,
-                        Street = branch.Branch.Street,
-                        Address = branch.Branch.Address ?? "",
-                        Latitude = branch.Branch.Latitude,
-                        Longitude = branch.Branch.Longitude,
-                        DistanceKm = branch.DistanceKm,
-                        JobAdvertisments = g.Select(j => new GetAllJobAdvertismentByBranchDto
+                        SchoolBranchId = branchId,
+                        SchoolName = branchInfo.Branch.SchoolName ?? "",
+                        City = branchInfo.Branch.City,
+                        CodeSchoolCity = branchInfo.Branch.CodeSchoolCity,
+                        Neighborhood = branchInfo.Branch.Neighborhood,
+                        Region = branchInfo.Branch.Region,
+                        Street = branchInfo.Branch.Street,
+                        Address = branchInfo.Branch.Address ?? "",
+                        Latitude = branchInfo.Branch.Latitude,
+                        Longitude = branchInfo.Branch.Longitude,
+                        DistanceKm = branchInfo.DistanceKm,
+
+                        JobAdvertisments = branchJobAds.Select(j => new GetAllJobAdvertismentByBranchDto
                         {
+                            Id = j.Id,
+                            Name = lang == "en" ? j.NameEn : j.Name ?? "",
+                            QualificationType = j.QualificationType,
 
-                            Id = j.Job.Id,
-                            Name = lang == "en" ? j.Job.NameEn : j.Job.Name ?? "",
-                            QualificationType = j.Job.QualificationType,
-                            LKAdministrativePositionId = j.Job.LKAdministrativePositionId ?? Guid.Empty,
+                            LKAdministrativePositionId = j.LKAdministrativePositionId ?? Guid.Empty,
                             LKAdministrativePositionName = lang == "en"
-                                        ? j.Job.LKAdministrativePosition?.EnglishName ?? ""
-                                        : j.Job.LKAdministrativePosition?.ArabicName ?? "",
-                            LKTeacherLevelId = j.Job.LKTeacherLevelId ?? Guid.Empty,
+                                ? j.LKAdministrativePosition?.EnglishName ?? ""
+                                : j.LKAdministrativePosition?.ArabicName ?? "",
+
+                            LKTeacherLevelId = j.LKTeacherLevelId ?? Guid.Empty,
                             LKTeacherLevelName = lang == "en"
-                                        ? j.Job.LKTeacherLevel?.EnglishName ?? ""
-                                        : j.Job.LKTeacherLevel?.ArabicName ?? "",
-                            Salary = j.Job.Salary,
-                            MinimumSalary = j.Job.MinimumSalary ?? 0,
-                            MaximumSalary = j.Job.MaximumSalary ?? 0,
-                            WorkShedule = j.Job.WorkShedule,
-                            WorkStartTime = j.Job.WorkStartTime,
-                            WorkEndTime = j.Job.WorkEndTime,
-                            TeacherGender = j.Job.TeacherGender,
-                            YearsExperience = j.Job.YearsExperience,
-                            NoticePeriod = j.Job.NoticePeriod,
-                            NoticePeriodDate = j.Job.NoticePeriodDate ?? null,
-                            Nationality = j.Job.Nationality,
-                            MaterialId = j.Job.MaterialId,
-                            MaterialName = lang == "en" ? j.Job.Material?.NameEn ?? "" : j.Job.Material?.Name ?? "",
-                            JobDescription = lang == "en" ? j.Job.JobDescriptionEn : j.Job.JobDescription,
-                            JobResponsibilities = lang == "en" ? j.Job.JobResponsibilitiesEn : j.Job.JobResponsibilities,
-                            AdvertisementStartDate = j.Job.AdvertisementStartDate,
-                            AdvertisementEndDate = j.Job.AdvertisementEndDate,
-                            JobAdvertismentTechnicalSkillsDto = j.Job.JobAdvertismentTechnicalSkills?
-                                        .Select(t => new GetAllJobAdvertismentTechnicalSkillsByDistanceDto
-                                        {
-                                            Id = t.Id,
-                                            TechnicalAppId = t.TechnicalAppId,
-                                            TechnicalAppName = t.TechnicalApp?.Name ?? ""
-                                        }).ToList() ?? new List<GetAllJobAdvertismentTechnicalSkillsByDistanceDto>(),
+                                ? j.LKTeacherLevel?.EnglishName ?? ""
+                                : j.LKTeacherLevel?.ArabicName ?? "",
 
-                            JobAdvertismentPersonalSkillsDto = j.Job.JobAdvertismentPersonalSkills
-                                            .Select(p => new GetAllJobAdvertismentPersonalSkillsByDistanceDto
-                                            {
-                                                Id = p.Id,
-                                                PersonalSkillId = p.PersonalSkillsId,
-                                                PersonalSkillName = lang == "en" ? p.PersonalSkills.NameEn : p.PersonalSkills.Name
-                                            }).ToList() ?? new List<GetAllJobAdvertismentPersonalSkillsByDistanceDto>(),
-                            JobAdvertisementCountryDto = j.Job.JobAdvertisementCountries
-                                        !.Select(c => new GetAllJobAdvertisementCountryByDistanceDto
-                                        {
-                                            Id = c.Id,
-                                            LKCountryId = c.LKCountryId,
-                                            LKCountryName = lang == "en" ? c.LKCountries.EnglishName : c.LKCountries.ArabicName
-                                        }).ToList() ?? new List<GetAllJobAdvertisementCountryByDistanceDto>(),
-                            JobAdvertisementQualificationDto = j.Job.JobAdvertisementQualifications
-                                        .Select(q => new GetAllJobAdvertisementQualificationByDistanceDto
-                                        {
-                                            Id = q.Id,
-                                            LKQualificationId = q.LKQualificationId,
-                                            LKQualificationName = lang == "en" ? q.LKQualification.EnglishName : q.LKQualification.ArabicName
-                                        }).ToList() ?? new List<GetAllJobAdvertisementQualificationByDistanceDto>(),
-                            JobAdvertisementSchoolStageDto = j.Job.JobAdvertisementSchoolStage
-                                        .Select(s => new GetAllJobAdvertisementSchoolStageByDistanceDto
-                                        {
-                                            Id = s.Id,
-                                            LKSchoolStageId = s.LKSchoolStageId,
-                                            LKSchoolStageName = lang == "en" ? s.LKSchoolStage.EnglishName : s.LKSchoolStage.ArabicName
-                                        }).ToList() ?? new List<GetAllJobAdvertisementSchoolStageByDistanceDto>(),
-                            JobAdvertisementJobBenefitDto = j.Job.JobAdvertisementLKJobBenefit
-                                        .Select(b => new GetAllJobAdvertisementJobBenefitByDistanceDto
-                                        {
-                                            Id = b.Id,
-                                            LKJobBenefitId = b.LKJobBenefitId,
-                                            LKJobBenefitName = lang == "en" ? b.LKJobBenefit.EnglishName : b.LKJobBenefit.ArabicName
-                                        }).ToList(),
-                            JobAdvertismentMaterialDto = j.Job.JobAdvertismentMaterials
-                                        .Select(m => new GetAllJobAdvertismentMaterialByDistanceDto
-                                        {
-                                            Id = m.Id,
-                                            MaterialId = m.MaterialId,
-                                            MaterialName = lang == "en" ? m.Material.NameEn : m.Material.Name
-                                        }).ToList() ?? new List<GetAllJobAdvertismentMaterialByDistanceDto>(),
-                            JobAdvertisementLanguageDto = j.Job.JobAdvertisementLanguages
-                                        .Select(l => new GetAllJobAdvertisementLanguageByDistanceDto
-                                        {
-                                            Id = l.Id,
-                                            LKLanguageId = l.LKLanguageId,
-                                            LKLanguageName = lang == "en" ? l.LKLanguage.EnglishName : l.LKLanguage.ArabicName,
-                                            LKLanguageLevelId = l.LKLanguageLevelId,
-                                            LKLanguageLevelName = lang == "en" ? l.LKLanguageLevel.EnglishName : l.LKLanguageLevel.ArabicName
-                                        }).ToList() ?? new List<GetAllJobAdvertisementLanguageByDistanceDto>()
+                            Salary = j.Salary,
+                            MinimumSalary = j.MinimumSalary ?? 0,
+                            MaximumSalary = j.MaximumSalary ?? 0,
+                            WorkShedule = j.WorkShedule,
+                            WorkStartTime = j.WorkStartTime,
+                            WorkEndTime = j.WorkEndTime,
+                            TeacherGender = j.TeacherGender,
+                            YearsExperience = j.YearsExperience,
+                            NoticePeriod = j.NoticePeriod,
+                            NoticePeriodDate = j.NoticePeriodDate,
+                            Nationality = j.Nationality,
 
+                            MaterialId = j.MaterialId,
+                            MaterialName = lang == "en"
+                                ? j.Material?.NameEn ?? ""
+                                : j.Material?.Name ?? "",
 
+                            JobDescription = lang == "en" ? j.JobDescriptionEn : j.JobDescription,
+                            JobResponsibilities = lang == "en" ? j.JobResponsibilitiesEn : j.JobResponsibilities,
+
+                            AdvertisementStartDate = j.AdvertisementStartDate,
+                            AdvertisementEndDate = j.AdvertisementEndDate,
+
+                            JobAdvertismentTechnicalSkillsDto = j.JobAdvertismentTechnicalSkills?
+                                .Select(t => new GetAllJobAdvertismentTechnicalSkillsByDistanceDto
+                                {
+                                    Id = t.Id,
+                                    TechnicalAppId = t.TechnicalAppId,
+                                    TechnicalAppName = t.TechnicalApp?.Name ?? ""
+                                }).ToList() ?? new List<GetAllJobAdvertismentTechnicalSkillsByDistanceDto>(),
+
+                            JobAdvertismentPersonalSkillsDto = j.JobAdvertismentPersonalSkills?
+                                .Select(p => new GetAllJobAdvertismentPersonalSkillsByDistanceDto
+                                {
+                                    Id = p.Id,
+                                    PersonalSkillId = p.PersonalSkillsId,
+                                    PersonalSkillName = lang == "en"
+                                        ? p.PersonalSkills.NameEn
+                                        : p.PersonalSkills.Name
+                                }).ToList() ?? new List<GetAllJobAdvertismentPersonalSkillsByDistanceDto>(),
+
+                            JobAdvertisementCountryDto = j.JobAdvertisementCountries?
+                                .Select(c => new GetAllJobAdvertisementCountryByDistanceDto
+                                {
+                                    Id = c.Id,
+                                    LKCountryId = c.LKCountryId,
+                                    LKCountryName = lang == "en"
+                                        ? c.LKCountries.EnglishName
+                                        : c.LKCountries.ArabicName
+                                }).ToList() ?? new List<GetAllJobAdvertisementCountryByDistanceDto>(),
+
+                            JobAdvertisementQualificationDto = j.JobAdvertisementQualifications?
+                                .Select(q => new GetAllJobAdvertisementQualificationByDistanceDto
+                                {
+                                    Id = q.Id,
+                                    LKQualificationId = q.LKQualificationId,
+                                    LKQualificationName = lang == "en"
+                                        ? q.LKQualification.EnglishName
+                                        : q.LKQualification.ArabicName
+                                }).ToList() ?? new List<GetAllJobAdvertisementQualificationByDistanceDto>(),
+
+                            JobAdvertisementSchoolStageDto = j.JobAdvertisementSchoolStage?
+                                .Select(s => new GetAllJobAdvertisementSchoolStageByDistanceDto
+                                {
+                                    Id = s.Id,
+                                    LKSchoolStageId = s.LKSchoolStageId,
+                                    LKSchoolStageName = lang == "en"
+                                        ? s.LKSchoolStage.EnglishName
+                                        : s.LKSchoolStage.ArabicName
+                                }).ToList() ?? new List<GetAllJobAdvertisementSchoolStageByDistanceDto>(),
+
+                            JobAdvertisementJobBenefitDto = j.JobAdvertisementLKJobBenefit?
+                                .Select(b => new GetAllJobAdvertisementJobBenefitByDistanceDto
+                                {
+                                    Id = b.Id,
+                                    LKJobBenefitId = b.LKJobBenefitId,
+                                    LKJobBenefitName = lang == "en"
+                                        ? b.LKJobBenefit.EnglishName
+                                        : b.LKJobBenefit.ArabicName
+                                }).ToList() ?? new List<GetAllJobAdvertisementJobBenefitByDistanceDto>(),
+
+                            JobAdvertismentMaterialDto = j.JobAdvertismentMaterials?
+                                .Select(m => new GetAllJobAdvertismentMaterialByDistanceDto
+                                {
+                                    Id = m.Id,
+                                    MaterialId = m.MaterialId,
+                                    MaterialName = lang == "en"
+                                        ? m.Material.NameEn
+                                        : m.Material.Name
+                                }).ToList() ?? new List<GetAllJobAdvertismentMaterialByDistanceDto>(),
+
+                            JobAdvertisementLanguageDto = j.JobAdvertisementLanguages?
+                                .Select(l => new GetAllJobAdvertisementLanguageByDistanceDto
+                                {
+                                    Id = l.Id,
+                                    LKLanguageId = l.LKLanguageId,
+                                    LKLanguageName = lang == "en"
+                                        ? l.LKLanguage.EnglishName
+                                        : l.LKLanguage.ArabicName,
+                                    LKLanguageLevelId = l.LKLanguageLevelId,
+                                    LKLanguageLevelName = lang == "en"
+                                        ? l.LKLanguageLevel.EnglishName
+                                        : l.LKLanguageLevel.ArabicName
+                                }).ToList() ?? new List<GetAllJobAdvertisementLanguageByDistanceDto>()
                         }).ToList()
                     };
-                }).ToList();
+                })
+                .ToList();
             #endregion
-            var totalPages = (int)Math.Ceiling(totalItems / (double)request.PageSize);
 
             return TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>.Success(
                 new GetAllJobAdvertismentByDistanceResponse
@@ -234,8 +390,8 @@ namespace GradeX.Application.Features.Teachers.Query.GetAllJobAdvertismentByDist
                     Schools = items,
                     TotalItems = totalItems,
                     TotalPages = totalPages,
-                    PageIndex = request.PageIndex,
-                    PageSize = request.PageSize
+                    PageIndex = pageIndex,
+                    PageSize = pageSize
                 },
                 "RETRIEVED_SUCCESSFULLY");
         }
