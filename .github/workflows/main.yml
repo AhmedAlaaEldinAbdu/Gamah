@@ -3,7 +3,7 @@ name: CI/CD .NET to MonsterASP
 on:
   push:
     branches:
-      - main  # Deploy only on main branch
+      - main  # deploy on push to main branch
 
 jobs:
   build-and-deploy:
@@ -11,28 +11,27 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '7.0.x'  # change if using another version
+        dotnet-version: '9.0.0'  # or the version your project uses
 
     - name: Restore dependencies
       run: dotnet restore
 
     - name: Build project
-      run: dotnet build --configuration Release
+      run: dotnet build --configuration Release --no-restore
 
     - name: Publish project
       run: dotnet publish --configuration Release --output ./publish
 
     - name: Deploy via FTP
-      uses: SamKirkland/FTP-Deploy-Action@4.3.5
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.6
       with:
         server: ${{ secrets.FTP_HOST }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
         local-dir: ./publish
-        server-dir: /wwwroot   # Change to your MonsterASP folder
-        git-ftp-args: --insecure
+        server-dir: /wwwroot   # your MonsterASP path
