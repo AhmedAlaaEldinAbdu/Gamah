@@ -1,0 +1,26 @@
+﻿using GradeX.Application.Features.Parent.Dto;
+using GradeX.Domain.Enums;
+using Microsoft.AspNetCore.Http;
+
+namespace GradeX.Application.Features.Parent.Command.Update
+{
+    public class UpdateParentCommand : IRequest<ResponseResult<GetParentByIdDto>>
+    {
+        public string Id { get; set; }
+        public string FullName { get; set; }
+        public Guid LKCountryId { get; set; }
+        public AppLanguage appLanguage { get; set; }
+        public UserType UserType { get; set; }
+        public Guid? RegionId { get; set; }
+        public Guid? CityId { get; set; }
+        public string? DistrictName { get; set; }
+        public string? StreetName { get; set; }
+        public string? BuildingNumber { get; set; }
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public string? LocationUrl { get; set; }
+        public RelationshipType? RelationshipType { get; set; }
+        public IFormFile? PictureProfile { get; set; }
+        public IFormFile? EducationalCustody { get; set; }
+    }
+}

@@ -4,6 +4,7 @@
     {
         public Guid SchoolId { get; set; }
         public Domain.Enums.SchoolStatus SchoolStatus { get; set; }
+        public string? RejectionReason { get; set; }
     }
 
     public class UpdateSchoolStatusCommandHandler(IUnitOfWork _unitOfWork)
@@ -17,13 +18,15 @@
             if (school == null)
                 return Ardalis.Result.Result.NotFound("NOT_FOUND");
 
-            if (request.SchoolStatus == Domain.Enums.SchoolStatus.Deleted)
-            {
-                school.IsDeleted = true;
-                school.SchoolStatus = Domain.Enums.SchoolStatus.Deleted;
-            }
+            if (request.SchoolStatus == Domain.Enums.SchoolStatus.Reject && string.IsNullOrWhiteSpace(request.RejectionReason))
+                return Ardalis.Result.Result.Error("REJECTIONREASON_REQUIRED");
 
-            school.SchoolStatus = request.SchoolStatus;
+            (school.SchoolStatus, school.IsDeleted, school.RejectionReason) = request.SchoolStatus switch
+            {
+                Domain.Enums.SchoolStatus.Deleted => (Domain.Enums.SchoolStatus.Deleted, true, null),
+                Domain.Enums.SchoolStatus.Reject => (Domain.Enums.SchoolStatus.Reject, false, request.RejectionReason),
+                _ => (request.SchoolStatus, false, null)
+            };
 
             await _unitOfWork.Repository<Domain.Entities.School.School>().UpdateAsync(school);
             await _unitOfWork.SaveChangesAsync();

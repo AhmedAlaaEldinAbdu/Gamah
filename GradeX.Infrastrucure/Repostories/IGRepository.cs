@@ -8,6 +8,20 @@ namespace GradeX.Infrastructure.Repostories
     {
         Task DeleteRangeAsync(ICollection<T> entities);
         Task<T> GetByIdAsync<TKey>(TKey id);
+        Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate);
+        Task<int> CountAsync(
+      Expression<Func<T, bool>> predicate,
+      CancellationToken cancellationToken = default);
+
+
+        Task<bool> ExistsAsync(Guid id);
+        IQueryable<T> GetAll<TKey>(
+        Expression<Func<T, bool>> where,
+        int pageNumber,
+        int pageSize,
+        ref PaginationResultDto responseDto,
+        Expression<Func<T, TKey>>? orderBy = null,
+        bool descending = false);
         Task AddAsync(T entity);
         Task AddRangeAsync(ICollection<T> entities);
         Task UpdateAsync(T entity);

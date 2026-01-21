@@ -1,0 +1,60 @@
+﻿using GradeX.Api.Controllers;
+using GradeX.Application.Features.School.Lessons.Command.Delete;
+using GradeX.Application.Features.School.Lessons.Command.Edit;
+using GradeX.Application.Features.School.Lessons.Command.Insert;
+using GradeX.Application.Features.School.Lessons.Dto;
+using GradeX.Application.Features.School.Lessons.Queries.GetAll;
+using GradeX.Application.Features.School.Lessons.Queries.GetById;
+using GradeX.Application.Features.School.Lessons.Queries.GetByStudentId;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GradeX.Controllers.School.Lessons
+{
+    public class LessonsController : BaseController
+    {
+        [HttpPost]
+        public async Task<IActionResult> Create([FromForm] CreateLessonDto Dto)
+        {
+            var result = await _mediator.Send(new InsertLessonCommand(Dto));
+            return Ok(result);
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> Update([FromForm] List<EditLessonDto> dto)
+        {
+            var command = new EditLessonCommand(
+                dto 
+            );
+
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> Delete(Guid Id)
+        {
+            var result = await _mediator.Send(new DeleteLessonCommand { Id = Id });
+            return Ok(result);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(Guid id)
+        {
+            var result = await _mediator.Send(new GetLessonByIdQuery { Id = id });
+            return Ok(result);
+        }
+        [HttpGet]
+        public async Task<IActionResult> Get([FromQuery] GetAlLessonQuery dto)
+        {
+            var result = await _mediator.Send(dto);
+            return Ok(result);
+        }
+
+        [HttpGet("studentId")]
+        public async Task<IActionResult> GetByStudentId(Guid studentId ,[FromQuery] GetLessonsByStudentIdRequest dto)
+        {
+            var result = await _mediator.Send(new GetLessonsByStudentIdQuery(dto, studentId));
+            return Ok(result);
+        }
+    }
+}

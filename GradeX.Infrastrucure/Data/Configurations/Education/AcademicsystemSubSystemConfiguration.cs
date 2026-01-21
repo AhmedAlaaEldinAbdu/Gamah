@@ -24,9 +24,9 @@ namespace GradeX.Infrastructure.Data.Configurations.Education
 
             // العلاقة مع AcademicSubSystem
             builder.HasOne(e => e.AcademicSubSystem)
-                .WithMany(e => e.AcademicsystemSubSystem)
+                .WithMany(e => e.AcademicsystemSubSystems)
                 .HasForeignKey(e => e.AcademicSubSystemId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
 
             // Indexes للأداء
             builder.HasIndex(e => e.AcademicSystemId);

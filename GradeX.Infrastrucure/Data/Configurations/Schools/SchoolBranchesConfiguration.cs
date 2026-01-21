@@ -45,18 +45,17 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School
                 .HasColumnType("decimal(10,2)");
 
             builder.Property(sb => sb.Latitude)
-                .IsRequired()
                 .HasColumnType("decimal(9,6)");
 
             builder.Property(sb => sb.Longitude)
-                .IsRequired()
                 .HasColumnType("decimal(9,6)");
 
             // Relationships
             builder.HasOne(sb => sb.LKCountry)
                 .WithMany(c => c.SchoolBranches)
                 .HasForeignKey(sb => sb.LKCountryId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired();
 
             builder.HasOne(sb => sb.School)
                 .WithMany(s => s.SchoolBranches)

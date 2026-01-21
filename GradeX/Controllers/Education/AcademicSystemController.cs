@@ -1,9 +1,11 @@
 ﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.Education.AcademicSystem.Command.DeleteAcademicSystem;
+using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 using GradeX.Application.Features.Education.AcademicSystem.Queries.GetAcademicSystemById;
 using GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAcademicSystems;
 using GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.API.Controllers.Education
@@ -16,15 +18,10 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Get all academic systems with pagination and related data (Countries + SubSystems)
         /// </summary>
         [HttpGet]
-        public async Task<IActionResult> GetAll([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        [AllowAnonymous]
+        public async Task<IActionResult> GetAll([FromQuery] GetAllAcademicSystemsQuery query)
         {
-            var result = await _mediator.Send(new GetAllAcademicSystemsQuery
-            {
-                PageIndex = pageNumber,
-                PageSize = pageSize
-            });
-
-
+            var result = await _mediator.Send(query);
             return Ok(result);
         }
 
@@ -43,9 +40,9 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Create new academic system
         /// </summary>
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] CreateAcademicSystemCommand command)
+        public async Task<IActionResult> Create([FromBody] List<CreateAcademicsubsystemDto> Dtos)
         {
-            var result = await _mediator.Send(command);
+            var result = await _mediator.Send(new CreateAcademicSystemCommand { Dtos=Dtos});
             return Ok(result);
         }
 
@@ -53,9 +50,9 @@ namespace GradeX.API.Controllers.Education
         /// 🟢 Update existing academic system (replaces CountryIds & SubSystemIds)
         /// </summary>
         [HttpPut]
-        public async Task<IActionResult> Update([FromBody] UpdateAcademicSystemCommand command)
+        public async Task<IActionResult> Update([FromBody] AcademicSystemDto Dto  )
         {
-            var result = await _mediator.Send(command);
+            var result = await _mediator.Send(new UpdateAcademicSystemCommand { Dto = Dto});
 
       
 

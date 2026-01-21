@@ -1,0 +1,65 @@
+﻿[
+  {
+    "id": "eab88427-9d40-4cc2-b164-936e7c45b620",
+    "ArabicName": "أسطبل",
+    "EnglishName": "Stable",
+    "ImageUrl": "wwwroot/Default/Stable.jpg",
+    "Description": "منطقة مخصصة لتربية وتدريب الخيول داخل المدرسة.",
+    "IsSeed": true
+  },
+  {
+    "id": "efb504ad-5789-4884-bbbf-2b30f5d26c40",
+    "ArabicName": "حمام سباحة",
+    "EnglishName": "Pool",
+    "ImageUrl": "wwwroot/Default/Pool.jpg",
+    "Description": "مسبح مجهز لتدريب الطلاب على السباحة وتنظيم الأنشطة المائية.",
+    "IsSeed": true
+  },
+  {
+    "id": "50101ea7-8d4a-4536-9870-8b1c0be9c346",
+    "ArabicName": "حديقة",
+    "EnglishName": "Garden",
+    "ImageUrl": "wwwroot/Default/Garden.jpg",
+    "Description": "مساحة خضراء مخصصة للراحة والأنشطة البيئية والتعليمية.",
+    "IsSeed": true
+  },
+  {
+    "id": "21e6fe52-758c-4a4b-be5e-8e35adad4777",
+    "ArabicName": "المواصلات",
+    "EnglishName": "Buses",
+    "ImageUrl": "wwwroot/Default/Buses.jpg",
+    "Description": "خدمة نقل الطلاب من وإلى المدرسة بشكل آمن ومنظم.",
+    "IsSeed": true
+  },
+  {
+    "id": "16d40fe7-45b7-4869-afaf-c1bd2e7f13b1",
+    "ArabicName": "منطقة الأطفال",
+    "EnglishName": "Kids Area",
+    "ImageUrl": "wwwroot/Default/KidsArea.jpg",
+    "Description": "منطقة آمنة ومجهزة بالألعاب والأنشطة الترفيهية للأطفال.",
+    "IsSeed": true
+  },
+  {
+    "id": "12824de1-fa9f-4298-a5db-e43f6bdb7f1e",
+    "ArabicName": "وجبات ساخنة",
+    "EnglishName": "Hot Meals",
+    "ImageUrl": "wwwroot/Default/HotMeals.jpg",
+    "Description": "تقديم وجبات طازجة وصحية للطلاب ضمن المقصف المدرسي.",
+    "IsSeed": true
+  },
+  {
+    "id": "5166c560-4cce-44a5-bac6-009a737de5fe",
+    "ArabicName": "حفلات",
+    "EnglishName": "Parties",
+    "ImageUrl": "wwwroot/Default/Parties.jpg",
+    "Description": "تنظيم فعاليات وأنشطة ثقافية ورياضية وتعليمية على مدار العام.",
+    "IsSeed": true
+  },
+  {
+    "id": "03865502-ada8-4ce6-88de-e92830802d3d",
+    "ArabicName": "أخرى",
+    "EnglishName": "Other",
+    "Description": "مرافق أو خدمات إضافية أخرى تقدمها المدرسة.",
+    "IsSeed": true
+  }
+]

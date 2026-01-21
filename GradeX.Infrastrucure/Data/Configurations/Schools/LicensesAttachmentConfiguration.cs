@@ -9,7 +9,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School
         public void Configure(EntityTypeBuilder<LicensesAttachment> builder)
         {
             // Table Name
-            builder.ToTable("LicensesAttachments");
+            builder.ToTable("LicensesAttachmentsSchool");
 
             // Primary Key
             builder.HasKey(la => la.Id);

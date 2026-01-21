@@ -1,6 +1,5 @@
 ﻿using GradeX.Application.Features.Education.AcademicSubSystem.Dtos;
 using GradeX.Application.Features.Education.AcademicSystem.Dtos;
-using GradeX.Infrastructure.Repostories;
 
 namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAcademicSystems
 {
@@ -8,6 +7,13 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
     {
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
+        public string? AcademicSubSystemName { get; set; }
+        public string? NameAr { get; set; }
+        public string? NameEn { get; set; }
+        public Guid? SubsystemId { get; set; }
+        public Guid? CountryId { get; set; }
+
+
     }
 
     public class GetAllAcademicSystemsQueryHandler : IRequestHandler<GetAllAcademicSystemsQuery, Ardalis.Result.Result<GetallAcademicSubSystemResponse>>
@@ -26,29 +32,55 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
-                .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
-               .Select(academicSystem => new AcademicSubSystemResponse
-               {
-                   Id = academicSystem.Id,
-                   Type = academicSystem.Type,
-                   LKCountriesDto = academicSystem.AcademicSystemCountry
-                    .Select(c => new LKCountriesDto
-                    {
-                        Id = c.lKCountries.Id,
-                        ArabicName = c.lKCountries.ArabicName,
-                        EnglishName = c.lKCountries.EnglishName,
-                        AreaCode = c.lKCountries.AreaCode,
-                        CountryCode = c.lKCountries.CountryCode,
-                        flag = c.lKCountries.flag
-                    }).ToList(),
-                   AcademicSubSystemDto = academicSystem.AcademicsystemSubSystem
+            .GetAll(
+                x =>
+                    (string.IsNullOrEmpty(request.NameAr) && string.IsNullOrEmpty(request.NameEn)
+                        || (!string.IsNullOrEmpty(request.NameAr) && x.NameAr.Contains(request.NameAr))
+                        || (!string.IsNullOrEmpty(request.NameEn) && x.NameEn.Contains(request.NameEn))
+                    ) &&
+                    (string.IsNullOrEmpty(request.AcademicSubSystemName)
+                        || x.AcademicsystemSubSystem.Any(s => s.AcademicSubSystem.NameEn.Contains(request.AcademicSubSystemName))
+                        || x.AcademicsystemSubSystem.Any(s => s.AcademicSubSystem.NameAr.Contains(request.AcademicSubSystemName))
+                    ) &&
+                    (!request.CountryId.HasValue
+                        || x.AcademicSystemCountry.Any(c => c.LKCountryId == request.CountryId.Value)
+                    ) &&
+                    (!request.SubsystemId.HasValue
+                        || x.AcademicsystemSubSystem.Any(s => s.AcademicSubSystemId == request.SubsystemId)
+                    ),
+                request.PageIndex,
+                request.PageSize,
+                ref pagination,
+                orderBy: x => x.Created,
+                descending: true
+            )
+            .Select(academicSystem => new AcademicSubSystemResponse
+            {
+                Id = academicSystem.Id,
+                NameAr = academicSystem.NameAr,
+                NameEn = academicSystem.NameEn,
+                Created= academicSystem.Created,
+                GradeCount = academicSystem.AcademicsystemSubSystem
+                .SelectMany(sub => sub.AcademicSubSystem.Grades)
+                .Count(),
+                LKCountriesDto = academicSystem.AcademicSystemCountry
+                .Select(c => new LKCountriesDto
+                {
+                    Id = c.lKCountries.Id,
+                    ArabicName = c.lKCountries.ArabicName,
+                    EnglishName = c.lKCountries.EnglishName,
+                    AreaCode = c.lKCountries.AreaCode,
+                    CountryCode = c.lKCountries.CountryCode,
+                    flag = c.lKCountries.flag
+                }).ToList(),
+                AcademicSubSystemDto = academicSystem.AcademicsystemSubSystem
                     .Select(s => new AcademicSubSystemDto
                     {
                         Id = s.AcademicSubSystem.Id,
                         NameAr = s.AcademicSubSystem.NameAr,
                         NameEn = s.AcademicSubSystem.NameEn
                     }).ToList()
-               }).ToList();
+            }).ToList();
 
 
 

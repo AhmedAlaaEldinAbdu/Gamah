@@ -1,4 +1,4 @@
-﻿using GradeX.Application.Features.LookUps.Dtos;
+﻿using GradeX.Application.Features.LookUps.LKApplicationFeatures.Dtos;
 
 namespace GradeX.Application.Features.LookUps.LKApplicationFeatures.Queries
 {

@@ -1,5 +1,10 @@
-﻿using GradeX.Domain.Entities.Education;
+﻿using GradeX.Domain.Entities;
+using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps;
+using GradeX.Domain.Entities.LookUps.City;
+using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School;
+using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
 using Microsoft.AspNetCore.Identity;
@@ -8,7 +13,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage;
-using System.Reflection.Emit;
 
 namespace GradeX.Infrastructure.Data;
 
@@ -18,7 +22,8 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 {
 
     public GradeXDbContext(DbContextOptions<GradeXDbContext> options) :
-        base(options) {
+        base(options)
+    {
         //this.ChangeTracker.LazyLoadingEnabled = false;
 
     }
@@ -27,6 +32,10 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public DbSet<Permission> Permissions { get; set; }
     public DbSet<RolePermission> RolePermissions { get; set; }
+    public DbSet<OtpEntry> OtpEntry { get; set; }
+    public DbSet<Parent> Parents { get; set; }
+
+
 
 
     #endregion
@@ -34,23 +43,149 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     #region School
     public DbSet<GradeX.Domain.Entities.School.School> Schools { get; set; }
     public DbSet<GradeX.Domain.Entities.School.LicensesAttachment> LicensesAttachments { get; set; }
-    public DbSet<GradeX.Domain.Entities.School.Facilities> Facilities { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.LicensesAttachmentsFacilities> LicensesAttachmentsFacilities { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.SchoolApplicationFeature> SchoolApplicationsFeatures { get; set; }
     public DbSet<GradeX.Domain.Entities.School.SchoolBranches> SchoolBranches { get; set; }
     public DbSet<GradeX.Domain.Entities.School.FinancialData> FinancialDatas { get; set; }
+    public DbSet<Leave> Leaves { get; set; }
+    public DbSet<SchoolStage> SchoolStages { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisement> JobAdvertisements { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementCountry> JobAdvertisementCountries { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementQualification> JobAdvertisementQualifications { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementLanguage> JobAdvertisementLanguages { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
+    public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
+    public DbSet<Domain.Entities.School.Attendance> Attendances { get; set; }
+    public DbSet<Domain.Entities.School.Offer> Offers { get; set; }
+    public DbSet<Domain.Entities.School.OfferCondition> OfferConditions { get; set; }
+
+    public DbSet<Lessons> Lessons { get; set; }
+    public DbSet<LessonsStudent> LessonsStudent { get; set; }
+    public DbSet<LessonsAttachment> LessonsAttachment { get; set; }
+    public DbSet<AcademicSystemSchool> AcademicSystemSchools { get; set; }
+    public DbSet<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; }
+
+
+
+    #region TuitionFees
+    public DbSet<Domain.Entities.School.TuitionFees> TuitionFees { get; set; }
+    public DbSet<Domain.Entities.School.Installment> Installments { get; set; }
+    public DbSet<Domain.Entities.School.TuitionFeesPaidService> TuitionFeesPaidServices { get; set; }
+    public DbSet<Domain.Entities.School.TuitionFeesPaymentMethod> TuitionFeesPaymentMethods { get; set; }
+    public DbSet<Domain.Entities.School.TuitionFeesService> TuitionFeesServices { get; set; }
+    public DbSet<Domain.Entities.School.InstallmentPlan> InstallmentPlans { get; set; }
+
+
+    #endregion
+    #region AcademicCalendar 
+    public DbSet<Domain.Entities.School.AcademicCalendar> AcademicCalendars { get; set; }
+    public DbSet<Domain.Entities.School.AcademicAssembly> AcademicAssemblies { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreak> AcademicBreaks { get; set; }
+    public DbSet<Domain.Entities.School.AcademicDaySchedule> AcademicDaySchedules { get; set; }
+    public DbSet<Domain.Entities.School.AcademicDayScheduleDay> AcademicDayScheduleDays { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreakfast> AcademicBreakfasts { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreakDay> AcademicBreakDays { get; set; }
+    public DbSet<Domain.Entities.School.AcademicAssemblyDay> AcademicAssemblyDays { get; set; }
+    public DbSet<Domain.Entities.School.AcademicBreakfastDay> AcademicBreakfastDays { get; set; }
+    #endregion
+    #region Preparation
+    public DbSet<Domain.Entities.School.Preparation> Preparations { get; set; }
+    public DbSet<Domain.Entities.School.PreparationClassRoom> PreparationClassRooms { get; set; }
+    public DbSet<Domain.Entities.School.PreparationAttachment> PreparationAttachments { get; set; }
+    #endregion
     #endregion
     #region LookUps
     public DbSet<GradeX.Domain.Entities.LookUps.LKCountries> LKCountries { get; set; }
     public DbSet<GradeX.Domain.Entities.LookUps.LKApplicationFeatures> LKApplicationFeatures { get; set; }
+    public DbSet<LKFacilities> LKFacilities { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKSchoolStage> LKSchoolStages { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKJobBenefit> LKJobBenefits { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKLanguage> LKLanguages { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKLevel> LKLanguageLevels { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKQualification> LKQualifications { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKAdministrativePosition> LKAdministrativePositions { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKTeacherLevel> LKTeacherLevels { get; set; }
+    public DbSet<GradeX.Domain.Entities.LookUps.LKPaymentMethod> LKPaymentMethods { get; set; }
+    public DbSet<City> Citys { get; set; }
+    public DbSet<Region> Regions { get; set; }
+
+
     #endregion
     #region Education
     public DbSet<GradeX.Domain.Entities.Education.AcademicSystem> AcademicSystems { get; set; }
     public DbSet<GradeX.Domain.Entities.Education.AcademicSubSystem> AcademicSubSystems { get; set; }
     public DbSet<GradeX.Domain.Entities.Education.AcademicSystemCountry> AcademicSystemCountries { get; set; }
     public DbSet<GradeX.Domain.Entities.Education.Grade> Grades { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.Classroom> Classrooms { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.Material> Materials { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.MaterialStage> MaterialStages { get; set; }
+
+
+    public DbSet<Domain.Entities.Books.Book> Books { get; set; }
+    public DbSet<Domain.Entities.Books.BookGrade> BookGrades { get; set; }
+
+    #endregion
+    #region Teacher
+    public DbSet<GradeX.Domain.Entities.Teachers.Teacher> Teachers { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherLanguage> TeacherLanguages { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherMaterial> TeacherMaterials { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherQualification> TeacherQualifications { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TechnicalApp> TechnicalApps { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TechnicalSkill> TechnicalSkills { get; set; }
+    public DbSet<Domain.Entities.Teachers.PersonalSkills> PersonalSkills { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TrainingCourse> TrainingCourses { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.ExperainceAttachment> ExperainceAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.ExperainceStage> ExperainceStages { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.Experaince> Experainces { get; set; }
+
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignmentClassroom> TeacherAssignmentClassrooms { get; set; }
+
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignmentBook> TeacherAssignmentBooks { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignment> TeacherAssignments { get; set; }
+
+    #endregion
+    #region Student
+    public DbSet<GradeX.Domain.Entities.Students.Student> Students { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentApplication> StudentApplications { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentApplicationOffer> StudentApplicationOffers { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentApplicationPaidService> StudentApplicationPaidServices { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentDelegation> StudentDelegations { get; set; }
+
+    #region StudentHomework
+    public DbSet<GradeX.Domain.Entities.Students.StudentHomework.StudentHomework> StudentHomeworks { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentHomework.StudentHomeworkAttachment> StudentHomeworkAttachments { get; set; }
+    #endregion
+    #region StudentReminder
+    public DbSet<GradeX.Domain.Entities.Students.StudentReminder.StudentReminder> StudentReminders { get; set; }
+    public DbSet<GradeX.Domain.Entities.Students.StudentReminder.StudentReminderAttachment> StudentReminderAttachments { get; set; }
     #endregion
 
+    #endregion
 
+    #region SchoolTask
+    public DbSet<GradeX.Domain.Entities.Tasks.SchoolTask> SchoolTasks { get; set; }
+    public DbSet<GradeX.Domain.Entities.Tasks.TaskCorrection> TaskCorrections { get; set; }
+    public DbSet<GradeX.Domain.Entities.Tasks.TaskStudent> TaskStudents { get; set; }
+    public DbSet<GradeX.Domain.Entities.Tasks.SchoolTaskAttachment> SchoolTaskAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Tasks.TaskCorrectionAttachment> TaskCorrectionAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Tasks.TaskSubmissionAttachment> TaskSubmissionAttachments { get; set; }
 
+    #endregion
+    #region Message
+    public DbSet<GradeX.Domain.Entities.Messages.Message> Messages { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.MessageTeachers> MessageTeachers { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.MessageAtachment> MessageAtachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.RequestAppointment> RequestAppointment { get; set; }
+
+    public DbSet<GradeX.Domain.Entities.Notes.Note> Notes { get; set; }
+    public DbSet<GradeX.Domain.Entities.Notes.NoteAttachment> NoteAttachments { get; set; }
+
+    #endregion
+
+    public DbSet<SystemSetting> SystemSettings { get; set; }
+
+    
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
 

@@ -20,14 +20,22 @@
             var dto = new GetAllSchoolDto
             {
                 Id = school.Id,
-                Name = school.Name,
-                AcademicSystemId = school.AcademicSystemId,
+                NameAr = school.NameAr,
+                NameEn = school.NameEn,
+                AcademicSystemId = school.AcademicSystemSchools.Select(x => x.AcademicSystemId).FirstOrDefault(),
                 FoundingDate = school.FoundingDate,
-                About = school.About,
+                Description = school.Description ?? "",
                 Services = school.Services,
                 NumberOfStudents = school.NumberOfStudents,
                 NumberOfTeachers = school.NumberOfTeachers,
                 IsCurrentSystem = school.IsCurrentSystem,
+                SchoolGender = school.SchoolGender,
+                SchoolStagesDto = school.SchoolStages.Select(ss => new Dtos.GetAllSchoolStageDto
+                {
+                    LKSchoolStageId = ss.LKSchoolStageId,
+                    LKSchoolStageNameAr = ss.LKSchoolStage.ArabicName ?? "",
+                    LKSchoolStageNameEn = ss.LKSchoolStage.EnglishName ?? ""
+                }).ToList(),
                 LicensesAttachments = school.LicensesAttachments.Select(la => new Dtos.GetAllLicensesAttachmentDto
                 {
                     Id = la.Id,
@@ -35,7 +43,14 @@
                     FilePath = la.FileUrl,
                     SchoolId = la.SchoolId
                 }).ToList(),
-                ApplicationFeaturesId = school.LKApplicationFeaturesId,
+                ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesDto
+                {
+                    Id = af.Id,
+                    NameAr = af.LKApplicationFeature.ArabicName ?? "",
+                    NameEn = af.LKApplicationFeature.EnglishName ?? "",
+                    LKApplicationFeatureId = af.LKApplicationFeatureId,
+                    SchoolId = af.SchoolId
+                }).ToList(),
                 FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
                 {
                     Id = school.FinancialData.Id,
@@ -49,8 +64,6 @@
                 PhoneNumber = school.PhoneNumber,
                 LandlineNumber = school.LandlineNumber,
                 CommunicationOfficer = school.CommunicationOfficer,
-                Neighborhood = school.Neighborhood,
-                Region = school.Region,
                 SchoolStatus = school.SchoolStatus,
                 OtherBranches = school.OtherBranches,
                 SchoolBranches = school.SchoolBranches.Select(sb => new Dtos.GetAllSchoolBranchesDto
@@ -58,9 +71,11 @@
                     Id = sb.Id,
                     LKCountryId = sb.LKCountryId,
                     City = sb.City,
+                    CodeSchoolCity = sb.CodeSchoolCity ?? "",
                     ZipCode = sb.ZipCode,
-                    Latitude = sb.Latitude,
-                    Longitude = sb.Longitude,
+                    Latitude = sb.Latitude ?? null,
+                    Longitude = sb.Longitude ?? null,
+                    Address = sb.Address ?? "",
                     Neighborhood = sb.Neighborhood,
                     Region = sb.Region,
                     Street = sb.Street,
@@ -73,10 +88,18 @@
                 Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
                 {
                     Id = f.Id,
-                    Name = f.Name ?? "",
+                    ArabicName = f.ArabicName ?? "",
+                    EnglishName = f.EnglishName ?? "",
                     Description = f.Description ?? "",
                     ImageUrl = f.ImageUrl ?? "",
-                    SchoolId = f.SchoolId
+                    SchoolId = f.SchoolId.Value,
+                    LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesDto
+                    {
+                        Id = laf.Id,
+                        AttachmentName = laf.AttachmentName ?? laf.FileName,
+                        AttachmentFile = laf.FileUrl,
+                        LKFacilitiesId = laf.LKFacilitieId
+                    }).ToList()
                 }).ToList()
             };
 

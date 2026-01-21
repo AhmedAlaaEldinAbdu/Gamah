@@ -1,13 +1,5 @@
-﻿
-using FluentValidation;
+﻿using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 using GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem;
-using GradeX.Infrastructure.UnitOfWorks;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace GradeX.Application.Features.Education.AcademicSystem.Validation
 {
@@ -19,66 +11,73 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
         {
             _unitOfWork = unitOfWork;
 
+            // تحقق من كل عنصر في القائمة
+            RuleFor(x => x.Dto)
+                .SetValidator(new AcademicSystemItemValidator(_unitOfWork));
+        }
+    }
+
+    /// <summary>
+    /// Validator خاص بكل عنصر (AcademicSystemDto) داخل القائمة
+    /// </summary>
+    public class AcademicSystemItemValidator : AbstractValidator<AcademicSystemDto>
+    {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public AcademicSystemItemValidator(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+
+            // التحقق من ID النظام
             RuleFor(x => x.Id)
                 .NotEmpty().WithMessage("ACADEMIC_SYSTEM_ID_IS_REQUIRED")
                 .MustAsync(AcademicSystemExists)
                 .WithMessage("ACADEMIC_SYSTEM_NOT_FOUND");
 
-            RuleFor(x => x.Type)
-                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_TYPE_IS_REQUIRED")
-                    .IsInEnum().WithMessage("ACADEMIC_SYSTEM_TYPE_INVALID");
-            
+            // التحقق من الاسم
+            RuleFor(x => x.NameAr)
+                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
+                .Matches(@"^[\u0600-\u06FF\s]+$")
+                .WithMessage("NAME_MUST_BE_ARABIC");
 
-            RuleFor(x => x.SubSystemIds)
-                .MustAsync(AllSubSystemsExist)
-                .WithMessage((cmd, ids) =>
-                {
-                    var missing = string.Join(", ", ids);
-                    return $"SUBSYSTEMS_NOT_FOUND: {missing}";
-                });
+            RuleFor(x => x.NameEn)
+                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
+                .Matches(@"^[A-Za-z\s]+$")
+                .WithMessage("NAME_MUST_BE_ENGLISH");
 
-            RuleFor(x => x.CountryIds)
-                .MustAsync(AllCountriesExist)
-                .WithMessage((cmd, ids) =>
-                {
-                    var missing = string.Join(", ", ids);
-                    return $"COUNTRIES_NOT_FOUND: {missing}";
-                });
+            // التحقق من الأنظمة الفرعية
+            RuleForEach(x => x.SubSystemIds)
+                .MustAsync(SubSystemExists)
+                .WithMessage((dto, subId) => $"SUBSYSTEM_NOT_FOUND: {subId}");
+
+            // التحقق من الدول
+            RuleForEach(x => x.CountryIds)
+                .MustAsync(CountryExists)
+                .WithMessage((dto, countryId) => $"COUNTRY_NOT_FOUND: {countryId}");
         }
 
+        // ✅ تحقق من وجود النظام في قاعدة البيانات
         private async Task<bool> AcademicSystemExists(Guid id, CancellationToken cancellationToken)
         {
-            var exists = await _unitOfWork.Repository<GradeX.Domain.Entities.Education.AcademicSystem>()
+            return await _unitOfWork.Repository<GradeX.Domain.Entities.Education.AcademicSystem>()
                 .GetAllAsNoTracking(a => a.Id == id)
                 .AnyAsync(cancellationToken);
-
-            return exists;
         }
 
-        private async Task<bool> AllSubSystemsExist(List<Guid> subSystemIds, CancellationToken cancellationToken)
+        // ✅ تحقق من وجود الـ SubSystem
+        private async Task<bool> SubSystemExists(Guid subSystemId, CancellationToken cancellationToken)
         {
-            if (subSystemIds == null || !subSystemIds.Any()) return true;
-
-            var existing = await _unitOfWork.Repository<GradeX.Domain.Entities.Education.AcademicSubSystem>()
-                .GetAllAsNoTracking(s => subSystemIds.Contains(s.Id))
-                .Select(s => s.Id)
-                .ToListAsync(cancellationToken);
-
-            var missing = subSystemIds.Except(existing).ToList();
-            return !missing.Any();
+            return await _unitOfWork.Repository<GradeX.Domain.Entities.Education.AcademicSubSystem>()
+                .GetAllAsNoTracking(s => s.Id == subSystemId)
+                .AnyAsync(cancellationToken);
         }
 
-        private async Task<bool> AllCountriesExist(List<Guid> countryIds, CancellationToken cancellationToken)
+        // ✅ تحقق من وجود الدولة
+        private async Task<bool> CountryExists(Guid countryId, CancellationToken cancellationToken)
         {
-            if (countryIds == null || !countryIds.Any()) return true;
-
-            var existing = await _unitOfWork.LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
-                .GetAllAsNoTracking(c => countryIds.Contains(c.Id))
-                .Select(c => c.Id)
-                .ToListAsync(cancellationToken);
-
-            var missing = countryIds.Except(existing).ToList();
-            return !missing.Any();
+            return await _unitOfWork.LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
+                .GetAllAsNoTracking(c => c.Id == countryId)
+                .AnyAsync(cancellationToken);
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Infrastructure.Repostories;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSystemId
 {
@@ -17,17 +16,39 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
         {
             var paginationInfo = new PaginationResultDto();
 
-            var grades = await unitOfWork.Repository<Domain.Entities.Education.Grade>()
-                .GetAllAsNoTracking(x => x.AcademicSubSystemId == request.AcademicSubSystemId, request.PageIndex, request.PageSize, ref paginationInfo)
-                .Select(x => new GradeDto
-                {
-                    Id = x.Id,
-                    NameAr = x.NameAr,
-                    NameEn = x.NameEn,
-                    age = x.age,
-                    AcademicSubSystemId = x.AcademicSubSystemId
-                })
-                .ToListAsync(cancellationToken);
+            var grades =  unitOfWork.Repository<Domain.Entities.Education.Grade>()
+                .GetAllAsTracking(x => x.AcademicSubSystemId == request.AcademicSubSystemId, request.PageIndex, request.PageSize, ref paginationInfo)
+             .Select(x => new GetAllGradeDto
+             {
+                 Id = x.Id,
+                 age = x.age,
+                 NameAr = x.NameAr,
+                 CreatedDate = x.Created,
+                 NameEn = x.NameEn,
+                 AcademicSubSystemGradeId = x.AcademicSubSystemId,
+                 LKSchoolStageId = x.LKSchoolStageId,
+                 AcademicSubSystemGradeDto = x.AcademicSubSystem == null
+        ? null
+        : new AcademicSubSystemGradeDto
+        {
+            Id = x.AcademicSubSystem.Id,
+            NameAr = x.AcademicSubSystem.NameAr,
+            NameEn = x.AcademicSubSystem.NameEn
+        },
+
+                 AcademicSystemsDto = x.AcademicSubSystem != null
+        ? x.AcademicSubSystem.AcademicsystemSubSystems
+            .Where(a => a.AcademicSystem != null)
+            .Select(a => new AcademicSystemsGradeDto
+            {
+                Id = a.AcademicSystem.Id,
+                NameAr = a.AcademicSystem.NameAr,
+                NameEn = a.AcademicSystem.NameEn
+            })
+            .ToList()
+        : new List<AcademicSystemsGradeDto>()
+             })
+.ToList();
 
             if (grades == null || !grades.Any())
                 return Ardalis.Result.Result.Error("NOT_FOUND");

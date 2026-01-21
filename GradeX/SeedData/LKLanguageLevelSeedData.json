@@ -1,0 +1,26 @@
+﻿[
+  {
+    "Id": "b6fbcf9a-c8a0-43bd-83ca-519b3e545334",
+    "ArabicName": "مبتدئ",
+    "EnglishName": "Beginner",
+    "IsSeed": true
+  },
+  {
+    "Id": "dd0f4373-4596-4105-9c28-867419fae479",
+    "ArabicName": "متوسط",
+    "EnglishName": "Intermediate",
+    "IsSeed": true
+  },
+  {
+    "Id": "4bf31ce7-d64b-4f48-93e3-b5960f15edeb",
+    "ArabicName": "متقدم",
+    "EnglishName": "Advanced",
+    "IsSeed": true
+  },
+  {
+    "Id": "fdaadc21-994b-4724-ab41-54d7c3ceb858",
+    "ArabicName": "ممتاز / طليق",
+    "EnglishName": "Fluent",
+    "IsSeed": true
+  }
+]

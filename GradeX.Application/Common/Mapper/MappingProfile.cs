@@ -4,12 +4,33 @@ using System.Reflection;
 
 namespace GradeX.Application.Common.Mapper
 {
-    public class MappingProfile : Profile
+    public partial class MappingProfile : Profile
     {
         public MappingProfile()
         {
             ApplyMappingsFromAssembly(Assembly.GetExecutingAssembly());
-
+            LeaveMapping();
+            SystemSettingMapping();
+            CityMapping();
+            RegionMapping();
+            ClassroomMapping();
+            BookMapping();
+            LanguageMapping();
+            LKQualificationMapping();
+            InterviewMapping();
+            TeacherMapping();
+            ApplicationsJobAdvertisementMapping();
+            LKLevelsMapping();
+            LKJobBenefitMapping();
+            LKTeacherLevelMapping();
+            LKAdministrativePositionMapping();
+            StudentMapping();
+            MaterialMapping();
+            LKPaymentMethodMapping();
+            MonthlyCalendarMapping();
+            PreparationMapping();
+            MessageMapping();
+            RequestAppointmentMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)

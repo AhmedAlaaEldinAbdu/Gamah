@@ -1,0 +1,46 @@
+﻿using GradeX.Domain.Entities.Messages;
+using GradeX.Domain.Entities.Notes;
+using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Tasks;
+
+namespace GradeX.Domain.Entities.Students
+{
+    public class Student : BaseAuditableEntity
+    {
+        public string FirstName { get; set; }
+        public string SecondName { get; set; }
+        public string ThirdName { get; set; }
+        public string FourthName { get; set; }
+        public Guid LKCountryId { get; set; }
+        public virtual LKCountries lKCountries { get; set; }
+        public DateTime DateOfBirth { get; set; }
+        public bool HasDisability { get; set; }
+        public string? DisabilityType { get; set; } 
+        public string? MotherNumber { get; set; }
+        public string? MotherCountryCode { get; set; }
+        public string? EmergencyNumber { get; set; }
+        public string? EmergencyCountryCode { get; set; }
+        public string? ProfilePicture { get; set; }
+        public Guid? SchoolBrancheId { get; set; }
+        public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
+        public Guid? GradeId { get; set; }
+        public virtual Grade? Grade { get; set; }
+        public Guid? ClassroomId { get; set; }
+        public virtual Classroom? Classroom { get; set; }
+        public Guid ParentId { get; set; }
+        public virtual Parent Parent { get; set; }
+        public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
+        public virtual ICollection<LessonsStudent> LessonsStudent { get; set; } = new HashSet<LessonsStudent>();
+        public virtual ICollection<TaskStudent> TaskStudents { get; set; } = new HashSet<TaskStudent>();
+        public virtual ICollection<Message> Messages { get; set; } = new HashSet<Message>();
+        public virtual ICollection<RequestAppointment> RequestAppointments { get; set; } = new HashSet<RequestAppointment>();
+        public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
+
+
+        public virtual ICollection<StudentReminder.StudentReminder> StudentReminders { get; set; } = new HashSet<StudentReminder.StudentReminder>(); // تذكير الطالب
+        public virtual ICollection<StudentHomework.StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework.StudentHomework>(); // واجب الطالب
+        public virtual ICollection<StudentDelegation> StudentDelegations { get; set; } = new HashSet<StudentDelegation>(); // التفويض 
+
+    }
+}

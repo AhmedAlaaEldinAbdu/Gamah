@@ -1,71 +1,80 @@
-﻿using GradeX.Application.Common.Exceptions;
+﻿using Ardalis.Result;
+using AutoMapper;
+using GradeX.Application.Common.Exceptions;
+using GradeX.Application.Features.UserManagement.Permission.Dtos;
 using GradeX.Domain.Entities.UserManagement;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace GradeX.Application.Features.UserManagement.Roles.Commands.UpdateRole;
-
-
-public class UpdateRoleCommand : IRequest<bool>
+namespace GradeX.Application.Features.UserManagement.Roles.Commands.UpdateRole
 {
-    public string RoleId { get; set; }
-    public string RoleName { get; set; }
-    public string Description { get; set; }
-    public List<string> Permissions { get; set; } = new();
-}
-
-public class UpdateRoleCommandHandler(RoleManager<ApplicationRole> roleManager, IGradeXDbContext context) : IRequestHandler<UpdateRoleCommand, bool>
-{
-
-    public async Task<bool> Handle(UpdateRoleCommand request, CancellationToken cancellationToken)
+    public class UpdateRoleCommand : IRequest<Result<RoleDto>>
     {
-        // 🔹 Find the role
-        var role = await roleManager.Roles
-            .Include(r => r.RolePermissions)
-            .FirstOrDefaultAsync(r => r.Id == request.RoleId, cancellationToken);
+        public string RoleId { get; set; }
+        public string RoleName { get; set; }
+        public string Description { get; set; }
+        public List<Guid> Permissions { get; set; } = new();
+    }
 
-        if (role == null)
-            throw new NotFoundException($"Role with ID '{request.RoleId}' not found.");
+    public class UpdateRoleCommandHandler : IRequestHandler<UpdateRoleCommand, Result<RoleDto>>
+    {
+        private readonly RoleManager<ApplicationRole> _roleManager;
+        private readonly IGradeXDbContext _context;
+        private readonly IMapper _mapper;
 
-        // 🔹 Check for duplicate role name (if changed)
-        if (!string.Equals(role.Name, request.RoleName, StringComparison.OrdinalIgnoreCase))
+        public UpdateRoleCommandHandler(RoleManager<ApplicationRole> roleManager, IGradeXDbContext context, IMapper mapper)
         {
-            var existingRole = await roleManager.FindByNameAsync(request.RoleName);
-            if (existingRole != null)
-                throw new NotFoundException($"Role '{request.RoleName}' already exists.");
+            _roleManager = roleManager;
+            _context = context;
+            _mapper = mapper;
+        }
+
+        public async Task<Result<RoleDto>> Handle(UpdateRoleCommand request, CancellationToken cancellationToken)
+        {
+            var role = await _roleManager.Roles
+                .Include(r => r.RolePermissions)
+                .FirstOrDefaultAsync(r => r.Id == request.RoleId, cancellationToken);
+
+            if (role == null)
+                return Result.Error("Role not found.");
 
             role.Name = request.RoleName;
- 
-        }
-        role.Description = request.Description;
-        var updateResult = await roleManager.UpdateAsync(role);
-        if (!updateResult.Succeeded)
-            throw new Exception($"Failed to update role: {string.Join(", ", updateResult.Errors.Select(e => e.Description))}");
-        // 🔹 Update Role Permissions
-        if (request.Permissions.Any())
-        {
-            var existingPermissions = await context.Permissions
-                .Where(p => request.Permissions.Contains(p.Id.ToString()))
+            role.Description = request.Description;
+
+            var updateResult = await _roleManager.UpdateAsync(role);
+            if (!updateResult.Succeeded)
+                return Result.Error("Failed to update role.");
+
+            var existingPermissions = await _context.Permissions
+                .Where(p => request.Permissions.Contains(p.Id))
                 .ToListAsync(cancellationToken);
 
             if (existingPermissions.Count != request.Permissions.Count)
                 throw new NotFoundException("One or more permissions not found.");
 
-            // Remove old permissions
-            context.RolePermissions.RemoveRange(role.RolePermissions);
+            _context.RolePermissions.RemoveRange(role.RolePermissions);
 
-            // Assign new permissions
             var newRolePermissions = existingPermissions.Select(permission => new RolePermission
             {
                 RoleId = role.Id,
                 PermissionId = permission.Id
             }).ToList();
 
-            context.RolePermissions.AddRange(newRolePermissions);
-            await context.SaveChangesAsync(cancellationToken);
-        }
+            _context.RolePermissions.AddRange(newRolePermissions);
+            await _context.SaveChangesAsync(cancellationToken);
 
-        return true;
+            var roleDto = _mapper.Map<RoleDto>(role);
+            roleDto.Permissions = existingPermissions.Select(rp => new PermissionDto
+            {
+                Id = rp.Id,
+                ArabicName = rp.ArabicName,
+                EnglishName = rp.EnglishName,
+                Category = rp.Category.ToString(),
+                Code = rp.code,
+            }).ToList();
+
+            return Result.Success(roleDto);
+        }
     }
 }

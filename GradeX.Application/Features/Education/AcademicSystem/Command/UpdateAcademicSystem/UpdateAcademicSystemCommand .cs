@@ -1,76 +1,99 @@
 ﻿using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 using GradeX.Domain.Entities.Education;
-using GradeX.Domain.Enums;
-using System.ComponentModel.DataAnnotations;
 
 namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem
 {
     public class UpdateAcademicSystemCommand : IRequest<Ardalis.Result.Result<AcademicSystemDto>>
     {
-        [Required(ErrorMessage = "Id_Is_Required")]
-        public Guid Id { get; set; }
-
-        [Required(ErrorMessage = "AcademicSystem_Type_Is_Required")]
-        public AcademicSystemType Type { get; set; }
-
-        public List<Guid> SubSystemIds { get; set; } = new();
-        public List<Guid> CountryIds { get; set; } = new();
+        public AcademicSystemDto Dto { get; set; } = new();
     }
 
-    public class UpdateAcademicSystemCommandHandler(IUnitOfWork unitOfWork)
-        : IRequestHandler<UpdateAcademicSystemCommand, Ardalis.Result.Result<AcademicSystemDto>>
+    public class UpdateAcademicSystemCommandHandler : IRequestHandler<UpdateAcademicSystemCommand, Ardalis.Result.Result<AcademicSystemDto>>
     {
+        private readonly IUnitOfWork _unitOfWork;
+
+        public UpdateAcademicSystemCommandHandler(IUnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
         public async Task<Ardalis.Result.Result<AcademicSystemDto>> Handle(UpdateAcademicSystemCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var academicSystem = await unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
-                    .GetByIdAsync(request.Id);
+                var dto = request.Dto;
 
+                // التحقق من وجود النظام
+                var academicSystem = await _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
+                    .GetByIdAsync(dto.Id);
 
-                academicSystem.Type = request.Type;
+                if (academicSystem == null)
+                    return Ardalis.Result.Result.NotFound("Academic system not found");
 
-                var existingSubRelations = await unitOfWork.Repository<AcademicsystemSubSystem>()
-                    .GetAllAsTracking(s => s.AcademicSystemId == request.Id)
+                // تحديث الاسم
+                academicSystem.NameAr = dto.NameAr;
+                academicSystem.NameEn = dto.NameEn;
+
+                // ---------------------
+                // تحديث الـ SubSystems
+                // ---------------------
+                var existingSubRelations = await _unitOfWork.Repository<AcademicsystemSubSystem>()
+                    .GetAllAsTracking(s => s.AcademicSystemId == dto.Id)
                     .ToListAsync(cancellationToken);
 
-                unitOfWork.Repository<AcademicsystemSubSystem>().DeleteRangeAsync(existingSubRelations);
+                await _unitOfWork.Repository<AcademicsystemSubSystem>()
+                    .DeleteRangeAsync(existingSubRelations);
 
-                var newSubRelations = request.SubSystemIds.Select(subId => new AcademicsystemSubSystem
+                if (dto.SubSystemIds != null && dto.SubSystemIds.Any())
                 {
-                    AcademicSystemId = request.Id,
-                    AcademicSubSystemId = subId
-                }).ToList();
+                    var newSubRelations = dto.SubSystemIds.Select(subId => new AcademicsystemSubSystem
+                    {
+                        AcademicSystemId = dto.Id,
+                        AcademicSubSystemId = subId
+                    }).ToList();
 
-                await unitOfWork.Repository<AcademicsystemSubSystem>().AddRangeAsync(newSubRelations);
+                    await _unitOfWork.Repository<AcademicsystemSubSystem>()
+                        .AddRangeAsync(newSubRelations);
+                }
 
-                var existingCountryRelations = await unitOfWork.Repository<AcademicSystemCountry>()
-                    .GetAllAsNoTracking(c => c.AcademicSystemId == request.Id)
+                // ---------------------
+                // تحديث الـ Countries
+                // ---------------------
+                var existingCountryRelations = await _unitOfWork.Repository<AcademicSystemCountry>()
+                    .GetAllAsTracking(c => c.AcademicSystemId == dto.Id)
                     .ToListAsync(cancellationToken);
 
-                unitOfWork.Repository<AcademicSystemCountry>().DeleteRangeAsync(existingCountryRelations);
+                await _unitOfWork.Repository<AcademicSystemCountry>()
+                    .DeleteRangeAsync(existingCountryRelations);
 
-                var newCountryRelations = request.CountryIds.Select(countryId => new AcademicSystemCountry
+                if (dto.CountryIds != null && dto.CountryIds.Any())
                 {
-                    AcademicSystemId = request.Id,
-                    LKCountryId = countryId
-                }).ToList();
+                    var newCountryRelations = dto.CountryIds.Select(countryId => new AcademicSystemCountry
+                    {
+                        AcademicSystemId = dto.Id,
+                        LKCountryId = countryId
+                    }).ToList();
 
-                await unitOfWork.Repository<AcademicSystemCountry>().AddRangeAsync(newCountryRelations);
-                await unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
-                    .UpdateAsync(academicSystem);
-                await unitOfWork.SaveChangesAsync();
-                await unitOfWork.CommitAsync();
+                    await _unitOfWork.Repository<AcademicSystemCountry>()
+                        .AddRangeAsync(newCountryRelations);
+                }
 
-                var dto = new AcademicSystemDto
+                // تحديث النظام
+                await _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>().UpdateAsync(academicSystem);
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
+                // تجهيز النتيجة
+                var updatedDto = new AcademicSystemDto
                 {
                     Id = academicSystem.Id,
-                    Type = academicSystem.Type.ToString(),
-                    SubSystemIds = request.SubSystemIds,
-                    CountryIds = request.CountryIds
+                    NameAr = academicSystem.NameAr,
+                    NameEn = academicSystem.NameEn,
+                    SubSystemIds = dto.SubSystemIds,
+                    CountryIds = dto.CountryIds
                 };
 
-                return Ardalis.Result.Result.Success(dto, "UPDATED_SUCCESSFULY");
+                return Ardalis.Result.Result.Success(updatedDto, "UPDATED_SUCCESSFULLY");
             }
             catch (Exception ex)
             {

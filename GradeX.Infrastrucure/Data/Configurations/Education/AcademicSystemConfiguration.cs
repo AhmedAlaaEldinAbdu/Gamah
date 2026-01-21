@@ -13,9 +13,12 @@ namespace GradeX.Infrastructure.Data.Configurations.Education
 
             builder.HasKey(e => e.Id);
 
-            builder.Property(e => e.Type)
+            builder.Property(e => e.NameAr)
                 .IsRequired()
-                .HasConversion<string>();
+                .HasMaxLength(200);
+
+            builder.Property(e => e.NameEn)
+                .HasMaxLength(200);
 
             // العلاقات One-to-Many
             builder.HasMany(e => e.AcademicSystemCountry)
@@ -29,7 +32,8 @@ namespace GradeX.Infrastructure.Data.Configurations.Education
                 .OnDelete(DeleteBehavior.Cascade);
 
             // Indexes للأداء
-            builder.HasIndex(e => e.Type);
+            builder.HasIndex(e => e.NameAr);
+            builder.HasIndex(e => e.NameEn);
         }
     }
 }

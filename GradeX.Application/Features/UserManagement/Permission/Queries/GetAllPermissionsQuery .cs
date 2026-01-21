@@ -1,35 +1,49 @@
-﻿using AutoMapper;
+﻿using Ardalis.Result;
 using GradeX.Application.Features.UserManagement.Permission.Dtos;
-using MediatR;
-using Microsoft.EntityFrameworkCore;
+using GradeX.Infrastructure.Repostories;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Queries;
 
-public class GetAllPermissionsQuery : IRequest<List<PermissionGroupDto>>
+public class GetAllPermissionsQuery : IRequest<Result<GetAllPermissionDto>>
 {
     public string SearchName { get; set; }
+    public int PageIndex { get; set; }
+    public int PageSize { get; set; }
+
 
 }
 
-public class GetAllPermissionsQueryHandler(IGradeXDbContext context, IMapper mapper) : IRequestHandler<GetAllPermissionsQuery, List<PermissionGroupDto>>
+public class GetAllPermissionsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<GetAllPermissionsQuery, Result<GetAllPermissionDto>>
 {
 
-    public async Task<List<PermissionGroupDto>> Handle(GetAllPermissionsQuery request, CancellationToken cancellationToken)
+    public async Task<Result<GetAllPermissionDto>> Handle(GetAllPermissionsQuery request, CancellationToken cancellationToken)
     {
-        var query = context.Permissions
-            .Where(x => string.IsNullOrEmpty(request.SearchName) || x.code.Contains(request.SearchName));
+        var pagination = new PaginationResultDto();
 
-        var totalCount = await query.CountAsync(cancellationToken);
-
-        var items = await query
+        var permission = unitOfWork.Repository<Domain.Entities.UserManagement.Permission>()
+            .GetAllAsTracking(
+                        x=> string.IsNullOrEmpty(request.SearchName) || x.ArabicName.Contains(request.SearchName) || x.EnglishName.Contains(request.SearchName),
+            request.PageIndex, request.PageSize, ref pagination)
             .GroupBy(x => x.Category)
             .Select(g => new PermissionGroupDto
             {
                 Module = g.Key.ToString(),
-                Permissions =  g.Select(p => new PermissionDto {Code = p.code ,Id = p.Id ,Category =p.Category.ToString()} ).ToList()
+                Permissions = g.Select(p => new PermissionDto { Code = p.code, Id = p.Id, Category = p.Category.ToString(),ArabicName=p.ArabicName ,EnglishName=p.EnglishName }).ToList()
             })
-            .ToListAsync(cancellationToken);
+            .ToList();
 
-        return items;
+
+        var respone = new GetAllPermissionDto
+
+        {
+            permissionGroupDtos = permission,
+            PageIndex = pagination.PageIndex,
+            PageSize = pagination.PageSize,
+            TotalPages = pagination.TotalPages,
+            TotalItems = pagination.TotalItems,
+
+
+        };
+        return Result.Success(respone, "PERMISSION_RETRIEVED_SUCCESSFULLY");
     }
 }

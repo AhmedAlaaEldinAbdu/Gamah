@@ -1,10 +1,21 @@
-﻿namespace GradeX.Domain.Entities.School
+﻿using GradeX.Domain.Entities.Calendar;
+using GradeX.Domain.Entities.Messages;
+using GradeX.Domain.Entities.Notes;
+using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Students;
+using GradeX.Domain.Entities.Students.StudentHomework;
+using GradeX.Domain.Entities.Students.StudentReminder;
+using GradeX.Domain.Entities.Tasks;
+using GradeX.Domain.Entities.Teachers;
+
+namespace GradeX.Domain.Entities.School
 {
     public class SchoolBranches : BaseAuditableEntity
     {
         public Guid LKCountryId { get; set; }
         public virtual LookUps.LKCountries LKCountry { get; set; }
         public string City { get; set; }
+        public string? CodeSchoolCity { get; set; }
         public string Neighborhood { get; set; }
         public string Region { get; set; }
         public string Street { get; set; }
@@ -13,9 +24,41 @@
         public int BuildingCount { get; set; }
         public int ClassCount { get; set; }
         public double SchoolSpace { get; set; }
-        public double Latitude { get; set; }
-        public double Longitude { get; set; }
+        //تحديد الموقع على الخريطة
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
+        public string? Address { get; set; } //Full address
+        // اوقات العمل
+        public TimeSpan? WorkingHoursFrom { get; set; }
+        public TimeSpan? WorkingHoursTo { get; set; }
         public Guid SchoolId { get; set; }
         public virtual School School { get; set; }
+        public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
+        public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
+        public virtual ICollection<MonthlyCalendar> MonthlyCalendar { get; set; } = new HashSet<MonthlyCalendar>();
+        public virtual ICollection<JobAdvertisement> JobAdvertisement { get; set; } = new HashSet<JobAdvertisement>();
+        public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>();
+        public virtual ICollection<Student> Students { get; set; } = new HashSet<Student>();
+        public virtual ICollection<TuitionFees>? TuitionFees { get; set; } = new HashSet<TuitionFees>();
+        public virtual ICollection<Offer>? Offers { get; set; } = new HashSet<Offer>();
+        public virtual ICollection<TeacherAssignment> TeacherAssignments { get; set; } = new HashSet<TeacherAssignment>();
+
+        public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
+
+        public virtual ICollection<AcademicCalendar> AcademicCalendars { get; set; } = new HashSet<AcademicCalendar>(); // التقويم الاكاديمي
+
+        public virtual ICollection<Preparation>? Preparations { get; set; } = new HashSet<Preparation>(); // التحضير
+        public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>();
+        public virtual ICollection<Message> Messages { get; set; } = new HashSet<Message>();
+        public virtual ICollection<RequestAppointment> RequestAppointments { get; set; } = new HashSet<RequestAppointment>();
+        public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
+        public virtual ICollection<Classroom> Classrooms { get; set; } = new List<Classroom>();
+
+
+
+
+        public virtual ICollection<StudentReminder> StudentReminders { get; set; } = new HashSet<StudentReminder>(); // تذكير الطالب
+        public virtual ICollection<StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework>(); // واجب الطالب
+
     }
 }

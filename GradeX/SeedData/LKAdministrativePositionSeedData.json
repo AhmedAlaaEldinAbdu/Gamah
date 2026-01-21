@@ -1,0 +1,63 @@
+﻿[
+  {
+    "Id": "a4b6d857-9e7f-4c2d-a88e-2a16bd7d27c1",
+    "ArabicName": "مدير المدرسة",
+    "EnglishName": "School Director",
+    "IsSeed": true
+  },
+  {
+    "Id": "b52f4b22-1db9-4ff6-8d01-6cbb8d6a9f37",
+    "ArabicName": "وكيل المدرسة",
+    "EnglishName": "Deputy Director",
+    "IsSeed": true
+  },
+  {
+    "Id": "c3f0c8de-37af-4c3a-945a-0f430d5b6ea3",
+    "ArabicName": "السكرتير",
+    "EnglishName": "Secretary",
+    "IsSeed": true
+  },
+  {
+    "Id": "d7c6a0fe-7c41-4f8d-a92b-fd92929b78e6",
+    "ArabicName": "مسؤول الشؤون المالية",
+    "EnglishName": "Financial Officer",
+    "IsSeed": true
+  },
+  {
+    "Id": "e5a8030b-01e4-46b3-ae40-63d12e80e3a5",
+    "ArabicName": "مسؤول شؤون الطلاب",
+    "EnglishName": "Student Affairs Officer",
+    "QualificationType": "Administrative",
+    "IsSeed": true
+  },
+  {
+    "Id": "f8b1d62f-08f7-4dc6-b019-6f4bb12b74d9",
+    "ArabicName": "أمين المكتبة",
+    "EnglishName": "Librarian",
+    "IsSeed": true
+  },
+  {
+    "Id": "0c4f59bd-7a98-4ee3-9c8e-9fce8e2a3b72",
+    "ArabicName": "مسؤول الخدمات",
+    "EnglishName": "Services Officer",
+    "IsSeed": true
+  },
+  {
+    "Id": "1e6d3159-7413-4e62-a9cf-5962f888b82f",
+    "ArabicName": "مسؤول تقنية المعلومات",
+    "EnglishName": "IT Officer",
+    "IsSeed": true
+  },
+  {
+    "Id": "28b83f51-9b7d-4ff2-b0ad-0d794fd265f9",
+    "ArabicName": "منسق الأنشطة / العلاقات العامة",
+    "EnglishName": "Activities Coordinator",
+    "IsSeed": true
+  },
+  {
+    "Id": "3fcb1ac4-cf5e-4a0c-9d13-0d8ed2ba25bb",
+    "ArabicName": "عمال الخدمات",
+    "EnglishName": "Service Workers",
+    "IsSeed": true
+  }
+]

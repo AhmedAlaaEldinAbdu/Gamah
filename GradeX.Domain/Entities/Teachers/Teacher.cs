@@ -1,0 +1,42 @@
+﻿using GradeX.Domain.Entities.Messages;
+using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.UserManagement;
+
+namespace GradeX.Domain.Entities.Teachers
+{
+    public class Teacher : BaseAuditableEntity
+    {
+        public string UserId { get; set; }
+        public virtual ApplicationUser User { get; set; }
+        public Guid? SchoolBrancheId { get; set; }
+        public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
+        public QualificationType Job {  get; set; }
+        public DateTime BerthDate { get; set; }
+        public Guid NationalityId { get; set; }
+        public virtual LKCountries Nationality { get; set; }
+        public Guid? LKAdministrativePositionId { get; set; }
+        public virtual LKAdministrativePosition? LKAdministrativePosition { get; set; }
+        public Guid? LKTeacherLevelId { get; set; }
+        public virtual LKTeacherLevel? LKTeacherLevel { get; set; }
+        public virtual ICollection<TeacherMaterial> TeacherMaterials { get; set; } = new HashSet<TeacherMaterial>();
+        public IdentityType? IdentityType { get; set; }
+        public string? IdentityNumber { get; set; }
+        public string?  DraivingLicenseNumber { get; set; }
+        public SocialStatus? SocialStatus{ get; set; }
+        public string? Indrodaction { get; set; }
+        public virtual ICollection<Experaince> Experainces { get; set; } = new HashSet<Experaince>();
+        public virtual ICollection<TeacherLanguage> TeacherLanguages { get; set; } = new HashSet<TeacherLanguage>();
+        public virtual ICollection<TrainingCourse> TrainingCourses { get; set; } = new HashSet<TrainingCourse>();
+        public string? ResumeFile { get; set; }
+        public string? IntroVideo { get; set; }
+        public virtual ICollection<ApplicationsJobAdvertisement> ApplicationsJobAdvertisements { get; set; } = new HashSet<ApplicationsJobAdvertisement>(); //المزايا
+        public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>(); // المعلم
+        public virtual ICollection<Interview> SupervisedInterviews { get; set; } = new HashSet<Interview>(); // المشرف
+        public virtual ICollection<TeacherAssignment> TeacherAssignments { get; set; } = new HashSet<TeacherAssignment>(); 
+        public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); 
+        public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>();
+        public string? PictureProfilePath { get; set; }
+        public virtual ICollection<MessageTeachers> MessageTeachers { get; set; } = new HashSet<MessageTeachers>();
+        public virtual ICollection<TeacherQualification> Qualifications { get; set; } = new HashSet<TeacherQualification>();
+    }
+}

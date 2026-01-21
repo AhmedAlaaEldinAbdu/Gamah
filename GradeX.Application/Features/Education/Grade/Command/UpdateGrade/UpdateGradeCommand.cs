@@ -9,6 +9,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
         public string NameEn { get; set; }
         public int? age { get; set; }
         public Guid AcademicSubSystemId { get; set; }
+        public Guid? LKSchoolStageId { get; set; }
     }
 
     public class UpdateGradeCommandHandler : IRequestHandler<UpdateGradeCommand, Ardalis.Result.Result<GradeDto>>
@@ -32,6 +33,8 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
 
             await gradeRepo.UpdateAsync(grade);
             await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
 
             var response = new GradeDto
             {

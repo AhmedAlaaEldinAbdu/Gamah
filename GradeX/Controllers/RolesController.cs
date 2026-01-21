@@ -35,10 +35,9 @@ public class RolesController : BaseController
     }
 
     [HasPermission(PermissionConstants.Role.Edit)]
-    [HttpPut("update/{id}")]
-    public async Task<IActionResult> UpdateRole(string id, [FromBody] UpdateRoleCommand command)
+    [HttpPut("update")]
+    public async Task<IActionResult> UpdateRole( [FromBody] UpdateRoleCommand command)
     {
-        command.RoleId = id;
         return Ok(await _mediator.Send(command));
     }
 
@@ -71,9 +70,9 @@ public class RolesController : BaseController
     }
 
     [HasPermission(PermissionConstants.Role.View)]
-    [HttpGet("permissions/{roleId}")]
-    public async Task<IActionResult> GetRolePermissions(string roleId)
+    [HttpGet("GetRolePermissions")]
+    public async Task<IActionResult> GetRolePermissions([FromQuery] GetRolePermissionsQuery query)
     {
-        return Ok(await _mediator.Send(new GetRolePermissionsQuery { RoleId = roleId }));
+        return Ok(await _mediator.Send(query));
     }
 }

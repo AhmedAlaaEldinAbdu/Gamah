@@ -15,14 +15,17 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             builder.HasKey(s => s.Id);
 
             // Properties Configuration
-            builder.Property(s => s.Name)
+            builder.Property(s => s.NameAr)
                 .IsRequired()
+                .HasMaxLength(200);
+
+            builder.Property(s => s.NameEn)
                 .HasMaxLength(200);
 
             builder.Property(s => s.FoundingDate)
                 .IsRequired();
 
-            builder.Property(s => s.About)
+            builder.Property(s => s.Description)
                 .HasMaxLength(1000);
 
             builder.Property(s => s.Services)
@@ -49,22 +52,17 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             builder.Property(s => s.CommunicationOfficer)
                 .HasMaxLength(100);
 
-            builder.Property(s => s.Neighborhood)
-                .HasMaxLength(100);
+            //// Relationships
+            //builder.HasMany(s => s.AcademicSystemSchools)
+            //    .WithMany()
+            //    .HasForeignKey(s => s.AcademicSystemId)
+            //    .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Property(s => s.Region)
-                .HasMaxLength(100);
+            builder.HasMany(s => s.SchoolApplicationFeatures)
+               .WithOne(saf => saf.School)
+               .HasForeignKey(saf => saf.SchoolId)
+               .OnDelete(DeleteBehavior.Restrict);
 
-            // Relationships
-            builder.HasOne(s => s.AcademicSystem)
-                .WithMany()
-                .HasForeignKey(s => s.AcademicSystemId)
-                .OnDelete(DeleteBehavior.Restrict);
-
-            builder.HasOne(s => s.LKApplicationFeatures)
-                .WithMany(af => af.Schools)
-                .HasForeignKey(s => s.LKApplicationFeaturesId)
-                .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(s => s.FinancialData)
                 .WithOne(fd => fd.School)
@@ -86,10 +84,21 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
                 .HasForeignKey(f => f.SchoolId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasOne(s => s.SchoolUpdateRequest)
+               .WithOne(r => r.School)
+               .HasForeignKey<SchoolUpdateRequest>(r => r.SchoolId)
+               .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasMany(s => s.SchoolStages)
+                .WithOne(ss => ss.School)
+                .HasForeignKey(ss => ss.SchoolId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+
             // Indexes
-            builder.HasIndex(s => s.Name);
-            builder.HasIndex(s => s.AcademicSystemId);
-            builder.HasIndex(s => s.LKApplicationFeaturesId);
+            builder.HasIndex(s => s.NameAr);
+            builder.HasIndex(s => s.NameEn);
+            //builder.HasIndex(s => s.AcademicSystemId);
             builder.HasIndex(s => s.Email);
             builder.HasIndex(s => s.SchoolStatus);
         }

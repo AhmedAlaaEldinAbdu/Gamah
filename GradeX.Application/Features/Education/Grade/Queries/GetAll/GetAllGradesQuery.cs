@@ -1,58 +1,107 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Infrastructure.Repostories;
-using GradeX.Infrastructure.UnitOfWorks;
-using MediatR;
-using Microsoft.AspNetCore.Http.HttpResults;
+using GradeX.Domain.Entities.School;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
 {
-    public class GetAllGradesQuery : IRequest<Ardalis.Result.Result<GetlAllGradeResponse>>
+    public class GetAllGradesQuery : IRequest<Result<GetlAllGradeResponse>>
     {
         public int PageIndex { get; set; }
         public int PageSize { get; set; }
+        public string? NameAr { get; set; }
+        public string? NameEn { get; set; }
+        public Guid? AcdemicSubsystemId { get; set; }
+        public Guid? AcdemicsystemId { get; set; }
+        public Guid? SchoolBranchId { get; set; }
     }
 
-    public class GetAllGradesQueryHandler : IRequestHandler<GetAllGradesQuery, Ardalis.Result.Result<GetlAllGradeResponse>>
+    public class GetAllGradesQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllGradesQuery, Result<GetlAllGradeResponse>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public GetAllGradesQueryHandler(IUnitOfWork unitOfWork)
+        public async Task<Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
         {
-            _unitOfWork = unitOfWork;
-        }
+            var pagination = new PaginationResultDto();
+            var academicsubSystemIds = new List<Guid>();
 
-        public async Task<Ardalis.Result.Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
-        {
-            var paginationInfo = new PaginationResultDto();
-
-            var grades = _unitOfWork
-                .Repository<Domain.Entities.Education.Grade>()
-                .GetAllAsNoTracking(request.PageIndex, request.PageSize, ref paginationInfo);
-            if(grades == null|| !grades.Any())
+            if (request.SchoolBranchId.HasValue)
             {
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                academicsubSystemIds = _unitOfWork
+                    .Repository<SchoolBranches>()
+                    .GetAllAsNoTracking(x => x.Id == request.SchoolBranchId.Value)
+                    .SelectMany(x => x.School.AcademicSubSystemSchools)
+                    .Select(x => x.AcademicSubSystemId)
+                    .Distinct()
+                    .ToList();
+
+                // ✅ لو مفيش IDs يبقى الفرع مش موجود/مش مرتبط (حسب تصميمك)
+                if (!academicsubSystemIds.Any())
+                    return Result<GetlAllGradeResponse>.Error("SCHOOL_BRANCH_NOT_FOUND");
             }
 
-            var gradeDtos = grades.Select(g => new GradeDto
+
+            var grades = _unitOfWork.Repository<Domain.Entities.Education.Grade>()
+         .GetAll(
+             where: g =>
+                 (string.IsNullOrEmpty(request.NameAr) || g.NameAr.Contains(request.NameAr)) &&
+                 (string.IsNullOrEmpty(request.NameEn) || g.NameEn.Contains(request.NameEn)) &&
+                 (!request.AcdemicSubsystemId.HasValue || g.AcademicSubSystemId == request.AcdemicSubsystemId.Value) &&
+                 (!request.AcdemicsystemId.HasValue ||
+                     g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == request.AcdemicsystemId.Value))
+                     && (!academicsubSystemIds.Any() ||academicsubSystemIds.Contains(g.AcademicSubSystemId)),
+
+
+             pageNumber: request.PageIndex,
+             pageSize: request.PageSize,
+             ref pagination,
+             orderBy: g => g.Created,
+             descending: false
+         ).Select(x => new GetAllGradeDto
+         {
+             Id = x.Id,
+             age = x.age,
+             NameAr = x.NameAr,
+             CreatedDate=x.Created,
+             NameEn = x.NameEn,
+             AcademicSubSystemGradeId = x.AcademicSubSystemId,
+             LKSchoolStageId = x.LKSchoolStageId,
+             AcademicSubSystemGradeDto = x.AcademicSubSystem == null
+        ? null
+        : new AcademicSubSystemGradeDto
+        {
+            Id = x.AcademicSubSystem.Id,
+            NameAr = x.AcademicSubSystem.NameAr,
+            NameEn = x.AcademicSubSystem.NameEn
+        },
+
+             AcademicSystemsDto = x.AcademicSubSystem != null
+        ? x.AcademicSubSystem.AcademicsystemSubSystems
+            .Where(a => a.AcademicSystem != null)
+            .Select(a => new AcademicSystemsGradeDto
             {
-                Id = g.Id,
-                NameAr = g.NameAr,
-                NameEn = g.NameEn,
-                age = g.age,
-                AcademicSubSystemId = g.AcademicSubSystemId
-            }).ToList();
+                Id = a.AcademicSystem.Id,
+                NameAr = a.AcademicSystem.NameAr,
+                NameEn = a.AcademicSystem.NameEn
+            })
+            .ToList()
+        : new List<AcademicSystemsGradeDto>()
+         })
+.ToList();
+
+
+            if (!grades.Any())
+                return Result<GetlAllGradeResponse>.Error("NOT_FOUND");
+
+        
 
             var response = new GetlAllGradeResponse
             {
-                gradeDtos = gradeDtos,
-                TotalItems = paginationInfo.TotalItems,
-                TotalPages = paginationInfo.TotalPages,
-                PageIndex = paginationInfo.PageIndex,
-                PageSize = paginationInfo.PageSize
+                gradeDtos = grades,
+                TotalItems = pagination.TotalItems,
+                TotalPages = pagination.TotalPages,
+                PageIndex = pagination.PageIndex,
+                PageSize = pagination.PageSize
             };
 
-            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULY");
+            return Result<GetlAllGradeResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
         }
     }
 }

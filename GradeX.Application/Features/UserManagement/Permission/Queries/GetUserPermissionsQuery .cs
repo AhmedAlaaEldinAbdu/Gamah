@@ -33,13 +33,14 @@ public class GetUserPermissionsQueryHandler(IGradeXDbContext dbContext) : IReque
 
         var permissions = user.UserRoles
             .SelectMany(ur => ur.Role.RolePermissions)
-            .Select(rp => new { rp.Permission.Category, rp.Permission.code ,rp.Permission.Id })
+            .Select(rp => new { rp.Permission.Category, rp.Permission.code ,rp.Permission.Id ,rp.Permission.ArabicName ,rp.Permission.EnglishName })
             .Distinct()
             .GroupBy(p => p.Category)
             .Select(g => new PermissionGroupDto
             {
                 Module = g.Key.ToString(),
-                Permissions =  g.Select(p => new PermissionDto {Code = p.code ,Id = p.Id}).ToList()
+                Permissions =  g.Select(p => new PermissionDto {Code = p.code ,Id = p.Id ,ArabicName=p.ArabicName ,EnglishName=p.EnglishName ,Category=p.Category.ToString()}).ToList()
+
             }).ToList();
 
         return Result.Success(permissions);

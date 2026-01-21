@@ -1,0 +1,20 @@
+﻿[
+  {
+    "Id": "59aa643c-795a-4a8f-9bea-248cd0887536",
+    "ArabicName": "دفع نقدًا",
+    "EnglishName": "Cash Payment",
+    "IsSeed": true
+  },
+  {
+    "Id": "a8d9aff2-4645-430a-859f-e77e936c42b0",
+    "ArabicName": "قنوات الدفع الإلكتروني",
+    "EnglishName": "Electronic Payment Channels",
+    "IsSeed": true
+  },
+  {
+    "Id": "3c6f501d-9c6b-4ef6-b0eb-cbcb3a03031d",
+    "ArabicName": "دفع بخطط التقسيط",
+    "EnglishName": "Installment Plans",
+    "IsSeed": true
+  }
+]

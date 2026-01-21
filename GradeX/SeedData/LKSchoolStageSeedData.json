@@ -1,0 +1,32 @@
+﻿[
+  {
+    "id": "0188beab-ff29-42fc-a24b-70542668719d",
+    "ArabicName": "روضة أطفال",
+    "EnglishName": "Kindergarten",
+    "IsSeed": true
+  },
+  {
+    "id": "eeb506f3-d51b-45fd-971c-3a720d938908",
+    "ArabicName": "المرحلة الإبتدائية",
+    "EnglishName": "Primary",
+    "IsSeed": true
+  },
+  {
+    "id": "a47fcfbf-dd96-4036-a32b-a3cc5fa31a37",
+    "ArabicName": "المرحلة الإعدادية",
+    "EnglishName": "Preparatory",
+    "IsSeed": true
+  },
+  {
+    "id": "5e4ac7b1-dc40-407e-b30c-88689ab76bf4",
+    "ArabicName": "المرحلة الثانوية",
+    "EnglishName": "Secondary",
+    "IsSeed": true
+  },
+  {
+    "id": "ea260280-9726-439b-82ff-c45eaa6e035c",
+    "ArabicName": "الكل",
+    "EnglishName": "All",
+    "IsSeed": true
+  }
+]
