@@ -3,41 +3,49 @@ name: .NET Core CI/CD to MonsterASP via FTP
 on:
   push:
     branches:
-      - main  # Deploy on push to main branch
+      - main  # Change this if you want another branch
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      # Step 1: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v3
 
+      # Step 2: Setup .NET SDK
       - name: Setup .NET
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: '8.0.x' # Adjust to your project version
+          dotnet-version: '8.0.x' # Change to your .NET Core version
 
+      # Step 3: Restore dependencies
       - name: Restore dependencies
         run: dotnet restore
 
-      - name: Build project
+      # Step 4: Build project
+      - name: Build
         run: dotnet build --configuration Release --no-restore
 
-      - name: Publish project
+      # Step 5: Publish project
+      - name: Publish
         run: dotnet publish --configuration Release --output ./publish
 
+      # Step 6: Install lftp
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install lftp -y
 
-      - name: Deploy to MonsterASP via FTP
+      # Step 7: Deploy via FTP
+      - name: Deploy via FTP
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PATH: ${{ secrets.FTP_PATH }}
-          FTP_PORT: ${{ secrets.FTP_PORT }}
         run: |
           echo "Deploying to MonsterASP via FTP..."
-          lftp -c "
-            open -u $FTP_US_
+          lftp -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST <<EOF
+          mirror -R --delete --verbose ./publish $FTP_PATH
+          quit
+          EOF
