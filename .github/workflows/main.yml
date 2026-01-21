@@ -3,7 +3,7 @@ name: .NET Core CI/CD to MonsterASP via FTP
 on:
   push:
     branches:
-      - main  # Change this if you want another branch
+      - main  # deploy on push to main branch
 
 jobs:
   build-and-deploy:
@@ -18,7 +18,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: '8.0.x' # Change to your .NET Core version
+          dotnet-version: '8.0.x' # adjust to your project version
 
       # Step 3: Restore dependencies
       - name: Restore dependencies
@@ -36,16 +36,15 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install lftp -y
 
-      # Step 7: Deploy via FTP
+      # Step 7: Deploy via FTP/FTPS
       - name: Deploy via FTP
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PATH: ${{ secrets.FTP_PATH }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
         run: |
           echo "Deploying to MonsterASP via FTP..."
-          lftp -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST <<EOF
-          mirror -R --delete --verbose ./publish $FTP_PATH
-          quit
-          EOF
+          # Use FTPS if your server supports it, otherwise remove "ftps://"
+          lftp -e "mirror -R --delete --verbose ./publish $FTP_PATH; quit" -u $FTP_USERNAME,$FTP_PASSWORD -p $FTP_PORT $FTP_HOST
