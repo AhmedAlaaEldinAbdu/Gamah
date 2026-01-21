@@ -16,7 +16,7 @@ jobs:
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.0'  # or the version your project uses
+        dotnet-version: '9.0.x'  # or the version your project uses
 
     - name: Restore dependencies
       run: dotnet restore
