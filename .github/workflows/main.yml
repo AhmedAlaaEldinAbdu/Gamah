@@ -1,9 +1,9 @@
-name: CI/CD .NET Core to SmarterASP
+name: .NET Core CI/CD to MonsterASP via FTP
 
 on:
   push:
     branches:
-      - Devlopment  # Trigger on pushes to Devlopment branch
+      - main  # Deploy on push to main branch
 
 jobs:
   build-and-deploy:
@@ -13,10 +13,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Setup .NET Core
+      - name: Setup .NET
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: '8.0.x'  # change to your .NET version
+          dotnet-version: '8.0.x' # Adjust to your project version
 
       - name: Restore dependencies
         run: dotnet restore
@@ -30,15 +30,13 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install lftp -y
 
-      - name: Deploy to SmarterASP via FTP
+      - name: Deploy to MonsterASP via FTP
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PATH: ${{ secrets.FTP_PATH }}
         run: |
-          echo "Deploying to SmarterASP..."
+          echo "Deploying to MonsterASP via FTP..."
           lftp -c "
-            open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_HOST;
-            mirror -R --delete --verbose ./publish $FTP_PATH
-          "
+            open -u $FTP_US_
