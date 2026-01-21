@@ -1,50 +1,38 @@
-name: .NET Core CI/CD to MonsterASP via FTP
+name: CI/CD .NET to MonsterASP
 
 on:
   push:
     branches:
-      - main  # deploy on push to main branch
+      - main  # Deploy only on main branch
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout code
-      - name: Checkout repository
-        uses: actions/checkout@v3
+    - name: Checkout code
+      uses: actions/checkout@v3
 
-      # Step 2: Setup .NET SDK
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v3
-        with:
-          dotnet-version: '8.0.x' # adjust to your project version
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '7.0.x'  # change if using another version
 
-      # Step 3: Restore dependencies
-      - name: Restore dependencies
-        run: dotnet restore
+    - name: Restore dependencies
+      run: dotnet restore
 
-      # Step 4: Build project
-      - name: Build
-        run: dotnet build --configuration Release --no-restore
+    - name: Build project
+      run: dotnet build --configuration Release
 
-      # Step 5: Publish project
-      - name: Publish
-        run: dotnet publish --configuration Release --output ./publish
+    - name: Publish project
+      run: dotnet publish --configuration Release --output ./publish
 
-      # Step 6: Install lftp
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install lftp -y
-
-      # Step 7: Deploy via FTP/FTPS
-      - name: Deploy via FTP
-        env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_PATH: ${{ secrets.FTP_PATH }}
-          FTP_PORT: ${{ secrets.FTP_PORT }}
-        run: |
-          echo "Deploying to MonsterASP via FTP..."
-          # Use FTPS if your server supports it, otherwise remove "ftps://"
-          lftp -e "mirror -R --delete --verbose ./publish $FTP_PATH; quit" -u $FTP_USERNAME,$FTP_PASSWORD -p $FTP_PORT $FTP_HOST
+    - name: Deploy via FTP
+      uses: SamKirkland/FTP-Deploy-Action@4.3.5
+      with:
+        server: ${{ secrets.FTP_HOST }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        local-dir: ./publish
+        server-dir: /wwwroot   # Change to your MonsterASP folder
+        git-ftp-args: --insecure
