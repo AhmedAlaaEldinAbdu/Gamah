@@ -10,7 +10,6 @@
         public string? Address { get; set; }
         public bool IsNearset { get; set; } = true;
         public string? SearchName { get; set; }
-        public string Language { get; set; } = "ar";
         public Guid? MateralId { get; set; }
         public Guid? NationalityId { get; set; }
         public QualificationType? QualificationType { get; set; }

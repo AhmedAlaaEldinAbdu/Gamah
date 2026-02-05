@@ -49,7 +49,7 @@ namespace GradeX.Infrastructure.UnitOfWorks
             var key = typeof(TEntity).Name;
             if (!repoistories.ContainsKey(key))
             {
-                var repository = new GRepository<TEntity>(_context);
+                var repository = new ApplicationUserRepository<TEntity>(_context);
                 repoistories.Add(key, repository);
             }
             return repoistories[key] as IApplicationUserRepository<TEntity>;

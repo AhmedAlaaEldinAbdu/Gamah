@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Infrastructure.Repostories.ApplicationUserRepo
 {
-    public class ApplicationUserRepository : IApplicationUserRepository<ApplicationUser>
+    public class ApplicationUserRepository<T> : IApplicationUserRepository<T> where T : class
     {
         private readonly GradeXDbContext _dbContext;
 
@@ -14,6 +14,9 @@ namespace GradeX.Infrastructure.Repostories.ApplicationUserRepo
         }
 
         public virtual async Task<ApplicationUser?> GetUserByIdAsync(Guid id)
-            => await _dbContext.Set<ApplicationUser>().FirstOrDefaultAsync(u => Guid.Parse(u.Id) == id);
+        {
+            var idString = id.ToString();
+            return await _dbContext.Set<ApplicationUser>().FirstOrDefaultAsync(u => u.Id == idString);
+        }
     }
 }
