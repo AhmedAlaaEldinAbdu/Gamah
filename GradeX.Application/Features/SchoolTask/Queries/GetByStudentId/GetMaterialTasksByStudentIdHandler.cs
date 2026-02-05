@@ -31,6 +31,7 @@ namespace GradeX.Application.Features.SchoolTask.Queries.GetByStudentId
                         Tasks = g.Select(ts => new GetMaterialTasksByStudentIdDto
                         {
                             TaskId = ts.SchoolTask.Id,
+                            TaskStudentId = ts.Id,
                             TaskName = lang == "en" ? ts.SchoolTask.NameEn ??"" : ts.SchoolTask.NameAr ??"",
                             DeliveryDate = ts.SchoolTask.DeliveryDate,
                             StartPageNumber = ts.SchoolTask.StartPageNumber,

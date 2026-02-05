@@ -12,7 +12,7 @@ namespace GradeX.Domain.Entities.Education
         public string? NameEn{ get; set; }
         public MaterialLevel MaterialLevel { get; set; }
         public bool IsSeed { get; set; }
-        public virtual ICollection<MaterialStage> MaterialStages { get; set; } = new HashSet<MaterialStage>();
+        public virtual ICollection<MaterialGrade> MaterialGrades { get; set; } = new HashSet<MaterialGrade>();
         public virtual ICollection<BookGrade> BookGrades { get; set; } = new HashSet<BookGrade>();
         public virtual ICollection<JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; } = new HashSet<JobAdvertismentMaterial>();
         public virtual ICollection<TeacherMaterial> TeacherMaterials { get; set; } = new HashSet<TeacherMaterial>();

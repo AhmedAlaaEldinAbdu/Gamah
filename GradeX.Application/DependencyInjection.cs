@@ -1,6 +1,10 @@
 ﻿using GradeX.Application.Common.Behaviours;
+using GradeX.Application.Features.TermsAndConditions.TermsProviderHelper;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Interface;
+using GradeX.Application.Helpers.UploadHelper;
+using GradeX.Infrastructure.Interfaces;
+using GradeX.Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Rega.GradeX.Application.Common.Behaviours;
@@ -36,10 +40,9 @@ namespace GradeX.Application
             builder.Services.AddScoped<ILoginService, LoginService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IPasswordService, PasswordService>();
-
-
-
-
+            builder.Services.AddScoped<UrlHelperService>();
+            builder.Services.AddScoped<ITermsProvider, TermsProvider>();
+            builder.Services.AddSingleton<IClientLocationService, ClientLocationService>();
         }
     }
 }

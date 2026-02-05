@@ -5,6 +5,8 @@ namespace GradeX.Application.Features.SchoolTask.Dtos
     public class GetMaterialTasksByStudentIdDto
     {
         public Guid TaskId { get; set; }
+        public Guid TaskStudentId{ get; set; }
+
         public string TaskName { get; set; }
         public DateTime Date { get; set; }
         public DateTime DeliveryDate { get; set; }

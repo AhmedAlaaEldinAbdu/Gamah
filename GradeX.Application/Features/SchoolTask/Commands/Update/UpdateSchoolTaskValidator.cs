@@ -22,10 +22,10 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
         // ===============================
         // 1️⃣ Required Fields
         // ===============================
-        RuleFor(x => x.LKSchoolStageId)
-            .NotEmpty().WithMessage("SCHOOL_STAGE_REQUIRED")
-            .MustAsync(StageExists)
-            .WithMessage("SCHOOL_STAGE_NOT_FOUND");
+        //RuleFor(x => x.LKSchoolStageId)
+        //    .NotEmpty().WithMessage("SCHOOL_STAGE_REQUIRED")
+        //    .MustAsync(StageExists)
+        //    .WithMessage("SCHOOL_STAGE_NOT_FOUND");
 
         RuleFor(x => x.SchoolBranchesId)
             .NotEmpty().WithMessage("SCHOOL_REQUIRED")

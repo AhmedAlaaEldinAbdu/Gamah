@@ -33,7 +33,7 @@ public class UpdateSchoolTaskHandler(
         entity.DescriptionAr = request.DescriptionAr;
         entity.DescriptionEn = request.DescriptionEn;
         entity.AssignmentType = request.AssignmentType;
-        entity.LKSchoolStageId = request.LKSchoolStageId;
+        entity.GradeId = request.GradeId;
         entity.SchoolBranchesId = request.SchoolBranchesId;
 
 

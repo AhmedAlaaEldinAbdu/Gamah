@@ -43,11 +43,11 @@ namespace GradeX.Application.Features.School.Preparation.Command.Update
             }).WithMessage("SchoolNotFound")
            .Must(s =>
            {
-               var entity = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKSchoolStage>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.LKSchoolStageId).FirstOrDefault();
+               var entity = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.GradeId).FirstOrDefault();
 
                return entity != null;
 
-           }).WithMessage("StageNotFound")
+           }).WithMessage("GradeNotFound")
            .Must(s =>
            {
                if (s.Request.BookId == null)

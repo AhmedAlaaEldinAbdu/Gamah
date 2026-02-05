@@ -1,0 +1,406 @@
+﻿[
+  {
+    "Id": "9b1d6c2a-0c6e-4a66-9f7b-8f47d8a2a101",
+    "ArabicName": "جامعة القاهرة",
+    "EnglishName": "Cairo University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "c3a6d1e4-9a4c-4a4e-b8c3-4b1f9d3a8202",
+    "ArabicName": "جامعة الإسكندرية",
+    "EnglishName": "Alexandria University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "5b4a3a3e-8f4c-4c2e-9b68-ec8e7f2b8303",
+    "ArabicName": "جامعة عين شمس",
+    "EnglishName": "Ain Shams University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "a7f9d6c2-3c1d-4c8e-bf62-4e52f7c18404",
+    "ArabicName": "جامعة أسيوط",
+    "EnglishName": "Assiut University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "e4f1c3d9-7b92-4f2e-9f23-bf62a7e1b505",
+    "ArabicName": "جامعة طنطا",
+    "EnglishName": "Tanta University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "3d7e91c4-0b21-4c0a-9c55-8a6e6d4b1606",
+    "ArabicName": "جامعة المنصورة",
+    "EnglishName": "Mansoura University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "f6c8e7a2-42a9-4f8d-8b76-5a2fbd1e7707",
+    "ArabicName": "جامعة الزقازيق",
+    "EnglishName": "Zagazig University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "c2a6f9b1-6a71-4f09-9a5e-43d6b8e0b808",
+    "ArabicName": "جامعة حلوان",
+    "EnglishName": "Helwan University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "8e3f6c9a-0a84-4c9f-bb6d-7d3f2c0d9909",
+    "ArabicName": "جامعة المنيا",
+    "EnglishName": "Minya University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "1c0a6f87-5a44-47f2-a59a-26a12a4c0a10",
+    "ArabicName": "جامعة قناة السويس",
+    "EnglishName": "Suez Canal University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "9b76d5f8-4f79-45a7-bc27-95b87cda1111",
+    "ArabicName": "جامعة جنوب الوادي",
+    "EnglishName": "South Valley University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "fa6a8d4e-2a2f-48f7-bb0c-5d9c7c2c1212",
+    "ArabicName": "جامعة بنها",
+    "EnglishName": "Benha University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "0bfa7a91-1d0f-4d83-bcf4-3c69a6f01313",
+    "ArabicName": "جامعة بني سويف",
+    "EnglishName": "Beni Suef University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "c4e9dcb0-32e8-4e14-bf0b-7d8c18b81414",
+    "ArabicName": "جامعة كفر الشيخ",
+    "EnglishName": "Kafr El Sheikh University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "db3a6c17-8f87-4c3f-8cdd-3f38f2f31515",
+    "ArabicName": "جامعة سوهاج",
+    "EnglishName": "Sohag University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "2c8a5b6f-1c8f-4f5c-9b8b-8e6a3c8f9011",
+    "ArabicName": "جامعة بورسعيد",
+    "EnglishName": "Port Said University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "a5d6b92c-9a8b-4c2f-8d7a-2f4b3c7d1122",
+    "ArabicName": "جامعة دمنهور",
+    "EnglishName": "Damanhour University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "b91f6a2e-0f7c-4f99-b4a6-3d8e5c9a2233",
+    "ArabicName": "جامعة الفيوم",
+    "EnglishName": "Fayoum University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "c8a2f73d-5e9b-4b44-a5c7-4f9d8e6a3344",
+    "ArabicName": "جامعة العريش",
+    "EnglishName": "Arish University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "d4e9a7c2-6b4a-4d33-b9f8-5a7e8c9d4455",
+    "ArabicName": "جامعة أسوان",
+    "EnglishName": "Aswan University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "e7c3b8d9-2f6a-49a4-9b5d-6c8a7e9f5566",
+    "ArabicName": "جامعة الوادي الجديد",
+    "EnglishName": "New Valley University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "f9a5c8e7-3b6d-4a55-bd9c-7e6a8c9f6677",
+    "ArabicName": "جامعة مطروح",
+    "EnglishName": "Matrouh University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "0a8c7e9d-4f6b-4c77-a9d5-8b6e7c9f7788",
+    "ArabicName": "جامعة دمياط",
+    "EnglishName": "Damietta University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "1b9e6c7d-5a4f-4d88-bc7e-9a8f6c5d8899",
+    "ArabicName": "جامعة السويس",
+    "EnglishName": "Suez University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "2c7d9f8a-6e5b-4e99-a7c8-0d9e6b5f9900",
+    "ArabicName": "جامعة الأقصر",
+    "EnglishName": "Luxor University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+
+  {
+    "Id": "3f6c8d9a-7b4e-4f11-9a5d-1c8e7b6f1010",
+    "ArabicName": "جامعة المنصورة الجديدة",
+    "EnglishName": "New Mansoura University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "4a9d7c8e-8f5b-4a22-b6d7-2e9c8a7f1111",
+    "ArabicName": "جامعة بورسعيد الجديدة",
+    "EnglishName": "New Port Said University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "5c8e9a7d-9b6f-4b33-a7d8-3f9e8c7a1212",
+    "ArabicName": "جامعة أسيوط الجديدة",
+    "EnglishName": "New Assiut University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+
+  {
+    "Id": "b2f84c70-49cb-4bb4-9e44-8d3b6d3a2020",
+    "ArabicName": "جامعة العلمين الدولية",
+    "EnglishName": "Alamein International University",
+    "UniversityType": 3,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "e6c8b20b-1df2-46de-8b91-25f3cb4a1616",
+    "ArabicName": "جامعة الملك سلمان الدولية",
+    "EnglishName": "King Salman International University",
+    "UniversityType": 3,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "9a94f0a3-2c2a-4b7f-98a5-5b83f8e21717",
+    "ArabicName": "جامعة الجلالة",
+    "EnglishName": "Galala University",
+    "UniversityType": 3,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+
+  {
+    "Id": "7c2d5e6a-9b5e-4c59-9d7e-18a7f5c31818",
+    "ArabicName": "الجامعة الأمريكية بالقاهرة",
+    "EnglishName": "American University in Cairo",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "d1a5c8f9-4c9e-4f69-bfc2-8b1f92b91919",
+    "ArabicName": "الجامعة الألمانية بالقاهرة",
+    "EnglishName": "German University in Cairo (GUC)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "aaa74854-1c6c-4dfb-b1df-7f1aeb530ef2",
+    "ArabicName": "الجامعة البريطانية في مصر",
+    "EnglishName": "The British University in Egypt (BUE)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "f2e5c258-5280-4acd-884c-f43855b4f3ca",
+    "ArabicName": "جامعة مصر الدولية",
+    "EnglishName": "Misr International University (MIU)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "d3223d5b-4620-402c-9670-4377e3c791ce",
+    "ArabicName": "جامعة النيل",
+    "EnglishName": "Nile University (NU)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "248e620c-1016-4e72-81cc-54d7bc52b7b6",
+    "ArabicName": "جامعة سيناء",
+    "EnglishName": "Sinai University",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "77d1a7ee-5e18-4374-9502-da5ec7b7f399",
+    "ArabicName": "جامعة فاروس بالإسكندرية",
+    "EnglishName": "Pharos University",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "96f192fb-1a54-4014-b4fc-ebab9b5b05c9",
+    "ArabicName": "جامعة الدلتا للعلوم والتكنولوجيا",
+    "EnglishName": "Delta University for Science and Technology",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "b470e4c4-dc75-4623-8093-e9ac547fe45d",
+    "ArabicName": "جامعة أكتوبر للعلوم الحديثة والآداب",
+    "EnglishName": "October University for Modern Sciences and Arts (MSA)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "5b2d9259-39f5-4988-8326-ff2c839b21d4",
+    "ArabicName": "الجامعة الحديثة للتكنولوجيا والمعلومات",
+    "EnglishName": "Modern University for Technology and Information (MTI)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "85ba5d1c-52cf-4060-b03b-9a87fc49c07c",
+    "ArabicName": "جامعة حورس",
+    "EnglishName": "Horus University",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "56bae0fc-5bab-454b-b106-75e9ccf87ce4",
+    "ArabicName": "جامعة المستقبل",
+    "EnglishName": "Future University",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "a01dd3f8-d89a-48b8-80a7-3fe54bab86ae",
+    "ArabicName": "جامعة مصر للعلوم والتكنولوجيا",
+    "EnglishName": "Misr University for Science and Technology (MUST)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "7da3d661-d79f-4a64-8371-985f302487e9",
+    "ArabicName": "جامعة بدر",
+    "EnglishName": "Badr University (BUC)",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "99d674bb-97f4-43de-9875-66d9460c83b4",
+    "ArabicName": "جامعة الاهرام الكندية",
+    "EnglishName": "Al-Ahram Canadian University",
+    "UniversityType": 2,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+
+  {
+    "Id": "7e8c9d6a-1f8b-4d55-9c7a-5e8d6c9f1414",
+    "ArabicName": "الجامعة التكنولوجية بالقاهرة",
+    "EnglishName": "Cairo Technological University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "8f9d7c6e-2a9b-4e66-a8c7-6d9e8f5a1515",
+    "ArabicName": "الجامعة التكنولوجية بقويسنا",
+    "EnglishName": "Quesna Technological University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "9a8d6f7c-3b0e-4f77-b9d8-7e6c5a9f1616",
+    "ArabicName": "الجامعة التكنولوجية ببني سويف",
+    "EnglishName": "Beni Suef Technological University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  },
+  {
+    "Id": "a9f7e6c8-4c1b-4a88-8d7e-8f6a5c9d1717",
+    "ArabicName": "الجامعة التكنولوجية بالإسكندرية",
+    "EnglishName": "Alexandria Technological University",
+    "UniversityType": 1,
+    "CountryCode": "EGY",
+    "IsSeed": true
+  }
+]

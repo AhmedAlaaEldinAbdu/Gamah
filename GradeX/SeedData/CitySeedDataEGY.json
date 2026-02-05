@@ -1,0 +1,112 @@
+﻿[
+  {
+    "Id": "e238b48c-b2cb-4fdb-913b-bfbad6ec48f4",
+    "ArabicName": "القاهرة",
+    "EnglishName": "Cairo",
+    "RegionId": "41206659-6c07-4ca9-90ab-459430a32c65"
+  },
+  {
+    "Id": "707b57eb-c9dd-406e-b31f-dcd3602e6916",
+    "ArabicName": "مدينة نصر",
+    "EnglishName": "Nasr City",
+    "RegionId": "41206659-6c07-4ca9-90ab-459430a32c65"
+  },
+
+  {
+    "Id": "0af0b2d2-a545-4a39-8ae5-a13f1af0a1d5",
+    "ArabicName": "الجيزة",
+    "EnglishName": "Giza",
+    "RegionId": "9b61f4e2-3f9a-4f6c-9f55-8f1a9e0b3a01"
+  },
+  {
+    "Id": "cf1c6ffe-ac46-4465-921e-83bfc8b5c42b",
+    "ArabicName": "6 أكتوبر",
+    "EnglishName": "6th of October",
+    "RegionId": "9b61f4e2-3f9a-4f6c-9f55-8f1a9e0b3a01"
+  },
+  {
+    "Id": "a27320a8-3035-4b95-a4e2-ee4ec7d3a913",
+    "ArabicName": "الإسكندرية",
+    "EnglishName": "Alexandria",
+    "RegionId": "2c8e6f6b-92b4-4a6b-9f77-4e7c94a12c02"
+  },
+  {
+    "Id": "9cfcabd0-ec52-4dbb-ae29-c50e71cd0650",
+    "ArabicName": "برج العرب",
+    "EnglishName": "Borg El Arab",
+    "RegionId": "2c8e6f6b-92b4-4a6b-9f77-4e7c94a12c02"
+  },
+  {
+    "Id": "452085df-9d54-4aa8-a00f-b13ee87f1165",
+    "ArabicName": "المنيا",
+    "EnglishName": "Minya",
+    "RegionId": "7d18fe30-a478-4227-f5dd-ddf617081d16"
+  },
+  {
+    "Id": "01522e64-4bf2-4724-9d0d-75b46a0ee396",
+    "ArabicName": "سمالوط",
+    "EnglishName": "Samalot",
+    "RegionId": "7d18fe30-a478-4227-f5dd-ddf617081d16"
+  },
+  {
+    "Id": "ca27a3a0-4af2-4899-a7bd-09341037651d",
+    "ArabicName": "قنا",
+    "EnglishName": "Qena",
+    "RegionId": "a04b3163-d7ab-453a-2800-00293a3b4019"
+  },
+  {
+    "Id": "8ecb4fd3-8338-4a57-b91d-f1fafdc40699",
+    "ArabicName": "نجع حمادي",
+    "EnglishName": "Nag Hammadi",
+    "RegionId": "a04b3163-d7ab-453a-2800-00293a3b4019"
+  },
+
+  {
+    "Id": "3eafcdc9-b863-48d4-b12c-6bf94583765d",
+    "ArabicName": "المنصورة",
+    "EnglishName": "Mansoura",
+    "RegionId": "c3a9fef4-ec22-4e0a-9a91-91c2b2a6e205"
+  },
+  {
+    "Id": "52b86817-9b94-4348-bb80-646b02e3409d",
+    "ArabicName": "ميت غمر",
+    "EnglishName": "Mit Ghamr",
+    "RegionId": "c3a9fef4-ec22-4e0a-9a91-91c2b2a6e205"
+  },
+  {
+    "Id": "ed7001fe-966f-4d0b-ab49-c8b4b053db8f",
+    "ArabicName": "بنها",
+    "EnglishName": "Banha",
+    "RegionId": "a61c2e90-1b8c-4c9a-9b77-55e3c10d4b03"
+  },
+  {
+    "Id": "f9e54022-48ac-4037-9163-acba58be1bee",
+    "ArabicName": "شبرا الخيمة",
+    "EnglishName": "Shubra El Kheima",
+    "RegionId": "a61c2e90-1b8c-4c9a-9b77-55e3c10d4b03"
+  },
+  {
+    "Id": "06c2fbfd-28f8-4357-9d1c-95e3d487a149",
+    "ArabicName": "دمياط",
+    "EnglishName": "Damietta",
+    "RegionId": "17b2f8da-4e21-4c91-9f77-77f9b0f1a710"
+  },
+  {
+    "Id": "c92f194f-6fdc-4d61-a0dd-ad4c0ae703fe",
+    "ArabicName": "رأس البر",
+    "EnglishName": "Ras El Bar",
+    "RegionId": "17b2f8da-4e21-4c91-9f77-77f9b0f1a710"
+  },
+  {
+    "Id": "bd910ed1-c10c-4cc2-8ae8-2a5c0066cd01",
+    "ArabicName": "بني سويف",
+    "EnglishName": "Beni Suef",
+    "RegionId": "6c07ed2f-9367-4126-e4cc-cce506f70c15"
+  },
+  {
+    "Id": "64d2bc49-21d1-46c5-8caa-5c8f7ce568a0",
+    "ArabicName": "الواسطى",
+    "EnglishName": "Al Wasta",
+    "RegionId": "6c07ed2f-9367-4126-e4cc-cce506f70c15"
+  }
+]

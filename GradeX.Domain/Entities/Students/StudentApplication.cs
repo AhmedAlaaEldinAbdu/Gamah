@@ -21,7 +21,7 @@
         public double? Total {  get; set; }
 
         // ✅ بيانات ولي الأمر
-        public string GuardianName { get; set; }
+        public string? GuardianName { get; set; }
         public RelationshipType? RelationshipType { get; set; }
         public string? EducationalCustodyPath { get; set; }
         public bool HasPreviousSchool { get; set; }
@@ -30,6 +30,7 @@
         public string? GuardianIdentityPath { get; set; }
         public string? VaccinationCertificatePath { get; set; }
         public string? LastEducationCertificatePath { get; set; }
+        public string? EditRequest { get; set;  }
 
     }
 }

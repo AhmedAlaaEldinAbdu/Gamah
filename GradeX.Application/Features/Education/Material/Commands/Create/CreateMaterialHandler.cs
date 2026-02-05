@@ -14,12 +14,12 @@ namespace GradeX.Application.Features.Materials.Commands.Create
             };
 
            
-            if (request.Dto.lKSchoolStageIds != null && request.Dto.lKSchoolStageIds.Any())
+            if (request.Dto.GradeIds != null && request.Dto.GradeIds.Any())
             {
-                entity.MaterialStages = request.Dto.lKSchoolStageIds
-                    .Select(stageId => new MaterialStage
+                entity.MaterialGrades = request.Dto.GradeIds
+                    .Select(gradeId => new MaterialGrade
                     {
-                        lKSchoolStageId = stageId
+                        GradeId = gradeId
                     })
                     .ToList();
             }

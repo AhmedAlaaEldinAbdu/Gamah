@@ -1,5 +1,6 @@
 ﻿using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
 
 namespace GradeX.Domain.Entities.Teachers
@@ -29,6 +30,8 @@ namespace GradeX.Domain.Entities.Teachers
         public virtual ICollection<TrainingCourse> TrainingCourses { get; set; } = new HashSet<TrainingCourse>();
         public string? ResumeFile { get; set; }
         public string? IntroVideo { get; set; }
+        public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
+
         public virtual ICollection<ApplicationsJobAdvertisement> ApplicationsJobAdvertisements { get; set; } = new HashSet<ApplicationsJobAdvertisement>(); //المزايا
         public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>(); // المعلم
         public virtual ICollection<Interview> SupervisedInterviews { get; set; } = new HashSet<Interview>(); // المشرف
@@ -38,5 +41,7 @@ namespace GradeX.Domain.Entities.Teachers
         public string? PictureProfilePath { get; set; }
         public virtual ICollection<MessageTeachers> MessageTeachers { get; set; } = new HashSet<MessageTeachers>();
         public virtual ICollection<TeacherQualification> Qualifications { get; set; } = new HashSet<TeacherQualification>();
+        public virtual ICollection<TeacherFavoriteJobAdvertisement> FavoriteJobAdvertisements { get; set; } = new HashSet<TeacherFavoriteJobAdvertisement>();
+        public virtual ICollection<TeacherApplicationJob> TeacherApplicationJobs { get; set; } = new HashSet<TeacherApplicationJob>();
     }
 }

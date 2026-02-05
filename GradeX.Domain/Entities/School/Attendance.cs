@@ -1,5 +1,6 @@
 ﻿
 
+using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Domain.Entities.School
@@ -9,6 +10,8 @@ namespace GradeX.Domain.Entities.School
         public Guid? TeacherId { get; set; }
         public virtual Teacher? Teacher { get; set; }
 
+        public Guid? StudentId { get; set; }
+        public virtual Student? Student { get; set; }
         public DateTime Date { get; set; }
 
         public TimeSpan? CheckInTime { get; set; }

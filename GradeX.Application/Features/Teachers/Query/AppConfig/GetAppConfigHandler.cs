@@ -85,7 +85,7 @@ namespace GradeX.Application.Features.Teachers.Query.AppConfig
                 throw new NotFoundException("NOT_FOUND");
 
             var academicSubSystems = _unitOfWork
-                .Repository<GradeX.Domain.Entities.Education.AcademicSystem>()
+                .Repository<GradeX.Domain.Entities.Education.AcademicSubSystem>()
                 .GetAllAsNoTracking(x => true)
                 .Select(x => new AppConfigAcademicSubSystemDto
                 {
@@ -119,7 +119,6 @@ namespace GradeX.Application.Features.Teachers.Query.AppConfig
                 .ToList();
             if (!languages.Any())
                 throw new NotFoundException("NOT_FOUND");
-
 
             var response = new GetAppConfigResponse
             {

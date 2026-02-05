@@ -11,8 +11,8 @@
 
         public int? WeeksCount { get; set; }
         public int? LessonDuration{ get; set; }
-        public Guid? LKSchoolStageId { get; set; }
-        public virtual LKSchoolStage? LKSchoolStage { get; set; }
+        public Guid? GradeId { get; set; }
+        public virtual Grade? Grade { get; set; }
         public virtual  ICollection<AcademicDaySchedule> DaySchedules { get; set; } = new HashSet<AcademicDaySchedule>(); // الايام الدراسيه
         public virtual ICollection<AcademicBreak> Breaks { get; set; } = new List<AcademicBreak>(); // الراحه
         public virtual ICollection<AcademicAssembly> Assemblies { get; set; } = new List<AcademicAssembly>();

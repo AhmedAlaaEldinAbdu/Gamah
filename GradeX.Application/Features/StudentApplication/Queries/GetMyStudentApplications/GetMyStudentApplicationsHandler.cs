@@ -1,19 +1,20 @@
 ﻿
+using GradeX.Application.Features.StudentApplication.Dtos;
 using RazorLight.Extensions;
 
 namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 {
-    public class GetMyStudentApplicationsHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser) : IRequestHandler<GetMyStudentApplicationsQuery, ResponseResult<GetAllStudentApplicationDto>>
+    public class GetMyStudentApplicationsHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser) : IRequestHandler<GetMyStudentApplicationsQuery, ResponseResult<GetMyStudentApplicationsDto>>
     {
 
 
-        public async Task<ResponseResult<GetAllStudentApplicationDto>> Handle(GetMyStudentApplicationsQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<GetMyStudentApplicationsDto>> Handle(GetMyStudentApplicationsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
             var UserId=_currentUser.Id;
             var lang = request.Language?.ToLower() ?? "ar";
 
-            var items = _unitOfWork.Repository<StudentApplication>()
+            var items = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
                        .GetAllAsTracking(x=>x.CreatedById==UserId, request.PageIndex, request.PageSize, ref pagination)
                        .Select(x => new StudentApplicationDto
                        {
@@ -66,11 +67,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 
 
 
-            if (!items.Any())
-                return ResponseResult<GetAllStudentApplicationDto>.Error("NOT_FOUND");
-
-
-            var response = new GetAllStudentApplicationDto
+            var response = new GetMyStudentApplicationsDto
             {
                 StudentApplicationDto = items,
                 TotalItems = pagination.TotalItems,
@@ -79,7 +76,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllStudentApplicationDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetMyStudentApplicationsDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
         }
     }
 

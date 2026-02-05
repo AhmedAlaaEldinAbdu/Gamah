@@ -15,10 +15,6 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools.Preparation
             builder.HasKey(la => la.Id);
 
             // Relationships
-            builder.HasOne(la => la.LKSchoolStage)
-                .WithMany(f => f.Preparations)
-                .HasForeignKey(la => la.LKSchoolStageId)
-                .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(la => la.Material)
                .WithMany(f => f.Preparations)
@@ -34,6 +30,11 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools.Preparation
                 .WithMany(f => f.Preparations)
                 .HasForeignKey(la => la.SchoolBrancheId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasOne(la => la.Grade)
+              .WithMany(f => f.Preparations)
+              .HasForeignKey(la => la.GradeId)
+              .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

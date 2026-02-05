@@ -30,6 +30,8 @@ namespace GradeX.Domain.Entities.Students
         public virtual Classroom? Classroom { get; set; }
         public Guid ParentId { get; set; }
         public virtual Parent Parent { get; set; }
+        public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
+
         public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه
         public virtual ICollection<LessonsStudent> LessonsStudent { get; set; } = new HashSet<LessonsStudent>();
         public virtual ICollection<TaskStudent> TaskStudents { get; set; } = new HashSet<TaskStudent>();
@@ -42,5 +44,6 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<StudentHomework.StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework.StudentHomework>(); // واجب الطالب
         public virtual ICollection<StudentDelegation> StudentDelegations { get; set; } = new HashSet<StudentDelegation>(); // التفويض 
 
+        public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>();
     }
 }

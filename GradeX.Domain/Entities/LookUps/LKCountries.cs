@@ -20,5 +20,7 @@ namespace GradeX.Domain.Entities.LookUps
         public virtual ICollection<JobAdvertisementCountry> JobAdvertisementCountries { get; set; } = new HashSet<JobAdvertisementCountry>();
         public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
         public virtual ICollection<Student> Students { get; set; } = new HashSet<Student>();
+        public virtual ICollection<LKUniversity> LKUniversity { get; set; } = new HashSet<LKUniversity>();
+        public virtual ICollection<TeacherQualification> TeachersQualification { get; set; } = new HashSet<TeacherQualification>();
     }
 }

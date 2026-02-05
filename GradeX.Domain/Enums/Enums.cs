@@ -1,5 +1,12 @@
 ﻿namespace GradeX.Domain.Enums;
 
+public enum DateFilterType
+{
+    Today = 1,
+    ThisWeek = 2,
+    ThisMonth = 3,
+    SpecificDate = 4
+}
 public enum AppointmentSender
 {
     Parent = 1,
@@ -9,6 +16,11 @@ public enum AppointmentReciver
 {
     Parent = 1,
     Schcool = 2
+}
+public enum RegistrationAdvertisementStatus
+{
+    Valid = 1,
+    cancelled = 2,
 }
 public enum LeaveCategory
 {
@@ -211,6 +223,8 @@ public enum StudentApplicationStatus
     Accept = 1, //مقبول
     Reject = 2, //مرفوض
     Pending = 3, //قيد المراجعة
+    EditRequest= 4,
+    Edited= 5,
 
 }
 public enum TimePeriodScope
@@ -400,4 +414,9 @@ public enum DelegationDurationType
     Permanent = 1,   // دائم
     Temporary = 2   // مؤقت
 }
-
+public enum UniversityType
+{
+    Public = 1,   // حكومي
+    Private = 2,  // خاص
+    National = 3 // اهلية
+}

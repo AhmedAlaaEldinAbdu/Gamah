@@ -22,6 +22,7 @@ global using  GradeX.Domain.Entities.Tasks;
 global using GradeX.Domain.Entities.Messages;
 global using GradeX.Domain.Entities.Notes;
 global using GradeX.Domain.Entities.School;
+global using GradeX.Domain.Entities.RegistrationAdvertisements;
 
 
 

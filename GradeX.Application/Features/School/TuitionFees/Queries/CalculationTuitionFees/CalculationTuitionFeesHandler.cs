@@ -18,8 +18,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.CalculationTuit
             var student = await _unitOfWork.Repository<Domain.Entities.Students.Student>()
                 .GetAllAsNoTracking(s =>
                     !s.IsDeleted &&
-                    s.Id == request.StudentId &&
-                    s.SchoolBrancheId == request.SchoolBranchId
+                    s.Id == request.StudentId 
                 )
                 .Select(s => new
                 {

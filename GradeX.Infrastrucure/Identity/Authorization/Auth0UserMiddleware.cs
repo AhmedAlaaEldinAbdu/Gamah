@@ -30,6 +30,11 @@ public class Auth0UserMiddleware
             await _next(context);
             return;
         }
+        if (context.Request.Path.StartsWithSegments("/Uploads"))
+        {
+            await _next(context);
+            return;
+        }
 
         var authHeader = context.Request.Headers["Authorization"].FirstOrDefault();
 

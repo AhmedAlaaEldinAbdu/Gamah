@@ -1,0 +1,80 @@
+﻿[
+  {
+    "Id": "1a7d2f61-3a4a-4a8f-bc2b-9b4e3f7a1c01",
+    "ArabicName": "منطقة الرياض",
+    "EnglishName": "Riyadh Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "2b8f3c72-4b5b-4c9a-8d3c-a5c6e8b2d102",
+    "ArabicName": "منطقة مكة المكرمة",
+    "EnglishName": "Makkah Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "3c9a4d83-5c6c-4d0b-9e4d-b6d7f9c3e203",
+    "ArabicName": "منطقة المدينة المنورة",
+    "EnglishName": "Madinah Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "4d0b5e94-6d7d-4e1c-a05e-c7e801d4f304",
+    "ArabicName": "المنطقة الشرقية",
+    "EnglishName": "Eastern Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "5e1c6fa5-7e8e-4f2d-b16f-d8f912e5a405",
+    "ArabicName": "منطقة القصيم",
+    "EnglishName": "Qassim Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "6f2d70b6-8f9f-503e-c270-e90123f6b506",
+    "ArabicName": "منطقة عسير",
+    "EnglishName": "Asir Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "703e81c7-9001-514f-d381-fa1234a7c607",
+    "ArabicName": "منطقة تبوك",
+    "EnglishName": "Tabuk Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "814f92d8-a112-5250-e492-0b2345b8d708",
+    "ArabicName": "منطقة حائل",
+    "EnglishName": "Hail Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "9250a3e9-b223-5361-f5a3-1c3456c9e809",
+    "ArabicName": "منطقة الحدود الشمالية",
+    "EnglishName": "Northern Borders Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "a361b4fa-c334-5472-06b4-2d4567da9f0a",
+    "ArabicName": "منطقة جازان",
+    "EnglishName": "Jazan Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "b472c50b-d445-5583-17c5-3e5678eb0a1b",
+    "ArabicName": "منطقة نجران",
+    "EnglishName": "Najran Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "c583d61c-e556-5694-28d6-4f6789fc1b2c",
+    "ArabicName": "منطقة الباحة",
+    "EnglishName": "Al Bahah Region",
+    "CountryCode": "KSA"
+  },
+  {
+    "Id": "d694e72d-f667-57a5-39e7-5a789a0d2c3d",
+    "ArabicName": "منطقة الجوف",
+    "EnglishName": "Al Jouf Region",
+    "CountryCode": "KSA"
+  }
+]

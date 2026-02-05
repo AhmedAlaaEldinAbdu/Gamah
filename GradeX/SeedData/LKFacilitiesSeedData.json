@@ -54,12 +54,5 @@
     "ImageUrl": "wwwroot/Default/Parties.jpg",
     "Description": "تنظيم فعاليات وأنشطة ثقافية ورياضية وتعليمية على مدار العام.",
     "IsSeed": true
-  },
-  {
-    "id": "03865502-ada8-4ce6-88de-e92830802d3d",
-    "ArabicName": "أخرى",
-    "EnglishName": "Other",
-    "Description": "مرافق أو خدمات إضافية أخرى تقدمها المدرسة.",
-    "IsSeed": true
   }
 ]

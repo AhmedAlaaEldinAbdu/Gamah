@@ -21,18 +21,17 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Update
             {
                 return ResponseResult<AcademicCalendarDto>.Error("SchoolBrancheNotFound");
             }
-            var lkStage = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKSchoolStage>().GetAllAsNoTracking(x => x.Id == request.Request.LKSchoolStageId).FirstOrDefault();
-            if (lkStage == null)
+            var grade = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => x.Id == request.Request.GradeId).FirstOrDefault();
+            if (grade == null)
             {
-                return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{request.Request.LKSchoolStageId}");
+                return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{request.Request.GradeId}");
             }
-
             entity.SchoolBrancheId = request.Request.SchoolBrancheId;
             entity.StudyStartDate = request.Request.StudyStartDate;
             entity.StudyEndDate = request.Request.StudyEndDate;
             entity.WeeksCount = request.Request.WeeksCount;
             entity.LessonDuration = request.Request.LessonDuration;
-            entity.LKSchoolStageId = request.Request.LKSchoolStageId;
+            entity.GradeId = request.Request.GradeId;
             #region remove lists
             
             entity.Breakfasts.ToList().ForEach(entity => entity.IsDeleted = true);

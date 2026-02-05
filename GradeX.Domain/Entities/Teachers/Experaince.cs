@@ -15,7 +15,6 @@
         public DateTime? EndDate { get; set; }
 
         public bool IsPresent { get; set; }
-
         public virtual ICollection<ExperainceAttachment> ExperainceAttachments { get; set; } = new HashSet<ExperainceAttachment>();
 
     }

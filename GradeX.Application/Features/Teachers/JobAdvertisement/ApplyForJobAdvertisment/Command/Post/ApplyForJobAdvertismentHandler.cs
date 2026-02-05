@@ -1,0 +1,59 @@
+﻿using GradeX.Application.Common.Response.Exceptions;
+using GradeX.Application.Helpers.UploadHelper;
+using Microsoft.AspNetCore.Hosting;
+
+namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.Post
+{
+    public class ApplyForJobAdvertismentHandler(IUnitOfWork _unitOfWork, ICurrentUser _currentUser,
+        IWebHostEnvironment _hosting) : 
+        IRequestHandler<ApplyForJobAdvertismentCommand, TeacherResponseResult<bool>>
+    {
+        public async Task<TeacherResponseResult<bool>> Handle(ApplyForJobAdvertismentCommand request, CancellationToken cancellationToken)
+        {
+            var teacher = await _unitOfWork
+            .Repository<Teacher>()
+            .GetAllAsNoTracking(t => t.UserId == _currentUser.Id.ToString())
+            .FirstOrDefaultAsync(cancellationToken);
+
+            if (teacher == null)
+                throw new NotFoundException("TeacherNotFound");
+
+            string? resumeFilePath = null;
+
+            var dto = request.Dto;
+
+            if (dto.UseProfileResume)
+            {
+                resumeFilePath = teacher.ResumeFile;
+            }
+            else if (dto.ResumeFile != null)
+            {
+                resumeFilePath = await Upload.UploadFileSmartAsync(
+                    dto.ResumeFile,
+                    _hosting,
+                    "Teachers/Resumes");
+            }
+
+            var repo = _unitOfWork.Repository<TeacherApplicationJob>();
+
+            var application = new TeacherApplicationJob
+            {
+                TeacherId = teacher.Id,
+                JobAdvertismentId = dto.JobAdvertismentId,
+                NoticePeriod = dto.NoticePeriod,
+                NoticePeriodDate = dto.NoticePeriodDate,
+                UseProfileResume = dto.UseProfileResume,
+                ResumeFile = resumeFilePath,
+                Note = dto.Note,
+                Status = ApplicationStatus.Pending
+            };
+
+            await _unitOfWork.Repository<TeacherApplicationJob>().AddAsync(application);
+
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
+            return TeacherResponseResult<bool>.Success(true, "ADDED_SUCCESSFULY");
+        }
+    }
+}

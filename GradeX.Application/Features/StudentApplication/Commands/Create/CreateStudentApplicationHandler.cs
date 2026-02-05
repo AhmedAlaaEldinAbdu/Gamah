@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
         {
 
 
-            var entity = new StudentApplication
+            var entity = new Domain.Entities.Students.StudentApplication
             {
                 SchoolBrancheId =request.Dto.SchoolBrancheId,
                 StudentId=request.Dto.StudentId,
@@ -26,16 +26,13 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 HasPreviousSchool=request.Dto.HasPreviousSchool,
                 PreviousSchoolName=request.Dto.PreviousSchoolName,
                 GuardianName=request.Dto.GuardianName,
-                InstallmentPlanId=request.Dto.InstallmentPlanId,
                 RelationshipType=request.Dto.RelationshipType,
                 
                 StudentAspplicationPaidService = request.Dto.PaidServiceIds
                 .Select(id => new StudentApplicationPaidService { TuitionFeesPaidServiceId = id })
                 .ToList(),
 
-                StudentApplicationOffers = request.Dto.OfferIds
-                .Select(id => new StudentApplicationOffer { OfferId = id })
-                .ToList(),
+             
 
             };
 
@@ -61,7 +58,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 entity.LastEducationCertificatePath = await Upload.UploadImage(request.Dto.LastEducationCertificate, _hosting, "StudentApplication/Images");
             }
 
-            await _unitOfWork.Repository<StudentApplication>().AddAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 

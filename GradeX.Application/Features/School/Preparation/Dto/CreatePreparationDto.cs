@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.School.Preparation.Dto
         public int? PreparationNumber { get; set; }
         public DateTime PreparationDate { get; set; }
 
-        public Guid LKSchoolStageId { get; set; }
+        public Guid GradeId { get; set; }
 
         public List<Guid> ClassRoomIds { get; set; } = new List<Guid>();
 

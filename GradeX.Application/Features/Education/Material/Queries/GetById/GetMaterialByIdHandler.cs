@@ -17,11 +17,11 @@ namespace GradeX.Application.Features.Materials.Queries.GetById
                                 Name = x.Name,
                                 NameEn = x.NameEn,
                                 MaterialLevel = x.MaterialLevel,
-                                SchoolStages = x.MaterialStages.Select(sc => new SchoolStagesDto
+                                SchoolGrades = x.MaterialGrades.Select(sc => new SchoolGradesDto
                                 {
                                     Id = sc.Id,
-                                    NameAr = sc.lKSchoolStage.ArabicName,
-                                    NameEn = sc.lKSchoolStage.EnglishName,
+                                    NameAr = sc.Grade.NameAr,
+                                    NameEn = sc.Grade.NameEn,
                                 }).ToList(),
                             })
                             .FirstOrDefaultAsync(cancellationToken);

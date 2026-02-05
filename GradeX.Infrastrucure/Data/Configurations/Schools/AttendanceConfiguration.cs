@@ -19,6 +19,11 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools
                 .WithMany(f => f.Attendances)
                 .HasForeignKey(la => la.TeacherId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasOne(la => la.Student)
+               .WithMany(f => f.Attendances)
+               .HasForeignKey(la => la.StudentId)
+               .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }

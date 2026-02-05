@@ -9,6 +9,6 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Dto.GetDto
         public TimeSpan StartTime { get; set; }
         public TimeSpan EndTime { get; set; }
 
-        public List<DayOfWeek>? Days { get; set; }
+        public List<Days>? Days { get; set; }
     }
 }

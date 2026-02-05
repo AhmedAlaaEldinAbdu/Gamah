@@ -2,8 +2,9 @@
 {
     public class SchoolTask : BaseAuditableEntity
     {
-        public Guid LKSchoolStageId { get; set; }
-        public virtual LKSchoolStage LKSchoolStage { get; set; }
+
+        public Guid? GradeId { get; set; }
+        public virtual Grade? Grade { get; set; }
         public Guid ClassroomId { get; set; }
         public virtual Classroom Classroom { get; set; }
         public Guid MaterialId { get; set; }

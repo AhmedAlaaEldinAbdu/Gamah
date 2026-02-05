@@ -18,7 +18,7 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
             // ===============================
             var schoolTask = new Domain.Entities.Tasks.SchoolTask
             {
-                LKSchoolStageId = request.LKSchoolStageId,
+                GradeId = request.GradeId,
                 ClassroomId = request.ClassroomId,
                 MaterialId = request.MaterialId,
                 NameAr = request.NameAr,

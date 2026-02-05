@@ -1,14 +1,12 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
-using GradeX.Domain.Entities.UserManagement;
-using Microsoft.AspNetCore.Identity;
+using GradeX.Application.Helpers.UploadHelper;
 
 namespace GradeX.Application.Features.Teachers.Query.GetById
 {
     public class GetTeacherByIdMobileHandler(
-        UserManager<ApplicationUser> userManager,
         IUnitOfWork unitOfWork,
-        ICurrentUser currentUser)
+        UrlHelperService _urlHelperService)
         : IRequestHandler<GetTeacherByIdMobileQuery, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
@@ -21,6 +19,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
 
                 var entity = unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
                     .GetAllAsNoTracking(x => x.UserId == request.UserId)
+                    .AsSplitQuery()
                     .Select(x => new GetTeacherByIdDto
                     {
                         TeacherId = x.Id,
@@ -45,7 +44,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         StreetName = x.User.StreetName,
                         PhoneNumberConfirmed = x.User.PhoneNumberConfirmed,
                         Token = "",
-                        PictureProfilePath = x.PictureProfilePath,
+                        PictureProfilePath = _urlHelperService.ToFullUrl(x.PictureProfilePath),
                         BerthDate = x.BerthDate,
                         Job = x.Job,
                         NationalityId = x.NationalityId,
@@ -54,17 +53,27 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         SocialStatus = x.SocialStatus,
                         IdentityType = x.IdentityType,
                         IdentityNumber = x.IdentityNumber,
-
+                        //Materials
+                        Materials = x.TeacherMaterials.Select(m => new GetTeacherMaterialDto
+                        {
+                            Materiald = m.MaterialId,
+                            MaterialName = m.Material == null ? "" : (lang == "en" ? m.Material.NameEn ?? "" : m.Material.Name ?? "")
+                        }).ToList(),
                         // Qualifications
                         Qualifications = x.Qualifications.Select(q => new GetTeacherLkQualificationDto
                         {
                             Id = q.Id,
                             LKQualificationId = q.LKQualificationId,
+                            QualificationName = lang == "en" ? q.LKQualification.EnglishName ?? "" : q.LKQualification.ArabicName ?? "",
                             GraduationYear = q.GraduationYear,
+                            CountryUniversityId = q.CountryUniversityId ?? Guid.Empty,
+                            CountryUniversityName = q.CountryUniversityId == null ? "" : (lang == "en" ? q.LKCountriesUniversity.EnglishName ?? "" : q.LKCountriesUniversity.ArabicName ?? ""),
+                            LKUniversityId = q.LKUniversityId ?? Guid.Empty,
+                            UniversityName = q.LKUniversity == null ? "" : (lang == "en" ? q.LKUniversity.EnglishName ?? "" : q.LKUniversity.ArabicName ?? ""),
                             College = q.College ?? "",
                             Specialty = q.Specialty ?? "",
                             QualificationStudyType = q.QualificationStudyType,
-                            certificateUrl = q.certificateUrl ?? ""
+                            certificateUrl = _urlHelperService.ToFullUrl(q.certificateUrl ?? "")
                         }).ToList(),
 
                         // Experience
@@ -88,7 +97,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                             Attachments = e.ExperainceAttachments.Select(a => new GetTeacherExperienceAttachmentDto
                             {
                                 Id = a.Id,
-                                File = a.FilePath ?? ""
+                                File = _urlHelperService.ToFullUrl(a.FilePath ?? "")
                             }).ToList()
                         }).ToList(),
 
@@ -113,8 +122,8 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                             CertificateImage = c.CertificateImage ?? ""
                         }).ToList(),
 
-                        ResumeFile = x.ResumeFile,
-                        IntroVideo = x.IntroVideo ?? ""
+                        ResumeFile = _urlHelperService.ToFullUrl(x.ResumeFile),
+                        IntroVideo = _urlHelperService.ToFullUrl(x.IntroVideo ?? "")
                     })
                     .FirstOrDefault();
 

@@ -13,16 +13,41 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                 var pagination = new PaginationResultDto();
 
                 var entityModel = _unitOfWork.Repository<Domain.Entities.School.JobAdvertisement>()
-                            .GetAllAsNoTracking(
-                           where : j => 
-                           j.SchoolBranchesId == request.SchoolBranchId &&
-                            (string.IsNullOrEmpty(request.SearchName) || j.Name.Contains(request.SearchName)) &&
-                            (!request.MaterialId.HasValue || j.MaterialId == request.MaterialId.Value) &&
-                            (!request.LKCountryId.HasValue || j.JobAdvertisementCountries.Any(c => c.LKCountryId == request.LKCountryId)) &&
-                            (!request.LKSchoolStageId.HasValue || j.JobAdvertisementSchoolStage.Any(c => c.LKSchoolStageId == request.LKSchoolStageId)) &&
-                            (!request.WorkShedule.HasValue || j.WorkShedule == request.WorkShedule.Value),
-                            request.PageIndex, pageSize: request.PageSize, ref pagination)
-                            .ToList();
+                .GetAllAsNoTracking(
+                    where: j =>
+                        j.SchoolBranchesId == request.SchoolBranchId &&
+                        (string.IsNullOrEmpty(request.SearchName) || j.Name.Contains(request.SearchName)) &&
+                        (!request.MaterialId.HasValue || j.MaterialId == request.MaterialId.Value) &&
+                        (!request.LKCountryId.HasValue || j.JobAdvertisementCountries.Any(c => c.LKCountryId == request.LKCountryId)) &&
+                        (!request.LKSchoolStageId.HasValue || j.JobAdvertisementSchoolStage.Any(c => c.LKSchoolStageId == request.LKSchoolStageId)) &&
+                        (!request.WorkShedule.HasValue || j.WorkShedule == request.WorkShedule.Value),
+                    pageIndex: request.PageIndex,
+                    pageSize: request.PageSize,
+                    ref pagination)
+                .Include(j => j.SchoolBranches)
+                    .ThenInclude(sb => sb.School)
+                .Include(j => j.Material)
+                .Include(j => j.JobAdvertismentTechnicalSkills)
+                    .ThenInclude(ts => ts.TechnicalApp)
+                .Include(j => j.JobAdvertismentPersonalSkills)
+                    .ThenInclude(ps => ps.PersonalSkills)
+                .Include(j => j.LKAdministrativePosition)
+                .Include(j => j.LKTeacherLevel)
+                .Include(j => j.JobAdvertisementCountries)
+                    .ThenInclude(c => c.LKCountries)
+                .Include(j => j.JobAdvertismentMaterials)
+                    .ThenInclude(m => m.Material)
+                .Include(j => j.JobAdvertisementLKJobBenefit)
+                    .ThenInclude(jb => jb.LKJobBenefit)
+                .Include(j => j.JobAdvertisementLanguages)
+                    .ThenInclude(l => l.LKLanguage)
+                .Include(j => j.JobAdvertisementLanguages)
+                    .ThenInclude(l => l.LKLanguageLevel)
+                .Include(j => j.JobAdvertisementQualifications)
+                    .ThenInclude(q => q.LKQualification)
+                .Include(j => j.JobAdvertisementSchoolStage)
+                    .ThenInclude(s => s.LKSchoolStage)
+                .ToList();
 
                 var entity =  entityModel.Select(x => new JobAdvertismentDto
                 {

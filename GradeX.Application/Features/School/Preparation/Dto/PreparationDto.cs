@@ -11,9 +11,9 @@ namespace GradeX.Application.Features.School.Preparation.Dto
         public Guid SchoolBrancheId { get; set; }
         public DateTime PreparationDate { get; set; }
 
-        public Guid LKSchoolStageId { get; set; }
-        public string? LKSchoolStageNameAr {  get; set; }
-        public string? LKSchoolStageNameEn {  get; set; }
+        public Guid? GradeId { get; set; }
+        public string? GradeNameAr {  get; set; }
+        public string? GradeNameEn {  get; set; }
         public List<PreparationClassRoomDto>? ClassRooms { get; set; } = new List<PreparationClassRoomDto>();
 
         public Guid? MaterialId { get; set; }

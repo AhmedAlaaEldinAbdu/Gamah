@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetAll
                     x.SchoolBrancheId == request.SchoolBranchId 
                     &&(request.Request.StartDate == null || x.StudyStartDate.Date == request.Request.StartDate.Value.Date)
                     &&(request.Request.EndDate == null || x.StudyEndDate.Date == request.Request.EndDate.Value.Date)
-                    &&(string.IsNullOrEmpty(request.Request.Search) || x.LKSchoolStage.ArabicName.Contains(request.Request.Search) || x.LKSchoolStage.EnglishName.Contains(request.Request.Search))
+                    &&(string.IsNullOrEmpty(request.Request.Search)  || x.Grade.NameAr.Contains(request.Request.Search) || x.Grade.NameEn.Contains(request.Request.Search))
                     , request.Request.PageIndex , request.Request.PageSize , ref pagination)
                          .Select(c => new GetAllAcademicCalendarsDto()
                         {
@@ -24,9 +24,9 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetAll
                             StudyStartDate = c.StudyStartDate,
                             LessonDuration = c.LessonDuration,
                             WeeksCount = c.WeeksCount,
-                            LKSchoolStageId = c.LKSchoolStageId,
-                            LKSchoolStageNameAr = c.LKSchoolStage.ArabicName ?? "",
-                            LKSchoolStageNameEn = c.LKSchoolStage.EnglishName ?? "",
+                            GradeId = c.GradeId,
+                            GradeNameAr = c.Grade.NameAr ?? "",
+                            GradeNameEn = c.Grade.NameEn ?? "",
                             
                         }).ToList();
             var response = new GetAllAcademicCalendarsResponse()
@@ -38,7 +38,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetAll
                 TotalItems = pagination.TotalItems,
             };
 
-            return ResponseResult<GetAllAcademicCalendarsResponse>.Success(response, "ADDED_SUCCESSFULY");
+            return ResponseResult<GetAllAcademicCalendarsResponse>.Success(response, "RETRIVED_SUCCESSFULY");
         }
     }
 }

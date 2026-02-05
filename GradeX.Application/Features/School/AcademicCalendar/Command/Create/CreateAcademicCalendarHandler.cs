@@ -16,10 +16,10 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
             {
                 return ResponseResult<AcademicCalendarDto>.Error("SchoolBrancheNotFound");
             }
-            var lkStage = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKSchoolStage>().GetAllAsNoTracking(x => x.Id == request.Request.LKSchoolStageId).FirstOrDefault();
-            if (lkStage == null)
+            var grade = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => x.Id == request.Request.GradeId).FirstOrDefault();
+            if (grade == null)
             {
-                return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{request.Request.LKSchoolStageId}");
+                return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{request.Request.GradeId}");
             }
 
 
@@ -30,7 +30,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
             academicCalender.StudyEndDate = request.Request.StudyEndDate;
             academicCalender.WeeksCount = request.Request.WeeksCount;
             academicCalender.LessonDuration = request.Request.LessonDuration;
-            academicCalender.LKSchoolStageId = request.Request.LKSchoolStageId;
+            academicCalender.GradeId = request.Request.GradeId;
             // مواعيد اليوم الدراسي
             if (request.Request.DaySchedules != null)
             {

@@ -9,8 +9,8 @@ public class CreateStudentApplicationDto
     public Guid TuitionFeesId { get; set; }
     public Guid SchoolBrancheId { get; set; }
     public Guid lKPaymentMethodId { get; set; }
-    public Guid? InstallmentPlanId { get; set; }
-    public List<Guid> OfferIds { get; set; } = new List<Guid>();
+   // public Guid? InstallmentPlanId { get; set; }
+   // public List<Guid> OfferIds { get; set; } = new List<Guid>();
     public List<Guid> PaidServiceIds { get; set; } = new List<Guid>();
     public double? Total { get; set; }
     public string GuardianName { get; set; } = null!;

@@ -2,11 +2,11 @@
 using GradeX.Infrastructure.Data;
 using GradeX.Infrastructure.Data.Interceptors;
 using GradeX.Infrastructure.Repostories;
+using GradeX.Infrastructure.Repostories.ApplicationUserRepo;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using System.Collections;
-using System.Dynamic;
-using static GradeX.Domain.Constants.PermissionConstants;
 
 namespace GradeX.Infrastructure.UnitOfWorks
 {
@@ -20,8 +20,8 @@ namespace GradeX.Infrastructure.UnitOfWorks
             _context = context;
             repoistories = new Hashtable();
             _user = user;
-        }   
-        Hashtable repoistories;
+        }
+        Hashtable repoistories;  
         public IGRepository<TEntity> Repository<TEntity>() where TEntity : BaseAuditableEntity
         {
             var key = typeof(TEntity).Name;
@@ -31,8 +31,6 @@ namespace GradeX.Infrastructure.UnitOfWorks
                 repoistories.Add(key, repository);
             }
             return repoistories[key] as IGRepository<TEntity>;
-
-
         }
         public IGRepository<TEntity> LKRepository<TEntity>() where TEntity : BaseLookupEntity
         {
@@ -45,6 +43,16 @@ namespace GradeX.Infrastructure.UnitOfWorks
             return repoistories[key] as IGRepository<TEntity>;
 
 
+        }
+        public IApplicationUserRepository<TEntity> UserRepository<TEntity>() where TEntity : IdentityUser
+        {
+            var key = typeof(TEntity).Name;
+            if (!repoistories.ContainsKey(key))
+            {
+                var repository = new GRepository<TEntity>(_context);
+                repoistories.Add(key, repository);
+            }
+            return repoistories[key] as IApplicationUserRepository<TEntity>;
         }
 
         #region Transaction
@@ -66,8 +74,6 @@ namespace GradeX.Infrastructure.UnitOfWorks
             await _context.DisposeAsync();
         }
         #endregion
-
-
         #region SaveChanges
         public void SaveChanges()
         {
@@ -136,12 +142,10 @@ namespace GradeX.Infrastructure.UnitOfWorks
             catch (Exception ex)
             {
                 await RollbackAsync();
-                throw; 
+                throw;
             }
         }
 
         #endregion
-
-
     }
 }

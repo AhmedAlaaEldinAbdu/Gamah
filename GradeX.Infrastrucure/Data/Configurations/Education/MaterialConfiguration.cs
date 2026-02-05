@@ -20,7 +20,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Education
                 .IsRequired()
                 .HasMaxLength(20);
 
-            builder.HasMany(m => m.MaterialStages)
+            builder.HasMany(m => m.MaterialGrades)
                 .WithOne(m=>m.material)
                 .OnDelete(DeleteBehavior.Cascade);
         }

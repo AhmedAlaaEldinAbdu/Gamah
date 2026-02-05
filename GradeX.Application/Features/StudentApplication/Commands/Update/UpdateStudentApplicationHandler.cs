@@ -8,7 +8,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
 
         public async Task<ResponseResult<StudentApplicationDto>> Handle(UpdateStudentApplicationCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _unitOfWork.Repository<StudentApplication>().GetByIdAsync(request.Id);
+            var entity = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().GetByIdAsync(request.Id);
 
             if (entity == null)
                 return ResponseResult<StudentApplicationDto>.Error("NOT_FOUND");
@@ -35,18 +35,21 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
                     })
                     .ToList();
 
-            entity.StudentApplicationOffers =
-                request.Dto.OfferIds
-                    .Select(id => new StudentApplicationOffer
-                    {
-                        OfferId = id
-                    })
-                    .ToList();
+            //entity.StudentApplicationOffers =
+            //    request.Dto.OfferIds
+            //        .Select(id => new StudentApplicationOffer
+            //        {
+            //            OfferId = id
+            //        })
+            //        .ToList();
+
+            if(entity.Status== StudentApplicationStatus.EditRequest)
+            {
+                entity.Status = StudentApplicationStatus.Edited;
+            }
 
 
-
-
-            await _unitOfWork.Repository<StudentApplication>().UpdateAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 

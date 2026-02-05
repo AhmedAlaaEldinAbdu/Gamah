@@ -1,0 +1,45 @@
+﻿
+namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetById
+{
+    public class GetRegistrationAdvertisementByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetRegistrationAdvertisementByIdQuery, ResponseResult<RegistrationAdvertisementDto>>
+    {
+
+
+        public async Task<ResponseResult<RegistrationAdvertisementDto>> Handle(GetRegistrationAdvertisementByIdQuery request, CancellationToken cancellationToken)
+        {
+            try
+            {
+                var entity = await _unitOfWork.Repository<RegistrationAdvertisement>()
+                            .GetAllAsTracking(x => x.Id == request.Id)
+                            .Select(x => new RegistrationAdvertisementDto
+                            {
+                                Id = x.Id,
+                                EndDate = x.EndDate,
+                                StartDate = x.StartDate,
+                                LKSchoolStageId = x.LKSchoolStageId,
+                                StageNameAr = x.LKSchoolStage.ArabicName,
+                                StageNameEn = x.LKSchoolStage.EnglishName,
+                                Status = x.Status,
+
+                            })
+                            .FirstOrDefaultAsync(cancellationToken);
+
+
+
+
+
+
+                if (entity == null)
+                    return ResponseResult<RegistrationAdvertisementDto>.Error("NOT_FOUND");
+
+
+                return ResponseResult<RegistrationAdvertisementDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    }
+
+}

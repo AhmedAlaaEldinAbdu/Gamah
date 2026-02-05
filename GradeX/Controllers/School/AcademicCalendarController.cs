@@ -6,6 +6,7 @@ using GradeX.Application.Features.School.AcademicCalendar.Command.Update;
 using GradeX.Application.Features.School.AcademicCalendar.Dto;
 using GradeX.Application.Features.School.AcademicCalendar.Query.GetAll;
 using GradeX.Application.Features.School.AcademicCalendar.Query.GetById;
+using GradeX.Application.Features.School.AcademicCalendar.Query.GetByStudentId;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School
@@ -31,6 +32,15 @@ namespace GradeX.Controllers.School
         public async Task<IActionResult> Get(Guid schoolBranchId ,[FromQuery] GetAllAcademicCalendarsRequest request)
         {
             var result = await _mediator.Send(new GetAllAcademicCalendarsQuery(schoolBranchId,request));
+            return Ok(result);
+        }
+        /// <summary>
+        /// ?? GetAll 
+        /// </summary>
+        [HttpGet("StudentCalendar/{studentId:guid}")]
+        public async Task<IActionResult> GetByStudentId(Guid studentId)
+        {
+            var result = await _mediator.Send(new GetAcademicCalendarByStudentIdQuery(studentId));
             return Ok(result);
         }
 

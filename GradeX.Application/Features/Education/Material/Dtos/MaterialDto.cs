@@ -7,13 +7,13 @@ public class MaterialDto
     public string Name { get; set; }
     public string? NameEn { get; set; }
     public MaterialLevel MaterialLevel { get; set; }
-    public virtual ICollection<SchoolStagesDto> SchoolStages { get; set; } = new List<SchoolStagesDto>();
+    public virtual ICollection<SchoolGradesDto> SchoolGrades { get; set; } = new List<SchoolGradesDto>();
 }
-public class SchoolStagesDto
+public class SchoolGradesDto
 {
-    public Guid Id { set; get;}
-    public string NameAr { get; set; }
-    public string NameEn { get; set; }
+    public Guid? Id { set; get;}
+    public string? NameAr { get; set; }
+    public string? NameEn { get; set; }
 }
 
 

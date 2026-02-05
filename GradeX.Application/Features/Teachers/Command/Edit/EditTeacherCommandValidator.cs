@@ -23,9 +23,6 @@ namespace GradeX.Application.Features.Teachers.Validators
             .EmailAddress().WithMessage("EMAIL_INVALID_FORMAT")
             .MustAsync(BeUniqueEmail).WithMessage("EMAIL_ALREADY_EXISTS");
 
-            RuleFor(x => x.ResumeFile)
-                .NotEmpty().WithMessage("RESUME_FILE_REQUIRED");
-
             RuleFor(x => x.PhoneNumber)
             .NotEmpty().WithMessage("PHONE_NUMBER_REQUIRED")
             .Matches(@"^\d{8,15}$").WithMessage("PHONE_NUMBER_INVALID_FORMAT")
@@ -36,7 +33,7 @@ namespace GradeX.Application.Features.Teachers.Validators
             .NotEmpty().WithMessage("COUNTRY_ID_REQUIRED")
             .MustAsync(IsValidCountry).WithMessage("COUNTRY_NOT_FOUND");
 
-            RuleFor(x => x.BerthDate)
+            RuleFor(x => x.BirthDate)
                 .LessThan(DateTime.Now).WithMessage("INVALID_BIRTH_DATE_FUTURE");
 
             RuleFor(x => x.NationalityId)

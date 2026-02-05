@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Http;
 public class SchoolTaskDto
 {
     public Guid Id { get; set; }
-    public Guid LKSchoolStageId { get; set; }
-    public string LKSchoolStageName { get; set; }
+    public Guid? GradeId { get; set; }
+    public string? GradeName { get; set; }
     public Guid ClassroomId { get; set; }
     public string ClassroomName { get; set; }
     public Guid MaterialId { get; set; }

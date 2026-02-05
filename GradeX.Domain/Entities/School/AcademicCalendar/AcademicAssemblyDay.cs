@@ -7,6 +7,6 @@ namespace GradeX.Domain.Entities.School
         public Guid AcademicAssemblyId { get; set; }
         public virtual AcademicAssembly AcademicAssembly { get; set; }
 
-        public DayOfWeek Day { get; set; }
+        public Days Day { get; set; }
     }
 }

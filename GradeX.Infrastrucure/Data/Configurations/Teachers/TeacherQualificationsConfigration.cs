@@ -21,6 +21,11 @@ namespace GradeX.Infrastructure.Data.Configurations.Teachers
                    .WithMany(q => q.Qualifications) 
                    .HasForeignKey(tm => tm.LKQualificationId)
                    .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(tm => tm.LKCountriesUniversity)
+                   .WithMany(q => q.TeachersQualification)
+                   .HasForeignKey(tm => tm.CountryUniversityId)
+                   .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

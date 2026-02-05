@@ -21,9 +21,9 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetById
                     StudyStartDate = c.StudyStartDate,
                     LessonDuration = c.LessonDuration,
                     WeeksCount = c.WeeksCount,
-                    LKSchoolStageId = c.LKSchoolStageId,
-                    LKSchoolStageNameAr= c.LKSchoolStage.ArabicName ??"",
-                    LKSchoolStageNameEn= c.LKSchoolStage.EnglishName ??"",
+                    GradeId = c.GradeId,
+                    GradeNameAr = c.Grade.NameAr ?? "",
+                    GradeNameEn = c.Grade.NameEn ?? "",
                     DaySchedules = c.DaySchedules.Select(d => new AcademicDayScheduleDto()
                     {
                         Id = d.Id,
@@ -57,7 +57,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetById
                     }).ToList(),
                 }).FirstOrDefault();
 
-            return ResponseResult<AcademicCalendarDto>.Success(entity, "ADDED_SUCCESSFULY");
+            return ResponseResult<AcademicCalendarDto>.Success(entity, "RETRIVED_SUCCESSFULY");
         }
     }
 }

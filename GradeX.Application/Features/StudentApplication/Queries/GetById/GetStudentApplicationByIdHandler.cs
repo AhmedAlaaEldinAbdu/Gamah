@@ -11,12 +11,18 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
             {
                 var lang = request.Language?.ToLower() ?? "ar";
 
-                var entity = await _unitOfWork.Repository<StudentApplication>()
+                var entity = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
                             .GetAllAsTracking(x => x.Id == request.Id)
                           .Select(x => new StudentApplicationDto
                           {
                               Id = x.Id,
                               StudentId = x.StudentId,
+                              DateOfBirth = x.Student.DateOfBirth,
+                              InstallmentPlanId = x.InstallmentPlanId,
+                              LKSchoolStageId = x.Student.Grade.LKSchoolStageId,
+                              LKSchoolStageName = x.Grade.LKSchoolStage != null 
+                              ? (lang == "en" ? x.Grade.LKSchoolStage.EnglishName : x.Grade.LKSchoolStage.ArabicName) 
+                              : null,
                               SchoolBrancheId = x.SchoolBrancheId,
                               SchoolName = lang == "en" ? x.SchoolBranche.School.NameEn :x.SchoolBranche.School.NameAr,
                               SecondName = x.Student.SecondName,
@@ -58,6 +64,18 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
                                   Amount = s.TuitionFeesPaidService.Amount,
 
                               }).ToList(),
+                              ParentInfo = x.Student.Parent != null ? new StudentParentDto()
+                              {
+                                  ParentId = x.Student.ParentId,
+                                  Email = x.Student.Parent.User.Email,
+                                  LKCountryId = x.Student.Parent.User.LKCountryId,
+                                  LKCountryName = lang == "en"? x.Student.Parent.User.lKCountries.EnglishName : x.Student.Parent.User.lKCountries.ArabicName,
+                                  DistrictName = x.Student.Parent.User.DistrictName,
+                                  StreetName = x.Student.Parent.User.StreetName,
+                                  BuildingNumber =x.Student.Parent.User.BuildingNumber,
+                                  CityId = x.Student.Parent.User.CityId,
+                                  CityName = lang == "en"? x.Student.Parent.User.City.EnglishName : x.Student.Parent.User.City.ArabicName,
+                              } : null
 
                           })
                             .FirstOrDefaultAsync(cancellationToken);

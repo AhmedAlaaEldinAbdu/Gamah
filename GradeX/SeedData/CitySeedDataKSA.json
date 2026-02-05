@@ -1,0 +1,152 @@
+﻿[
+  {
+    "Id": "41206659-6c07-4ca9-90ab-459430a32c65",
+    "ArabicName": "الرياض",
+    "EnglishName": "Riyadh",
+    "RegionId": "1a7d2f61-3a4a-4a8f-bc2b-9b4e3f7a1c01"
+  },
+
+  {
+    "Id": "5f0a2243-33c3-46b1-a877-a5562c324231",
+    "ArabicName": "مكة المكرمة",
+    "EnglishName": "Makkah",
+    "RegionId": "2b8f3c72-4b5b-4c9a-8d3c-a5c6e8b2d102"
+  },
+  {
+    "Id": "d85923fd-2f2f-4767-9086-d74b5cb20f0d",
+    "ArabicName": "جدة",
+    "EnglishName": "Jeddah",
+    "RegionId": "2b8f3c72-4b5b-4c9a-8d3c-a5c6e8b2d102"
+  },
+  {
+    "Id": "e4b099e4-fcad-43e4-b954-fabfc618635d",
+    "ArabicName": "الطائف",
+    "EnglishName": "Taif",
+    "RegionId": "2b8f3c72-4b5b-4c9a-8d3c-a5c6e8b2d102"
+  },
+
+  {
+    "Id": "1e21c61b-65a1-4bc0-a32e-1248c762b7be",
+    "ArabicName": "المدينة المنورة",
+    "EnglishName": "Madinah",
+    "RegionId": "3c9a4d83-5c6c-4d0b-9e4d-b6d7f9c3e203"
+  },
+  {
+    "Id": "ce0074d6-f276-4050-85f4-342ddb9e0def",
+    "ArabicName": "ينبع",
+    "EnglishName": "Yanbu",
+    "RegionId": "3c9a4d83-5c6c-4d0b-9e4d-b6d7f9c3e203"
+  },
+
+  {
+    "Id": "244eb5a7-395d-419b-9f31-1fec4a4918dd",
+    "ArabicName": "الدمام",
+    "EnglishName": "Dammam",
+    "RegionId": "4d0b5e94-6d7d-4e1c-a05e-c7e801d4f304"
+  },
+  {
+    "Id": "9536af50-11e2-432c-afed-05b531d53772",
+    "ArabicName": "الخبر",
+    "EnglishName": "Khobar",
+    "RegionId": "4d0b5e94-6d7d-4e1c-a05e-c7e801d4f304"
+  },
+  {
+    "Id": "c57a8c4c-d570-40d1-83d4-76f21e2f3719",
+    "ArabicName": "الظهران",
+    "EnglishName": "Dhahran",
+    "RegionId": "4d0b5e94-6d7d-4e1c-a05e-c7e801d4f304"
+  },
+  {
+    "Id": "2227b71c-6c3c-46b3-b5bc-11e5e8965f9b",
+    "ArabicName": "الأحساء",
+    "EnglishName": "Al Ahsa",
+    "RegionId": "4d0b5e94-6d7d-4e1c-a05e-c7e801d4f304"
+  },
+
+  {
+    "Id": "c5a55555-eeee-4eee-8eee-555555555555",
+    "ArabicName": "بريدة",
+    "EnglishName": "Buraidah",
+    "RegionId": "5e1c6fa5-7e8e-4f2d-b16f-d8f912e5a405"
+  },
+  {
+    "Id": "bfce4a0d-997d-40a3-a803-3ca122c7a2b8",
+    "ArabicName": "عنيزة",
+    "EnglishName": "Unaizah",
+    "RegionId": "5e1c6fa5-7e8e-4f2d-b16f-d8f912e5a405"
+  },
+
+  {
+    "Id": "4469a8a0-692d-4995-a249-36f231bd54d9",
+    "ArabicName": "أبها",
+    "EnglishName": "Abha",
+    "RegionId": "6f2d70b6-8f9f-503e-c270-e90123f6b506"
+  },
+  {
+    "Id": "3df64da4-b4a5-428f-b31c-0ceeb7b9811f",
+    "ArabicName": "خميس مشيط",
+    "EnglishName": "Khamis Mushait",
+    "RegionId": "6f2d70b6-8f9f-503e-c270-e90123f6b506"
+  },
+
+  {
+    "Id": "3e398ec7-172f-484e-a0f4-4ca58cc11eb5",
+    "ArabicName": "تبوك",
+    "EnglishName": "Tabuk",
+    "RegionId": "703e81c7-9001-514f-d381-fa1234a7c607"
+  },
+
+  {
+    "Id": "8885748e-3662-4ae9-836f-af860bc460bb",
+    "ArabicName": "حائل",
+    "EnglishName": "Hail",
+    "RegionId": "814f92d8-a112-5250-e492-0b2345b8d708"
+  },
+
+  {
+    "Id": "e6f00c08-2c1f-4fba-823e-42763b55094c",
+    "ArabicName": "عرعر",
+    "EnglishName": "Arar",
+    "RegionId": "9250a3e9-b223-5361-f5a3-1c3456c9e809"
+  },
+
+  {
+    "Id": "08d0993f-2b28-4655-bee6-d98249a37e37",
+    "ArabicName": "جازان",
+    "EnglishName": "Jazan",
+    "RegionId": "a361b4fa-c334-5472-06b4-2d4567da9f0a"
+  },
+  {
+    "Id": "6e436975-acc9-43fb-b5f7-818f722dae3d",
+    "ArabicName": "صبيا",
+    "EnglishName": "Sabya",
+    "RegionId": "a361b4fa-c334-5472-06b4-2d4567da9f0a"
+  },
+
+  {
+    "Id": "fccd1d00-c291-4bb1-bbfb-a7f4d7bb4081",
+    "ArabicName": "نجران",
+    "EnglishName": "Najran",
+    "RegionId": "b472c50b-d445-5583-17c5-3e5678eb0a1b"
+  },
+
+  {
+    "Id": "8cc9d786-6b2b-4ffa-b913-5ec81fcf787a",
+    "ArabicName": "الباحة",
+    "EnglishName": "Al Bahah",
+    "RegionId": "c583d61c-e556-5694-28d6-4f6789fc1b2c"
+  },
+  {
+    "Id": "a609b3e9-2e53-4d80-967e-c9beff8976ad",
+    "ArabicName": "بلجرشي",
+    "EnglishName": "Baljurashi",
+    "RegionId": "c583d61c-e556-5694-28d6-4f6789fc1b2c"
+  },
+
+  {
+    "Id": "b62ea18f-69c7-4a29-89bc-38414e18a46f",
+    "ArabicName": "سكاكا",
+    "EnglishName": "Sakaka",
+    "RegionId": "d694e72d-f667-57a5-39e7-5a789a0d2c3d"
+  }
+]

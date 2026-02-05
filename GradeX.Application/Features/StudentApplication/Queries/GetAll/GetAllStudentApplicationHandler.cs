@@ -1,83 +1,64 @@
 ﻿
+using GradeX.Application.Features.StudentApplication.Queries.GetAll;
 using RazorLight.Extensions;
 
 namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 {
-    public class GetAllStudentApplicationHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllStudentApplicationsQuery, ResponseResult<GetAllStudentApplicationDto>>
+    public class GetAllStudentApplicationHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllStudentApplicationsQuery, ResponseResult<GetAllStudentApplicationsResponse>>
     {
 
 
-        public async Task<ResponseResult<GetAllStudentApplicationDto>> Handle(GetAllStudentApplicationsQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<GetAllStudentApplicationsResponse>> Handle(GetAllStudentApplicationsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
 
-            var items = _unitOfWork.Repository<StudentApplication>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
-                      .Select(x => new StudentApplicationDto
+            var items = _unitOfWork.Repository <Domain.Entities.Students.StudentApplication>()
+                       .GetAllAsTracking(x=> 
+                       (request.Request.LKSchoolStageId == null || x.Grade.LKSchoolStageId == request.Request.LKSchoolStageId) &&
+                       (request.Request.Status == null || x.Status == request.Request.Status) &&
+                       (string.IsNullOrEmpty(request.Request.Search) || 
+                       x.Student.FirstName.Contains( request.Request.Search) ||
+                       x.Student.SecondName.Contains( request.Request.Search) ||
+                       x.Student.ThirdName.Contains( request.Request.Search) ||
+                       x.Student.FourthName.Contains( request.Request.Search) 
+                       ) ,
+                       request.Request.PageIndex, request.Request.PageSize, ref pagination)
+                      .Select(x => new GetAllStudentApplicationDto
                       {
                           Id = x.Id,
                           StudentId = x.StudentId,
-                          SchoolBrancheId = x.SchoolBrancheId,
-                          SchoolName = x.SchoolBranche.School.NameEn,
                           SecondName = x.Student.SecondName,
                           FirstName = x.Student.FirstName,
                           ThirdName = x.Student.ThirdName,
                           FourthName = x.Student.FourthName,
-                          GradeId = x.GradeId,
-                          GradeName = x.Grade.NameEn,
-                          GuardianName = x.GuardianName,
+                          Created = x.Created,              
                           Status = x.Status,
                           StudentPhotoPath = x.StudentPhotoPath,
                           HasPreviousSchool = x.HasPreviousSchool,
                           PreviousSchoolName = x.PreviousSchoolName,
-                          GuardianIdentityPath = x.GuardianIdentityPath,
-                          lKPaymentMethodId = x.lKPaymentMethodId,
-                          EducationalCustodyPath = x.EducationalCustodyPath,
-                          Total = x.Total,
-                          TuitionFeesId = x.TuitionFeesId,
-                          TuitionAmount = x.TuitionFees.TuitionAmount,
-                          PaymentMethod = x.lKPaymentMethod.EnglishName,
-                          VaccinationCertificatePath = x.VaccinationCertificatePath,
-                          RelationshipType = x.RelationshipType,
+                          GuardianIdentityPath = x.GuardianIdentityPath,                       
+                          EducationalCustodyPath = x.EducationalCustodyPath,                        
+                          VaccinationCertificatePath = x.VaccinationCertificatePath,                        
                           LastEducationCertificatePath = x.LastEducationCertificatePath,
-                          Services = x.TuitionFees.Services.Select(x => x.NameEn).ToList(),
-                          Offers = x.StudentApplicationOffers.Select(o=>new StudentOffer
-                          {
-                              Id = o.OfferId,
-                              OfferType=o.Offer.OfferType,
-                              Amount=o.Offer.Amount,
-                              Name=o.Offer.NameEn,
-                              Percentage=o.Offer.Percentage,
-
-
-                          }).ToList(),
-                          PaidServices=x.StudentAspplicationPaidService.Select(s=> new StudentPaidService
-                          {
-                              Id= s.TuitionFeesPaidServiceId,
-                              Name=s.TuitionFeesPaidService.NameEn,
-                              Amount=s.TuitionFeesPaidService.Amount,
-
-                          }).ToList(),
+                          LKSchoolStageId = x.Student.Grade.LKSchoolStageId,
+                          LKSchoolStageNameEn = x.Grade.LKSchoolStage != null? x.Grade.LKSchoolStage.EnglishName : null ,
+                          LKSchoolStageNameAr = x.Grade.LKSchoolStage != null ? x.Grade.LKSchoolStage.ArabicName : null,
+                          
 
                       })
                         .ToList();
 
 
-
-            if (!items.Any())
-                return ResponseResult<GetAllStudentApplicationDto>.Error("NOT_FOUND");
-
-
-            var response = new GetAllStudentApplicationDto
+            var response = new GetAllStudentApplicationsResponse
             {
-                StudentApplicationDto = items,
+                ApplicationDtos = items,
                 TotalItems = pagination.TotalItems,
                 TotalPages = pagination.TotalPages,
                 PageIndex = pagination.PageIndex,
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllStudentApplicationDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllStudentApplicationsResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
         }
     }
 

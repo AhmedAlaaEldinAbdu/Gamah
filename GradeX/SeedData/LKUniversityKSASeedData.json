@@ -1,0 +1,194 @@
+﻿[
+  {
+    "Id": "0c7c1f94-6a6d-4f1e-9b77-5c5a9b2a0001",
+    "ArabicName": "جامعة الملك سعود",
+    "EnglishName": "King Saud University (KSU)",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "f3a5a8e2-8f2a-4f69-91cb-9a7c01b00002",
+    "ArabicName": "جامعة الملك عبدالعزيز",
+    "EnglishName": "King Abdulaziz University (KAU)",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "8c64d2d4-0e2c-4a1a-b7c3-2e3b91000003",
+    "ArabicName": "جامعة الإمام محمد بن سعود الإسلامية",
+    "EnglishName": "Imam Mohammad Ibn Saud Islamic University (IMSIU)",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "61a9dca2-52a6-4e8c-8c34-5c77a7000005",
+    "ArabicName": "جامعة الملك فهد للبترول والمعادن",
+    "EnglishName": "King Fahd University of Petroleum & Minerals (KFUPM)",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "c7e30c9f-9f5b-4b42-8c1e-70f3e3000006",
+    "ArabicName": "جامعة الملك خالد",
+    "EnglishName": "King Khalid University (KKU)",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "b5f81d73-4fd3-4d94-8d8f-4f3e0b000007",
+    "ArabicName": "جامعة القصيم",
+    "EnglishName": "Qassim University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "e9b7f3a1-98b2-4fd6-9a2e-d89a9c000008",
+    "ArabicName": "جامعة طيبة",
+    "EnglishName": "Taibah University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "dd2a91b4-91f7-4b60-9a7e-66f17e000010",
+    "ArabicName": "جامعة جازان",
+    "EnglishName": "Jazan University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "8fa2e68f-0a0c-4b99-9c25-3a5a69000011",
+    "ArabicName": "جامعة حائل",
+    "EnglishName": "University of Hail",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "9f6c4c53-6d84-42b0-8c69-8db8d7000012",
+    "ArabicName": "جامعة الباحة",
+    "EnglishName": "Al-Baha University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "a3a13b91-03e6-46b3-9e52-2b5b9a000013",
+    "ArabicName": "جامعة الجوف",
+    "EnglishName": "Al Jouf University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "f54e4c3c-d9e1-4d3a-9f61-9bcb3f000014",
+    "ArabicName": "جامعة نجران",
+    "EnglishName": "Najran University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "6a1d4b3b-bd2f-4e39-bef0-3f8db7000015",
+    "ArabicName": "جامعة أم القرى",
+    "EnglishName": "Umm Al-Qura University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "91db9f6b-59e3-4fa1-8e44-7a65b2000016",
+    "ArabicName": "جامعة تبوك",
+    "EnglishName": "University of Tabuk",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "d9b62b4e-39b1-4a7f-b0f1-52a5ae000018",
+    "ArabicName": "جامعة جدة",
+    "EnglishName": "University of Jeddah",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "a7e7c4f1-1fd0-42b6-bb8c-4e6cb9000019",
+    "ArabicName": "جامعة الإمام عبدالرحمن بن فيصل",
+    "EnglishName": "Imam Abdulrahman Bin Faisal University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "fe2d0b8e-44d1-4d8b-9d90-7b2b6a000020",
+    "ArabicName": "جامعة الأميرة نورة بنت عبدالرحمن",
+    "EnglishName": "Princess Nourah Bint Abdulrahman University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "b8f7a24a-4f43-44cf-bc4a-17b0c3000021",
+    "ArabicName": "جامعة الفيصل",
+    "EnglishName": "AlFaisal University",
+    "UniversityType": 2,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "4b7cce59-7e8c-4e79-9b3f-1f69a0000022",
+    "ArabicName": "جامعة اليمامة",
+    "EnglishName": "Yamamah University",
+    "UniversityType": 2,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "e9d1a91c-fc39-4f03-9a57-7f3a4d000023",
+    "ArabicName": "جامعة الأمير سلطان",
+    "EnglishName": "Prince Sultan University",
+    "UniversityType": 2,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "7f84d89b-3b5d-4f91-bc3a-8c9a3e000025",
+    "ArabicName": "جامعة دار العلوم",
+    "EnglishName": "Dar Al Uloom University",
+    "UniversityType": 2,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "c45e2f91-27f8-4a6e-9b67-9e5f3d000026",
+    "ArabicName": "جامعة الأعمال والتكنولوجيا",
+    "EnglishName": "University of Business & Technology (UBT)",
+    "UniversityType": 2,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "f1b9e32a-8a94-4f2a-9a6e-1c5b0d000027",
+    "ArabicName": "جامعة عفت",
+    "EnglishName": "Effat University",
+    "UniversityType": 2,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  },
+  {
+    "Id": "c3b4df2f-6c16-43a4-8b6c-8a4d59000024",
+    "ArabicName": "الجامعة الإلكترونية السعودية",
+    "EnglishName": "Saudi Electronic University",
+    "UniversityType": 1,
+    "CountryCode": "KSA",
+    "IsSeed": true
+  }
+]

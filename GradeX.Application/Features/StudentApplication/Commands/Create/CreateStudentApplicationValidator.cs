@@ -49,18 +49,15 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
             // Optional IDs
             // ===============================
 
-            RuleFor(x => x.Dto.InstallmentPlanId)
-                .MustAsync(InstallmentPlanExists)
-                .When(x => x.Dto.InstallmentPlanId.HasValue)
-                .WithMessage("Installment plan not found");
+            //RuleFor(x => x.Dto.InstallmentPlanId)
+            //    .MustAsync(InstallmentPlanExists)
+            //    .When(x => x.Dto.InstallmentPlanId.HasValue)
+            //    .WithMessage("Installment plan not found");
 
             // ===============================
             // Guardian Info
             // ===============================
 
-            RuleFor(x => x.Dto.GuardianName)
-                .NotEmpty()
-                .MaximumLength(200);
 
             RuleFor(x => x.Dto.PreviousSchoolName)
                 .NotEmpty()
@@ -71,42 +68,16 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
             // Required Attachments
             // ===============================
 
-            RuleFor(x => x.Dto.StudentPhoto)
-                .NotNull()
-                .WithMessage("Student photo is required")
-                .Must(BeValidPdfOrImage)
-                .WithMessage("Student photo must be JPG or PNG and max size 5MB");
-
-            RuleFor(x => x.Dto.GuardianIdentity)
-                .NotNull()
-                .WithMessage("Guardian identity is required")
-                .Must(BeValidPdfOrImage)
-                .WithMessage("Guardian identity must be PDF or Image and max size 5MB");
-
-            RuleFor(x => x.Dto.VaccinationCertificate)
-                .NotNull()
-                .WithMessage("Vaccination certificate is required")
-                .Must(BeValidPdfOrImage)
-                .WithMessage("Vaccination certificate must be PDF or Image and max size 5MB");
-
-                 RuleFor(x => x.Dto.LastEducationCertificate)
-                .Must(BeValidPdfOrImage)
-                .When(x => x.Dto.LastEducationCertificate != null)
-                .WithMessage("Guardian identity must be PDF or Image and max size 5MB");
-
-                 RuleFor(x => x.Dto.EducationalCustody)
-                .Must(BeValidPdfOrImage)
-                .When(x => x.Dto.LastEducationCertificate != null)
-                .WithMessage("Vaccination certificate must be PDF or Image and max size 5MB");
+      
 
 
             // ===============================
             // Collections
-            // ===============================
+            //// ===============================
 
-            RuleForEach(x => x.Dto.OfferIds)
-                .MustAsync(OfferExists)
-                .WithMessage("Offer not found");
+            //RuleForEach(x => x.Dto.OfferIds)
+            //    .MustAsync(OfferExists)
+            //    .WithMessage("Offer not found");
 
             RuleForEach(x => x.Dto.PaidServiceIds)
                 .MustAsync(PaidServiceExists)

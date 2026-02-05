@@ -11,9 +11,10 @@ namespace GradeX.Domain.Entities.School
         // التاريخ
         public DateTime PreparationDate { get; set; }
 
-        // المرحلة التعليمية
-        public Guid LKSchoolStageId { get; set; }
-        public virtual LKSchoolStage LKSchoolStage { get; set; }
+        // الصف 
+
+        public Guid? GradeId { get; set; }
+        public virtual Grade? Grade { get; set; }
 
         // الصفوف الدراسية (أكتر من صف)
         public virtual ICollection<PreparationClassRoom>? PreparationClassRooms { get; set; }  = new HashSet<PreparationClassRoom>();

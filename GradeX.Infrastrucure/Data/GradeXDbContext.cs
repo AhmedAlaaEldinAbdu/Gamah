@@ -3,8 +3,10 @@ using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.LookUps.City;
 using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School;
 using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
 using Microsoft.AspNetCore.Identity;
@@ -109,6 +111,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.LookUps.LKPaymentMethod> LKPaymentMethods { get; set; }
     public DbSet<City> Citys { get; set; }
     public DbSet<Region> Regions { get; set; }
+    public DbSet<LKUniversity> LKUniversities { get; set; }
 
 
     #endregion
@@ -119,7 +122,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Education.Grade> Grades { get; set; }
     public DbSet<GradeX.Domain.Entities.Education.Classroom> Classrooms { get; set; }
     public DbSet<GradeX.Domain.Entities.Education.Material> Materials { get; set; }
-    public DbSet<GradeX.Domain.Entities.Education.MaterialStage> MaterialStages { get; set; }
+    public DbSet<GradeX.Domain.Entities.Education.MaterialGrade> MaterialGrades { get; set; }
 
 
     public DbSet<Domain.Entities.Books.Book> Books { get; set; }
@@ -143,6 +146,9 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignmentBook> TeacherAssignmentBooks { get; set; }
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignment> TeacherAssignments { get; set; }
+
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherFavoriteJobAdvertisement> TeacherFavoriteJobAdvertisements { get; set; }
+    public DbSet<GradeX.Domain.Entities.Teachers.TeacherApplicationJob> TeacherApplicationJobs { get; set; }
 
     #endregion
     #region Student
@@ -184,8 +190,11 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     #endregion
 
     public DbSet<SystemSetting> SystemSettings { get; set; }
+    public DbSet<RegistrationAdvertisement> RegistrationAdvertisements { get; set; }
+    public DbSet<StudentInterview> StudentInterviews { get; set; }
 
-    
+
+
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
 

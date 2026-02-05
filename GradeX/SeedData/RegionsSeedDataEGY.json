@@ -1,0 +1,164 @@
+﻿[
+  {
+    "Id": "41206659-6c07-4ca9-90ab-459430a32c65",
+    "ArabicName": "محافظة القاهرة",
+    "EnglishName": "Cairo Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "9b61f4e2-3f9a-4f6c-9f55-8f1a9e0b3a01",
+    "ArabicName": "محافظة الجيزة",
+    "EnglishName": "Giza Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "2c8e6f6b-92b4-4a6b-9f77-4e7c94a12c02",
+    "ArabicName": "محافظة الإسكندرية",
+    "EnglishName": "Alexandria Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "a61c2e90-1b8c-4c9a-9b77-55e3c10d4b03",
+    "ArabicName": "محافظة القليوبية",
+    "EnglishName": "Qalyubia Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "b7f5a0a3-0e8c-4f2d-9e2a-b3c7a8e5d104",
+    "ArabicName": "محافظة الشرقية",
+    "EnglishName": "Sharqia Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "c3a9fef4-ec22-4e0a-9a91-91c2b2a6e205",
+    "ArabicName": "محافظة الدقهلية",
+    "EnglishName": "Dakahlia Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "d90a4d65-8b3e-4a74-94fa-f92c5d9f4306",
+    "ArabicName": "محافظة الغربية",
+    "EnglishName": "Gharbia Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "e5a1f0a2-2c99-4c63-8cfa-50f6c1eab407",
+    "ArabicName": "محافظة المنوفية",
+    "EnglishName": "Monufia Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "f612a98b-b68a-4c12-9e8f-cc7d2b48d508",
+    "ArabicName": "محافظة كفر الشيخ",
+    "EnglishName": "Kafr El Sheikh Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "06a1e7c9-9f6a-4c45-9b8f-6f9a2a1e9609",
+    "ArabicName": "محافظة البحيرة",
+    "EnglishName": "Beheira Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "17b2f8da-4e21-4c91-9f77-77f9b0f1a710",
+    "ArabicName": "محافظة دمياط",
+    "EnglishName": "Damietta Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "28c3a9eb-5f32-4d02-a088-88a1c2b3c811",
+    "ArabicName": "محافظة بورسعيد",
+    "EnglishName": "Port Said Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "39d4bafc-6034-4e13-b199-99b2d3c4d912",
+    "ArabicName": "محافظة الإسماعيلية",
+    "EnglishName": "Ismailia Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "4ae5cb0d-7145-4f24-c2aa-aac3e4d5ea13",
+    "ArabicName": "محافظة السويس",
+    "EnglishName": "Suez Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "5bf6dc1e-8256-4025-d3bb-bbd4f5e6fb14",
+    "ArabicName": "محافظة الفيوم",
+    "EnglishName": "Faiyum Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "6c07ed2f-9367-4126-e4cc-cce506f70c15",
+    "ArabicName": "محافظة بني سويف",
+    "EnglishName": "Beni Suef Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "7d18fe30-a478-4227-f5dd-ddf617081d16",
+    "ArabicName": "محافظة المنيا",
+    "EnglishName": "Minya Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "8e290f41-b589-4328-06ee-ee0728192e17",
+    "ArabicName": "محافظة أسيوط",
+    "EnglishName": "Asyut Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "9f3a2052-c69a-4429-17ff-ff18292a3f18",
+    "ArabicName": "محافظة سوهاج",
+    "EnglishName": "Sohag Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "a04b3163-d7ab-453a-2800-00293a3b4019",
+    "ArabicName": "محافظة قنا",
+    "EnglishName": "Qena Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "b15c4274-e8bc-463b-3911-113a4b4c511a",
+    "ArabicName": "محافظة الأقصر",
+    "EnglishName": "Luxor Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "c26d5385-f9cd-473c-4a22-224b5c5d621b",
+    "ArabicName": "محافظة أسوان",
+    "EnglishName": "Aswan Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "d37e6496-0ade-483d-5b33-335c6d6e731c",
+    "ArabicName": "محافظة البحر الأحمر",
+    "EnglishName": "Red Sea Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "e48f75a7-1bef-493e-6c44-446d7e7f841d",
+    "ArabicName": "محافظة الوادي الجديد",
+    "EnglishName": "New Valley Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "f59086b8-2cf0-4a3f-7d55-557e8f80951e",
+    "ArabicName": "محافظة مطروح",
+    "EnglishName": "Matrouh Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "0a9187c9-3df1-4b40-8e66-668f9091a61f",
+    "ArabicName": "محافظة شمال سيناء",
+    "EnglishName": "North Sinai Governorate",
+    "CountryCode": "EGY"
+  },
+  {
+    "Id": "1ba298da-4ef2-4c41-9f77-7790a1a2b720",
+    "ArabicName": "محافظة جنوب سيناء",
+    "EnglishName": "South Sinai Governorate",
+    "CountryCode": "EGY"
+  }
+]

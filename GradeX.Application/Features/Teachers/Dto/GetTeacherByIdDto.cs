@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-
-namespace GradeX.Application.Features.Teachers.Dto
+﻿namespace GradeX.Application.Features.Teachers.Dto
 {
     public class GetTeacherByIdDto
     {
@@ -39,16 +37,22 @@ namespace GradeX.Application.Features.Teachers.Dto
         public virtual List<GetTeacherExperienceDto> Experience { get; set; } = new List<GetTeacherExperienceDto>();
         public virtual List<GetTeacherLanguageDto> Languages { get; set; } = new List<GetTeacherLanguageDto>();
         public virtual List<GetTeacherCourseDto> Courses { get; set; } = new List<GetTeacherCourseDto>();
-        public string ResumeFile { get; set; }
+        public virtual List<GetTeacherMaterialDto> Materials { get; set; } = new List<GetTeacherMaterialDto>();
+        public string? ResumeFile { get; set; }
         public string? IntroVideo { get; set; }
     }
     public class GetTeacherLkQualificationDto
     {
         public Guid Id { get; set; }
         public Guid LKQualificationId { get; set; }
+        public string QualificationName { get; set; }
+        public Guid CountryUniversityId { get; set; }
+        public string CountryUniversityName { get; set; }
         public int GraduationYear { get; set; }
+        public Guid LKUniversityId { get; set; }
+        public string UniversityName { get; set; }
         public string College { get; set; }
-        public string Specialty { get; set; }
+        public string? Specialty { get; set; }
         public string certificateUrl { get; set; }
         public QualificationStudyType? QualificationStudyType { get; set; }
     }
@@ -72,6 +76,11 @@ namespace GradeX.Application.Features.Teachers.Dto
         public Guid Id { get; set; }
         public Guid LKSchoolStageId { get; set; }
         public string? StageName { get; set; }
+    }
+    public class GetTeacherMaterialDto
+    {
+        public Guid Materiald { get; set; }
+        public string? MaterialName { get; set; }
     }
 
     public class GetTeacherExperienceAttachmentDto

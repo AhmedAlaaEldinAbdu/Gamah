@@ -12,7 +12,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
             var lang = request.Request.Language?.ToLower() ?? "ar";
             var date = request.Request.Date?.Date ?? DateTime.Now.Date;
             var time = request.Request.Time;
-            var dayOfWeek = date.DayOfWeek;
+            var dayOfWeek =(Days) date.DayOfWeek;
             var response = new GetLessonsByStudentIdResponse();
             var student = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsTracking(x => x.Id == request.StudentId).FirstOrDefault();
             if (student == null) 
@@ -55,11 +55,11 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
 
             response.Lessons.AddRange(lessons);
             #region Academic Calendar
-            var stageId = student.Grade?.LKSchoolStageId ?? Guid.Empty;
+            var gradeId = student.GradeId ?? Guid.Empty;
             var calendar = _unitOfWork.Repository<Domain.Entities.School.AcademicCalendar>()
                 .GetAllAsTracking(x =>
                     x.SchoolBrancheId == student.SchoolBrancheId &&
-                    x.LKSchoolStageId == stageId   &&
+                    x.GradeId == gradeId   &&
                     date >= x.StudyStartDate.Date &&
                     date <= x.StudyEndDate.Date)
                 .FirstOrDefault();

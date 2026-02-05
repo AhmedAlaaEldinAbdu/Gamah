@@ -20,11 +20,11 @@
                           MaterialLevel = x.MaterialLevel,
                           Name= x.Name,
                           NameEn=x.NameEn,
-                          SchoolStages = x.MaterialStages.Select(sc => new SchoolStagesDto
+                          SchoolGrades = x.MaterialGrades.Select(sc => new SchoolGradesDto
                           {
                               Id = sc.Id,
-                              NameAr = sc.lKSchoolStage.ArabicName,
-                              NameEn = sc.lKSchoolStage.EnglishName,
+                              NameAr = sc.Grade.NameAr,
+                              NameEn = sc.Grade.NameEn,
                           }).ToList(),
                       })
                         .ToList();

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Error = GradeX.Application.Common.Response.Error;
 
 namespace GradeX.Application.Helpers.UploadHelper
@@ -10,7 +11,7 @@ namespace GradeX.Application.Helpers.UploadHelper
     Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting,
     string folderName = "General")
         {
-            if (file == null || file.Length == 0)
+            if (file.Length == 0)
                 ThrowUploadValidation("File is empty.");
 
             var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -29,7 +30,7 @@ namespace GradeX.Application.Helpers.UploadHelper
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 "text/plain"
             };
-            var maxDocumentSize = 20 * 1024 * 1024; // 20 MB
+            var maxDocumentSize = 10 * 1024 * 1024; // 10 MB
 
             var videoExtensions = new[] { ".mp4", ".avi", ".mov", ".mkv", ".webm" };
             var videoMimeTypes = new[]
@@ -40,7 +41,7 @@ namespace GradeX.Application.Helpers.UploadHelper
                 "video/x-matroska", // mkv
                 "video/webm"
             };
-            var maxVideoSize = 200 * 1024 * 1024; // 200 MB
+            var maxVideoSize = 100 * 1024 * 1024; // 200 MB
 
             // تحديد نوع الملف
             if (imageExtensions.Contains(extension) && imageMimeTypes.Contains(contentType))
@@ -51,12 +52,12 @@ namespace GradeX.Application.Helpers.UploadHelper
             else if (documentExtensions.Contains(extension) && documentMimeTypes.Contains(contentType))
             {
                 if (file.Length > maxDocumentSize)
-                    ThrowUploadValidation("Document size exceeds the allowed limit of 20 MB.");
+                    ThrowUploadValidation("Document size exceeds the allowed limit of 10 MB.");
             }
             else if (videoExtensions.Contains(extension) && videoMimeTypes.Contains(contentType))
             {
                 if (file.Length > maxVideoSize)
-                    ThrowUploadValidation("Video size exceeds the allowed limit of 200 MB.");
+                    ThrowUploadValidation("Video size exceeds the allowed limit of 100 MB.");
             }
             else
             {
@@ -75,7 +76,6 @@ namespace GradeX.Application.Helpers.UploadHelper
             {
                 await file.CopyToAsync(stream);
             }
-
             return Path.Combine("Uploads", folderName, fileName).Replace("\\", "/");
         }
 
@@ -111,7 +111,6 @@ namespace GradeX.Application.Helpers.UploadHelper
             return Name;
         }
         #region Private Helpers
-
         private static void ThrowUploadValidation(string message)
         {
             var errorDetails = new List<details>
@@ -134,12 +133,12 @@ namespace GradeX.Application.Helpers.UploadHelper
         }
 
         #endregion
-        public static void DeleteFile(string URL)
+        public static void DeleteFile(string filePath, IWebHostEnvironment hosting)
         {
-            if (File.Exists(URL))
-            {
-                File.Delete(URL);
-            }
+            var fullPath = Path.Combine(hosting.WebRootPath, filePath);
+
+            if (File.Exists(fullPath))
+                File.Delete(fullPath);
         }
         public static async Task<string> UploadFiles(IFormFile file, Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting, string pathName, string property)
         {
@@ -165,7 +164,7 @@ namespace GradeX.Application.Helpers.UploadHelper
                 {
                     file.CopyTo(stream);
                 }
-                return "wwwroot/" + "Uploads/" + property + "/" + pathName + "/" + newFileName;
+                return "Uploads/" + property + "/" + pathName + "/" + newFileName;
             }
             else
             {
@@ -195,7 +194,7 @@ namespace GradeX.Application.Helpers.UploadHelper
             {
                 file.CopyTo(stream);
             }
-            return "wwwroot/" + "Uploads/" + pathName + "/" + newFileName;
+            return "Uploads/" + pathName + "/" + newFileName;
         }
         public static async Task<string> UploadImage(IFormFile file, Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting, string pathName)
         {

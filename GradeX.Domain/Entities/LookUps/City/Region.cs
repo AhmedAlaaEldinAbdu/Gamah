@@ -6,9 +6,8 @@ namespace GradeX.Domain.Entities.LookUps.City
     {
         public Guid LKCountryId { get; set; }
         public virtual LookUps.LKCountries LKCountry { get; set; }
+        public string? CountryCode { get; set; }
         public virtual ICollection<City> Cities { get; set; } = new List<City>();
         public virtual ICollection<ApplicationUser> Users { get; set; } = new List<ApplicationUser>();
-
-
     }
 }

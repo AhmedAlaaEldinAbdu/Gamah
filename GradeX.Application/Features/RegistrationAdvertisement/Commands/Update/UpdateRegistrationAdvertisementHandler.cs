@@ -1,0 +1,33 @@
+﻿using GradeX.Application.Features.RegistrationAdvertisements.Queries.GetById;
+
+namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
+{
+    public class UpdateRegistrationAdvertisementHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateRegistrationAdvertisementCommand, ResponseResult<RegistrationAdvertisementDto>>
+    {
+
+
+        public async Task<ResponseResult<RegistrationAdvertisementDto>> Handle(UpdateRegistrationAdvertisementCommand request, CancellationToken cancellationToken)
+        {
+            var entity = await _unitOfWork.Repository<RegistrationAdvertisement>().GetByIdAsync(request.Id);
+
+            if (entity == null)
+                return ResponseResult<RegistrationAdvertisementDto>.Error("NOT_FOUND");
+
+                
+            entity.EndDate=request.Dto.EndDate;
+            entity.StartDate=request.Dto.StartDate;
+            entity.LKSchoolStageId=request.Dto.LKSchoolStageId;
+            
+
+            await _unitOfWork.Repository<RegistrationAdvertisement>().UpdateAsync(entity);
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
+            var dto = await _mediator.Send(new GetRegistrationAdvertisementByIdQuery { Id = entity.Id });
+
+            return ResponseResult<RegistrationAdvertisementDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+
+        }
+    }
+
+}

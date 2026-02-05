@@ -1,11 +1,15 @@
 ﻿
+using GradeX.Application.Features.StudentApplication.Queries.GetAll;
+
 namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 {
-    public class GetAllStudentApplicationsQuery : IRequest<ResponseResult<GetAllStudentApplicationDto>>
+    public class GetAllStudentApplicationsQuery : IRequest<ResponseResult<GetAllStudentApplicationsResponse>>
     {
-        public int PageIndex { get; set; } = 1;
-        public int PageSize { get; set; } = 10;
+       public GetAllStudentApplicationsRequest Request { get; set; }
 
-
+        public GetAllStudentApplicationsQuery(GetAllStudentApplicationsRequest request)
+        {
+            Request = request;
+        }
     }
 }

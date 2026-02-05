@@ -59,11 +59,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Tasks
             // Relationships
             // ========================
 
-            builder.HasOne(t => t.LKSchoolStage)
-                   .WithMany(ts => ts.SchoolTasks)
-                   .HasForeignKey(t => t.LKSchoolStageId)
-                   .OnDelete(DeleteBehavior.Restrict);
-
             builder.HasOne(t => t.SchoolBranches)
                    .WithMany(ts => ts.SchoolTasks)
                    .HasForeignKey(t => t.SchoolBranchesId)
@@ -88,6 +83,12 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Tasks
                    .WithOne(a => a.SchoolTask)
                    .HasForeignKey(a => a.SchoolTaskId)
                    .OnDelete(DeleteBehavior.Cascade);
+
+            builder.HasOne(t => t.Grade)
+                  .WithMany(ts => ts.SchoolTasks)
+                  .HasForeignKey(t => t.GradeId)
+                  .OnDelete(DeleteBehavior.SetNull);
+
 
             // ========================
             // Indexes

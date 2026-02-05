@@ -7,6 +7,9 @@ public class StudentApplicationDto
     public string SecondName { get; set; }
     public string ThirdName { get; set; }
     public string FourthName { get; set; }
+    public DateTime DateOfBirth { get; set; }
+    public Guid? LKSchoolStageId { get; set; }
+    public string? LKSchoolStageName { get; set; }
     public Guid GradeId { get; set; }
     public string GradeName { get; set; }
     public Guid TuitionFeesId { get; set; }
@@ -31,8 +34,25 @@ public class StudentApplicationDto
     public string? VaccinationCertificatePath { get; set; }
     public string? LastEducationCertificatePath { get; set; }
 
+    public StudentParentDto ParentInfo { get; set; }
+
 
 }
+public class StudentParentDto
+{
+    public Guid ParentId { get; set; }
+    public string? Email { get; set; }
+    public Guid? LKCountryId { get; set; }
+    public string? LKCountryName { get; set; }
+    public Guid? CityId { get; set; }
+    public string? CityName { get; set; }
+
+    public string? DistrictName { get; set; }
+    public string? StreetName { get; set; }
+    public string? BuildingNumber { get; set; }
+
+}
+
 public class StudentOffer
 {
     public Guid Id { get; set; }

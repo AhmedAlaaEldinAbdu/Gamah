@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetAll
             var list = _unitOfWork.Repository<Domain.Entities.School.Preparation>()
                 .GetAllAsNoTracking(x => 
                 x.SchoolBrancheId == request.SchoolBranchId
-                && (request.Request.LKSchoolStageId == null || x.LKSchoolStageId == request.Request.LKSchoolStageId)
+                && (request.Request.GradeId == null || x.GradeId == request.Request.GradeId)
                 && (string.IsNullOrEmpty(request.Request.Search) || x.TopicAr.Contains(request.Request.Search) || x.TopicAr.Contains(request.Request.Search))
                 && (request.Request.ClassRoomId == null || x.PreparationClassRooms.Select(x=> x.ClassRoomId).ToList().Contains(request.Request.ClassRoomId ?? Guid.Empty))
                 && (request.Request.Date == null || x.PreparationDate == request.Request.Date)
@@ -26,9 +26,9 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetAll
                     PreparationNumber = x.PreparationNumber,
                     BookId = x.BookId,
                     BookName = x.Book.Name,
-                    LKSchoolStageId = x.LKSchoolStageId,
-                    LKSchoolStageNameAr = x.LKSchoolStage.ArabicName,
-                    LKSchoolStageNameEn = x.LKSchoolStage.EnglishName,
+                    GradeId = x.GradeId,
+                    GradeNameAr = x.Grade.NameAr ?? "",
+                    GradeNameEn = x.Grade.NameEn ?? "",
                     ContentAr = x.ContentAr,
                     ContentEn = x.ContentEn,
                     FromPage = x.FromPage,

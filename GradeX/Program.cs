@@ -1,6 +1,7 @@
 ﻿using GradeX.Api.Extensions;
 using GradeX.Application;
 using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
+using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Infrastructure;
 using GradeX.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;

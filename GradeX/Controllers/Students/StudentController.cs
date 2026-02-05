@@ -1,5 +1,6 @@
 
 using GradeX.Api.Controllers;
+using GradeX.Application.Features.Student.AssignToClassroom;
 using GradeX.Application.Features.Student.Queries.GetByParentId;
 using GradeX.Application.Features.Students.Commands.Create;
 using GradeX.Application.Features.Students.Commands.Delete;
@@ -16,6 +17,13 @@ public class StudentController : BaseController
     /// </summary>
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] GetAllStudentsQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
+    [HttpPut("AssignToClassroomCommand")]
+    public async Task<IActionResult> AssignToClassroomCommand( AssignToClassroomCommand Query)
     {
         var result = await _mediator.Send(Query);
 

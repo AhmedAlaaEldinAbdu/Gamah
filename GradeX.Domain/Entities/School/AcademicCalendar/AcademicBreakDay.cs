@@ -6,7 +6,7 @@ namespace GradeX.Domain.Entities.School
     {
         public Guid AcademicBreakId { get; set; }
         public virtual AcademicBreak AcademicBreak { get; set; }
-        public DayOfWeek Day { get; set; }
+        public Days Day { get; set; }
 
     }
 }

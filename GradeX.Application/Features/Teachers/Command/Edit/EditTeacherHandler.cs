@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Teachers.Command.Edit
 {
-    internal class EditTeacherHandler(
+    public class EditTeacherHandler(
         IUnitOfWork _unitOfWork,
         IMediator _mediator,
         IWebHostEnvironment _hosting)
@@ -48,7 +48,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             #region Teacher
 
             teacher.Job = request.Job;
-            teacher.BerthDate = request.BerthDate;
+            teacher.BerthDate = request.BirthDate;
             teacher.NationalityId = request.NationalityId;
             teacher.Indrodaction = request.Indrodaction;
             teacher.SocialStatus = request.SocialStatus;
@@ -92,9 +92,33 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
             #endregion
 
-            #region Qualifications 
+            #region Materials 
 
-            if (request.Qualifications?.Any() == true)
+            if (request.Materials?.Any() == true)
+            {
+                var materialRepo = _unitOfWork.Repository<Domain.Entities.Teachers.TeacherMaterial>();
+
+                var oldMaterials = materialRepo
+                    .GetAllAsTracking(x => x.TeacherId == teacher.Id)
+                    .ToList();
+
+                if (oldMaterials.Any())
+                    await materialRepo.DeleteRangeAsync(oldMaterials);
+
+                foreach (var m in request.Materials)
+                {
+                    await materialRepo.AddAsync(new Domain.Entities.Teachers.TeacherMaterial
+                    {
+                        TeacherId = request.Id,
+                        MaterialId = m.MaterialId
+                    });
+                }
+            }
+            #endregion
+
+            #region Qualifications
+
+            if (request.Qualifications.Any() == true)
             {
                 var qualificationRepo = _unitOfWork.Repository<TeacherQualification>();
 
@@ -102,32 +126,73 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                     .GetAllAsTracking(x => x.TeacherId == teacher.Id)
                     .ToList();
 
-                if (oldQualifications.Any())
-                    await qualificationRepo.DeleteRangeAsync(oldQualifications);
+                var requestQualificationsIds = request.Qualifications
+                    .Where(x => x.Id.HasValue)
+                    .Select(x => x.Id.Value)
+                    .ToList();
+
+                var experiencesToDelete = oldQualifications
+                    .Where(x => !requestQualificationsIds.Contains(x.Id))
+                    .ToList();
+
+                await qualificationRepo.DeleteRangeAsync(experiencesToDelete);
 
                 foreach (var q in request.Qualifications)
                 {
-                    await qualificationRepo.AddAsync(new TeacherQualification
+                    var existing = oldQualifications.FirstOrDefault(x =>
+                        x.Id == q.Id);
+
+                    if (existing != null)
                     {
-                        TeacherId = request.Id,
-                        LKQualificationId = q.LKQualificationId,
-                        GraduationYear = q.GraduationYear,
-                        College = q.College,
-                        Specialty = q.Specialty,
-                        QualificationStudyType = q.QualificationStudyType,
-                        certificateUrl = q.certificateUrl != null
-                            ? await Upload.UploadFileSmartAsync(
+                        // UPDATE
+                        existing.GraduationYear = q.GraduationYear;
+                        existing.CountryUniversityId = q.CountryUniversityId;
+                        existing.LKUniversityId = q.LKUniversityId;
+                        existing.College = q.College;
+                        existing.Specialty = q.Specialty;
+                        existing.QualificationStudyType = q.QualificationStudyType;
+
+                        var filePath = existing.certificateUrl;
+
+                        if (q.certificateUrl != null)
+                        {
+                            var attachment = await Upload.UploadFileSmartAsync(
                                 q.certificateUrl,
                                 _hosting,
-                                "Teachers/Qualifications")
-                            : null
-                    });
+                                "Teachers/Qualifications");
+
+                            existing.certificateUrl = attachment;
+                        }
+                    }
+                    else
+                    {
+                        // ADD
+                        await qualificationRepo.AddAsync(new TeacherQualification
+                        {
+                            TeacherId = teacher.Id,
+                            LKQualificationId = q.LKQualificationId,
+                            GraduationYear = q.GraduationYear,
+                            CountryUniversityId = q.CountryUniversityId,
+                            LKUniversityId = q.LKUniversityId,
+                            College = q.College,
+                            Specialty = q.Specialty,
+                            QualificationStudyType = q.QualificationStudyType,
+                            certificateUrl = q.certificateUrl != null
+                                ? await Upload.UploadFileSmartAsync(
+                                    q.certificateUrl,
+                                    _hosting,
+                                    "Teachers/Qualifications")
+                                : null
+                        });
+                    }
                 }
             }
+
             #endregion
 
-            #region Experiences 
-            if (request.Experience?.Any() == true)
+            #region Experiences
+
+            if (request.Experience.Any() == true)
             {
                 var experienceRepo = _unitOfWork.Repository<Experaince>();
                 var stageRepo = _unitOfWork.Repository<ExperainceStage>();
@@ -136,62 +201,130 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                 var oldExperiences = experienceRepo
                     .GetAllAsTracking(x => x.TeacherId == teacher.Id)
                     .ToList();
+                var requestExperienceIds = request.Experience
+                    .Where(x => x.Id.HasValue)
+                    .Select(x => x.Id.Value)
+                    .ToList();
 
-                foreach (var oldExp in oldExperiences)
-                {
-                    var stages = stageRepo
-                        .GetAllAsTracking(x => x.ExperainceId == oldExp.Id)
-                        .ToList();
+                var experiencesToDelete = oldExperiences
+                    .Where(x => !requestExperienceIds.Contains(x.Id))
+                    .ToList();
 
-                    var attachments = attachmentRepo
-                        .GetAllAsTracking(x => x.ExperainceId == oldExp.Id)
-                        .ToList();
+                await experienceRepo.DeleteRangeAsync(experiencesToDelete);
 
-                    await stageRepo.DeleteRangeAsync(stages);
-                    await attachmentRepo.DeleteRangeAsync(attachments);
-                }
-
-                await experienceRepo.DeleteRangeAsync(oldExperiences);
 
                 foreach (var expDto in request.Experience)
                 {
-                    var experience = new Experaince
-                    {
-                        TeacherId = teacher.Id,
-                        LKTeacherLevelId = expDto.LKTeacherLevelId,
-                        SchoolName = string.IsNullOrEmpty(expDto.SchoolName) ? "N/A" : expDto.SchoolName,
-                        AcademicSubSystemId = expDto.AcademicSubSystemId,
-                        StartDate = expDto.StartDate,
-                        EndDate = expDto.IsPresent != true ? expDto.EndDate : null,
-                        IsPresent = expDto.IsPresent
-                    };
+                    var experience = oldExperiences
+                        .FirstOrDefault(x => x.Id == expDto.Id);
 
-                    await experienceRepo.AddAsync(experience);
-
-                    foreach (var stage in expDto.Stages)
+                    if (experience != null)
                     {
-                        await stageRepo.AddAsync(new ExperainceStage
+                        experience.LKTeacherLevelId = expDto.LKTeacherLevelId;
+                        experience.SchoolName = expDto.SchoolName;
+                        experience.AcademicSubSystemId = expDto.AcademicSubSystemId;
+                        experience.StartDate = expDto.StartDate;
+                        experience.EndDate = expDto.IsPresent != true ? expDto.EndDate : null;
+                        experience.IsPresent = expDto.IsPresent;
+
+                        #region Stages
+                        if (expDto.Stages?.Any() == true)
                         {
-                            Experaince = experience,
-                            LKSchoolStageId = stage.LKSchoolStageId
-                        });
+                            var oldStages = stageRepo
+                                .GetAllAsTracking(x => x.ExperainceId == experience.Id)
+                                .ToList();
+
+                            await stageRepo.DeleteRangeAsync(oldStages);
+
+                            foreach (var stage in expDto.Stages)
+                            {
+                                await stageRepo.AddAsync(new ExperainceStage
+                                {
+                                    ExperainceId = experience.Id,
+                                    LKSchoolStageId = stage.LKSchoolStageId
+                                });
+                            }
+                        }
+                        #endregion
+                        #region Attachments
+
+                        var oldExpAttachments = attachmentRepo
+                            .GetAllAsTracking(x => x.ExperainceId == experience.Id)
+                            .ToList();
+
+                        foreach (var att in expDto.Attachments ?? Enumerable.Empty<EditTeacherExperienceAttachmentDto>())
+                        {
+                            var oldFilePath = oldExpAttachments.FirstOrDefault(a => a.Id == att.Id)?.FilePath;
+
+                            if (att.File != null)
+                            {
+                                var newFilePath = await Upload.UploadFileSmartAsync(
+                                    att.File,
+                                    _hosting,
+                                    "Teachers/Experiences");
+
+                                if (oldExpAttachments.Any(a => a.Id == att.Id))
+                                {
+                                    var oldAttachment = oldExpAttachments.First(a => a.Id == att.Id);
+                                    oldAttachment.FilePath = newFilePath;
+                                }
+                                else
+                                {
+                                    await attachmentRepo.AddAsync(new ExperainceAttachment
+                                    {
+                                        ExperainceId = experience.Id,
+                                        FilePath = newFilePath
+                                    });
+                                }
+                            }
+                        }
+
+                        #endregion
+
                     }
-
-                    foreach (var att in expDto.Attachments)
+                    else
                     {
-                        await attachmentRepo.AddAsync(new ExperainceAttachment
+                        var newExperience = new Experaince
                         {
-                            Experaince = experience,
-                            FilePath = await Upload.UploadFileSmartAsync(
-                                 att.File,
-                                 _hosting,
-                                 "Teachers/Experiences")
-                        });
+                            TeacherId = teacher.Id,
+                            LKTeacherLevelId = expDto.LKTeacherLevelId,
+                            SchoolName = expDto.SchoolName,
+                            AcademicSubSystemId = expDto.AcademicSubSystemId,
+                            StartDate = expDto.StartDate,
+                            EndDate = expDto.IsPresent != true ? expDto.EndDate : null,
+                            IsPresent = expDto.IsPresent
+                        };
+
+                        await experienceRepo.AddAsync(newExperience);
+
+                        foreach (var stage in expDto.Stages)
+                        {
+                            await stageRepo.AddAsync(new ExperainceStage
+                            {
+                                ExperainceId = newExperience.Id,
+                                LKSchoolStageId = stage.LKSchoolStageId
+                            });
+                        }
+
+                        foreach (var att in expDto.Attachments)
+                        {
+                            if (att.File != null)
+                            {
+                                await attachmentRepo.AddAsync(new ExperainceAttachment
+                                {
+                                    ExperainceId = newExperience.Id,
+                                    FilePath = await Upload.UploadFileSmartAsync(
+                                        att.File,
+                                        _hosting,
+                                        "Teachers/Experiences")
+                                });
+                            }
+                        }
                     }
                 }
             }
-            #endregion
 
+            #endregion
             #region Languages
             if (request.Languages?.Any() == true)
             {
@@ -215,7 +348,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             }
             #endregion
 
-            #region Courses 
+            #region Courses
+
             if (request.Courses?.Any() == true)
             {
                 var courseRepo = _unitOfWork.Repository<TrainingCourse>();
@@ -224,26 +358,62 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                     .GetAllAsTracking(x => x.TeacherId == teacher.Id)
                     .ToList();
 
-                await courseRepo.DeleteRangeAsync(oldCourses);
+                var requestCourseIds = request.Courses
+                    .Where(x => x.Id.HasValue)
+                    .Select(x => x.Id.Value)
+                    .ToList();
 
-                foreach (var course in request.Courses)
+                var experiencesToDelete = oldCourses
+                    .Where(x => !requestCourseIds.Contains(x.Id))
+                    .ToList();
+
+                await courseRepo.DeleteRangeAsync(experiencesToDelete);
+
+                foreach (var courseDto in request.Courses)
                 {
-                    await courseRepo.AddAsync(new TrainingCourse
+                    var existingCourse = oldCourses
+                        .FirstOrDefault(x => x.Id == courseDto.Id);
+
+                    if (existingCourse != null)
                     {
-                        TeacherId = teacher.Id,
-                        Name = course.Name,
-                        ProviderName = course.ProviderName,
-                        StartDate = course.StartDate,
-                        EndDate = course.EndDate,
-                        CertificateImage =
-                             await Upload.UploadFileSmartAsync(
-                                 course.CertificateImage,
-                                 _hosting,
-                                 "Teachers/Courses")
-                    });
+                        existingCourse.Name = courseDto.Name;
+                        existingCourse.ProviderName = courseDto.ProviderName;
+                        existingCourse.StartDate = courseDto.StartDate;
+                        existingCourse.EndDate = courseDto.EndDate;
+
+                        var oldFilePath = existingCourse.CertificateImage;
+
+                        if (courseDto.CertificateImage != null)
+                        {
+                            var newFilePath = await Upload.UploadFileSmartAsync(
+                                courseDto.CertificateImage,
+                                _hosting,
+                                "Teachers/Courses");
+
+                            existingCourse.CertificateImage = newFilePath;
+                        }
+                    }
+                    else
+                    {
+                        await courseRepo.AddAsync(new TrainingCourse
+                        {
+                            TeacherId = teacher.Id,
+                            Name = courseDto.Name,
+                            ProviderName = courseDto.ProviderName,
+                            StartDate = courseDto.StartDate,
+                            EndDate = courseDto.EndDate,
+                            CertificateImage = courseDto.CertificateImage != null && courseDto.CertificateImage.Length > 0
+                                ? await Upload.UploadFileSmartAsync(
+                                    courseDto.CertificateImage,
+                                    _hosting,
+                                    "Teachers/Courses")
+                                : null
+                        });
+                    }
                 }
             }
             #endregion
+
 
             await _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().UpdateAsync(teacher);
 

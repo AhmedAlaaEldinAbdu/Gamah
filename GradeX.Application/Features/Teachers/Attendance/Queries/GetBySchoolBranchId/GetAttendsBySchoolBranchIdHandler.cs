@@ -8,16 +8,15 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
     {
         public async Task<ResponseResult<GetAttendsBySchoolBranchIdDto>> Handle(GetAttendsBySchoolBranchIdQuery request, CancellationToken cancellationToken)
         {
-            var today = DateTime.Now;
+            var today = request.Request.Date ?? DateTime.Now;
             var pagination = new PaginationResultDto();
             var classRoomId = request.Request.ClassroomId ?? Guid.Empty;
             var list = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().GetAll(x =>
                         !x.IsDeleted
                         && x.SchoolBrancheId == request.Request.SchoolBrancheId
                         && (request.Request.Status == null || x.Attendances.Where(x=> x.Date.Date == today.Date).FirstOrDefault().Status == request.Request.Status)
-                      // && (request.Request.Date != null ? x.Date.Date == request.Request.Date.Value.Date : x.Date.Date == DateTime.Now.Date)
-                        //  && (request.Request.Gender == null || x.Teacher.User. == request.Request.Date.Value.Date)
-                        && (request.Request.LKSchoolStageId == null || x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStageId).Contains(request.Request.LKSchoolStageId))
+                         && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any() )
+                        && (request.Request.LKSchoolStageId == null ||  x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStageId).Contains(request.Request.LKSchoolStageId))
                         && (request.Request.ClassroomId == null || x.TeacherAssignments.SelectMany(x => x.Classrooms).Select(x => x.ClassroomId).Contains(classRoomId))
                         && (string.IsNullOrEmpty(request.Request.Search) || x.User.FullName.Contains(request.Request.Search))
                        , request.Request.PageIndex, request.Request.PageSize, ref pagination, orderBy: x => x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault().Date, descending: false)
@@ -49,7 +48,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
 
 
             if (!list.Any())
-                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(null, "RETRIEVED_SUCCESSFULLY"); 
 
             var user = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().GetAllAsNoTracking(x => !x.IsDeleted && list.Select(c => c.CreatedBy.CreatedById.ToString()).ToList().Contains(x.UserId)).ToList();
 

@@ -153,25 +153,19 @@ public static class ApplicationBuilderExtensions
     }
     public static async Task ApplyAutoMigrationAsync(this WebApplication app)
     {
-        using (var serviceScope = app.Services.CreateScope())
+        using var serviceScope = app.Services.CreateScope();
+        var dbContext = serviceScope.ServiceProvider.GetRequiredService<GradeXDbContext>();
+        var configuration = serviceScope.ServiceProvider.GetRequiredService<IConfiguration>();
+        var logger = serviceScope.ServiceProvider.GetRequiredService<ILogger<GradeXDbContextSeeding>>();
+        var env = serviceScope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
+
+        //Apply migrations first
+        if (!dbContext.AllMigrationsApplied())
         {
-            var dbContext = serviceScope.ServiceProvider.GetRequiredService<GradeXDbContext>();
-            var serviceProvider = serviceScope.ServiceProvider;
-            if (!serviceScope.ServiceProvider.GetService<GradeXDbContext>().AllMigrationsApplied())
-            {
-                serviceScope.ServiceProvider.GetService<GradeXDbContext>().Migrate();
-            }
-            var configuration = serviceScope.ServiceProvider.GetRequiredService<IConfiguration>();
-            var logger = serviceScope.ServiceProvider.GetRequiredService<ILogger<GradeXDbContextSeeding>>();
-            var env = serviceScope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
-
-
-            await GradeXDbContextSeeding.SeedData(
-                dbContext,
-                env.ContentRootPath,
-                configuration,
-                logger
-            );
+            dbContext.Migrate();
         }
+
+        //Seed Data synchronously (blocking)
+        await GradeXDbContextSeeding.SeedData(dbContext, env.ContentRootPath, configuration, logger);
     }
 }

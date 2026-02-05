@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.UserManagement;
+﻿using GradeX.Domain.Entities.LookUps;
+using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -30,6 +31,10 @@ public class GradeXDbContextSeeding
             await SeedLKQualifications(_GradeXDbContext);
             await SeedPaymentMethod(_GradeXDbContext);
             await SeedDataMaterials(_GradeXDbContext);
+            await SeedKSARegionsAndCitiesAsync(_GradeXDbContext);
+            await SeedEGYRegionsAndCitiesAsync(_GradeXDbContext);
+            await SeedKSAUniversitiesAsync(_GradeXDbContext);
+            await SeedEGYUniversitiesAsync(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -466,6 +471,390 @@ public class GradeXDbContextSeeding
         }
 
         await context.SaveChangesAsync();
+    }
+    private static async Task SeedKSARegionsAndCitiesAsync(GradeXDbContext context)
+    {
+        // -------------------------
+        // 1️⃣ تأكد وجود الدولة KSA
+        // -------------------------
+        var country = await context.LKCountries
+            .FirstOrDefaultAsync(c => c.CountryCode == "KSA");
+
+        if (country == null)
+            return;
+
+        // -------------------------
+        // 2️⃣ Seed Regions
+        // -------------------------
+        var regionsJsonPath = Path.Combine("SeedData", "RegionsSeedDataKSA.json");
+        if (!File.Exists(regionsJsonPath))
+        {
+            Console.WriteLine("Regions JSON not found!");
+            return;
+        }
+
+        var regionsJson = await File.ReadAllTextAsync(regionsJsonPath);
+        var regions = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.City.Region>>(regionsJson);
+
+        if (regions == null || !regions.Any())
+        {
+            Console.WriteLine("No regions found in JSON");
+            return;
+        }
+
+        foreach (var region in regions)
+        {
+            var existingRegion = await context.Regions
+                .FirstOrDefaultAsync(r => r.Id == region.Id);
+
+            if (existingRegion == null)
+            {
+                context.Regions.Add(new Domain.Entities.LookUps.City.Region
+                {
+                    Id = region.Id,
+                    ArabicName = region.ArabicName,
+                    EnglishName = region.EnglishName,
+                    LKCountryId = country.Id,
+                    CountryCode = country.CountryCode
+                });
+                Console.WriteLine($"Added region: {region.EnglishName}");
+            }
+            else
+            {
+                // تحديث إذا الاسم مختلف
+                if (existingRegion.ArabicName != region.ArabicName ||
+                    existingRegion.EnglishName != region.EnglishName)
+                {
+                    existingRegion.ArabicName = region.ArabicName;
+                    existingRegion.EnglishName = region.EnglishName;
+                    existingRegion.LKCountryId = country.Id;
+                    existingRegion.CountryCode = country.CountryCode;
+                    Console.WriteLine($"Updated region: {region.EnglishName}");
+                }
+            }
+        }
+
+        await context.SaveChangesAsync();
+
+        // -------------------------
+        // 3️⃣ Seed Cities
+        // -------------------------
+        var citiesJsonPath = Path.Combine("SeedData", "CitySeedDataKSA.json");
+        if (!File.Exists(citiesJsonPath))
+        {
+            Console.WriteLine("Cities JSON not found!");
+            return;
+        }
+
+        var citiesJson = await File.ReadAllTextAsync(citiesJsonPath);
+        var cities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.City.City>>(citiesJson);
+
+        if (cities == null || !cities.Any())
+        {
+            Console.WriteLine("No cities found in JSON");
+            return;
+        }
+
+        foreach (var city in cities)
+        {
+            // تأكد أن الريجون موجود
+            var regionExists = await context.Regions.AnyAsync(r => r.Id == city.RegionId);
+            if (!regionExists)
+            {
+                Console.WriteLine($"Region not found for city: {city.EnglishName}, skipping...");
+                continue;
+            }
+
+            var existingCity = await context.Citys
+                .FirstOrDefaultAsync(c => c.Id == city.Id);
+
+            if (existingCity == null)
+            {
+                context.Citys.Add(new Domain.Entities.LookUps.City.City
+                {
+                    Id = city.Id,
+                    ArabicName = city.ArabicName,
+                    EnglishName = city.EnglishName,
+                    RegionId = city.RegionId
+                });
+                Console.WriteLine($"Added city: {city.EnglishName}");
+            }
+            else
+            {
+                if (existingCity.ArabicName != city.ArabicName ||
+                    existingCity.EnglishName != city.EnglishName)
+                {
+                    existingCity.ArabicName = city.ArabicName;
+                    existingCity.EnglishName = city.EnglishName;
+                    existingCity.RegionId = city.RegionId;
+                    Console.WriteLine($"Updated city: {city.EnglishName}");
+                }
+            }
+        }
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("Seeding Regions and Cities finished!");
+    }
+    private static async Task SeedEGYRegionsAndCitiesAsync(GradeXDbContext context)
+    {
+        // -------------------------
+        // 1️⃣ تأكد وجود الدولة EGY
+        // -------------------------
+        var country = await context.LKCountries
+            .FirstOrDefaultAsync(c => c.CountryCode == "EGY");
+
+        if (country == null)
+            return;
+
+        // -------------------------
+        // 2️⃣ Seed Regions
+        // -------------------------
+        var regionsJsonPath = Path.Combine("SeedData", "RegionsSeedDataEGY.json");
+        if (!File.Exists(regionsJsonPath))
+        {
+            Console.WriteLine("Regions JSON not found!");
+            return;
+        }
+
+        var regionsJson = await File.ReadAllTextAsync(regionsJsonPath);
+        var regions = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.City.Region>>(regionsJson);
+
+        if (regions == null || !regions.Any())
+        {
+            Console.WriteLine("No regions found in JSON");
+            return;
+        }
+
+        foreach (var region in regions)
+        {
+            var existingRegion = await context.Regions
+                .FirstOrDefaultAsync(r => r.Id == region.Id);
+
+            if (existingRegion == null)
+            {
+                context.Regions.Add(new Domain.Entities.LookUps.City.Region
+                {
+                    Id = region.Id,
+                    ArabicName = region.ArabicName,
+                    EnglishName = region.EnglishName,
+                    LKCountryId = country.Id,
+                    CountryCode = country.CountryCode
+                });
+                Console.WriteLine($"Added region: {region.EnglishName}");
+            }
+            else
+            {
+                // تحديث إذا الاسم مختلف
+                if (existingRegion.ArabicName != region.ArabicName ||
+                    existingRegion.EnglishName != region.EnglishName)
+                {
+                    existingRegion.ArabicName = region.ArabicName;
+                    existingRegion.EnglishName = region.EnglishName;
+                    existingRegion.LKCountryId = country.Id;
+                    existingRegion.CountryCode = country.CountryCode;
+                    Console.WriteLine($"Updated region: {region.EnglishName}");
+                }
+            }
+        }
+
+        await context.SaveChangesAsync();
+
+        // -------------------------
+        // 3️⃣ Seed Cities
+        // -------------------------
+        var citiesJsonPath = Path.Combine("SeedData", "CitySeedDataEGY.json");
+        if (!File.Exists(citiesJsonPath))
+        {
+            Console.WriteLine("Cities JSON not found!");
+            return;
+        }
+
+        var citiesJson = await File.ReadAllTextAsync(citiesJsonPath);
+        var cities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.City.City>>(citiesJson);
+
+        if (cities == null || !cities.Any())
+        {
+            Console.WriteLine("No cities found in JSON");
+            return;
+        }
+
+        foreach (var city in cities)
+        {
+            // تأكد أن الريجون موجود
+            var regionExists = await context.Regions.AnyAsync(r => r.Id == city.RegionId);
+            if (!regionExists)
+            {
+                Console.WriteLine($"Region not found for city: {city.EnglishName}, skipping...");
+                continue;
+            }
+
+            var existingCity = await context.Citys
+                .FirstOrDefaultAsync(c => c.Id == city.Id);
+
+            if (existingCity == null)
+            {
+                context.Citys.Add(new Domain.Entities.LookUps.City.City
+                {
+                    Id = city.Id,
+                    ArabicName = city.ArabicName,
+                    EnglishName = city.EnglishName,
+                    RegionId = city.RegionId
+                });
+                Console.WriteLine($"Added city: {city.EnglishName}");
+            }
+            else
+            {
+                if (existingCity.ArabicName != city.ArabicName ||
+                    existingCity.EnglishName != city.EnglishName)
+                {
+                    existingCity.ArabicName = city.ArabicName;
+                    existingCity.EnglishName = city.EnglishName;
+                    existingCity.RegionId = city.RegionId;
+                    Console.WriteLine($"Updated city: {city.EnglishName}");
+                }
+            }
+        }
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("Seeding Regions and Cities finished!");
+    }
+    private static async Task SeedKSAUniversitiesAsync(GradeXDbContext context)
+    {
+        // -------------------------
+        // 1️⃣ تأكد وجود الدولة KSA
+        // -------------------------
+        var country = await context.LKCountries
+            .FirstOrDefaultAsync(c => c.CountryCode == "KSA");
+
+        if (country == null)
+            return;
+
+        // -------------------------
+        // 2️⃣ Read Universities JSON
+        // -------------------------
+        var jsonPath = Path.Combine("SeedData", "LKUniversityKSASeedData.json");
+        if (!File.Exists(jsonPath))
+        {
+            Console.WriteLine("KSA Universities JSON not found!");
+            return;
+        }
+
+        var json = await File.ReadAllTextAsync(jsonPath);
+        var universities = JsonConvert.DeserializeObject<List<LKUniversity>>(json);
+
+        if (universities == null || !universities.Any())
+            return;
+
+        // -------------------------
+        // 3️⃣ Seed Universities
+        // -------------------------
+        foreach (var uni in universities)
+        {
+
+            var existingUni = await context.LKUniversities
+                .FirstOrDefaultAsync(u =>
+                    u.CoutryCode == uni.CoutryCode &&
+                    u.EnglishName == uni.EnglishName);
+
+            if (existingUni == null)
+            {
+                context.LKUniversities.Add(new LKUniversity
+                {
+                    Id = uni.Id,
+                    ArabicName = uni.ArabicName,
+                    EnglishName = uni.EnglishName,
+                    CountryId = country.Id,
+                    CoutryCode = country.CountryCode,
+                    UniversityType = uni.UniversityType,
+                    IsSeed = true
+                });
+
+                Console.WriteLine($"Added KSA University: {uni.EnglishName}");
+            }
+            else
+            {
+                existingUni.ArabicName = uni.ArabicName;
+                existingUni.EnglishName = uni.EnglishName;
+                existingUni.CountryId = country.Id;
+                existingUni.CoutryCode = country.CountryCode;
+                existingUni.UniversityType = uni.UniversityType;
+                existingUni.IsSeed = true;
+
+                Console.WriteLine($"Updated KSA University: {uni.EnglishName}");
+            }
+        }
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("KSA Universities Seeding Finished");
+    }
+    private static async Task SeedEGYUniversitiesAsync(GradeXDbContext context)
+    {
+        // -------------------------
+        // 1️⃣ تأكد وجود الدولة EGY
+        // -------------------------
+        var country = await context.LKCountries
+            .FirstOrDefaultAsync(c => c.CountryCode == "EGY");
+
+        if (country == null)
+            return;
+
+        // -------------------------
+        // 2️⃣ Read Universities JSON
+        // -------------------------
+        var jsonPath = Path.Combine("SeedData", "LKUniversityEGYSeedData.json");
+        if (!File.Exists(jsonPath))
+        {
+            Console.WriteLine("EGY Universities JSON not found!");
+            return;
+        }
+
+        var json = await File.ReadAllTextAsync(jsonPath);
+        var universities = JsonConvert.DeserializeObject<List<LKUniversity>>(json);
+
+        if (universities == null || !universities.Any())
+            return;
+
+        // -------------------------
+        // 3️⃣ Seed Universities
+        // -------------------------
+        foreach (var uni in universities)
+        {
+
+            var existingUni = await context.LKUniversities
+                .FirstOrDefaultAsync(u =>
+                    u.CoutryCode == uni.CoutryCode &&
+                    u.EnglishName == uni.EnglishName);
+
+            if (existingUni == null)
+            {
+                context.LKUniversities.Add(new LKUniversity
+                {
+                    Id = uni.Id,
+                    ArabicName = uni.ArabicName,
+                    EnglishName = uni.EnglishName,
+                    CountryId = country.Id,
+                    CoutryCode = country.CountryCode,
+                    UniversityType = uni.UniversityType,
+                    IsSeed = true
+                });
+
+                Console.WriteLine($"Added EGY University: {uni.EnglishName}");
+            }
+            else
+            {
+                existingUni.ArabicName = uni.ArabicName;
+                existingUni.EnglishName = uni.EnglishName;
+                existingUni.CountryId = country.Id;
+                existingUni.CoutryCode = country.CountryCode;
+                existingUni.UniversityType = uni.UniversityType;
+                existingUni.IsSeed = true;
+
+                Console.WriteLine($"Updated EGY University: {uni.EnglishName}");
+            }
+        }
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("EGY Universities Seeding Finished");
     }
     public static async Task SeedSuperAdminAsync(GradeXDbContext context)
     {
