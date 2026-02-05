@@ -1,13 +1,15 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers;
+using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
+using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobAdvertismentByDistance
 {
     public class GetAllJobAdvertismentByDistanceHandler(
         IUnitOfWork _unitOfWork,
         ICurrentUser currentUser,
-        UserManager<Domain.Entities.UserManagement.ApplicationUser> userManager)
+        UserManager<Domain.Entities.UserManagement.ApplicationUser> userManager, ICurrentUser _currentUser)
         : IRequestHandler<GetAllJobAdvertismentByDistanceQuery,
             TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>>
     {
@@ -15,7 +17,12 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             GetAllJobAdvertismentByDistanceQuery request,
             CancellationToken cancellationToken)
         {
-            var lang = request.Language?.ToLower() ?? "ar";
+            var userId = _currentUser.Id.ToString();
+            var userLang = await _unitOfWork.UserRepository<ApplicationUser>()
+                .GetUserByIdAsync(Guid.Parse(userId));
+
+            var lang = userLang?.appLanguage ?? AppLanguage.Arabic;
+
             var nowUtc = DateTime.UtcNow;
 
             #region User Location
@@ -76,10 +83,9 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             if (!string.IsNullOrWhiteSpace(request.SearchName))
             {
                 var term = request.SearchName.Trim();
-
-                jobAdsQueryable = lang == "en"
-                    ? jobAdsQueryable.Where(j => j.NameEn != null && EF.Functions.Like(j.NameEn, $"%{term}%"))
-                    : jobAdsQueryable.Where(j => j.Name != null && EF.Functions.Like(j.Name, $"%{term}%"));
+                jobAdsQueryable = jobAdsQueryable.Where(j =>
+                    EF.Functions.Like(lang.Localize(j.Name, j.NameEn) ?? "", $"%{term}%")
+                );
             }
 
             // Material
@@ -159,16 +165,10 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             if (!string.IsNullOrWhiteSpace(request.SearchName))
             {
                 var term = request.SearchName.Trim();
-
-                jobAdsQueryable = jobAdsQueryable.Where(j =>
-                    (lang == "en"
-                        ? (j.SchoolBranches.School.NameEn != null &&
-                           EF.Functions.Like(j.SchoolBranches.School.NameEn, $"%{term}%"))
-                        : (j.SchoolBranches.School.NameAr != null &&
-                           EF.Functions.Like(j.SchoolBranches.School.NameAr, $"%{term}%")))
+                branchesQuery = branchesQuery.Where(b =>
+                    EF.Functions.Like(lang.Localize(b.School.NameAr, b.School.NameEn) ?? "", $"%{term}%")
                 );
             }
-
 
             var branches = await branchesQuery
                 .Select(b => new
@@ -177,14 +177,11 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                     b.City,
                     b.School.SchoolGender,
                     AcademicSubSystems = b.School.AcademicSubSystemSchools
-                    .Select(a => new
-                    {
-                        a.AcademicSubSystemId,
-                        Name = lang == "en"
-                            ? a.AcademicSubSystem.NameEn
-                            : a.AcademicSubSystem.NameAr
-                    })
-                    .ToList(),
+                        .Select(a => new
+                        {
+                            a.AcademicSubSystemId,
+                            Name = lang.Localize(a.AcademicSubSystem.NameAr, a.AcademicSubSystem.NameEn)
+                        }).ToList(),
                     b.CodeSchoolCity,
                     b.Address,
                     b.Neighborhood,
@@ -192,7 +189,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                     b.Street,
                     b.Latitude,
                     b.Longitude,
-                    SchoolName = lang == "en" ? b.School.NameEn : b.School.NameAr
+                    SchoolName = lang.Localize(b.School.NameAr, b.School.NameEn)
                 })
                 .ToListAsync(cancellationToken);
 
@@ -270,9 +267,16 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                         ? branchJobAdsQuery.OrderByDescending(j => j.AdvertisementStartDate).ToList()
                         : branchJobAdsQuery.ToList();
 
+                    var branchFavorites = _unitOfWork
+                    .Repository<TeacherFavoriteJobAdvertisement>()
+                    .GetAllAsNoTracking(f => f.TeacherId == teacher.Id &&
+                                              branchJobAds.Select(j => j.Id).Contains(f.JobAdvertisementId))
+                    .ToList();
+
                     return new GetAllJobAdvertismentByDistanceDto
                     {
                         IsFavorite = branchJobAds.Any(j => favoriteJobIds.Contains(j.Id)),
+                        FavoriteId = branchFavorites.Select(f => (Guid?)f.Id).FirstOrDefault(),
                         SchoolBranchId = branchId,
                         SchoolName = branchInfo.Branch.SchoolName ?? "",
                         SchoolGender = branchInfo.Branch.SchoolGender,
@@ -296,19 +300,13 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                         JobAdvertisments = branchJobAds.Select(j => new GetAllJobAdvertismentByBranchDto
                         {
                             Id = j.Id,
-                            Name = lang == "en" ? j.NameEn : j.Name ?? "",
+                            Name = lang.Localize(j.Name, j.NameEn),
                             QualificationType = j.QualificationType,
 
                             LKAdministrativePositionId = j.LKAdministrativePositionId ?? Guid.Empty,
-                            LKAdministrativePositionName = lang == "en"
-                                ? j.LKAdministrativePosition?.EnglishName ?? ""
-                                : j.LKAdministrativePosition?.ArabicName ?? "",
-
+                            LKAdministrativePositionName = lang.Localize(j.LKAdministrativePosition?.ArabicName, j.LKAdministrativePosition?.EnglishName),
                             LKTeacherLevelId = j.LKTeacherLevelId ?? Guid.Empty,
-                            LKTeacherLevelName = lang == "en"
-                                ? j.LKTeacherLevel?.EnglishName ?? ""
-                                : j.LKTeacherLevel?.ArabicName ?? "",
-
+                            LKTeacherLevelName = lang.Localize(j.LKTeacherLevel?.ArabicName ?? "", j.LKTeacherLevel?.EnglishName ?? ""),
                             Salary = j.Salary,
                             MinimumSalary = j.MinimumSalary ?? 0,
                             MaximumSalary = j.MaximumSalary ?? 0,
@@ -322,12 +320,10 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                             Nationality = j.Nationality,
 
                             MaterialId = j.MaterialId,
-                            MaterialName = lang == "en"
-                                ? j.Material?.NameEn ?? ""
-                                : j.Material?.Name ?? "",
+                            MaterialName = lang.Localize(j.Material?.Name ?? "", j.Material?.NameEn ?? ""),
 
-                            JobDescription = lang == "en" ? j.JobDescriptionEn : j.JobDescription,
-                            JobResponsibilities = lang == "en" ? j.JobResponsibilitiesEn : j.JobResponsibilities,
+                            JobDescription = lang.Localize(j.JobDescription ?? "", j.JobDescriptionEn ?? ""),
+                            JobResponsibilities = lang.Localize(j.JobResponsibilities ?? "", j.JobResponsibilitiesEn ?? ""),
 
                             AdvertisementStartDate = j.AdvertisementStartDate,
                             AdvertisementEndDate = j.AdvertisementEndDate,
@@ -343,67 +339,51 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                                 .Select(p => new GetAllJobAdvertismentPersonalSkillsByDistanceDto
                                 {
                                     PersonalSkillId = p.PersonalSkillsId,
-                                    PersonalSkillName = lang == "en"
-                                        ? p.PersonalSkills.NameEn
-                                        : p.PersonalSkills.Name
+                                    PersonalSkillName = lang.Localize(p.PersonalSkills.Name ?? "", p.PersonalSkills.NameEn ?? "")
                                 }).ToList() ?? new List<GetAllJobAdvertismentPersonalSkillsByDistanceDto>(),
 
                             JobAdvertisementCountryDto = j.JobAdvertisementCountries?
                                 .Select(c => new GetAllJobAdvertisementCountryByDistanceDto
                                 {
                                     LKCountryId = c.LKCountryId,
-                                    LKCountryName = lang == "en"
-                                        ? c.LKCountries.EnglishName
-                                        : c.LKCountries.ArabicName
+                                    LKCountryName = lang.Localize(c.LKCountries.ArabicName ?? "", c.LKCountries.EnglishName ?? "")
                                 }).ToList() ?? new List<GetAllJobAdvertisementCountryByDistanceDto>(),
 
                             JobAdvertisementQualificationDto = j.JobAdvertisementQualifications?
                                 .Select(q => new GetAllJobAdvertisementQualificationByDistanceDto
                                 {
                                     LKQualificationId = q.LKQualificationId,
-                                    LKQualificationName = lang == "en"
-                                        ? q.LKQualification.EnglishName
-                                        : q.LKQualification.ArabicName
+                                    LKQualificationName = lang.Localize(q.LKQualification.ArabicName ?? "", q.LKQualification.EnglishName ?? "")
                                 }).ToList() ?? new List<GetAllJobAdvertisementQualificationByDistanceDto>(),
 
                             JobAdvertisementSchoolStageDto = j.JobAdvertisementSchoolStage?
                                 .Select(s => new GetAllJobAdvertisementSchoolStageByDistanceDto
                                 {
                                     LKSchoolStageId = s.LKSchoolStageId,
-                                    LKSchoolStageName = lang == "en"
-                                        ? s.LKSchoolStage.EnglishName
-                                        : s.LKSchoolStage.ArabicName
+                                    LKSchoolStageName = lang.Localize(s.LKSchoolStage.ArabicName ?? "", s.LKSchoolStage.EnglishName ?? "")
                                 }).ToList() ?? new List<GetAllJobAdvertisementSchoolStageByDistanceDto>(),
 
                             JobAdvertisementJobBenefitDto = j.JobAdvertisementLKJobBenefit?
                                 .Select(b => new GetAllJobAdvertisementJobBenefitByDistanceDto
                                 {
                                     LKJobBenefitId = b.LKJobBenefitId,
-                                    LKJobBenefitName = lang == "en"
-                                        ? b.LKJobBenefit.EnglishName
-                                        : b.LKJobBenefit.ArabicName
+                                    LKJobBenefitName = lang.Localize(b.LKJobBenefit.ArabicName ?? "", b.LKJobBenefit.EnglishName ?? "")
                                 }).ToList() ?? new List<GetAllJobAdvertisementJobBenefitByDistanceDto>(),
 
                             JobAdvertismentMaterialDto = j.JobAdvertismentMaterials?
                                 .Select(m => new GetAllJobAdvertismentMaterialByDistanceDto
                                 {
                                     MaterialId = m.MaterialId,
-                                    MaterialName = lang == "en"
-                                        ? m.Material.NameEn
-                                        : m.Material.Name
+                                    MaterialName = lang.Localize(m.Material.Name ?? "", m.Material.NameEn ?? "")
                                 }).ToList() ?? new List<GetAllJobAdvertismentMaterialByDistanceDto>(),
 
                             JobAdvertisementLanguageDto = j.JobAdvertisementLanguages?
                                 .Select(l => new GetAllJobAdvertisementLanguageByDistanceDto
                                 {
                                     LKLanguageId = l.LKLanguageId,
-                                    LKLanguageName = lang == "en"
-                                        ? l.LKLanguage.EnglishName
-                                        : l.LKLanguage.ArabicName,
+                                    LKLanguageName = lang.Localize(l.LKLanguage.ArabicName ?? "", l.LKLanguage.EnglishName ?? ""),
                                     LKLanguageLevelId = l.LKLanguageLevelId,
-                                    LKLanguageLevelName = lang == "en"
-                                        ? l.LKLanguageLevel.EnglishName
-                                        : l.LKLanguageLevel.ArabicName
+                                    LKLanguageLevelName = lang.Localize(l.LKLanguageLevel.ArabicName ?? "", l.LKLanguageLevel.EnglishName ?? "")
                                 }).ToList() ?? new List<GetAllJobAdvertisementLanguageByDistanceDto>()
                         }).ToList()
                     };

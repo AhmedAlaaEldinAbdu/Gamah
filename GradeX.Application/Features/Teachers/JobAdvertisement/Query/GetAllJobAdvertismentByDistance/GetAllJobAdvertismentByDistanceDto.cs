@@ -3,6 +3,7 @@
     public class GetAllJobAdvertismentByDistanceDto 
     {
         public bool IsFavorite { get; set; }
+        public Guid? FavoriteId { get; set; }
         public Guid SchoolBranchId { get; set; }
         public string SchoolName { get; set; }
         public SchoolGender SchoolGender { get; set; }
