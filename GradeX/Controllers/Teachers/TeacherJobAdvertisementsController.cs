@@ -3,6 +3,7 @@ using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertism
 using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.Post;
 using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Dto;
 using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Query.GetMyApplicationJob.GetAll;
+using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Query.GetMyApplicationJob.GetById;
 using GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Command.Delete;
 using GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Command.Post;
 using GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Dto;
@@ -53,10 +54,20 @@ namespace GradeX.Controllers.Teachers
         }
 
 
-        [HttpGet("GetMyApplicationJob")]
-        public async Task<IActionResult> ApplyForJob([FromQuery] GetMyApplicationJobQuery dto)
+        [HttpGet("GetAllMyApplicationJob")]
+        public async Task<IActionResult> GetAllMyApplicationJob([FromQuery] GetMyApplicationJobQuery dto)
         {
             var result = await _mediator.Send(dto);
+            return Ok(result);
+        }
+
+        [HttpGet("GetMyApplicationJobById/{applicationJobId}")]
+        public async Task<IActionResult> GetMyApplicationJobById(Guid applicationJobId)
+        {
+            var result = await _mediator.Send(
+                new GetMyApplicationJobByIdQuery(applicationJobId)
+            );
+
             return Ok(result);
         }
     }

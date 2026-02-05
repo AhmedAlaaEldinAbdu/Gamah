@@ -1,17 +1,18 @@
 ﻿using GradeX.Application.Common.Exceptions;
+using GradeX.Application.Helpers;
+using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Query.GetMyApplicationJob.GetAll
 {
-    public class GetMyApplicationJobHandler(IUnitOfWork _unitOfWork, ICurrentUser _requestInfo)
+    public class GetMyApplicationJobHandler(IUnitOfWork _unitOfWork, ICurrentUser _requestInfo, 
+        ICurrentLanguage _currentLanguage)
         : IRequestHandler<GetMyApplicationJobQuery, TeacherResponseResult<GetMyApplicationJobResponse>>
     {
         public async Task<TeacherResponseResult<GetMyApplicationJobResponse>> Handle(GetMyApplicationJobQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
 
-            var lang = string.Equals(request.Language?.Trim(), "en", StringComparison.OrdinalIgnoreCase)
-            ? "en"
-            : "ar";
+            var lang = _currentLanguage.Language;
 
             var teacherUserId = _requestInfo.Id.ToString();
             DateTime? start = null;
@@ -74,17 +75,18 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                 .Select(x => new GetMyApplicationJobDto
                 {
                     Id = x.Id,
-                    SchoolBranchId = x.JobAdvertisement.SchoolBranchesId, 
-                    SchoolName = lang == "en"
-                        ? x.JobAdvertisement.SchoolBranches.School.NameEn   
-                        : x.JobAdvertisement.SchoolBranches.School.NameAr, 
+                    SchoolBranchId = x.JobAdvertisement.SchoolBranchesId,
+                    SchoolName = lang.Localize(
+                    x.JobAdvertisement.SchoolBranches.School.NameAr,
+                    x.JobAdvertisement.SchoolBranches.School.NameEn),
 
-                    MaterialId = x.JobAdvertisement.MaterialId, 
+                    MaterialId = x.JobAdvertisement.MaterialId,
                     MaterialName = x.JobAdvertisement.Material == null
-                        ? null
-                        : (lang == "en"
-                            ? x.JobAdvertisement.Material.NameEn
-                            : x.JobAdvertisement.Material.Name),
+                    ? null
+                    : lang.Localize(
+                        x.JobAdvertisement.Material.Name,
+                        x.JobAdvertisement.Material.NameEn
+                    ),
 
                     Status = x.Status, 
                     WorkShedule = x.JobAdvertisement.WorkShedule, 
