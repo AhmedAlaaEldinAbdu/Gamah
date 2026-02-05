@@ -38,7 +38,5 @@ public static class DependencyInjection
         builder.Services.AddScoped<IQRCodeService, QRCodeService>();
         builder.Services.AddScoped(typeof(IUnitOfWork), typeof(UnitOfWork));
         builder.Services.AddScoped(typeof(IGRepository<>), typeof(GRepository<>));
-
-
     }
 }

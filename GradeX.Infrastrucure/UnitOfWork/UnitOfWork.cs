@@ -2,7 +2,6 @@
 using GradeX.Infrastructure.Data;
 using GradeX.Infrastructure.Data.Interceptors;
 using GradeX.Infrastructure.Repostories;
-using GradeX.Infrastructure.Repostories.ApplicationUserRepo;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -21,7 +20,7 @@ namespace GradeX.Infrastructure.UnitOfWorks
             repoistories = new Hashtable();
             _user = user;
         }
-        Hashtable repoistories;  
+        Hashtable repoistories;
         public IGRepository<TEntity> Repository<TEntity>() where TEntity : BaseAuditableEntity
         {
             var key = typeof(TEntity).Name;
@@ -43,16 +42,6 @@ namespace GradeX.Infrastructure.UnitOfWorks
             return repoistories[key] as IGRepository<TEntity>;
 
 
-        }
-        public IApplicationUserRepository<TEntity> UserRepository<TEntity>() where TEntity : IdentityUser
-        {
-            var key = typeof(TEntity).Name;
-            if (!repoistories.ContainsKey(key))
-            {
-                var repository = new ApplicationUserRepository<TEntity>(_context);
-                repoistories.Add(key, repository);
-            }
-            return repoistories[key] as IApplicationUserRepository<TEntity>;
         }
 
         #region Transaction

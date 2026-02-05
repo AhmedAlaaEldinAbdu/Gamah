@@ -43,6 +43,7 @@ namespace GradeX.Application
             builder.Services.AddScoped<UrlHelperService>();
             builder.Services.AddScoped<ITermsProvider, TermsProvider>();
             builder.Services.AddSingleton<IClientLocationService, ClientLocationService>();
+            builder.Services.AddScoped<ICurrentLanguage, CurrentLanguage>();
         }
     }
 }

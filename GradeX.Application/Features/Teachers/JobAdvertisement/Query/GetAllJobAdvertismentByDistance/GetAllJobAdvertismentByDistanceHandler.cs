@@ -1,14 +1,14 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers;
-using GradeX.Domain.Entities.UserManagement;
+using GradeX.Infrastructure.Interfaces;
 using Microsoft.AspNetCore.Identity;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobAdvertismentByDistance
 {
     public class GetAllJobAdvertismentByDistanceHandler(
         IUnitOfWork _unitOfWork,
         ICurrentUser currentUser,
+        ICurrentLanguage _currentLanguage,
         UserManager<Domain.Entities.UserManagement.ApplicationUser> userManager, ICurrentUser _currentUser)
         : IRequestHandler<GetAllJobAdvertismentByDistanceQuery,
             TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>>
@@ -17,11 +17,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             GetAllJobAdvertismentByDistanceQuery request,
             CancellationToken cancellationToken)
         {
-            var userId = _currentUser.Id.ToString();
-            var userLang = await _unitOfWork.UserRepository<ApplicationUser>()
-                .GetUserByIdAsync(Guid.Parse(userId));
-
-            var lang = userLang?.appLanguage ?? AppLanguage.Arabic;
+            var lang = _currentLanguage.Language;
 
             var nowUtc = DateTime.UtcNow;
 
@@ -235,22 +231,22 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             #endregion
 
             #region 5) Load JobAds for paged branches only (DB) - reuse same jobAdsQueryable filters
-             var jobAdsFromDb = await jobAdsQueryable
-                .Where(j => pagedBranchIds.Contains(j.SchoolBranchesId))
-                .Include(j => j.LKAdministrativePosition)
-                .Include(j => j.LKTeacherLevel)
-                .Include(j => j.Material)
-                .Include(j => j.JobAdvertismentTechnicalSkills).ThenInclude(t => t.TechnicalApp)
-                .Include(j => j.JobAdvertismentPersonalSkills).ThenInclude(p => p.PersonalSkills)
-                .Include(j => j.JobAdvertisementCountries).ThenInclude(c => c.LKCountries)
-                .Include(j => j.JobAdvertisementQualifications).ThenInclude(q => q.LKQualification)
-                .Include(j => j.JobAdvertisementSchoolStage).ThenInclude(s => s.LKSchoolStage)
-                .Include(j => j.JobAdvertisementLKJobBenefit).ThenInclude(b => b.LKJobBenefit)
-                .Include(j => j.JobAdvertismentMaterials).ThenInclude(m => m.Material)
-                .Include(j => j.JobAdvertisementLanguages).ThenInclude(l => l.LKLanguage)
-                .Include(j => j.JobAdvertisementLanguages).ThenInclude(l => l.LKLanguageLevel)
-                .AsSplitQuery()
-                .ToListAsync(cancellationToken);
+            var jobAdsFromDb = await jobAdsQueryable
+               .Where(j => pagedBranchIds.Contains(j.SchoolBranchesId))
+               .Include(j => j.LKAdministrativePosition)
+               .Include(j => j.LKTeacherLevel)
+               .Include(j => j.Material)
+               .Include(j => j.JobAdvertismentTechnicalSkills).ThenInclude(t => t.TechnicalApp)
+               .Include(j => j.JobAdvertismentPersonalSkills).ThenInclude(p => p.PersonalSkills)
+               .Include(j => j.JobAdvertisementCountries).ThenInclude(c => c.LKCountries)
+               .Include(j => j.JobAdvertisementQualifications).ThenInclude(q => q.LKQualification)
+               .Include(j => j.JobAdvertisementSchoolStage).ThenInclude(s => s.LKSchoolStage)
+               .Include(j => j.JobAdvertisementLKJobBenefit).ThenInclude(b => b.LKJobBenefit)
+               .Include(j => j.JobAdvertismentMaterials).ThenInclude(m => m.Material)
+               .Include(j => j.JobAdvertisementLanguages).ThenInclude(l => l.LKLanguage)
+               .Include(j => j.JobAdvertisementLanguages).ThenInclude(l => l.LKLanguageLevel)
+               .AsSplitQuery()
+               .ToListAsync(cancellationToken);
             #endregion
 
             #region 6) Build DTO (Grouped by Branch)
