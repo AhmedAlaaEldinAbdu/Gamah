@@ -1,6 +1,7 @@
 ﻿
 
 using GradeX.Application.Features.Teachers.Attendance.Dto;
+using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBranchId
 {
@@ -16,7 +17,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                         && x.SchoolBrancheId == request.Request.SchoolBrancheId
                         && (request.Request.Status == null || x.Attendances.Where(x=> x.Date.Date == today.Date).FirstOrDefault().Status == request.Request.Status)
                          && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any() )
-                        && (request.Request.LKSchoolStageId == null ||  x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStageId).Contains(request.Request.LKSchoolStageId))
+                        && (request.Request.LKSchoolStageId == null ||  x.TeacherAssignments.Where(x=> x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x=> x.Grade.LKSchoolStageId).Contains(request.Request.LKSchoolStageId))
                         && (request.Request.ClassroomId == null || x.TeacherAssignments.SelectMany(x => x.Classrooms).Select(x => x.ClassroomId).Contains(classRoomId))
                         && (string.IsNullOrEmpty(request.Request.Search) || x.User.FullName.Contains(request.Request.Search))
                        , request.Request.PageIndex, request.Request.PageSize, ref pagination, orderBy: x => x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault().Date, descending: false)
@@ -35,9 +36,9 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                                     ClassroomNameAr = x.Classroom.Name ?? "",
                                     ClassroomNameEn = x.Classroom.NameEn ?? ""
                                 }).ToList(),
-                                LKSchoolStageId = x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStageId).FirstOrDefault(),
-                                LKSchoolStageNameAr = x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStage.ArabicName ?? "").FirstOrDefault(),
-                                LKSchoolStageNameEn = x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStage.EnglishName ?? "").FirstOrDefault(),
+                                LKSchoolStageId = x.TeacherAssignments.Where(x => x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.Grade.LKSchoolStageId).FirstOrDefault(),
+                                LKSchoolStageNameAr = x.TeacherAssignments.Where(x => x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.Grade.LKSchoolStage.ArabicName ?? "").FirstOrDefault(),
+                                LKSchoolStageNameEn = x.TeacherAssignments.Where(x => x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.Grade.LKSchoolStage.EnglishName ?? "").FirstOrDefault(),
                                 Status = x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault() != null ?(int) x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault().Status : -1 ,
                                 CreatedBy = new CreatedBy()
                                 {
