@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacherId
 {
-    public class GetAcademicCalendarByTeacherIdQuery : IRequest<ResponseResult<GetAcademicCalendarByTeacherIdResponse>>
+    public class GetAcademicCalendarByTeacherIdQuery : IRequest<TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>>
     {
         public Guid TeacherId { get; set; }
 

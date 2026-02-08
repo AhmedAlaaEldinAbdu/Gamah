@@ -37,7 +37,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                     GradeName = lang == "en" ? (x.Grade.NameEn ?? "") : (x.Grade.NameAr ?? ""),
                     TuitionAmount = x.TuitionAmount,
 
-                    InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto
+                    InstallmentPlansDto = x.InstallmentPlans.Where(x => !x.IsDeleted).Select(pl => new InstallmentPlanDto
                     {
                         id = pl.Id,
                         DistributionType = pl.DistributionType,
@@ -49,20 +49,20 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                         }).ToList()
                     }).ToList(),
 
-                    PaymentMethodIds = x.TuitionFeesPaymentMethods.Select(pa => new PaymentMethodByGradeIdDto
+                    PaymentMethodIds = x.TuitionFeesPaymentMethods.Where(x => !x.IsDeleted).Select(pa => new PaymentMethodByGradeIdDto
                     {
                         Name = lang == "en" ? (pa.PaymentMethod.EnglishName ?? "") : (pa.PaymentMethod.ArabicName ?? ""),
                         PaymentMethodId = pa.PaymentMethodId
                     }).ToList(),
 
-                    TuitionFeesPaidServicesDto = x.PaidServices.Select(ps => new TuitionFeesServiceByGradeIdDto
+                    TuitionFeesPaidServicesDto = x.PaidServices.Where(x => !x.IsDeleted).Select(ps => new TuitionFeesServiceByGradeIdDto
                     {
                         Id = ps.Id,
                         Amount = ps.Amount,
                         Name = lang == "en" ? (ps.NameEn ?? "") : (ps.NameAr ?? ""),
                     }).ToList(),
 
-                    TuitionFeesServicesDto = x.Services.Select(s => new TuitionFeesServiceByGradeIdDto
+                    TuitionFeesServicesDto = x.Services.Where(x => !x.IsDeleted).Select(s => new TuitionFeesServiceByGradeIdDto
                     {
                         Name = lang == "en" ? (s.NameEn ?? "") : (s.NameAr ?? ""),
                     }).ToList(),

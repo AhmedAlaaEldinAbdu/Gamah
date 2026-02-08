@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
 {
-    public class GetLessonsByTeacherIdQuery : IRequest<ResponseResult<GetLessonsByTeacherIdResponse>>
+    public class GetLessonsByTeacherIdQuery : IRequest<TeacherResponseResult<GetLessonsByTeacherIdResponse>>
     {
         public Guid TeacherId { get; set; }
         public GetLessonsByTeacherIdRequest Request { get; set; }

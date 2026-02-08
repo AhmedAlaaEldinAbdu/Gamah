@@ -4,7 +4,7 @@ using GradeX.Application.Features.Teachers.Attendance.Dto;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Command.TeachCheckIn
 {
-    public class PostTeacherCheck_InCommand : IRequest<ResponseResult<AttendanceDto>>
+    public class PostTeacherCheck_InCommand : IRequest<TeacherResponseResult<AttendanceDto>>
     {
         public PostTeacherCheck_InRequest Request { get; set; }
 

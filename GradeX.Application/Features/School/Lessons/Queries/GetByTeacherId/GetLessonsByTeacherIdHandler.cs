@@ -1,18 +1,14 @@
-﻿
-
-using GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacherId;
+﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.School.Lessons.Dto;
-using GradeX.Application.Features.School.Lessons.Queries.GetByStudentId;
 using GradeX.Application.Helpers;
-using GradeX.Domain.Entities.Students;
 using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
 {
     public class GetLessonsByTeacherIdHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage) :
-        IRequestHandler<GetLessonsByTeacherIdQuery, ResponseResult<GetLessonsByTeacherIdResponse>>
+        IRequestHandler<GetLessonsByTeacherIdQuery, TeacherResponseResult<GetLessonsByTeacherIdResponse>>
     {
-        public async Task<ResponseResult<GetLessonsByTeacherIdResponse>> Handle(GetLessonsByTeacherIdQuery request, CancellationToken cancellationToken)
+        public async Task<TeacherResponseResult<GetLessonsByTeacherIdResponse>> Handle(GetLessonsByTeacherIdQuery request, CancellationToken cancellationToken)
         {
             var lang = _currentLanguage.Language;
 
@@ -26,7 +22,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
 
             if (teacher == null)
             {
-                return ResponseResult<GetLessonsByTeacherIdResponse>.Error("TEACHER_NOT_FOUND");
+                throw new NotFoundException("TEACHER_NOT_FOUND");
             }
 
             var lessonsQuery = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
@@ -71,7 +67,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                 .FirstOrDefault();
 
             if (calendar == null)
-                return ResponseResult<GetLessonsByTeacherIdResponse>.Success(response);
+                return TeacherResponseResult<GetLessonsByTeacherIdResponse>.Success(response , "RETRIEVED_SUCCESSFULLY");
 
             #endregion
 
@@ -86,7 +82,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
             #endregion
 
 
-            return ResponseResult<GetLessonsByTeacherIdResponse>.Success(response);
+            return TeacherResponseResult<GetLessonsByTeacherIdResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
 
 
         }

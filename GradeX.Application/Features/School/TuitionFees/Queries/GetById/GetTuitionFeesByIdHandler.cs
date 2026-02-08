@@ -18,7 +18,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
                                                 GradeNameEn = x.Grade.NameEn ?? "",
                                                 GradeNameAr = x.Grade.NameAr ?? "",
                                                 TuitionAmount = x.TuitionAmount,
-                                                InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto()
+                                                InstallmentPlansDto = x.InstallmentPlans.Where(x=> !x.IsDeleted).Select(pl => new InstallmentPlanDto()
                                                 {
                                                     id = pl.Id,
                                                     DistributionType = pl.DistributionType,
@@ -29,20 +29,20 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
                                                         Percentage = ins.Percentage,
                                                     }).ToList()
                                                 }).ToList(),
-                                                PaymentMethodIds = x.TuitionFeesPaymentMethods.Select(pa=> new TuitionFeesPaymentMethodDto()
+                                                PaymentMethodIds = x.TuitionFeesPaymentMethods.Where(x => !x.IsDeleted).Select(pa=> new TuitionFeesPaymentMethodDto()
                                                 {
                                                     ArabicName = pa.PaymentMethod.ArabicName ??"",
                                                     EnglishName = pa.PaymentMethod.EnglishName ??"",
                                                     PaymentMethodId = pa.PaymentMethodId
                                                 }).ToList(),
-                                                TuitionFeesPaidServicesDto = x.PaidServices.Select(ps => new TuitionFeesPaidServiceDto()
+                                                TuitionFeesPaidServicesDto = x.PaidServices.Where(x => !x.IsDeleted).Select(ps => new TuitionFeesPaidServiceDto()
                                                 {
                                                     id = ps.Id,
                                                     Amount = ps.Amount,
                                                     NameAr = ps.NameAr,
                                                     NameEn = ps.NameEn,
                                                 }).ToList(),
-                                                TuitionFeesServicesDto = x.Services.Select(s=> new TuitionFeesServiceDto()
+                                                TuitionFeesServicesDto = x.Services.Where(x => !x.IsDeleted).Select(s=> new TuitionFeesServiceDto()
                                                 {
                                                     NameEn = s.NameEn,
                                                     NameAr = s.NameAr,
