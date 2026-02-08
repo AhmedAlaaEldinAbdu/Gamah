@@ -9,7 +9,7 @@ public class CreateNoteDto
     public string note { get; set; }
     public NoteType NoteType { get; set; }
 
-    public virtual List<IFormFile> Attachments { get; set; } = new List<IFormFile>();
+    public  List<IFormFile> Attachments { get; set; } = new List<IFormFile>();
 }
 
 

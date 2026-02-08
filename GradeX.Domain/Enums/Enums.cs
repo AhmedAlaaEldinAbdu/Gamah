@@ -246,6 +246,13 @@ public enum AssignmentType
     AllStudents = 1,     // لكل الطلاب
     SelectedStudents = 2 // طلاب محددين
 }
+public enum   SendType
+{
+    SelectedStudents = 1,
+    AllClassroomStudents = 2,
+    School = 3
+
+}
 public enum SubmissionStatus
 {
     NotSubmitted = 1,      // لم يتم التسليم

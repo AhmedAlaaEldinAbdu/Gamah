@@ -1,5 +1,7 @@
 ﻿using GradeX.Domain.Entities.Books;
 using GradeX.Domain.Entities.Calendar;
+using GradeX.Domain.Entities.Messages;
+using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.Tasks;
@@ -14,6 +16,7 @@ namespace GradeX.Domain.Entities.Education
         public int? age { get; set; }
         public Guid AcademicSubSystemId { get; set; }
         public virtual AcademicSubSystem AcademicSubSystem { get; set; }
+        public virtual ICollection<Message> Messages { get; set; } = new HashSet<Message>();
 
         public Guid? LKSchoolStageId { get; set; }
         public virtual LKSchoolStage? LKSchoolStage { get; set; }
@@ -25,6 +28,7 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<MonthlyCalendarGrade> MonthlyCalendarGrade { get; set; } = new HashSet<MonthlyCalendarGrade>();
         public virtual ICollection<TuitionFees>? TuitionFees { get; set; } = new HashSet<TuitionFees>(); // الرسوم الدراسيه
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); // الحصص
+        public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
 
         public virtual ICollection<MaterialGrade> MaterialGrades { get; set; } = new HashSet<MaterialGrade>();
         public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>(); // المهام

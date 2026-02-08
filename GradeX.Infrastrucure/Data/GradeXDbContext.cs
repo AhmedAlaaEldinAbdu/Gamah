@@ -186,6 +186,9 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public DbSet<GradeX.Domain.Entities.Notes.Note> Notes { get; set; }
     public DbSet<GradeX.Domain.Entities.Notes.NoteAttachment> NoteAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Notes.NoteStudents> NoteStudents { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.MessageStudents> MessageStudents { get; set; }
+
 
     #endregion
 
