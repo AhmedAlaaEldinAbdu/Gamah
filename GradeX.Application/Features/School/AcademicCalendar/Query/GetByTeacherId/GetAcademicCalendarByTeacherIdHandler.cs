@@ -1,10 +1,12 @@
 ﻿
+using GradeX.Application.Common.Response.Exceptions;
+
 namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacherId
 {
     public class GetAcademicCalendarByTeacherIdHandler(IUnitOfWork _unitOfWork) :
-        IRequestHandler<GetAcademicCalendarByTeacherIdQuery, ResponseResult<GetAcademicCalendarByTeacherIdResponse>>
+        IRequestHandler<GetAcademicCalendarByTeacherIdQuery, TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>>
     {
-        public async Task<ResponseResult<GetAcademicCalendarByTeacherIdResponse>> Handle(GetAcademicCalendarByTeacherIdQuery request, CancellationToken cancellationToken)
+        public async Task<TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>> Handle(GetAcademicCalendarByTeacherIdQuery request, CancellationToken cancellationToken)
         {
             var teacher = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
                          .GetAllAsTracking(x => x.Id == request.TeacherId)
@@ -13,7 +15,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacher
 
             if (teacher == null)
             {
-                return ResponseResult<GetAcademicCalendarByTeacherIdResponse>.Error("TEACHER_NOT_FOUND");
+                throw new NotFoundException("TEACHER_NOT_FOUND");
             }
             var gradeId = teacher.TeacherAssignments.Select(x=> x.GradeId).ToList() ;
             var branchId = teacher.SchoolBrancheId ?? Guid.Empty;
@@ -23,7 +25,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacher
                           {
                               StudyEndDate = x.StudyEndDate,
                               StudyStartDate = x.StudyStartDate,
-                              Days = x.DaySchedules
+                              Days = x.DaySchedules.Where(x => !x.IsDeleted)
                                     .SelectMany(ds => ds.Days)
                                     .Select(d => d.Day)
                                     .Distinct()
@@ -31,7 +33,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacher
 
                           }).FirstOrDefault();
 
-            return ResponseResult<GetAcademicCalendarByTeacherIdResponse>.Success(calender, "RETRIVED_SUCCESSFULY");
+            return TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>.Success(calender, "RETRIVED_SUCCESSFULY");
         }
     }
 }

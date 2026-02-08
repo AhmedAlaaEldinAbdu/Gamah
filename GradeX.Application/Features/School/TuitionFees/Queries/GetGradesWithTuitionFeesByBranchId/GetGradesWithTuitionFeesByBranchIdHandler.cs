@@ -39,7 +39,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
 
                     TuitionAmount = x.TuitionAmount,
 
-                    InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto
+                    InstallmentPlansDto = x.InstallmentPlans.Where(x => !x.IsDeleted).Select(pl => new InstallmentPlanDto
                     {
                         id = pl.Id,
                         DistributionType = pl.DistributionType,
@@ -51,7 +51,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                         }).ToList()
                     }).ToList(),
 
-                    PaymentMethodIds = x.TuitionFeesPaymentMethods.Select(pa => new PaymentMethodByGradeIdDto
+                    PaymentMethodIds = x.TuitionFeesPaymentMethods.Where(x => !x.IsDeleted).Select(pa => new PaymentMethodByGradeIdDto
                     {
                         PaymentMethodId = pa.PaymentMethodId,
                         Name = lang == "en"
@@ -59,7 +59,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                             : (pa.PaymentMethod.ArabicName ?? "")
                     }).ToList(),
 
-                    TuitionFeesPaidServicesDto = x.PaidServices.Select(ps => new TuitionFeesServiceByGradeIdDto
+                    TuitionFeesPaidServicesDto = x.PaidServices.Where(x => !x.IsDeleted).Select(ps => new TuitionFeesServiceByGradeIdDto
                     {
                         Id = ps.Id,
                         Amount = ps.Amount,
@@ -68,7 +68,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                             : (ps.NameAr ?? "")
                     }).ToList(),
 
-                    TuitionFeesServicesDto = x.Services.Select(s => new TuitionFeesServiceByGradeIdDto
+                    TuitionFeesServicesDto = x.Services.Where(x => !x.IsDeleted).Select(s => new TuitionFeesServiceByGradeIdDto
                     {
                         Name = lang == "en"
                             ? (s.NameEn ?? "")
