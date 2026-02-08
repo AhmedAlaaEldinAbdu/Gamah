@@ -10,9 +10,9 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
         ITokenService tokenService,
         IMediator mediator,
         IOTPService otpService)
-        : IRequestHandler<ConfirmOtpTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
+        : IRequestHandler<ConfirmOtpTeacherCommand, TeacherResponseResult<TokenDto>>
     {
-        public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
+        public async Task<TeacherResponseResult<TokenDto>> Handle(
             ConfirmOtpTeacherCommand request,
             CancellationToken cancellationToken)
         {
@@ -41,15 +41,14 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
 
             var token = await tokenService.GenerateJwtTokenAsync(user);
 
-            var response = await mediator.Send(
-                new GetTeacherByIdMobileQuery { UserId = user.Value.Id },
-                cancellationToken);
+            var teacher = await mediator.Send(new GetTeacherByIdMobileQuery());
 
-            response.Data.Token =
-                response.Data.PhoneNumberConfirmed ? token : string.Empty;
+            var tokenDto = new TokenDto
+            {
+                Token = teacher.Data.PhoneNumberConfirmed ? token : string.Empty
+            };
 
-            return TeacherResponseResult<GetTeacherByIdDto>
-                .Success(response.Data, "OTP_CONFIRMED");
+            return TeacherResponseResult<TokenDto>.Success(tokenDto, "OTP_CONFIRMED");
         }
     }
 }

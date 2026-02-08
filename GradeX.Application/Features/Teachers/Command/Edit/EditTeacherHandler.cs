@@ -420,7 +420,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = teacher.UserId });
+            var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
             return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "UPDATED_SUCCESSFULY");
         }
     }

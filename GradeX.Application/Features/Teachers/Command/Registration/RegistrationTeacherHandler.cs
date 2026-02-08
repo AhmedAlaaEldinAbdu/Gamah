@@ -66,7 +66,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 
                 await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
 
-                var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = Teacher.UserId });
+                var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
 
                 return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "ADDED_SUCCESSFULY");
             }
