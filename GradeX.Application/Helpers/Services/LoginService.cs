@@ -1,5 +1,4 @@
 ﻿using Ardalis.Result;
-using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Dto;
 using GradeX.Application.Helpers.Interface;
@@ -33,7 +32,9 @@ namespace Services.SharedServices.Auth
 
         public async Task<Result<string>> LoginAsync(LoginRequestDTO dto)
         {
-            var user = await _userManager.Users.FirstOrDefaultAsync(u => u.PhoneNumber == dto.PhoneNumber&&u.CountryCode==dto.CountryCode);
+            var user = await _userManager.Users.AsNoTracking()
+                .FirstOrDefaultAsync(u => u.PhoneNumber == dto.PhoneNumber &&
+                u.CountryCode == dto.CountryCode);
 
             if (user == null)
                 return Result.Error("PHONE_NUMBER_NOT_REGISTER");
@@ -51,7 +52,7 @@ namespace Services.SharedServices.Auth
 
             //}
 
-            var token =await _tokenService.GenerateJwtTokenAsync(user);
+            var token = await _tokenService.GenerateJwtTokenAsync(user);
 
             return Result.Success(token, "LOGED_IN_SECCUSSEFUL");
         }

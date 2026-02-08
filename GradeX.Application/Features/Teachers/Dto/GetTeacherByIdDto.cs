@@ -22,7 +22,6 @@
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? LocationUrl { get; set; }
-        public string? Token { get; set; }
         public bool PhoneNumberConfirmed { get; set; }
         public string? PictureProfilePath { get; set; }
         public QualificationType Job { get; set; }

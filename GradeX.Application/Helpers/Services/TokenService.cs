@@ -39,42 +39,34 @@ namespace Services.SharedServices.Auth
         public async Task<string> GenerateJwtTokenAsync(ApplicationUser user)
         {
             var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.NameIdentifier, user.Id),
-            new Claim(JwtRegisteredClaimNames.Sub, user.Id),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new Claim(ClaimTypes.MobilePhone, user.PhoneNumber ?? string.Empty),
-            new Claim("FullName", user.FullName ?? string.Empty),
-            new Claim(ClaimTypes.Email, user.Email ?? string.Empty)
-
-        };
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.Id),
+                new Claim(JwtRegisteredClaimNames.Sub, user.Id),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim(ClaimTypes.MobilePhone, user.PhoneNumber ?? string.Empty),
+                new Claim("FullName", user.FullName ?? string.Empty),
+                new Claim(ClaimTypes.Email, user.Email ?? string.Empty)
+            };
 
             var roles = await _userManager.GetRolesAsync(user);
-            claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
-            var permissions = new List<string>();
+            claims.AddRange(roles.Select(r => new Claim(ClaimTypes.Role, r)));
 
-            foreach (var roleName in roles)
+            if (roles.Any())
             {
-                var role = await _roleManager.FindByNameAsync(roleName);
-                if (role != null)
-                {
-                    var rolePermissions = await _unitOfWork.Repository<RolePermission>()
-                        .GetAllAsTracking()
-                        .Where(rp => rp.RoleId == role.Id)
-                        .Include(rp => rp.Permission)
-                        .Select(rp => rp.Permission.code)
-                        .ToListAsync();
+                var permissions = await _unitOfWork.Repository<RolePermission>()
+                    .GetAllAsNoTracking(x => true)
+                    .Where(rp => roles.Contains(rp.Role.Name))
+                    .Select(rp => rp.Permission.code)
+                    .Distinct()
+                    .ToListAsync();
 
-                    permissions.AddRange(rolePermissions);
-                }
+                claims.AddRange(permissions.Select(p => new Claim("Permission", p)));
             }
 
-            // إزالة التكرار
-            permissions = permissions.Distinct().ToList();
+            var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_jwtSettings.Key)
+            );
 
-            // إضافتها داخل التوكن
-            claims.AddRange(permissions.Select(p => new Claim("Permission", p)));
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
