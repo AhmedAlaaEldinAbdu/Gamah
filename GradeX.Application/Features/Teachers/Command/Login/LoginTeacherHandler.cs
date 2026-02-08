@@ -1,6 +1,5 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
-using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers.Dto;
 using GradeX.Application.Helpers.Interface;
 using GradeX.Domain.Entities.UserManagement;
@@ -8,15 +7,13 @@ using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.Teachers.Command.Login
 {
-    public class LoginTeacherHandler(UserManager<ApplicationUser> _userManager, IMediator _mediator, ILoginService _loginService)
-        : IRequestHandler<LoginTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
+    public class LoginTeacherHandler(UserManager<ApplicationUser> _userManager, ILoginService _loginService)
+        : IRequestHandler<LoginTeacherCommand, TeacherResponseResult<TokenDto>>
     {
-        public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(LoginTeacherCommand request, CancellationToken cancellationToken)
+        public async Task<TeacherResponseResult<TokenDto>> Handle(LoginTeacherCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                var users = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == request.DTO.PhoneNumber && x.CountryCode == request.DTO.CountryCode);
-
                 var user = await _loginService.LoginAsync(new LoginRequestDTO { PhoneNumber = request.DTO.PhoneNumber, Password = request.DTO.Password, CountryCode = request.DTO.CountryCode });
 
                 if (!user.IsSuccess)
@@ -32,11 +29,24 @@ namespace GradeX.Application.Features.Teachers.Command.Login
                         errorDetails
                     );
                 }
-                var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = users.Id });
 
-                response.Data.Token = response.Data.PhoneNumberConfirmed ? user.Value : "";
+                var check = await _userManager.Users
+                 .AsNoTracking()
+                 .Where(x =>
+                     x.PhoneNumber == request.DTO.PhoneNumber &&
+                     x.CountryCode == request.DTO.CountryCode)
+                 .Select(x => new
+                 {
+                     x.PhoneNumberConfirmed
+                 })
+                 .FirstAsync(cancellationToken);
 
-                return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "LOGIN_SUCCESSFULY");
+                var tokenDto = new TokenDto
+                {
+                    Token = check.PhoneNumberConfirmed ? user.Value : ""
+                };
+
+                return TeacherResponseResult<TokenDto>.Success(tokenDto, "LOGIN_SUCCESSFULY");
             }
             catch (Exception)
             {

@@ -65,7 +65,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
                 .FirstOrDefault();
 
             if (calendar == null)
-                return ResponseResult<GetLessonsByStudentIdResponse>.Success(response);
+                return ResponseResult<GetLessonsByStudentIdResponse>.Success(response , "RETRIEVED_SUCCESSFULLY");
 
             #endregion
 
@@ -127,7 +127,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByStudentId
 
             #endregion
 
-            return ResponseResult<GetLessonsByStudentIdResponse>.Success(response);
+            return ResponseResult<GetLessonsByStudentIdResponse>.Success(response , "RETRIEVED_SUCCESSFULLY");
 
         }
     }
