@@ -92,13 +92,13 @@ namespace GradeX.Controllers.Teachers
 
             return Ok(result);
         }
-        [HttpGet("GetById")]
-        public async Task<IActionResult> GetByIdMobile([FromQuery] GetTeacherByIdMobileQuery Query)
+        [HttpGet("GetProfileByUserId")]
+        public async Task<IActionResult> GetProfileByUserId()
         {
-            var result = await _mediator.Send(Query);
-
-            return Ok(result);
+            var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
+            return Ok(response);
         }
+
         [HttpGet("GetPersonalDateById")]
         public async Task<IActionResult> GetPersonalDateById([FromQuery] GetPersonalDateByIdQuery Query)
         {

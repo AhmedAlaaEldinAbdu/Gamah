@@ -8,7 +8,8 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
 {
     public class GetTeacherByIdMobileHandler(
         IUnitOfWork unitOfWork,
-        UrlHelperService _urlHelperService, ICurrentLanguage _currentLanguage)
+        UrlHelperService _urlHelperService, ICurrentLanguage _currentLanguage,
+        ICurrentUser _currentUser)
         : IRequestHandler<GetTeacherByIdMobileQuery, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
@@ -17,10 +18,12 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
         {
             try
             {
+                var userId = _currentUser.Id.ToString();
+
                 var lang = _currentLanguage.Language;
 
                 var entity = unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
-                    .GetAllAsNoTracking(x => x.UserId == request.UserId)
+                    .GetAllAsNoTracking(x => x.UserId == userId)
                     .AsSplitQuery()
                     .Select(x => new GetTeacherByIdDto
                     {
@@ -45,7 +48,6 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         LocationUrl = x.User.LocationUrl ?? null,
                         StreetName = x.User.StreetName,
                         PhoneNumberConfirmed = x.User.PhoneNumberConfirmed,
-                        Token = "",
                         PictureProfilePath = _urlHelperService.ToFullUrl(x.PictureProfilePath),
                         BerthDate = x.BerthDate,
                         Job = x.Job,
