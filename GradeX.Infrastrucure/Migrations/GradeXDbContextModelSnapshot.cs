@@ -4635,6 +4635,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<DateTime>("InterviewDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool?>("IsConfirmed")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
