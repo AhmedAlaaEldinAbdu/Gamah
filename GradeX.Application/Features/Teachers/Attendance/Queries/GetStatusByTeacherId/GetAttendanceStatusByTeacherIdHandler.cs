@@ -27,7 +27,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetStatusByTea
                 response.LeaveCategory = leave.LeaveCategory;
             else
             {
-                var attendace = _unitOfWork.Repository<Domain.Entities.School.Attendance>()
+                var attendace = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
                     .GetAllAsNoTracking(x => !x.IsDeleted && x.TeacherId == request.Request.TeacherId && x.Date.Date == date.Date).FirstOrDefault();
 
                 if (attendace != null)

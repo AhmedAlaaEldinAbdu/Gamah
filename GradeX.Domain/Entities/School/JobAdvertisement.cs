@@ -43,6 +43,5 @@ namespace GradeX.Domain.Entities.School
         public Guid SchoolBranchesId { get; set; }
         public virtual SchoolBranches SchoolBranches { get; set; }
         public virtual ICollection<TeacherFavoriteJobAdvertisement> TeacherFavoriteJobAdvertisements { get; set; } = new HashSet<TeacherFavoriteJobAdvertisement>();
-        public virtual ICollection<TeacherApplicationJob> TeacherApplicationJobs { get; set; } = new HashSet<TeacherApplicationJob>();
     }
 }

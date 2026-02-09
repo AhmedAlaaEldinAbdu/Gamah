@@ -1,6 +1,4 @@
-﻿
-
-using GradeX.Application.Features.Student.Attendance.Dto;
+﻿using GradeX.Application.Features.Student.Attendance.Dto;
 using GradeX.Application.Features.Student.Attendance.Queries.GetById;
 
 namespace GradeX.Application.Features.Student.Attendance.Command.Create
@@ -17,7 +15,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.Create
                 return ResponseResult<StudentAttendanceDto>.Error(errorMessage);
             }
 
-            var entity = new Domain.Entities.School.Attendance()
+            var entity = new Domain.Entities.Attendance.Attendance()
             {
                 StudentId = request.dto.StudentId,
                 Date = request.dto.Date,
@@ -30,7 +28,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.Create
                 
             };
 
-            await _unitOfWork.Repository<Domain.Entities.School.Attendance>().AddAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().AddAsync(entity);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

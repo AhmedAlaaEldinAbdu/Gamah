@@ -15,6 +15,13 @@
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
         public Guid JobAdvertisementId { get; set; }
+        public ApplicationStatus ApplicationStatus { get; set; }
+        public Guid InterviewId { get; set; }
+        // التاريخ
+        public DateTime InterviewDate { get; set; }
+        // الوقت
+        public DateTime? StartTime { get; set; }
+        public DateTime? EndTime { get; set; }
         public Salary Salary { get; set; }
         public int? MinimumSalary { get; set; }
         public int? MaximumSalary { get; set; }

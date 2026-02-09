@@ -1,6 +1,4 @@
-﻿
-
-namespace GradeX.Application.Features.Student.Attendance.Queries.GetStatusByStudentId
+﻿namespace GradeX.Application.Features.Student.Attendance.Queries.GetStatusByStudentId
 {
     public class GetAttendanceStatusByStudentIdHandler(IUnitOfWork _unitOfWork)
         : IRequestHandler<GetAttendanceStatusByStudentIdQuery, ResponseResult<GetAttendanceStatusByStudentIdResponse>>
@@ -23,7 +21,7 @@ namespace GradeX.Application.Features.Student.Attendance.Queries.GetStatusByStud
                 response.LeaveCategory = leave.LeaveCategory;
             else
             {
-                var attendace = _unitOfWork.Repository<Domain.Entities.School.Attendance>()
+                var attendace = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
                     .GetAllAsNoTracking(x => !x.IsDeleted && x.StudentId == request.dto.StudentId && x.Date.Date == date.Date).FirstOrDefault();
 
                 if (attendace != null)

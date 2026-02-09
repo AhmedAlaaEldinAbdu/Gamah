@@ -1,7 +1,4 @@
-﻿
-
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Features.Teachers.Attendance.Dto;
+﻿using GradeX.Application.Features.Teachers.Attendance.Dto;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetById
 {
@@ -9,7 +6,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetById
     {
         public async Task<ResponseResult<AttendanceDto>> Handle(GetAttendanceByIdQuery request, CancellationToken cancellationToken)
         {
-            var entity = _unitOfWork.Repository<Domain.Entities.School.Attendance>()
+            var entity = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
                             .GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.AttendanceId)
                             .Select(x => new AttendanceDto()
                             {

@@ -1,16 +1,13 @@
-﻿
-
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Features.Student.Attendance.Dto;
+﻿using GradeX.Application.Features.Student.Attendance.Dto;
 using GradeX.Application.Features.Student.Attendance.Queries.GetById;
 
 namespace GradeX.Application.Features.Student.Attendance.Command.Edit
 {
-    public class EditStudentAttendanceHandler(IUnitOfWork _unitOfWork , IMediator _mediator) : IRequestHandler<EditStudentAttendanceCommand, ResponseResult<StudentAttendanceDto>>
+    public class EditStudentAttendanceHandler(IUnitOfWork _unitOfWork, IMediator _mediator) : IRequestHandler<EditStudentAttendanceCommand, ResponseResult<StudentAttendanceDto>>
     {
         public async Task<ResponseResult<StudentAttendanceDto>> Handle(EditStudentAttendanceCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _unitOfWork.Repository<Domain.Entities.School.Attendance>().GetAllAsNoTracking(x => x.IsDeleted == false && x.Id == request.Id).FirstOrDefaultAsync();
+            var entity = await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().GetAllAsNoTracking(x => x.IsDeleted == false && x.Id == request.Id).FirstOrDefaultAsync();
 
             if (entity == null)
                 return ResponseResult<StudentAttendanceDto>.Error("NOT_FOUND");
@@ -25,7 +22,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.Edit
             entity.EarlyLeaveTime = request.dto.EarlyLeaveTime;
 
 
-            await _unitOfWork.Repository<Domain.Entities.School.Attendance>().UpdateAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().UpdateAsync(entity);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
