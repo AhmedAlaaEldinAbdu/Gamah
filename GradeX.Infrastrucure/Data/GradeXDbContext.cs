@@ -45,7 +45,8 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     #region Attendance 
     public DbSet<Attendance> Attendances { get; set; }
-    public DbSet<AttendanceAttachment> AttendanceAttachments { get; set; }
+    public DbSet<EarlyLeaveAttachment> EarlyLeaveAttachments { get; set; }
+    public DbSet<RequestEarlyLeave> RequestEarlyLeaves { get; set; }
     #endregion
 
     #region School

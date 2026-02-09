@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Messages;
+﻿using GradeX.Domain.Entities.Attendance;
+using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.Students;
@@ -39,7 +40,10 @@ namespace GradeX.Domain.Entities.Teachers
         public virtual ICollection<Interview> SupervisedInterviews { get; set; } = new HashSet<Interview>(); // المشرف
         public virtual ICollection<TeacherAssignment> TeacherAssignments { get; set; } = new HashSet<TeacherAssignment>(); 
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); 
+
         public virtual ICollection<Attendance.Attendance> Attendances { get; set; } = new HashSet<Attendance.Attendance>();
+        public virtual ICollection<Attendance.RequestEarlyLeave> RequestEarlyLeaves { get; set; } = new HashSet<Attendance.RequestEarlyLeave>();
+
         public string? PictureProfilePath { get; set; }
         public virtual ICollection<Message> Messages { get; set; } = new HashSet<Message>();
 

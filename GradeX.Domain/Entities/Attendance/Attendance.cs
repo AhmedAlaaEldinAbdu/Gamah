@@ -22,6 +22,5 @@ namespace GradeX.Domain.Entities.Attendance
 
         // ⭐ وقت التأخير
         public TimeSpan? DelayTime { get; set; }
-        public virtual ICollection<AttendanceAttachment> Attachments { get; set; } = new HashSet<AttendanceAttachment>();
     }
 }
