@@ -32,22 +32,14 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto
         public Guid NationalityId { get; set; }
         public string NationalityNameAr { get; set; }
         public string NationalityNameEn { get; set; }
-        public WorkShedule WorkShedule { get; set; }
-
-        public Guid? LKSchoolStageId { get; set; }
-        public string LKSchoolStageNameAr { get; set; }
-        public string LKSchoolStageNameEn { get; set; }
+        public WorkShedule WorkShedule { get; set; }  // نوع الدوام
 
         public bool UseProfileResume { get; set; }
         public string? ResumeFile { get; set; }
 
-        public bool WorksInAnotherSchool { get; set; }
-
-        public TransferDuration? TransferDuration { get; set; }
         public ApplicationStatus? ApplicationStatus { get; set; }
 
-        public int ExperienceYears { get; set; }
-        public string? MeetingLink { get; set; }
+        public int ExperienceYears { get; set; }  // عدد سنين الخيره
         public List<QualificationDto>? lKQualificationDtos { get; set; }
     }
 

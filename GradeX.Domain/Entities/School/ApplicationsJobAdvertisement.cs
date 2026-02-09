@@ -18,21 +18,6 @@ namespace GradeX.Domain.Entities.School
         public string? Note { get; set; }
         public ApplicationStatus ApplicationStatus { get; set; }
 
-        //***************************************
-        public WorkShedule WorkShedule { get; set; }
-
-
-        public Guid? LKSchoolStageId { get; set; }
-        public virtual LKSchoolStage? LKSchoolStage { get; set; }
-
-        
-
-        public bool WorksInAnotherSchool { get; set; }
-
-        public TransferDuration? TransferDuration { get; set; }
-        
-        
-        public int ExperienceYears { get; set; }
-        public string? MeetingLink { get; set; }
+   
     }
 }
