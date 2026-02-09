@@ -17,7 +17,7 @@ namespace GradeX.Application.Features.Parent.Command.Login
         public async Task<ResponseResult<GetParentByIdDto>> Handle(LoginParentCommand request, CancellationToken cancellationToken)
         {
 
-            var users = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == request.DTO.PhoneNumber && x.CountryCode == request.DTO.CountryCode);
+          //  var users = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == request.DTO.PhoneNumber && x.CountryCode == request.DTO.CountryCode);
 
             var user = await _loginService.LoginAsync(new LoginRequestDTO { PhoneNumber =request.DTO.PhoneNumber ,Password=request.DTO.Password ,CountryCode=request.DTO.CountryCode});
 
@@ -26,9 +26,9 @@ namespace GradeX.Application.Features.Parent.Command.Login
                 var errors = string.Join(", ", user.Errors);
                 return ResponseResult<GetParentByIdDto>.Error(errors);
             }
-            var response = await _mediator.Send(new GetParentByIdQuery { Id = users.Id });
+            var response = await _mediator.Send(new GetParentByIdQuery { Id = user.Value.UserId });
 
-            response.Data.Token =response.Data.PhoneNumberConfirmed? user.Value:"";
+            response.Data.Token =response.Data.PhoneNumberConfirmed? user.Value.Token:"";
 
             return ResponseResult<GetParentByIdDto>.Success(response.Data, "LOGIN_SUCCESSFULY");
         }
