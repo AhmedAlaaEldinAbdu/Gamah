@@ -5,7 +5,7 @@ using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.TeacherMessages.Queries.GetAll
 {
-    public class GetAllTeacherMessageHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage) : IRequestHandler<GetAllTeacherMessagesQuery, TeacherResponseResult<GetAllTeacherMessageDto>>
+    public class GetAllTeacherMessageHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage,ICurrentUser currentUser) : IRequestHandler<GetAllTeacherMessagesQuery, TeacherResponseResult<GetAllTeacherMessageDto>>
     {
 
 
@@ -13,8 +13,9 @@ namespace GradeX.Application.Features.TeacherMessages.Queries.GetAll
         {
             var pagination = new PaginationResultDto();
             var lang= _currentLanguage.Language;
+            var UserId = currentUser.Id.ToString();
             var items = _unitOfWork.Repository<Message>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>x.Teacher.UserId==UserId, request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new TeacherMessageDto
                       {
                           Id = x.Id,

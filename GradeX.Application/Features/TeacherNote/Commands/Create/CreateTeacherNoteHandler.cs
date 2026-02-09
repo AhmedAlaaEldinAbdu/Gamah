@@ -22,7 +22,7 @@ namespace GradeX.Application.Features.TeacherNotes.Commands.Create
                 NoteType = request.NoteType,
                 SendType = request.SendType,
             };
-            List<Guid> studentIds;
+            List<Guid> studentIds = new List<Guid> ();
 
             if (request.SendType == SendType.SelectedStudents)
             {
@@ -41,10 +41,7 @@ namespace GradeX.Application.Features.TeacherNotes.Commands.Create
                     .Select(x => x.Id)
                     .ToList();
             }
-            else
-            {
-                throw new ApplicationException("INVALID_MESSAGE_TYPE");
-            }
+         
 
             entity.NoteStudents = studentIds
                 .Select(id => new NoteStudents

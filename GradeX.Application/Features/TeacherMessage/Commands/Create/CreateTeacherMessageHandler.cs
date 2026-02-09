@@ -29,7 +29,7 @@ namespace GradeX.Application.Features.TeacherMessages.Commands.Create
 
             };
 
-            List<Guid> studentIds;
+            List<Guid> studentIds=new List<Guid>();
 
             if (request.SendType == SendType.SelectedStudents)
             {
@@ -43,15 +43,13 @@ namespace GradeX.Application.Features.TeacherMessages.Commands.Create
             {
                 studentIds = _unitOfWork.Repository<Domain.Entities.Students.Student>()
                     .GetAllAsNoTracking(x =>
-                        x.ClassroomId == request.ClassroomId &&
-                        x.GradeId == request.GradeId)
+                        x.ClassroomId == request.ClassroomId
+                        )
                     .Select(x => x.Id)
                     .ToList();
             }
-            else
-            {
-                throw new ApplicationException("INVALID_MESSAGE_TYPE");
-            }
+        
+         
 
             entity.MessageStudents = studentIds
                 .Select(id => new MessageStudents

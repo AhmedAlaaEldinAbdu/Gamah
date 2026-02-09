@@ -2,20 +2,21 @@
 using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers;
 using GradeX.Infrastructure.Interfaces;
+using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.TeacherNotes.Queries.GetAll
 {
-    public class GetAllTeacherNoteHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage) : IRequestHandler<GetAllTeacherNotesQuery, TeacherResponseResult<GetAllTeacherNoteDto>>
+    public class GetAllTeacherNoteHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage,ICurrentUser _currentUser) : IRequestHandler<GetAllTeacherNotesQuery, TeacherResponseResult<GetAllTeacherNoteDto>>
     {
 
 
         public async Task<TeacherResponseResult<GetAllTeacherNoteDto>> Handle(GetAllTeacherNotesQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
-
+            var UserId = _currentUser.Id.ToString();
             var lang = _currentLanguage.Language;
             var items = _unitOfWork.Repository<Note>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>x.Teacher.UserId== UserId, request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new TeacherNoteDto
                       {
                           Id = x.Id,
