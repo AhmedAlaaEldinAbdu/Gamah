@@ -1,6 +1,4 @@
-﻿
-
-using GradeX.Application.Features.Teachers.Attendance.Dto;
+﻿using GradeX.Application.Features.Teachers.Attendance.Dto;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
@@ -17,7 +15,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
                 return ResponseResult<AttendanceDto>.Error(errorMessage);
             }
 
-            var entity = new Domain.Entities.School.Attendance()
+            var entity = new Domain.Entities.Attendance.Attendance()
             {
                 TeacherId = request.dto.TeacherId,
                 Date = request.dto.Date,
@@ -26,11 +24,10 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
                 CheckOutTime = request.dto.CheckOutTime,
                 EarlyLeaveReason = request.dto.EarlyLeaveReason,
                 EarlyLeaveTime = request.dto.EarlyLeaveTime,
-                DelayTime = request.dto.DelayTime,
-                
+                DelayTime = request.dto.DelayTime
             };
 
-            await _unitOfWork.Repository<Domain.Entities.School.Attendance>().AddAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().AddAsync(entity);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

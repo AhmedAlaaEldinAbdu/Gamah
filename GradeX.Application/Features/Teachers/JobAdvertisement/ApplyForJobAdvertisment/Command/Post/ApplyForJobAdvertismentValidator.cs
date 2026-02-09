@@ -24,8 +24,8 @@
                     var teacherId = _currentUser.Id;
 
                     var alreadyApplied = await unitOfWork
-                        .Repository<TeacherApplicationJob>()
-                        .GetAllAsNoTracking(a => a.JobAdvertismentId == jobId
+                        .Repository<ApplicationsJobAdvertisement>()
+                        .GetAllAsNoTracking(a => a.JobAdvertisementId == jobId
                                                   && a.Teacher.UserId == teacherId.ToString())
                         .AnyAsync(cancellation);
 

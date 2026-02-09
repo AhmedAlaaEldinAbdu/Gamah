@@ -34,21 +34,21 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                     "Teachers/Resumes");
             }
 
-            var repo = _unitOfWork.Repository<TeacherApplicationJob>();
+            var repo = _unitOfWork.Repository<ApplicationsJobAdvertisement>();
 
-            var application = new TeacherApplicationJob
+            var application = new ApplicationsJobAdvertisement
             {
                 TeacherId = teacher.Id,
-                JobAdvertismentId = dto.JobAdvertismentId,
+                JobAdvertisementId = dto.JobAdvertismentId,
                 NoticePeriod = dto.NoticePeriod,
                 NoticePeriodDate = dto.NoticePeriodDate,
                 UseProfileResume = dto.UseProfileResume,
                 ResumeFile = resumeFilePath,
-                Note = dto.Note,
-                Status = ApplicationStatus.Pending
+                Note = dto.Note ?? "",
+                ApplicationStatus = ApplicationStatus.Pending
             };
 
-            await _unitOfWork.Repository<TeacherApplicationJob>().AddAsync(application);
+            await _unitOfWork.Repository<ApplicationsJobAdvertisement>().AddAsync(application);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

@@ -1,5 +1,4 @@
-﻿
-using GradeX.Application.Features.Teachers.Attendance.Dto;
+﻿using GradeX.Application.Features.Teachers.Attendance.Dto;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
 {
@@ -21,7 +20,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
            }).WithMessage("TeacherNotFound")
           .Must(s =>
           {
-              var entity = _unitOfWork.Repository<Domain.Entities.School.Attendance>().GetAllAsNoTracking(x => !x.IsDeleted && x.TeacherId == s.TeacherId && x.Date == s.Date).FirstOrDefault();
+              var entity = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().GetAllAsNoTracking(x => !x.IsDeleted && x.TeacherId == s.TeacherId && x.Date == s.Date).FirstOrDefault();
 
               return entity == null;
 

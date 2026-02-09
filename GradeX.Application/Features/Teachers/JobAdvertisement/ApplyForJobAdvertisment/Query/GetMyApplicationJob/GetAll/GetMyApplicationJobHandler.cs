@@ -50,14 +50,14 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
 
 
 
-            var items = _unitOfWork.Repository<TeacherApplicationJob>() 
+            var items = _unitOfWork.Repository<ApplicationsJobAdvertisement>() 
                 .GetAll(
                     where: x =>
                         x.Teacher.UserId == teacherUserId && 
                         (
                             request.ApplicationStatus == null ||
                             request.ApplicationStatus.Count == 0 ||
-                            request.ApplicationStatus.Contains(x.Status) 
+                            request.ApplicationStatus.Contains(x.ApplicationStatus) 
                         ) &&
                         (
                             !start.HasValue || (x.Created >= start.Value && x.Created < endExclusive!.Value)
@@ -88,7 +88,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                         x.JobAdvertisement.Material.NameEn
                     ),
 
-                    Status = x.Status, 
+                    Status = x.ApplicationStatus, 
                     WorkShedule = x.JobAdvertisement.WorkShedule, 
                     Date = x.Created, 
 

@@ -1,9 +1,7 @@
-﻿
-
-using GradeX.Domain.Entities.Students;
+﻿using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.Teachers;
 
-namespace GradeX.Domain.Entities.School
+namespace GradeX.Domain.Entities.Attendance
 {
     public class Attendance : BaseAuditableEntity
     {
@@ -24,5 +22,6 @@ namespace GradeX.Domain.Entities.School
 
         // ⭐ وقت التأخير
         public TimeSpan? DelayTime { get; set; }
+        public virtual ICollection<AttendanceAttachment> Attachments { get; set; } = new HashSet<AttendanceAttachment>();
     }
 }

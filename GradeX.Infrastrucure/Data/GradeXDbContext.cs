@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities;
+using GradeX.Domain.Entities.Attendance;
 using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.LookUps.City;
@@ -42,6 +43,11 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     #endregion
 
+    #region Attendance 
+    public DbSet<Attendance> Attendances { get; set; }
+    public DbSet<AttendanceAttachment> AttendanceAttachments { get; set; }
+    #endregion
+
     #region School
     public DbSet<GradeX.Domain.Entities.School.School> Schools { get; set; }
     public DbSet<GradeX.Domain.Entities.School.LicensesAttachment> LicensesAttachments { get; set; }
@@ -58,7 +64,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
-    public DbSet<Domain.Entities.School.Attendance> Attendances { get; set; }
+    
     public DbSet<Domain.Entities.School.Offer> Offers { get; set; }
     public DbSet<Domain.Entities.School.OfferCondition> OfferConditions { get; set; }
 
@@ -148,7 +154,6 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignment> TeacherAssignments { get; set; }
 
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherFavoriteJobAdvertisement> TeacherFavoriteJobAdvertisements { get; set; }
-    public DbSet<GradeX.Domain.Entities.Teachers.TeacherApplicationJob> TeacherApplicationJobs { get; set; }
 
     #endregion
     #region Student
