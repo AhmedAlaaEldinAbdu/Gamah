@@ -39,7 +39,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto
 
         public ApplicationStatus? ApplicationStatus { get; set; }
 
-        public int ExperienceYears { get; set; }  // عدد سنين الخيره
+        public double ExperienceYears { get; set; }  // عدد سنين الخيره
         public List<QualificationDto>? lKQualificationDtos { get; set; }
     }
 
