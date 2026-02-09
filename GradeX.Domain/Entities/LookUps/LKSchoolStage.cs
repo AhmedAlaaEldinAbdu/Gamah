@@ -12,8 +12,6 @@ namespace GradeX.Domain.Entities.LookUps
 
         public virtual ICollection<SchoolStage> SchoolStages { get; set; } = new HashSet<SchoolStage>();
         public virtual ICollection<JobAdvertisementSchoolStage> JobAdvertisementSchoolStage { get; set; } = new HashSet<JobAdvertisementSchoolStage>();
-        public virtual ICollection<ApplicationsJobAdvertisement> ApplicationsJobAdvertisements { get; set; } = new HashSet<ApplicationsJobAdvertisement>(); //المزايا
-
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>(); // الحصص
         public virtual ICollection<Grade> Grades { get; set; } = new HashSet<Grade>();
         public virtual ICollection<RegistrationAdvertisement> RegistrationAdvertisements { get; set; } = new HashSet<RegistrationAdvertisement>();

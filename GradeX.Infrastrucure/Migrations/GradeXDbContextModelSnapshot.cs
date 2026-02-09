@@ -2057,7 +2057,7 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("ApplicationStatus")
+                    b.Property<int>("ApplicationStatus")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Created")
@@ -2066,16 +2066,10 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("ExperienceYears")
-                        .HasColumnType("int");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
                     b.Property<Guid>("JobAdvertisementId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("LKSchoolStageId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("LastModified")
@@ -2084,8 +2078,14 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("MeetingLink")
+                    b.Property<string>("Note")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("NoticePeriod")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("NoticePeriodDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ResumeFile")
                         .HasColumnType("nvarchar(max)");
@@ -2093,23 +2093,12 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid?>("TeacherId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("TransferDuration")
-                        .HasColumnType("int");
-
                     b.Property<bool>("UseProfileResume")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("WorkShedule")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("WorksInAnotherSchool")
                         .HasColumnType("bit");
 
                     b.HasKey("Id");
 
                     b.HasIndex("JobAdvertisementId");
-
-                    b.HasIndex("LKSchoolStageId");
 
                     b.HasIndex("TeacherId");
 
@@ -4635,6 +4624,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<DateTime>("InterviewDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool?>("IsConfirmed")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -4794,65 +4786,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Teachers", (string)null);
-                });
-
-            modelBuilder.Entity("GradeX.Domain.Entities.Teachers.TeacherApplicationJob", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("CreatedById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<Guid>("JobAdvertismentId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("LastModified")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("LastModifiedById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Note")
-                        .HasMaxLength(1000)
-                        .HasColumnType("nvarchar(1000)");
-
-                    b.Property<int>("NoticePeriod")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("NoticePeriodDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("ResumeFile")
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<int>("Status")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(3);
-
-                    b.Property<Guid>("TeacherId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<bool>("UseProfileResume")
-                        .HasColumnType("bit");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("JobAdvertismentId");
-
-                    b.HasIndex("TeacherId", "JobAdvertismentId")
-                        .IsUnique();
-
-                    b.ToTable("TeacherApplicationJobs", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Teachers.TeacherAssignment", b =>
@@ -6282,19 +6215,12 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
-                        .WithMany("ApplicationsJobAdvertisements")
-                        .HasForeignKey("LKSchoolStageId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
                     b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
                         .WithMany("ApplicationsJobAdvertisements")
                         .HasForeignKey("TeacherId")
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("JobAdvertisement");
-
-                    b.Navigation("LKSchoolStage");
 
                     b.Navigation("Teacher");
                 });
@@ -7303,25 +7229,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("GradeX.Domain.Entities.Teachers.TeacherApplicationJob", b =>
-                {
-                    b.HasOne("GradeX.Domain.Entities.School.JobAdvertisement", "JobAdvertisement")
-                        .WithMany("TeacherApplicationJobs")
-                        .HasForeignKey("JobAdvertismentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
-                        .WithMany("TeacherApplicationJobs")
-                        .HasForeignKey("TeacherId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("JobAdvertisement");
-
-                    b.Navigation("Teacher");
-                });
-
             modelBuilder.Entity("GradeX.Domain.Entities.Teachers.TeacherAssignment", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
@@ -7838,8 +7745,6 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKSchoolStage", b =>
                 {
-                    b.Navigation("ApplicationsJobAdvertisements");
-
                     b.Navigation("ExperainceStages");
 
                     b.Navigation("Grades");
@@ -7944,8 +7849,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("JobAdvertismentPersonalSkills");
 
                     b.Navigation("JobAdvertismentTechnicalSkills");
-
-                    b.Navigation("TeacherApplicationJobs");
 
                     b.Navigation("TeacherFavoriteJobAdvertisements");
                 });
@@ -8155,8 +8058,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("StudentInterviews");
 
                     b.Navigation("SupervisedInterviews");
-
-                    b.Navigation("TeacherApplicationJobs");
 
                     b.Navigation("TeacherAssignments");
 
