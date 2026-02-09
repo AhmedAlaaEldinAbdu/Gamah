@@ -1,4 +1,6 @@
-﻿using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
+﻿using GradeX.Application.Common.Helpers;
+using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
+using System.Collections.Generic;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById
 {
@@ -19,7 +21,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                     // ExperienceYears = x.ExperienceYears,
                      JobAdvertisementId = x.JobAdvertisementId,
                      ResumeFile = x.UseProfileResume ? x.Teacher.ResumeFile : x.ResumeFile,
-                     //WorkShedule = x.WorkShedule,
+                    WorkShedule = x.JobAdvertisement.WorkShedule,
                      TeacherId = x.TeacherId,
                      UseProfileResume = x.UseProfileResume,
                      LKCountryId = x.Teacher.User.LKCountryId,
@@ -48,6 +50,15 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
 
             if (entity == null)
                 return ResponseResult<ApplicationsJobAdvertisementDto>.Error("NOT_FOUND");
+
+                var experiences = _unitOfWork
+                    .Repository<Experaince>()
+                    .GetAllAsTracking(e => e.TeacherId == entity.TeacherId && !e.IsDeleted)
+                    .ToList();
+
+                entity.ExperienceYears =
+                    ExperienceHelper.CalculateExperienceYears(experiences);
+            
 
 
             return ResponseResult<ApplicationsJobAdvertisementDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
