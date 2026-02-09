@@ -19,7 +19,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Attendance
                    .OnDelete(DeleteBehavior.Restrict);
 
             // School Relation
-            builder.HasOne(x => x.School)
+            builder.HasOne(x => x.SchoolBranch)
                    .WithMany(s => s.RequestEarlyLeaves)
                    .HasForeignKey(x => x.SchoolBranchId)
                    .OnDelete(DeleteBehavior.Restrict);
