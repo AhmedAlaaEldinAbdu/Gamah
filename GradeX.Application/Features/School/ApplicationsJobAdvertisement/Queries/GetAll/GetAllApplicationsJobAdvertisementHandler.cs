@@ -15,10 +15,10 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                 && (request.Request.ApplicationStatus != null ? x.ApplicationStatus == request.Request.ApplicationStatus : x.ApplicationStatus == ApplicationStatus.Pending)
                 && x.IsDeleted == false
                 && (string.IsNullOrEmpty(request.Request.Search) || x.Teacher.User.FullName.Contains(request.Request.Search))
-                && (request.Request.WorkShedule == null || x.WorkShedule == request.Request.WorkShedule)
+                && (request.Request.WorkShedule == null || x.JobAdvertisement.WorkShedule == request.Request.WorkShedule)
                 && (request.Request.NationalityId == null || x.Teacher.NationalityId == request.Request.NationalityId)
                 && (request.Request.LKQualificationId == null || x.Teacher.Qualifications.Select(x => x.Id).ToList().Contains(LKQualificationId))
-                && (request.Request.ExperienceYears == null || x.ExperienceYears == request.Request.ExperienceYears)
+            //   && (request.Request.ExperienceYears == null || ( DateTime.UtcNow.Year -  x.Teacher.Qualifications.Select(x=> x.GraduationYear).FirstOrDefault()) == request.Request.ExperienceYears)
                 , request.Request.PageIndex, request.Request.PageSize, ref pagination)
                 .Select(x => new ApplicationsJobAdvertisementDto()
                 {
@@ -27,20 +27,15 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                     PhoneNumber = x.Teacher.User.PhoneNumber ?? "",
                     Email = x.Teacher.User.Email ?? "",
                     ApplicationStatus = x.ApplicationStatus,
-                    ExperienceYears = x.ExperienceYears,
+                  //  ExperienceYears = x.ExperienceYears,
                     JobAdvertisementId = x.JobAdvertisementId,
                     ResumeFile = x.UseProfileResume ? x.Teacher.ResumeFile : x.ResumeFile,
-                    WorkShedule = x.WorkShedule,
-                    WorksInAnotherSchool = x.WorksInAnotherSchool,
-                    TransferDuration = x.TransferDuration,
+                    WorkShedule = x.JobAdvertisement.WorkShedule,
                     TeacherId = x.TeacherId,
                     UseProfileResume = x.UseProfileResume,
                     LKCountryId = x.Teacher.User.LKCountryId,
                     lKCountryNameAr = x.Teacher.User.lKCountries.ArabicName ?? "",
                     lKCountryNameEn = x.Teacher.User.lKCountries.EnglishName ?? "",
-                    LKSchoolStageId = x.LKSchoolStageId,
-                    LKSchoolStageNameAr = x.LKSchoolStage.ArabicName ?? "",
-                    LKSchoolStageNameEn = x.LKSchoolStage.EnglishName ?? "",
                     NationalityId = x.Teacher.NationalityId,
                     NationalityNameAr = x.Teacher.Nationality.ArabicName ?? "",
                     NationalityNameEn = x.Teacher.Nationality.EnglishName ?? "",
@@ -53,7 +48,6 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                     StreetName = x.Teacher.User.StreetName ?? "",
                     BuildingNumber = x.Teacher.User.BuildingNumber ?? "",
                     DistrictName = x.Teacher.User.DistrictName ?? "",
-                    MeetingLink = x.MeetingLink ?? "",
                     lKQualificationDtos = x.Teacher.Qualifications.Where(x => !x.IsDeleted)
                      .Select(x => new Dto.QualificationDto()
                      {
