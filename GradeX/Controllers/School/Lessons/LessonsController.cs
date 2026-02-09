@@ -6,6 +6,7 @@ using GradeX.Application.Features.School.Lessons.Dto;
 using GradeX.Application.Features.School.Lessons.Queries.GetAll;
 using GradeX.Application.Features.School.Lessons.Queries.GetById;
 using GradeX.Application.Features.School.Lessons.Queries.GetByStudentId;
+using GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School.Lessons
@@ -54,6 +55,13 @@ namespace GradeX.Controllers.School.Lessons
         public async Task<IActionResult> GetByStudentId(Guid studentId ,[FromQuery] GetLessonsByStudentIdRequest dto)
         {
             var result = await _mediator.Send(new GetLessonsByStudentIdQuery(dto, studentId));
+            return Ok(result);
+        }
+
+        [HttpGet("teacherId")]
+        public async Task<IActionResult> GetByTeacherId(Guid teacherId, [FromQuery] GetLessonsByTeacherIdRequest dto)
+        {
+            var result = await _mediator.Send(new GetLessonsByTeacherIdQuery(teacherId , dto));
             return Ok(result);
         }
     }

@@ -27,7 +27,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Create
                     BookId = id
                 }).ToList()
             };
-
+            entity.Teacher.SchoolBrancheId = request.Dto.SchoolBranchesId;
 
             await _unitOfWork.Repository<TeacherAssignment>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();

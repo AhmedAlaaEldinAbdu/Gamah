@@ -10,6 +10,10 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
         {
             _unitOfWork = unitOfWork;
 
+            RuleFor(x => x.Status)
+           .Must(status => Enum.IsDefined(typeof(AttendanceStatus), status))
+           .WithMessage("Invalid AttendanceStatus value.");
+
             RuleFor(s => s)
            .Must(s =>
            {

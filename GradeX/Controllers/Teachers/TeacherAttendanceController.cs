@@ -1,11 +1,15 @@
 ﻿using GradeX.Api.Controllers;
+using GradeX.Application.Features.Student.Attendance.Queries.GetStatusByStudentId;
 using GradeX.Application.Features.Teachers.Attendance.Command.Create;
 using GradeX.Application.Features.Teachers.Attendance.Command.CreateList;
 using GradeX.Application.Features.Teachers.Attendance.Command.Edit;
+using GradeX.Application.Features.Teachers.Attendance.Command.TeachCheckIn;
+using GradeX.Application.Features.Teachers.Attendance.Command.TeacherCheckOut;
 using GradeX.Application.Features.Teachers.Attendance.Dto;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetAll;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBranchId;
+using GradeX.Application.Features.Teachers.Attendance.Queries.GetStatusByTeacherId;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Teachers
@@ -55,8 +59,26 @@ namespace GradeX.Controllers.Teachers
             var result = await _mediator.Send(new GetAttendsBySchoolBranchIdQuery(request));
             return Ok(result.Data);
         }
+        [HttpGet("Status/{teacherId:guid}")]
+        public async Task<IActionResult> GetAttendanceStatus(Guid teacherId, DateTime? date = null)
+        {
+            var result = await _mediator.Send(new GetAttendanceStatusByTeacherIdQuery(new GetAttendanceStatusByTeacherIdRequest() { TeacherId = teacherId, Date = date }));
+            return Ok(result.Data);
+        }
 
+        [HttpPost("Check-in")]
+        public async Task<IActionResult> Check_In([FromBody] PostTeacherCheck_InRequest dto)
+        {
+            var result = await _mediator.Send(new PostTeacherCheck_InCommand(dto));
+            return Ok(result);
+        }
 
+        [HttpPost("Check-out")]
+        public async Task<IActionResult> Check_Out([FromBody] PostTeacherCheck_OutRequest dto)
+        {
+            var result = await _mediator.Send(new PostTeacherCheck_OutCommand(dto));
+            return Ok(result);
+        }
     }
 
 }

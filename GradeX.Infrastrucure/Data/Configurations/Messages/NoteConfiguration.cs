@@ -34,7 +34,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Notes
             builder.HasOne(x => x.Student)
                    .WithMany(s => s.Notes)
                    .HasForeignKey(x => x.StudentId)
-                   .OnDelete(DeleteBehavior.Cascade);
+                   .OnDelete(DeleteBehavior.Restrict);
 
             // Attachments
             builder.HasMany(x => x.NoteAttachments)

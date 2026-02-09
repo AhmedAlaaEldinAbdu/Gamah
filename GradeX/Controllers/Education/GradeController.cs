@@ -25,6 +25,12 @@ namespace GradeX.API.Controllers.Education
             var result = await _mediator.Send(query);
             return Ok(result);
         }
+        [HttpGet("GetAllTeacherGreade")]
+        public async Task<IActionResult> GetAllTeacherGreade()
+        {
+            var result = await _mediator.Send(new GetAllTeacherGreadeQuery());
+            return Ok(result);
+        }
 
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetById(Guid id)

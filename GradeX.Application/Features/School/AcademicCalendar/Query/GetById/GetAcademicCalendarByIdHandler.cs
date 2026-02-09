@@ -24,14 +24,14 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetById
                     GradeId = c.GradeId,
                     GradeNameAr = c.Grade.NameAr ?? "",
                     GradeNameEn = c.Grade.NameEn ?? "",
-                    DaySchedules = c.DaySchedules.Select(d => new AcademicDayScheduleDto()
+                    DaySchedules = c.DaySchedules.Where(x=> !x.IsDeleted).Select(d => new AcademicDayScheduleDto()
                     {
                         Id = d.Id,
                         DayEndTime = d.DayEndTime,
                         DayStartTime = d.DayStartTime,
                         Days = d.Days.Select(x=> x.Day).ToList(),
                     }).ToList(),
-                    Assemblies = c.Assemblies.Select(a => new AcademicTimePeriodDto()
+                    Assemblies = c.Assemblies.Where(x => !x.IsDeleted).Select(a => new AcademicTimePeriodDto()
                     {
                         Id =a.Id,
                         StartTime = a.StartTime,
@@ -39,7 +39,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetById
                         EndTime = a.EndTime,
                         Days = a.Days.Select(x=> x.Day).ToList()
                     }).ToList(),
-                    Breakfasts = c.Breakfasts.Select(a => new AcademicTimePeriodDto()
+                    Breakfasts = c.Breakfasts.Where(x => !x.IsDeleted).Select(a => new AcademicTimePeriodDto()
                     {
                         Id = a.Id,
                         StartTime = a.StartTime,
@@ -47,7 +47,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetById
                         EndTime = a.EndTime,
                         Days = a.Days.Select(x => x.Day).ToList()
                     }).ToList(),
-                    Breaks = c.Breaks.Select(a => new AcademicTimePeriodDto()
+                    Breaks = c.Breaks.Where(x => !x.IsDeleted).Select(a => new AcademicTimePeriodDto()
                     {
                         Id = a.Id,
                         StartTime = a.StartTime,

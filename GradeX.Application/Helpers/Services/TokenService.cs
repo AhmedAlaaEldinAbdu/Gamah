@@ -14,20 +14,17 @@ namespace Services.SharedServices.Auth
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly JwtSettings _jwtSettings;
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly RoleManager<ApplicationRole> _roleManager;
+
 
 
         public TokenService(
             UserManager<ApplicationUser> userManager,
-            IOptions<JwtSettings> jwtSettings,
-            IUnitOfWork unitOfWork,
-            RoleManager<ApplicationRole> roleManager)
+            IOptions<JwtSettings> jwtSettings)
+   
         {
             _userManager = userManager;
             _jwtSettings = jwtSettings.Value;
-            _unitOfWork = unitOfWork;
-            _roleManager = roleManager;
+
         }
 
         public string GenerateOtp()
@@ -51,17 +48,17 @@ namespace Services.SharedServices.Auth
             var roles = await _userManager.GetRolesAsync(user);
             claims.AddRange(roles.Select(r => new Claim(ClaimTypes.Role, r)));
 
-            if (roles.Any())
-            {
-                var permissions = await _unitOfWork.Repository<RolePermission>()
-                    .GetAllAsNoTracking(x => true)
-                    .Where(rp => roles.Contains(rp.Role.Name))
-                    .Select(rp => rp.Permission.code)
-                    .Distinct()
-                    .ToListAsync();
+            //if (roles.Any())
+            //{
+            //    var permissions = await _unitOfWork.Repository<RolePermission>()
+            //        .GetAllAsNoTracking(x => true)
+            //        .Where(rp => roles.Contains(rp.Role.Name))
+            //        .Select(rp => rp.Permission.code)
+            //        .Distinct()
+            //        .ToListAsync();
 
-                claims.AddRange(permissions.Select(p => new Claim("Permission", p)));
-            }
+            //    claims.AddRange(permissions.Select(p => new Claim("Permission", p)));
+            //}
 
             var key = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(_jwtSettings.Key)
