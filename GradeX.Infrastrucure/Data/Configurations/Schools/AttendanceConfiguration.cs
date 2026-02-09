@@ -1,5 +1,4 @@
-﻿
-using GradeX.Domain.Entities.School;
+﻿using GradeX.Domain.Entities.Attendance;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -16,14 +15,19 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools
 
             // Relationships
             builder.HasOne(la => la.Teacher)
-                .WithMany(f => f.Attendances)
+                .WithMany(t => t.Attendances)
                 .HasForeignKey(la => la.TeacherId)
                 .OnDelete(DeleteBehavior.SetNull);
 
             builder.HasOne(la => la.Student)
-               .WithMany(f => f.Attendances)
+               .WithMany(s => s.Attendances)
                .HasForeignKey(la => la.StudentId)
                .OnDelete(DeleteBehavior.SetNull);
+
+            builder.HasMany(la => la.Attachments)
+               .WithOne(s => s.Attendance)
+               .HasForeignKey(la => la.AttendanceId)
+               .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

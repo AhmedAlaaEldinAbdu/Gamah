@@ -7,14 +7,14 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
     {
         public async Task<TeacherResponseResult<bool>> Handle(DeleteApplyForJobAdvertismentCommand request, CancellationToken cancellationToken)
         {
-            var applicationJob = _unitOfWork.Repository<Domain.Entities.Teachers.TeacherApplicationJob>()
+            var applicationJob = _unitOfWork.Repository<ApplicationsJobAdvertisement>()
                 .GetAllAsNoTracking(a => a.Id == request.Id)
                 .FirstOrDefault();
 
             if (applicationJob == null)
                 throw new NotFoundException("NotFound");
 
-            await _unitOfWork.Repository<Domain.Entities.Teachers.TeacherApplicationJob>().DeleteAsync(applicationJob);
+            await _unitOfWork.Repository<ApplicationsJobAdvertisement>().DeleteAsync(applicationJob);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

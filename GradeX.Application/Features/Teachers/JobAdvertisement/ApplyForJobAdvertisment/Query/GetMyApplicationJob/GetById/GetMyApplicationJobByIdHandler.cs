@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             var lang = _currentLanguage.Language;
 
 
-            var dto = await _unitOfWork.Repository<TeacherApplicationJob>()
+            var dto = await _unitOfWork.Repository<ApplicationsJobAdvertisement>()
                 .GetAllAsNoTracking(x => x.Id == request.ApplicationJobId)
                 .AsSplitQuery()
                 .Select(application => new GetMyApplicationJobByIdDto
@@ -37,6 +37,13 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                     Address = application.JobAdvertisement.SchoolBranches.Address ?? "",
 
                     JobAdvertisementId = application.JobAdvertisement.Id,
+                    ApplicationStatus = (ApplicationStatus)application.JobAdvertisement.ApplicationsJobAdvertisements.Where(a => a.Id == application.Id).Select(a => a.ApplicationStatus).FirstOrDefault(),
+
+                    InterviewId = application.JobAdvertisement.Interviews.Select(j => j.Id).FirstOrDefault(),
+                    InterviewDate = application.JobAdvertisement.Interviews.Select(j => j.InterviewDate).FirstOrDefault(),
+                    StartTime = application.JobAdvertisement.Interviews.Select(j => j.StartTime).FirstOrDefault(),
+                    EndTime = application.JobAdvertisement.Interviews.Select(j => j.EndTime).FirstOrDefault(),
+
                     Salary = application.JobAdvertisement.Salary,
                     MinimumSalary = application.JobAdvertisement.MinimumSalary ?? 0,
                     MaximumSalary = application.JobAdvertisement.MaximumSalary ?? 0,

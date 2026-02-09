@@ -25,6 +25,100 @@ namespace GradeX.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.Attendance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeSpan?>("CheckInTime")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan?>("CheckOutTime")
+                        .HasColumnType("time");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan?>("DelayTime")
+                        .HasColumnType("time");
+
+                    b.Property<string>("EarlyLeaveReason")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan?>("EarlyLeaveTime")
+                        .HasColumnType("time");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("TeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.ToTable("Attendances", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.AttendanceAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AttendanceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttendanceId");
+
+                    b.ToTable("AttendanceAttachments");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Books.Book", b =>
                 {
                     b.Property<Guid>("Id")
@@ -2020,63 +2114,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("TeacherId");
 
                     b.ToTable("ApplicationsJobAdvertisements", (string)null);
-                });
-
-            modelBuilder.Entity("GradeX.Domain.Entities.School.Attendance", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<TimeSpan?>("CheckInTime")
-                        .HasColumnType("time");
-
-                    b.Property<TimeSpan?>("CheckOutTime")
-                        .HasColumnType("time");
-
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("CreatedById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
-
-                    b.Property<TimeSpan?>("DelayTime")
-                        .HasColumnType("time");
-
-                    b.Property<string>("EarlyLeaveReason")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<TimeSpan?>("EarlyLeaveTime")
-                        .HasColumnType("time");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime?>("LastModified")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("LastModifiedById")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("StudentId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("TeacherId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("StudentId");
-
-                    b.HasIndex("TeacherId");
-
-                    b.ToTable("Attendances", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.FinancialData", b =>
@@ -5631,6 +5668,34 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.Attendance", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("Attendances")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
+                        .WithMany("Attendances")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.AttendanceAttachment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Attendance.Attendance", "Attendance")
+                        .WithMany("Attachments")
+                        .HasForeignKey("AttendanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attendance");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Books.Book", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Books.BookGrade", "BookGrade")
@@ -6233,23 +6298,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("JobAdvertisement");
 
                     b.Navigation("LKSchoolStage");
-
-                    b.Navigation("Teacher");
-                });
-
-            modelBuilder.Entity("GradeX.Domain.Entities.School.Attendance", b =>
-                {
-                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
-                        .WithMany("Attendances")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
-                        .WithMany("Attendances")
-                        .HasForeignKey("TeacherId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.Navigation("Student");
 
                     b.Navigation("Teacher");
                 });
@@ -7583,6 +7631,11 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.Attendance", b =>
+                {
+                    b.Navigation("Attachments");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Books.Book", b =>

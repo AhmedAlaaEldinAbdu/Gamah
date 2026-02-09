@@ -1,6 +1,4 @@
-﻿
-
-using GradeX.Application.Common.Response.Exceptions;
+﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Attendance.Dto;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 
@@ -21,25 +19,25 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.TeachCheckIn
             }
             var date = request.Request.Date.Date;
             var nextDate = date.AddDays(1);
-            var attendance = _unitOfWork.Repository<Domain.Entities.School.Attendance>()
+            var attendance = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
               .GetAllAsTracking(x => x.TeacherId == request.Request.TeacherId && x.Date >= date &&  x.Date < nextDate)
               .FirstOrDefault();
 
             if(attendance != null)
             {
                 attendance.CheckInTime = request.Request.CheckInTime;
-                await _unitOfWork.Repository<Domain.Entities.School.Attendance>().UpdateAsync(attendance);
+                await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().UpdateAsync(attendance);
             }
             else
             {
-                attendance = new Domain.Entities.School.Attendance()
+                attendance = new Domain.Entities.Attendance.Attendance()
                 {
                     TeacherId = request.Request.TeacherId,
                     CheckInTime = request.Request.CheckInTime,
                     Date = request.Request.Date,
                     Status = AttendanceStatus.Present
                 };
-                await _unitOfWork.Repository<Domain.Entities.School.Attendance>().AddAsync(attendance);
+                await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().AddAsync(attendance);
 
             }
 

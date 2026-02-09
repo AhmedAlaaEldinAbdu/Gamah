@@ -1,5 +1,4 @@
-﻿
-using GradeX.Application.Features.Student.Attendance.Dto;
+﻿using GradeX.Application.Features.Student.Attendance.Dto;
 
 namespace GradeX.Application.Features.Student.Attendance.Command.Create
 {
@@ -23,7 +22,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.Create
            }).WithMessage("StudentNotFound")
           .Must(s =>
           {
-              var entity = _unitOfWork.Repository<Domain.Entities.School.Attendance>().GetAllAsNoTracking(x => !x.IsDeleted && x.StudentId == s.StudentId && x.Date == s.Date).FirstOrDefault();
+              var entity = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().GetAllAsNoTracking(x => !x.IsDeleted && x.StudentId == s.StudentId && x.Date == s.Date).FirstOrDefault();
 
               return entity == null;
 

@@ -1,7 +1,4 @@
-﻿
-
-
-using GradeX.Application.Features.Student.Attendance.Dto;
+﻿using GradeX.Application.Features.Student.Attendance.Dto;
 
 namespace GradeX.Application.Features.Student.Attendance.Command.CreateList
 {
@@ -10,7 +7,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.CreateList
         public async Task<ResponseResult<CreateStudentAttendanceListResponse>> Handle(CreateStudentAttendanceListCommand request, CancellationToken cancellationToken)
         {
 
-            var list = new List<Domain.Entities.School.Attendance>();
+            var list = new List<Domain.Entities.Attendance.Attendance>();
             foreach(var item in request.Request)
             {
                 var student = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == item.StudentId).FirstOrDefault();
@@ -19,7 +16,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.CreateList
                 {
                     return ResponseResult<CreateStudentAttendanceListResponse>.Error($"SrudentNotFound{item.StudentId}");
                 }
-                var attend =  new Domain.Entities.School.Attendance()
+                var attend =  new Domain.Entities.Attendance.Attendance()
                 {
                     StudentId = item.StudentId,
                     Date = item.Date,
@@ -46,7 +43,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.CreateList
             }
             if (list.Any())
             {
-                await _unitOfWork.Repository<Domain.Entities.School.Attendance>().AddRangeAsync(list);
+                await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().AddRangeAsync(list);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
             }

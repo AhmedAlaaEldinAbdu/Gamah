@@ -44,7 +44,7 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<StudentHomework.StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework.StudentHomework>(); // واجب الطالب
         public virtual ICollection<StudentDelegation> StudentDelegations { get; set; } = new HashSet<StudentDelegation>(); // التفويض 
 
-        public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>();
+        public virtual ICollection<Attendance.Attendance> Attendances { get; set; } = new HashSet<Attendance.Attendance>();
         public virtual ICollection<MessageStudents> MessageStudents { get; set; } = new HashSet<MessageStudents>();
         public virtual ICollection<NoteStudents> NoteStudents { get; set; } = new HashSet<NoteStudents>();
 
