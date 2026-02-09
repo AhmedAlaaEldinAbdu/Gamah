@@ -34,7 +34,8 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
                           InterviewDate = x.InterviewDate,
                           StartTime = x.StartTime,
                           EndTime = x.EndTime,
-                          InterViewType = x.InterViewType
+                          InterViewType = x.InterViewType,
+                          IsConfirmed=x.IsConfirmed,
                       })
                         .ToList();
 
