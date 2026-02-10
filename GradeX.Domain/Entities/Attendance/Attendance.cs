@@ -22,5 +22,6 @@ namespace GradeX.Domain.Entities.Attendance
 
         // ⭐ وقت التأخير
         public TimeSpan? DelayTime { get; set; }
+        public virtual ICollection<RequestEarlyLeave> RequestEarlyLeaves { get; set; } = new HashSet<RequestEarlyLeave>();
     }
 }

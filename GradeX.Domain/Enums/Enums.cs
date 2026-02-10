@@ -427,3 +427,10 @@ public enum UniversityType
     Private = 2,  // خاص
     National = 3 // اهلية
 }
+
+public enum RequestStatus
+{
+    Pending = 1,
+    Approved = 2,
+    Rejected = 3
+}
