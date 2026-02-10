@@ -20,11 +20,13 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     TeacherId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    AttendanceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     SchoolBranchId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Date = table.Column<DateTime>(type: "datetime2", nullable: false),
                     FromTime = table.Column<TimeSpan>(type: "time", nullable: false),
                     ToTime = table.Column<TimeSpan>(type: "time", nullable: false),
-                    Reason = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    Reason = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
+                    Status = table.Column<int>(type: "int", nullable: false, defaultValue: 1),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CreatedById = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     LastModified = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -34,6 +36,12 @@ namespace GradeX.Infrastructure.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_RequestEarlyLeaves", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_RequestEarlyLeaves_Attendances_AttendanceId",
+                        column: x => x.AttendanceId,
+                        principalTable: "Attendances",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_RequestEarlyLeaves_SchoolBranches_SchoolBranchId",
                         column: x => x.SchoolBranchId,
@@ -79,14 +87,19 @@ namespace GradeX.Infrastructure.Migrations
                 column: "RequestEarlyLeaveId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_RequestEarlyLeaves_AttendanceId",
+                table: "RequestEarlyLeaves",
+                column: "AttendanceId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_RequestEarlyLeaves_SchoolBranchId",
                 table: "RequestEarlyLeaves",
                 column: "SchoolBranchId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RequestEarlyLeaves_TeacherId",
+                name: "IX_RequestEarlyLeaves_TeacherId_Date",
                 table: "RequestEarlyLeaves",
-                column: "TeacherId");
+                columns: new[] { "TeacherId", "Date" });
         }
 
         /// <inheritdoc />

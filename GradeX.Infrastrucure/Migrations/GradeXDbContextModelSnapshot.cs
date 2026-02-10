@@ -125,6 +125,9 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("AttendanceId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -147,12 +150,16 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Reason")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<Guid>("SchoolBranchId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
 
                     b.Property<Guid>("TeacherId")
                         .HasColumnType("uniqueidentifier");
@@ -162,9 +169,11 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AttendanceId");
+
                     b.HasIndex("SchoolBranchId");
 
-                    b.HasIndex("TeacherId");
+                    b.HasIndex("TeacherId", "Date");
 
                     b.ToTable("RequestEarlyLeaves", (string)null);
                 });
@@ -5678,6 +5687,12 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Attendance.RequestEarlyLeave", b =>
                 {
+                    b.HasOne("GradeX.Domain.Entities.Attendance.Attendance", "Attendance")
+                        .WithMany("RequestEarlyLeaves")
+                        .HasForeignKey("AttendanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranch")
                         .WithMany("RequestEarlyLeaves")
                         .HasForeignKey("SchoolBranchId")
@@ -5689,6 +5704,8 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("TeacherId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Attendance");
 
                     b.Navigation("SchoolBranch");
 
@@ -7604,6 +7621,11 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.Attendance", b =>
+                {
+                    b.Navigation("RequestEarlyLeaves");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Attendance.RequestEarlyLeave", b =>
