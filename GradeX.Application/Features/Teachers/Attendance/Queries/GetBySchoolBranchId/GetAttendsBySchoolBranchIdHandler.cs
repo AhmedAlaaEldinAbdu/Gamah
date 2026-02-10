@@ -17,7 +17,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                         && x.SchoolBrancheId == request.Request.SchoolBrancheId
                         && (request.Request.Status == null || x.Attendances.Where(x=> x.Date.Date == today.Date).FirstOrDefault().Status == request.Request.Status)
                          && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any() )
-                        && (request.Request.LKSchoolStageId == null ||  x.TeacherAssignments.Where(x=> x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x=> x.Grade.LKSchoolStageId).Contains(request.Request.LKSchoolStageId))
+                        && (request.Request.GradeId == null ||  x.TeacherAssignments.Where(x=> x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x=> x.GradeId).ToList().Contains(request.Request.GradeId ?? Guid.Empty))
                         && (request.Request.ClassroomId == null || x.TeacherAssignments.SelectMany(x => x.Classrooms).Select(x => x.ClassroomId).Contains(classRoomId))
                         && (string.IsNullOrEmpty(request.Request.Search) || x.User.FullName.Contains(request.Request.Search))
                        , request.Request.PageIndex, request.Request.PageSize, ref pagination, orderBy: x => x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault().Date, descending: false)
@@ -36,9 +36,12 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                                     ClassroomNameAr = x.Classroom.Name ?? "",
                                     ClassroomNameEn = x.Classroom.NameEn ?? ""
                                 }).ToList(),
-                                LKSchoolStageId = x.TeacherAssignments.Where(x => x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.Grade.LKSchoolStageId).FirstOrDefault(),
-                                LKSchoolStageNameAr = x.TeacherAssignments.Where(x => x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.Grade.LKSchoolStage.ArabicName ?? "").FirstOrDefault(),
-                                LKSchoolStageNameEn = x.TeacherAssignments.Where(x => x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.Grade.LKSchoolStage.EnglishName ?? "").FirstOrDefault(),
+                               Grades = x.TeacherAssignments.Select(x => x.Grade).Select(x => new TeacherGradesDto()
+                               {
+                                   GradeId = x.Id,
+                                   GradeNameAr = x.NameAr ?? "",
+                                   GradeNameEn = x.NameEn ?? ""
+                               }).ToList(),
                                 Status = x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault() != null ?(int) x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault().Status : -1 ,
                                 CreatedBy = new CreatedBy()
                                 {
