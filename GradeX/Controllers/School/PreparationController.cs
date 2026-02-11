@@ -5,6 +5,7 @@ using GradeX.Application.Features.School.Preparation.Command.Update;
 using GradeX.Application.Features.School.Preparation.Dto;
 using GradeX.Application.Features.School.Preparation.Query.GetAll;
 using GradeX.Application.Features.School.Preparation.Query.GetById;
+using GradeX.Application.Features.School.Preparation.Query.GetByIdMobile;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School
@@ -31,7 +32,15 @@ namespace GradeX.Controllers.School
             var result = await _mediator.Send(new GetPreparationByIdQuery(Id));
             return Ok(result);
         }
-
+        /// <summary>
+        /// ?? Get  by ID Mobile
+        /// </summary>
+        [HttpGet("mobile/{Id:guid}")]
+        public async Task<IActionResult> GetByIdMobile(Guid Id)
+        {
+            var result = await _mediator.Send(new GetPreparationByIdMobileQuery(Id));
+            return Ok(result);
+        }
         /// <summary>
         /// ?? Create 
         /// </summary>
