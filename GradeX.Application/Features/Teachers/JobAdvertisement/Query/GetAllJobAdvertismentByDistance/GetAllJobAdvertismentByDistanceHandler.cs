@@ -138,10 +138,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                 .Distinct()
                 .ToListAsync(cancellationToken);
 
-            if (branchIdsWithActiveAds.Count == 0)
-            {
-                throw new NotFoundException("NotFound");
-            }
+        
             #endregion
 
             #region 2) Load ONLY accepted branches that have ads (DB) + branch filters (Address, SchoolGender)
@@ -189,10 +186,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                 })
                 .ToListAsync(cancellationToken);
 
-            if (branches.Count == 0)
-            {
-                throw new NotFoundException("NotFound");
-            }
+        
             #endregion
 
             #region 3) Distance (IN MEMORY)
@@ -272,7 +266,6 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                     return new GetAllJobAdvertismentByDistanceDto
                     {
                         IsFavorite = branchJobAds.Any(j => favoriteJobIds.Contains(j.Id)),
-                        FavoriteId = branchFavorites.Select(f => (Guid?)f.Id).FirstOrDefault(),
                         SchoolBranchId = branchId,
                         SchoolName = branchInfo.Branch.SchoolName ?? "",
                         SchoolGender = branchInfo.Branch.SchoolGender,
@@ -298,7 +291,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                             Id = j.Id,
                             Name = lang.Localize(j.Name, j.NameEn),
                             QualificationType = j.QualificationType,
-
+                            FavoriteId=j.TeacherFavoriteJobAdvertisements.Select(x=>x.Id).FirstOrDefault(),
                             LKAdministrativePositionId = j.LKAdministrativePositionId ?? Guid.Empty,
                             LKAdministrativePositionName = lang.Localize(j.LKAdministrativePosition?.ArabicName, j.LKAdministrativePosition?.EnglishName),
                             LKTeacherLevelId = j.LKTeacherLevelId ?? Guid.Empty,

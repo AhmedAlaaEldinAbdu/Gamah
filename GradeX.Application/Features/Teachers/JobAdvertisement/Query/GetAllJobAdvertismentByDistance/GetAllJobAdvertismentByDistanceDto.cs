@@ -3,7 +3,6 @@
     public class GetAllJobAdvertismentByDistanceDto 
     {
         public bool IsFavorite { get; set; }
-        public Guid? FavoriteId { get; set; }
         public Guid SchoolBranchId { get; set; }
         public string SchoolName { get; set; }
         public SchoolGender SchoolGender { get; set; }
@@ -50,6 +49,7 @@
         public Guid LKAdministrativePositionId { get; set; }
         public string LKAdministrativePositionName { get; set; }
         public Guid LKTeacherLevelId { get; set; }
+        public Guid? FavoriteId { get; set; }
         public string LKTeacherLevelName { get; set; }
         public ICollection<GetAllJobAdvertismentTechnicalSkillsByDistanceDto> JobAdvertismentTechnicalSkillsDto { get; set; } = new List<GetAllJobAdvertismentTechnicalSkillsByDistanceDto>();
         public ICollection<GetAllJobAdvertismentPersonalSkillsByDistanceDto> JobAdvertismentPersonalSkillsDto { get; set; } = new List<GetAllJobAdvertismentPersonalSkillsByDistanceDto>();
