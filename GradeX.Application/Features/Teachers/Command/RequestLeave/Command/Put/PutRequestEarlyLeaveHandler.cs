@@ -1,0 +1,66 @@
+﻿using GradeX.Application.Common.Response.Exceptions;
+using GradeX.Application.Helpers.UploadHelper;
+using GradeX.Domain.Entities.Attendance;
+using Microsoft.AspNetCore.Hosting;
+
+namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
+{
+    public class PutRequestEarlyLeaveHandler(
+        IUnitOfWork _unitOfWork,
+        IWebHostEnvironment _hosting)
+        : IRequestHandler<PutRequestEarlyLeaveCommand, TeacherResponseResult<bool>>
+    {
+        public async Task<TeacherResponseResult<bool>> Handle(
+            PutRequestEarlyLeaveCommand request,
+            CancellationToken cancellationToken)
+        {
+            var entity = await _unitOfWork.Repository<RequestEarlyLeave>()
+                .GetAllAsTracking(x => x.Id == request.Id)
+                .Include(x => x.Attachments)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (entity == null)
+                throw new NotFoundException("REQUEST_NOT_FOUND");
+
+            entity.TeacherId = request.TeacherId;
+            entity.AttendanceId = request.AttendanceId;
+            entity.SchoolBranchId = request.SchoolBranchId;
+            entity.Date = request.Date;
+            entity.FromTime = request.FromTime;
+            entity.ToTime = request.ToTime;
+            entity.Reason = request.Reason ?? "";
+
+            if (request.Attachment != null)
+            {
+                var attchRepo = _unitOfWork.Repository<Domain.Entities.Attendance.EarlyLeaveAttachment>();
+
+                var oldAttch = attchRepo
+                    .GetAllAsTracking(x => x.RequestEarlyLeaveId == entity.Id)
+                    .ToList();
+
+                await attchRepo.DeleteRangeAsync(oldAttch);
+
+                var attachments = new List<EarlyLeaveAttachment>();
+
+                var path = await Upload.UploadFileSmartAsync(
+                    request.Attachment,
+                    _hosting,
+                    "RequestLeaves");
+
+                attachments.Add(new EarlyLeaveAttachment
+                {
+                    FilePath = path,
+                    FileName = request.Attachment.FileName
+                });
+            }
+
+
+            await _unitOfWork.Repository<Domain.Entities.Attendance.RequestEarlyLeave>().UpdateAsync(entity);
+
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
+            return TeacherResponseResult<bool>.Success(true, "UPDATED_SUCCESSFULLY");
+        }
+    }
+}
