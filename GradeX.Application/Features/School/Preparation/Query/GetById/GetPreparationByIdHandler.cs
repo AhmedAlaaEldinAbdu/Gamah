@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 namespace GradeX.Application.Features.School.Preparation.Query.GetById
 {
-    public class GetPreparationByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetPreparationByIdQuery, ResponseResult<Preparation.Dto.PreparationDto>>
+    public class GetPreparationByIdHandler(IUnitOfWork _unitOfWork) : 
+        IRequestHandler<GetPreparationByIdQuery, ResponseResult<Preparation.Dto.PreparationDto>>
     {
         public async Task<ResponseResult<PreparationDto>> Handle(GetPreparationByIdQuery request, CancellationToken cancellationToken)
         {
