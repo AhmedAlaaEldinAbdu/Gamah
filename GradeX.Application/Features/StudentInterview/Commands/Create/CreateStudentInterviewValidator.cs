@@ -37,9 +37,6 @@ namespace GradeX.Application.Features.StudentInterviews.Commands.Create
                 .WithMessage("InterviewDate is not valid.");
 
 
-            RuleFor(x => x.SupervisorId)
-                .NotEmpty().WithMessage("InterviewerId is required.")
-                .MustAsync(UserExists).WithMessage("Interviewer not found.");
             // مثال: منع تكرار مقابلة بنفس اليوم لنفس الطالب
             RuleFor(x => x)
                 .MustAsync(NoDuplicateInterviewSameDay)

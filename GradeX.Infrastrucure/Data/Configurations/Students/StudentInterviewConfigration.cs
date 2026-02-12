@@ -24,8 +24,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
             builder.Property(x => x.StartTime)
                    .IsRequired();
 
-            builder.Property(x => x.EndTime)
-                   .IsRequired(false);
+            builder.Property(x => x.EndTime);
 
             // علاقة الفرع
             builder.HasOne(x => x.SchoolBranches)
