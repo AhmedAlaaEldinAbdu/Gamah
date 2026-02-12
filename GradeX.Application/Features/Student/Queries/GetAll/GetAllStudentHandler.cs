@@ -10,7 +10,27 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
             var lang = request.Language?.ToLower() ?? "ar";
 
             var items = _unitOfWork.Repository<Domain.Entities.Students.Student>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x =>
+
+        // ✅ فلتر Grade
+        (!request.GradeId.HasValue || x.GradeId == request.GradeId)
+
+        // ✅ فلتر Classroom
+        && (!request.ClassroomId.HasValue || x.ClassroomId == request.ClassroomId.Value)
+
+        // ✅ فلتر CreatedBy
+        && (!request.Createby.HasValue || x.CreatedById == request.Createby.Value)
+
+        // ✅ فلتر التاريخ
+        && (!request.Date.HasValue || x.Created.Date == request.Date.Value.Date)
+
+        // ✅ فلتر الاسم
+        && (string.IsNullOrWhiteSpace(request.StudentName)
+            || x.FirstName.Contains(request.StudentName)
+            || x.SecondName.Contains(request.StudentName)
+            || x.ThirdName.Contains(request.StudentName)
+            || x.FourthName.Contains(request.StudentName)
+        ), request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new StudentDto
                       {
                           Id = x.Id,

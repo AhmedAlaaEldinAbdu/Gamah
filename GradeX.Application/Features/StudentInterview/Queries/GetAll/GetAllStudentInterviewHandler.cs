@@ -10,7 +10,21 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<StudentInterview>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>
+                        (!request.GradeId.HasValue || x.Student.GradeId == request.GradeId)
+
+     
+        && (!request.Date.HasValue || x.InterviewDate.Date == request.Date.Value.Date)
+
+        // ✅ فلتر الاسم
+        && (string.IsNullOrWhiteSpace(request.StudentName)
+            || x.Student.FirstName.Contains(request.StudentName)
+            || x.Student.SecondName.Contains(request.StudentName)
+            || x.Student.ThirdName.Contains(request.StudentName)
+            || x.Student.FourthName.Contains(request.StudentName)
+        )
+
+                , request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new StudentInterviewDto
                       {
                           Id = x.Id,
