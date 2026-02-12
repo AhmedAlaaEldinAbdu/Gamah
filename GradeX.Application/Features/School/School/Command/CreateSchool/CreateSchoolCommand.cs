@@ -1,12 +1,6 @@
-﻿using GradeX.Application.Common.Response;
-using GradeX.Application.Features.School.School.Queries.GetById;
+﻿using GradeX.Application.Features.School.School.Queries.GetById;
 using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.Education;
-using GradeX.Domain.Entities.LookUps;
-using GradeX.Domain.Entities.School;
 using Microsoft.AspNetCore.Hosting;
-using System;
-using System.Reflection.PortableExecutable;
 
 namespace GradeX.Application.Features.School.School.Command.CreateSchool
 {
@@ -25,19 +19,11 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
             {
                 if (request == null)
                     return Ardalis.Result.Result.Error("NODATA_PROVIDED");
-
-   
-
-     
-
-        
-
-            
                 var school = new Domain.Entities.School.School
                 {
                     NameAr = request.createSchoolDto.NameAr,
                     NameEn = request.createSchoolDto.NameEn,
-                   
+
                     FoundingDate = request.createSchoolDto.FoundingDate,
                     Description = request.createSchoolDto.Description,
                     Services = request.createSchoolDto.Services,
@@ -52,10 +38,10 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     OtherBranches = request.createSchoolDto.OtherBranches,
                     SchoolStatus = request.createSchoolDto.SchoolStatus,
                     SchoolGender = request.createSchoolDto.SchoolGender,
-                   AcademicSystemSchools=request.createSchoolDto.AcademicSystemIds.Select(a=> new AcademicSystemSchool
-                   {
-                       AcademicSystemId=a
-                   }).ToList(),
+                    AcademicSystemSchools = request.createSchoolDto.AcademicSystemIds.Select(a => new AcademicSystemSchool
+                    {
+                        AcademicSystemId = a
+                    }).ToList(),
                     AcademicSubSystemSchools = request.createSchoolDto.subSystemIds.Select(a => new AcademicSubSystemSchool
                     {
                         AcademicSubSystemId = a
@@ -108,10 +94,6 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                         var path = await Upload.UploadFileSmartAsync(
                          attachment.AttachmentFile, _hosting, "Schools/" + Guid.NewGuid() + "LicensesAttachments");
 
-                        if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                        {
-                            return Ardalis.Result.Result.Error(path);
-                        }
                         school.LicensesAttachments.Add(new LicensesAttachment
                         {
                             AttachmentName = attachment.AttachmentName,
@@ -184,9 +166,6 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                                     $"Facilities/{facilityDto.ArabicName}/Attachments"
                                 );
 
-                                if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                                    return Ardalis.Result.Result.Error(path);
-
                                 facilityToAdd.LicensesAttachmentsFacilities.Add(new LicensesAttachmentsFacilities
                                 {
                                     AttachmentName = attach.AttachmentName,
@@ -207,7 +186,7 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     foreach (var branch in request.createSchoolDto.SchoolBranches)
                     {
                         var country = await _unitOfWork.LKRepository<LKCountries>().GetByIdAsync(branch.LKCountryId);
-                        var countryCode = country?.CountryCode ?? "XX"; 
+                        var countryCode = country?.CountryCode ?? "XX";
 
                         // توليد الكود من أول حرفين من المدينة + سنة تأسيس المدرسة + رقمين عشوائيين
                         var cityCode = branch.City.Length >= 2 ? branch.City.Substring(0, 2).ToUpper() : branch.City.ToUpper();
