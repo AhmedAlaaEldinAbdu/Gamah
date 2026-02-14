@@ -1,11 +1,8 @@
-
-using GradeX.Api.Controllers;
 using GradeX.Application.Features.RequestAppointments.Commands.Create;
 using GradeX.Application.Features.RequestAppointments.Commands.Delete;
 using GradeX.Application.Features.RequestAppointments.Commands.Update;
 using GradeX.Application.Features.RequestAppointments.Queries.GetAll;
 using GradeX.Application.Features.RequestAppointments.Queries.GetById;
-using Microsoft.AspNetCore.Mvc;
 
 
 public class RequestAppointmentController : BaseController

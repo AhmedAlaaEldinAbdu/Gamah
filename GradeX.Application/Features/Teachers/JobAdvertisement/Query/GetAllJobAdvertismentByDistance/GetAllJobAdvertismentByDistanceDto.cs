@@ -16,6 +16,7 @@
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
         public double DistanceKm { get; set; }
+        public ICollection<GetAllJobAdvertismentByBranchSchoolAttachmentDto> SchoolImageAttacments { get; set; } = new List<GetAllJobAdvertismentByBranchSchoolAttachmentDto>();
         public virtual ICollection<GetAllJobAdvertismentByBranchDto> JobAdvertisments { get; set; } = new List<GetAllJobAdvertismentByBranchDto>();
     }
     public class GetJobAdvertismentByDistanceSubAcadmicSystemDto
@@ -59,6 +60,11 @@
         public ICollection<GetAllJobAdvertisementSchoolStageByDistanceDto> JobAdvertisementSchoolStageDto { get; set; } = new List<GetAllJobAdvertisementSchoolStageByDistanceDto>();
         public ICollection<GetAllJobAdvertisementLanguageByDistanceDto> JobAdvertisementLanguageDto { get; set; } = new List<GetAllJobAdvertisementLanguageByDistanceDto>();
         public ICollection<GetAllJobAdvertisementJobBenefitByDistanceDto> JobAdvertisementJobBenefitDto { get; set; } = new List<GetAllJobAdvertisementJobBenefitByDistanceDto>();
+    }
+    public class GetAllJobAdvertismentByBranchSchoolAttachmentDto
+    {
+        public Guid Id { get; set; }
+        public string AttachmentFile { get; set; }
     }
     public class GetAllJobAdvertismentTechnicalSkillsByDistanceDto
     {

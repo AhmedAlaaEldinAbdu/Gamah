@@ -3342,6 +3342,43 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("SchoolApplicationFeatures", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolAttacment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FileUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SchoolBranchesId");
+
+                    b.ToTable("SchoolAttacments");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolBranches", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6745,6 +6782,17 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("School");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolAttacment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("SchoolAttacments")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SchoolBranches");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.School.SchoolBranches", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", null)
@@ -8010,6 +8058,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("RequestAppointments");
 
                     b.Navigation("RequestEarlyLeaves");
+
+                    b.Navigation("SchoolAttacments");
 
                     b.Navigation("SchoolTasks");
 

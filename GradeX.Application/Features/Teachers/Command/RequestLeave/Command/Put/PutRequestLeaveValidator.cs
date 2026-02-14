@@ -5,10 +5,12 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
     public class PutRequestLeaveValidator : AbstractValidator<PutRequestEarlyLeaveCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly ICurrentUser _currentUser;
 
-        public PutRequestLeaveValidator(IUnitOfWork unitOfWork)
+        public PutRequestLeaveValidator(IUnitOfWork unitOfWork, ICurrentUser currentUser)
         {
             _unitOfWork = unitOfWork;
+            _currentUser = currentUser;
 
             RuleFor(x => x.SchoolBranchId)
                 .MustAsync(async (id, ct) =>
@@ -20,39 +22,31 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
                 })
                 .WithMessage("SCHOOL_NOT_FOUND");
 
-            RuleFor(x => x.TeacherId)
-                .MustAsync(async (id, ct) =>
-                {
-                    var exists = await _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
-                        .GetAllAsNoTracking(x => x.Id == id)
-                        .AnyAsync(ct);
-                    return exists;
-                })
-                .WithMessage("TEACHER_NOT_FOUND");
-
-            RuleFor(x => x.AttendanceId)
-                .MustAsync(async (id, ct) =>
-                {
-                    var exists = await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
-                        .GetAllAsNoTracking(x => x.Id == id)
-                        .AnyAsync(ct);
-                    return exists;
-                })
-                .WithMessage("ATTENDANCE_NOT_FOUND");
-
             RuleFor(x => x)
                 .MustAsync(async (cmd, ct) =>
                 {
-                    var existing = await _unitOfWork.Repository<RequestEarlyLeave>()
-                        .GetAllAsNoTracking(x => x.AttendanceId == cmd.AttendanceId)
+                    var userId = _currentUser.Id.ToString();
+                    var teacher = await _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
+                        .GetAllAsNoTracking(t => t.UserId == userId)
                         .FirstOrDefaultAsync(ct);
-                    return existing == null;
+
+                    var today = DateTime.UtcNow.Date;
+                    var attendance = await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
+                        .GetAllAsNoTracking(a => a.TeacherId == teacher.Id && a.Date == today)
+                        .FirstOrDefaultAsync(ct);
+
+                    // لو فيه Leave مسبق لنفس Attendance
+                    var existingLeave = await _unitOfWork.Repository<RequestEarlyLeave>()
+                        .GetAllAsNoTracking(l => l.AttendanceId == attendance.Id)
+                        .AnyAsync(ct);
+
+                    return !existingLeave;
                 })
-                .WithMessage("YouAlreadySubmittedALeaveRequestForThisAttendance");
+                .WithMessage("YouAlreadySubmittedALeaveRequestForTodayOrNoAttendance");
 
             RuleFor(x => x)
-            .Must(cmd => cmd.FromTime < cmd.ToTime)
-            .WithMessage("FromTimeMustBeEarlierThanToTime");
+                .Must(cmd => cmd.FromTime < cmd.ToTime)
+                .WithMessage("FromTimeMustBeEarlierThanToTime");
         }
     }
 }

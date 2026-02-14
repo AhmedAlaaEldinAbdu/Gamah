@@ -1,21 +1,4 @@
-﻿using GradeX.Api.Extensions;
-using GradeX.Application;
-using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Infrastructure;
-using GradeX.Infrastructure.Data;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Http.Json;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.Net.Http.Headers;
-using Microsoft.OpenApi.Models;
-using Serilog;
-using System.Text;
-using System.Text.Json;
-
-// =============================
+﻿// =============================
 // ✅ Configure Serilog (top-level)
 // =============================
 Log.Logger = new LoggerConfiguration()
@@ -63,7 +46,7 @@ try
     {
         options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
-    builder.Services.Configure<JsonOptions>(options =>
+    builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =>
     {
         options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });

@@ -182,7 +182,16 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                     b.Street,
                     b.Latitude,
                     b.Longitude,
-                    SchoolName = lang.Localize(b.School.NameAr, b.School.NameEn)
+                    SchoolName = lang.Localize(b.School.NameAr, b.School.NameEn),
+                    SchoolImageAttachments = b.School.SchoolBranches
+                    .Where(sb => sb.Id == b.Id)
+                    .SelectMany(sb => sb.SchoolAttacments)
+                    .Select(att => new GetAllJobAdvertismentByBranchSchoolAttachmentDto
+                    {
+                        Id = att.Id,
+                        AttachmentFile = att.FileUrl
+                    })
+                    .ToList()
                 })
                 .ToListAsync(cancellationToken);
 
@@ -268,6 +277,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                         IsFavorite = branchJobAds.Any(j => favoriteJobIds.Contains(j.Id)),
                         SchoolBranchId = branchId,
                         SchoolName = branchInfo.Branch.SchoolName ?? "",
+                        SchoolImageAttacments = branchInfo.Branch.SchoolImageAttachments,
                         SchoolGender = branchInfo.Branch.SchoolGender,
                         SubAcadmicSystems = branchInfo.Branch.AcademicSubSystems
                         .Select(s => new GetJobAdvertismentByDistanceSubAcadmicSystemDto

@@ -1,21 +1,6 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Teachers.Command.ChangePassword;
-using GradeX.Application.Features.Teachers.Command.ConfirmOtp;
-using GradeX.Application.Features.Teachers.Command.Edit;
-using GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword;
-using GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword;
-using GradeX.Application.Features.Teachers.Command.ForgetPassword.VerifyForgetPassword;
-using GradeX.Application.Features.Teachers.Command.Login;
-using GradeX.Application.Features.Teachers.Command.Registration;
-using GradeX.Application.Features.Teachers.Command.ResendOtp.ResendPhoneOtp;
-using GradeX.Application.Features.Teachers.Query.AppConfig;
-using GradeX.Application.Features.Teachers.Query.AppConfigUniversity;
-using GradeX.Application.Features.Teachers.Query.GetAll;
-using GradeX.Application.Features.Teachers.Query.GetById;
-using GradeX.Application.Features.Teachers.Query.GetPersonalDateById;
-using GradeX.Application.Helpers.Dto;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using GradeX.Application.Common.Response;
+using GradeX.Application.Features.Teachers.Dto;
+using GradeX.Application.Features.Teachers.Query.GetTeacherProfileCompletion;
 
 namespace GradeX.Controllers.Teachers
 {
@@ -99,7 +84,15 @@ namespace GradeX.Controllers.Teachers
             return Ok(response);
         }
 
-        [HttpGet("GetPersonalDateById")]
+        [HttpGet("ProfileCompletion")]
+        public async Task<ActionResult<TeacherResponseResult<GetTeacherProfileCompletionDto>>> GetProfileCompletion()
+        {
+            var result = await _mediator.Send(new GetTeacherProfileCompletionQuery());
+
+            return Ok(result);
+        }
+
+            [HttpGet("GetPersonalDateById")]
         public async Task<IActionResult> GetPersonalDateById([FromQuery] GetPersonalDateByIdQuery Query)
         {
             var result = await _mediator.Send(Query);
