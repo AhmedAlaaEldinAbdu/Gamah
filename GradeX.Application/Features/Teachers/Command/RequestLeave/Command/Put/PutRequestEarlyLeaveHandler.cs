@@ -7,13 +7,32 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
 {
     public class PutRequestEarlyLeaveHandler(
         IUnitOfWork _unitOfWork,
-        IWebHostEnvironment _hosting)
+        IWebHostEnvironment _hosting, ICurrentUser _currentUser)
         : IRequestHandler<PutRequestEarlyLeaveCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(
             PutRequestEarlyLeaveCommand request,
             CancellationToken cancellationToken)
         {
+            var today = DateTime.UtcNow.Date;
+            var userId = _currentUser.Id.ToString();
+
+            // ===== Get Teacher =====
+            var teacher = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
+                .GetAllAsTracking(x => x.UserId == userId)
+                .FirstOrDefault();
+
+            if (teacher == null)
+                throw new NotFoundException("TEACHER_NOT_FOUND");
+
+            // ===== Get Today Attendance =====
+            var attendance = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
+                .GetAllAsTracking(a => a.TeacherId == teacher.Id && a.Date == today)
+                .FirstOrDefault();
+
+            if (attendance == null)
+                throw new NotFoundException("ATTENDANCE_NOT_FOUND_FOR_TODAY");
+
             var entity = await _unitOfWork.Repository<RequestEarlyLeave>()
                 .GetAllAsTracking(x => x.Id == request.Id)
                 .Include(x => x.Attachments)
@@ -22,8 +41,8 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
             if (entity == null)
                 throw new NotFoundException("REQUEST_NOT_FOUND");
 
-            entity.TeacherId = request.TeacherId;
-            entity.AttendanceId = request.AttendanceId;
+            entity.TeacherId = teacher.Id;
+            entity.AttendanceId = attendance.Id;
             entity.SchoolBranchId = request.SchoolBranchId;
             entity.Date = request.Date;
             entity.FromTime = request.FromTime;

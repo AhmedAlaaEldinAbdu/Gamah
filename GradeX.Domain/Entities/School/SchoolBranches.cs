@@ -63,5 +63,6 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework>(); // واجب الطالب
 
         public virtual ICollection<Attendance.RequestEarlyLeave> RequestEarlyLeaves { get; set; } = new HashSet<Attendance.RequestEarlyLeave>();
+        public virtual ICollection<SchoolAttacment> SchoolAttacments { get; set; } = new HashSet<SchoolAttacment>();
     }
 }

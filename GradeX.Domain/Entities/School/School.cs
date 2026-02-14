@@ -1,13 +1,11 @@
-﻿using GradeX.Domain.Entities.School.Lesson;
-
-namespace GradeX.Domain.Entities.School
+﻿namespace GradeX.Domain.Entities.School
 {
     public class School : BaseAuditableEntity
     {
         public string NameAr { get; set; }
-        public string? NameEn{ get; set; }
-      //  public Guid AcademicSystemId { get; set; }
-     //   public virtual Education.AcademicSystem AcademicSystem { get; set; }
+        public string? NameEn { get; set; }
+        //  public Guid AcademicSystemId { get; set; }
+        //   public virtual Education.AcademicSystem AcademicSystem { get; set; }
         public DateTime FoundingDate { get; set; }
         public string? Description { get; set; }
         public string Services { get; set; }
