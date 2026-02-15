@@ -15,6 +15,11 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
         public string RoleId { get; set; }
         public string PhoneNumber { get; set; }
         public Guid LKCountryId { get; set; }
+        public string CountryCode { get; set; }
+        public Guid? SchoolBrancheId { get; set; }
+
+
+
     }
 
     public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Result<ApplicationUserDto>>
@@ -49,7 +54,13 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
                 PhoneNumber = request.PhoneNumber,
                 LKCountryId=request.LKCountryId,
                 EmailConfirmed = true,
-                PhoneNumberConfirmed = true
+                PhoneNumberConfirmed = true,
+                CountryCode=request.CountryCode,
+                SchoolBrancheId=request.SchoolBrancheId,
+                
+                
+                
+                
             };
 
             var userResult = await _userManager.CreateAsync(user, AppConstant.DefaultPassword);

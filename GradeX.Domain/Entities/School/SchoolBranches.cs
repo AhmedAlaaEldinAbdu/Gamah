@@ -7,6 +7,7 @@ using GradeX.Domain.Entities.Students.StudentHomework;
 using GradeX.Domain.Entities.Students.StudentReminder;
 using GradeX.Domain.Entities.Tasks;
 using GradeX.Domain.Entities.Teachers;
+using GradeX.Domain.Entities.UserManagement;
 
 namespace GradeX.Domain.Entities.School
 {
@@ -35,7 +36,7 @@ namespace GradeX.Domain.Entities.School
         public virtual School School { get; set; }
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
         public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
-
+        public virtual ICollection<ApplicationUser> Users { get; set; } = new List<ApplicationUser>();
         public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
         public virtual ICollection<MonthlyCalendar> MonthlyCalendar { get; set; } = new HashSet<MonthlyCalendar>();
         public virtual ICollection<JobAdvertisement> JobAdvertisement { get; set; } = new HashSet<JobAdvertisement>();

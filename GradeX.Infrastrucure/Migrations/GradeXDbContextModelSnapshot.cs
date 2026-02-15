@@ -5375,6 +5375,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid?>("RegionId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("SchoolBrancheId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -5409,6 +5412,8 @@ namespace GradeX.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.HasIndex("RegionId");
+
+                    b.HasIndex("SchoolBrancheId");
 
                     b.HasIndex("PhoneNumber", "CountryCode")
                         .IsUnique()
@@ -7543,9 +7548,16 @@ namespace GradeX.Infrastructure.Migrations
                         .WithMany("Users")
                         .HasForeignKey("RegionId");
 
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("Users")
+                        .HasForeignKey("SchoolBrancheId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("City");
 
                     b.Navigation("Region");
+
+                    b.Navigation("SchoolBranches");
 
                     b.Navigation("lKCountries");
                 });
@@ -8028,6 +8040,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Teachers");
 
                     b.Navigation("TuitionFees");
+
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.TuitionFees", b =>

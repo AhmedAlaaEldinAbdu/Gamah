@@ -36,7 +36,7 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
             // ✅ رقم الهاتف
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
-                .Matches(@"^\+?[0-9]{10,15}$").WithMessage("Invalid phone number format.")
+                //.Matches(@"^\+?[0-9]{10,15}$").WithMessage("Invalid phone number format.")
                 .MustAsync(BeUniquePhoneNumber).WithMessage("Phone number is already in use.");
 
             // ✅ الدور (RoleId)

@@ -10,6 +10,8 @@ public class ApplicationUser : IdentityUser
     public string? CountryCode { get; set; }
     public Guid LKCountryId { get; set; }
     public virtual LKCountries lKCountries { get; set; }
+    public Guid? SchoolBrancheId { get; set; }
+    public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
     public AppLanguage appLanguage { get; set; }
     public UserType userType { get; set; }
     public Guid? RegionId { get; set; }

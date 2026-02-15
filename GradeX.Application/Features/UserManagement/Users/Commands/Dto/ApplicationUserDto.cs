@@ -13,6 +13,8 @@ public class ApplicationUserDto : IMapFrom<ApplicationUser>
     public string Auth0Id { get; set; } // Auth0 User ID
     public string PhoneNumber { get; set; }
     public Guid LKCountryId { get; set; }
+    public string CountryCode { get; set; }
+    public Guid? SchoolBrancheId { get; set; }
 
     public List<string> Roles { get; set; } = new(); // List of role names
 

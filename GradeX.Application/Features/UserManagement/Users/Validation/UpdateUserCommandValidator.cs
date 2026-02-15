@@ -40,7 +40,7 @@ namespace GradeX.Application.Features.UserManagement.Users.Validation
             // ✅ رقم الهاتف
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
-                .Matches(@"^\+?[0-9]{10,15}$").WithMessage("Invalid phone number format.")
+                //.Matches(@"^\+?[0-9]{10,15}$").WithMessage("Invalid phone number format.")
                 .MustAsync(BeUniquePhoneNumber).WithMessage("Phone number is already in use by another user.");
 
             // ✅ الدور
