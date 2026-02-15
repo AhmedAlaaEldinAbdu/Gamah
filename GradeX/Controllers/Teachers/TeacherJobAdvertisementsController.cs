@@ -33,8 +33,8 @@ namespace GradeX.Controllers.Teachers
             return Ok(result);
         }
 
-        [HttpPut("MyApplicationJob/{applicationJobId}")]
-        public async Task<IActionResult> MyApplicationJob(Guid applicationJobId)
+        [HttpPut("CancelMyApplicationJob/{applicationJobId}")]
+        public async Task<IActionResult> CancelMyApplicationJob(Guid applicationJobId)
         {
             var result = await _mediator.Send(
                 new CancelApplyForJobAdvertismentCommand(applicationJobId)
