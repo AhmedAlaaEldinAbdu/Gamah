@@ -1,29 +1,22 @@
-﻿using GradeX.Application.Features.School.School.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
-
-namespace GradeX.Application.Features.School.School.Command.CreateSchool
+﻿namespace GradeX.Application.Features.School.School.Command.CreateSchool
 {
     public class CreateSchoolCommand : IRequest<Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public SchoolDto createSchoolDto { get; set; } = new();
     }
 
-    public class CreateSchoolCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator) :
+    public class CreateSchoolCommandHandler(
+        IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator) :
         IRequestHandler<CreateSchoolCommand, Ardalis.Result.Result<GetAllSchoolDto>>
     {
-
         public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(CreateSchoolCommand request, CancellationToken cancellationToken)
         {
             try
             {
-                if (request == null)
-                    return Ardalis.Result.Result.Error("NODATA_PROVIDED");
                 var school = new Domain.Entities.School.School
                 {
                     NameAr = request.createSchoolDto.NameAr,
                     NameEn = request.createSchoolDto.NameEn,
-
                     FoundingDate = request.createSchoolDto.FoundingDate,
                     Description = request.createSchoolDto.Description,
                     Services = request.createSchoolDto.Services,
@@ -49,32 +42,28 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                 };
 
                 //المراحل التعليمية 
-                if (request.createSchoolDto.SchoolStageIds != null && request.createSchoolDto.SchoolStageIds.Any())
-                {
-                    foreach (var stageId in request.createSchoolDto.SchoolStageIds)
-                    {
-                        var existingStage = await _unitOfWork.LKRepository<LKSchoolStage>().GetByIdAsync(stageId);
-                        if (existingStage != null && existingStage.IsSeed)
-                        {
-                            school.SchoolStages.Add(new SchoolStage
-                            {
-                                LKSchoolStageId = stageId
-                            });
-                        }
-                    }
-                }
-
+                //if (request.createSchoolDto.SchoolStageIds != null && request.createSchoolDto.SchoolStageIds.Any())
+                //{
+                //    foreach (var stageId in request.createSchoolDto.SchoolStageIds)
+                //    {
+                //        var existingStage = await _unitOfWork.LKRepository<LKSchoolStage>().GetByIdAsync(stageId);
+                //        if (existingStage != null && existingStage.IsSeed)
+                //        {
+                //            school.SchoolStages.Add(new SchoolStage
+                //            {
+                //                LKSchoolStageId = stageId
+                //            });
+                //        }
+                //    }
+                //}
+                school.SchoolStages = request.createSchoolDto.SchoolStageIds?
+                    .Select(id => new SchoolStage { LKSchoolStageId = id })
+                    .ToList() ?? new List<SchoolStage>();
                 //مميزات التطبيق
-                if (request.createSchoolDto.ApplicationFeaturesId?.Any() == true)
-                {
-                    foreach (var featureId in request.createSchoolDto.ApplicationFeaturesId)
-                    {
-                        school.SchoolApplicationFeatures.Add(new SchoolApplicationFeature
-                        {
-                            LKApplicationFeatureId = featureId
-                        });
-                    }
-                }
+                school.SchoolApplicationFeatures = request.createSchoolDto.ApplicationFeaturesId?
+                .Select(id => new SchoolApplicationFeature { LKApplicationFeatureId = id })
+                .ToList() ?? new List<SchoolApplicationFeature>();
+
                 //البيانات المالية
                 if (request.createSchoolDto.FinancialData != null)
                 {
@@ -86,29 +75,35 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                     };
                 }
 
-                //تراخيص او شهادات المدرسة
+                //تراخيص أو شهادات المدرسة 
                 if (request.createSchoolDto.LicensesAttachments?.Any() == true)
                 {
-                    foreach (var attachment in request.createSchoolDto.LicensesAttachments)
+                    var licenseTasks = request.createSchoolDto.LicensesAttachments.Select(async attachment =>
                     {
                         var path = await Upload.UploadFileSmartAsync(
-                         attachment.AttachmentFile, _hosting, "Schools/" + Guid.NewGuid() + "LicensesAttachments");
+                            attachment.AttachmentFile,
+                            _hosting,
+                            "Schools/" + Guid.NewGuid() + "LicensesAttachments");
 
-                        school.LicensesAttachments.Add(new LicensesAttachment
+                        return new LicensesAttachment
                         {
-                            AttachmentName = attachment.AttachmentName,
+                            AttachmentName = attachment.AttachmentName ?? "",
                             FileName = attachment.AttachmentFile.FileName,
                             FileUrl = path
-                        });
-                    }
+                        };
+                    }).ToList();
+
+                    var licenseResults = await Task.WhenAll(licenseTasks);
+
+                    foreach (var item in licenseResults)
+                        school.LicensesAttachments.Add(item);
                 }
 
-                //مرافق المدرسة
+                //مرافق المدرسة  
                 if (request.createSchoolDto.Facilities?.Any() == true)
                 {
                     foreach (var facilityDto in request.createSchoolDto.Facilities)
                     {
-                        // رفع الصورة لو موجودة
                         var imagePath = facilityDto.ImageUrl != null
                             ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
                             : null;
@@ -117,36 +112,27 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
 
                         if (facilityDto.Id != null)
                         {
-                            // نحاول نجيب المرفق الموجود
                             var existingFacility = await _unitOfWork.LKRepository<LKFacilities>()
                                 .GetByIdAsync(facilityDto.Id.Value);
 
-                            if (existingFacility != null)
-                            {
-                                // نعمل نسخة جديدة منه (علشان ما نعدلش الأصل في قاعدة البيانات)
-                                facilityToAdd = new LKFacilities
+                            facilityToAdd = existingFacility != null
+                                ? new LKFacilities
                                 {
                                     ArabicName = facilityDto.ArabicName ?? existingFacility.ArabicName,
                                     EnglishName = facilityDto.EnglishName ?? existingFacility.EnglishName,
                                     Description = facilityDto.Description ?? existingFacility.Description,
                                     ImageUrl = imagePath ?? existingFacility.ImageUrl
-                                };
-                            }
-                            else
-                            {
-                                // لو الـ Id مش موجود فعلًا في قاعدة البيانات نضيف جديد
-                                facilityToAdd = new Domain.Entities.LookUps.LKFacilities
+                                }
+                                : new LKFacilities
                                 {
                                     ArabicName = facilityDto.ArabicName,
                                     EnglishName = facilityDto.EnglishName,
                                     Description = facilityDto.Description,
                                     ImageUrl = imagePath
                                 };
-                            }
                         }
                         else
                         {
-                            // مرفق جديد خالص
                             facilityToAdd = new LKFacilities
                             {
                                 ArabicName = facilityDto.ArabicName,
@@ -155,10 +141,11 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                                 ImageUrl = imagePath
                             };
                         }
-                        //رفع تصاريح او شهادات المباني
+
+                        // رفع تراخيص المبنى parallel (I/O فقط)
                         if (facilityDto.LicensesAttachmentFacilitiesDto?.Any() == true)
                         {
-                            foreach (var attach in facilityDto.LicensesAttachmentFacilitiesDto)
+                            var attachTasks = facilityDto.LicensesAttachmentFacilitiesDto.Select(async attach =>
                             {
                                 var path = await Upload.UploadFileSmartAsync(
                                     attach.AttachmentFile,
@@ -166,53 +153,86 @@ namespace GradeX.Application.Features.School.School.Command.CreateSchool
                                     $"Facilities/{facilityDto.ArabicName}/Attachments"
                                 );
 
-                                facilityToAdd.LicensesAttachmentsFacilities.Add(new LicensesAttachmentsFacilities
+                                return new LicensesAttachmentsFacilities
                                 {
-                                    AttachmentName = attach.AttachmentName,
+                                    AttachmentName = attach.AttachmentName ?? "",
                                     FileName = attach.AttachmentFile.FileName,
                                     FileUrl = path
-                                });
-                            }
+                                };
+                            });
+
+                            var attachResults = await Task.WhenAll(attachTasks);
+
+                            foreach (var attach in attachResults)
+                                facilityToAdd.LicensesAttachmentsFacilities.Add(attach);
                         }
 
-                        // ربط المرفق الجديد بالمدرسة (صف جديد)
+                        // إضافة المرفق النهائي للمدرسة
                         school.Facilities.Add(facilityToAdd);
                     }
                 }
-                var random = new Random();
-                //فروع المدرسة
+
+                // فروع المدرسة
                 if (request.createSchoolDto.SchoolBranches != null && request.createSchoolDto.SchoolBranches.Any())
                 {
-                    foreach (var branch in request.createSchoolDto.SchoolBranches)
+                    var random = new Random();
+
+                    foreach (var branchDto in request.createSchoolDto.SchoolBranches)
                     {
-                        var country = await _unitOfWork.LKRepository<LKCountries>().GetByIdAsync(branch.LKCountryId);
+                        var country = await _unitOfWork.LKRepository<LKCountries>().GetByIdAsync(branchDto.LKCountryId);
                         var countryCode = country?.CountryCode ?? "XX";
 
-                        // توليد الكود من أول حرفين من المدينة + سنة تأسيس المدرسة + رقمين عشوائيين
-                        var cityCode = branch.City.Length >= 2 ? branch.City.Substring(0, 2).ToUpper() : branch.City.ToUpper();
+                        var cityCode = branchDto.City.Length >= 2 ? branchDto.City.Substring(0, 2).ToUpper() : branchDto.City.ToUpper();
                         var year = request.createSchoolDto.FoundingDate.Year.ToString();
                         var randomNumber = random.Next(10, 99);
 
                         var codeSchoolCity = $"{countryCode}{cityCode}{year}{randomNumber}";
 
-                        school.SchoolBranches.Add(new SchoolBranches
+                        var branch = new SchoolBranches
                         {
-                            LKCountryId = branch.LKCountryId,
-                            City = branch.City,
+                            LKCountryId = branchDto.LKCountryId,
+                            City = branchDto.City,
                             CodeSchoolCity = codeSchoolCity,
-                            Neighborhood = branch.Neighborhood,
-                            Region = branch.Region,
-                            Street = branch.Street,
-                            buildingNumber = branch.buildingNumber,
-                            ZipCode = branch.ZipCode,
-                            BuildingCount = branch.BuildingCount,
-                            ClassCount = branch.ClassCount,
-                            SchoolSpace = branch.SchoolSpace,
-                            Latitude = branch.Latitude,
-                            Longitude = branch.Longitude
-                        });
+                            Neighborhood = branchDto.Neighborhood,
+                            Region = branchDto.Region,
+                            Street = branchDto.Street,
+                            buildingNumber = branchDto.buildingNumber,
+                            ZipCode = branchDto.ZipCode,
+                            BuildingCount = branchDto.BuildingCount,
+                            ClassCount = branchDto.ClassCount,
+                            SchoolSpace = branchDto.SchoolSpace,
+                            Latitude = branchDto.Latitude,
+                            Longitude = branchDto.Longitude
+                        };
+
+                        //صور المدرسة
+                        if (branchDto.SchoolImageAttachmentsDto?.Any() == true)
+                        {
+                            var uploadTasks = branchDto.SchoolImageAttachmentsDto.Select(async file =>
+                            {
+                                var path = await Upload.UploadFileSmartAsync(
+                                    file.AttachmentFile,
+                                    _hosting,
+                                    $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
+                                );
+
+                                return new Domain.Entities.School.SchoolAttacment
+                                {
+                                    FileName = file.AttachmentFile.FileName,
+                                    FileUrl = path
+                                };
+                            }).ToList();
+
+                            var uploadedAttachments = await Task.WhenAll(uploadTasks);
+
+                            foreach (var attach in uploadedAttachments)
+                                branch.SchoolAttacments.Add(attach);
+                        }
+
+                        school.SchoolBranches.Add(branch);
                     }
                 }
+
                 await _unitOfWork.Repository<Domain.Entities.School.School>().AddAsync(school);
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();

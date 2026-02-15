@@ -15,6 +15,12 @@
         public string LandlineNumber { get; set; }
         public virtual ICollection<GetAllTeacherMobileDto> Teachers { get; set; } = new HashSet<GetAllTeacherMobileDto>();
         public virtual ICollection<GetAllFacilitiesMobileDto> Facilities { get; set; } = new HashSet<GetAllFacilitiesMobileDto>();
+        public virtual ICollection<GetAllSchoolImageAttachmentMobileDto> SchoolImagesAttachments { get; set; } = new HashSet<GetAllSchoolImageAttachmentMobileDto>();
+    }
+    public class GetAllSchoolImageAttachmentMobileDto
+    {
+        public Guid Id { get; set; }
+        public string AttachmentFile { get; set; }
     }
     public class GetAllFacilitiesMobileDto
     {

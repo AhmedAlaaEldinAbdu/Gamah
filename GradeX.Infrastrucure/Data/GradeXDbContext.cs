@@ -52,6 +52,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     #region School
     public DbSet<GradeX.Domain.Entities.School.School> Schools { get; set; }
     public DbSet<GradeX.Domain.Entities.School.LicensesAttachment> LicensesAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.SchoolAttacment> SchoolAttacments { get; set; }
     public DbSet<GradeX.Domain.Entities.School.LicensesAttachmentsFacilities> LicensesAttachmentsFacilities { get; set; }
     public DbSet<GradeX.Domain.Entities.School.SchoolApplicationFeature> SchoolApplicationsFeatures { get; set; }
     public DbSet<GradeX.Domain.Entities.School.SchoolBranches> SchoolBranches { get; set; }

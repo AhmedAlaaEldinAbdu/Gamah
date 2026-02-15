@@ -1,5 +1,4 @@
-﻿using GradeX.Domain.Enums;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 
 namespace GradeX.Application.Features.School.School.Dtos
 {
@@ -28,10 +27,9 @@ namespace GradeX.Application.Features.School.School.Dtos
         public List<string>? OldFilePath { get; set; }
         public List<Guid>? SchoolStageIds { get; set; }
         public List<Guid>? subSystemIds { get; set; }
-
-        public virtual ICollection<SchoolBranchesDto> SchoolBranches { get; set; } = new List<SchoolBranchesDto>();
-        public virtual ICollection<FacilitiesDto> Facilities { get; set; } = new List<FacilitiesDto>();
-        public virtual ICollection<LicensesAttachmentDto> LicensesAttachments { get; set; } = new List<LicensesAttachmentDto>();
+        public virtual IList<SchoolBranchesDto> SchoolBranches { get; set; } = new List<SchoolBranchesDto>();
+        public virtual IList<FacilitiesDto> Facilities { get; set; } = new List<FacilitiesDto>();
+        public virtual IList<LicensesAttachmentDto> LicensesAttachments { get; set; } = new List<LicensesAttachmentDto>();
     }
     public class LicensesAttachmentDto
     {
@@ -74,5 +72,12 @@ namespace GradeX.Application.Features.School.School.Dtos
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
+        public virtual IList<SchoolImageAttachmentsDto> SchoolImageAttachmentsDto { get; set; } = new List<SchoolImageAttachmentsDto>();
+    }
+    public class SchoolImageAttachmentsDto
+    {
+        public Guid? Id { get; set; }
+        public IFormFile AttachmentFile { get; set; }
+        public string Name { get; set; }
     }
 }

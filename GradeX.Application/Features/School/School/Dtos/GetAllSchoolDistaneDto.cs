@@ -14,5 +14,11 @@
         public string? Address { get; set; } //Full address
         public double DistanceKm { get; set; }
         public decimal TuitionAmount { get; set; }
+        public virtual ICollection<GetAllSchoolImageAttachmentsDistaneDto> SchoolImageAttachments { get; set; } = new List<GetAllSchoolImageAttachmentsDistaneDto>();
+    }
+    public class GetAllSchoolImageAttachmentsDistaneDto
+    {
+        public Guid Id { get; set; }
+        public string AttachmentFile { get; set; }
     }
 }

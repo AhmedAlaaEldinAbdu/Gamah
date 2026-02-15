@@ -1,4 +1,5 @@
-﻿using GradeX.Application.Helpers.UploadHelper;
+﻿using GradeX.Application.Common.Response.Exceptions;
+using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Domain.Entities.Attendance;
 using Microsoft.AspNetCore.Hosting;
 
@@ -6,13 +7,32 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 {
     public class PostRequestLeaveHandler(
         IUnitOfWork _unitOfWork,
-        IWebHostEnvironment _hosting)
+        IWebHostEnvironment _hosting, ICurrentUser _currentUser)
         : IRequestHandler<PostRequestLeaveCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(
             PostRequestLeaveCommand request,
             CancellationToken cancellationToken)
         {
+
+            var today = DateTime.UtcNow.Date;
+            var userId = _currentUser.Id.ToString();
+
+            // ===== Get Teacher =====
+            var teacher = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
+                .GetAllAsTracking(x => x.UserId == userId)
+                .FirstOrDefault();
+
+            if (teacher == null)
+                throw new NotFoundException("TEACHER_NOT_FOUND");
+
+            // ===== Get Today Attendance =====
+            var attendance = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
+                .GetAllAsTracking(a => a.TeacherId == teacher.Id && a.Date == today)
+                .FirstOrDefault();
+
+            if (attendance == null)
+                throw new NotFoundException("ATTENDANCE_NOT_FOUND_FOR_TODAY");
             var attachments = new List<EarlyLeaveAttachment>();
 
             if (request.Attachment != null)
@@ -31,8 +51,8 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 
             var leaveRequest = new Domain.Entities.Attendance.RequestEarlyLeave
             {
-                TeacherId = request.TeacherId,
-                AttendanceId = request.AttendanceId,
+                TeacherId = teacher.Id,
+                AttendanceId = attendance.Id,
                 SchoolBranchId = request.SchoolBranchId,
                 Date = request.Date,
                 FromTime = request.FromTime,

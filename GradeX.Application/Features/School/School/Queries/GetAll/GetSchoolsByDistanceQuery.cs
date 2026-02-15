@@ -117,7 +117,16 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         TuitionFee = b.TuitionFees
                         .OrderBy(tf => tf.TuitionAmount)
                         .Select(tf => tf.TuitionAmount)
-                        .FirstOrDefault()
+                        .FirstOrDefault(),
+                        SchoolImageAttachments = b.School.SchoolBranches
+                        .Where(sb => sb.Id == b.Id)
+                        .SelectMany(sb => sb.SchoolAttacments)
+                        .Select(att => new GetAllSchoolImageAttachmentsDistaneDto
+                        {
+                            Id = att.Id,
+                            AttachmentFile = att.FileUrl
+                        })
+                        .ToList()
                     })
                     .ToList();
                 #endregion
@@ -150,7 +159,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     .ToList();
                 #endregion
 
-                #region 
+                #region Mapping Dto
                 var items = page.Select(x => new GetAllSchoolDistaneDto
                 {
                     Id = x.Data.BranchId,
@@ -164,7 +173,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Longitude = x.Data.Longitude,
                     Address = x.Data.Address,
                     DistanceKm = x.DistanceKm,
-                    TuitionAmount = x.Data.TuitionFee
+                    TuitionAmount = x.Data.TuitionFee,
+                    SchoolImageAttachments = x.Data.SchoolImageAttachments
                 }).ToList();
                 #endregion
 

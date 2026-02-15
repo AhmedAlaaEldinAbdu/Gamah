@@ -30,6 +30,11 @@ public class GetSchoolByIdMobileQueryHandler(
                 WebSite = b.School.WebSite,
                 PhoneNumber = b.School.PhoneNumber,
                 LandlineNumber = b.School.LandlineNumber,
+                SchoolImagesAttachments = b.SchoolAttacments.Select(laf => new GetAllSchoolImageAttachmentMobileDto
+                {
+                    Id = laf.Id,
+                    AttachmentFile = laf.FileUrl
+                }).ToList() ?? new List<GetAllSchoolImageAttachmentMobileDto>(),
                 Teachers = b.Teachers
                  .Select(t => new GetAllTeacherMobileDto
                  {
