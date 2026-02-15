@@ -96,15 +96,11 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                         .Select(s => new ApplicationJobStageDto
                         {
                             Id = s.LKSchoolStageId,     
-                            NameAr = s.LKSchoolStage.ArabicName, 
-                            NameEn = s.LKSchoolStage.EnglishName  
+                            Name = lang.Localize(s.LKSchoolStage.ArabicName, s.LKSchoolStage.EnglishName)
                         })
                         .ToList()
                 })
                 .ToList();
-
-            if (!items.Any())
-                 throw new NotFoundException("NOT_FOUND");
 
             var response = new GetMyApplicationJobResponse
             {

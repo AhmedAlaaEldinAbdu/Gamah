@@ -75,13 +75,19 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                     .Where(j => favoriteJobIds.Contains(j.Id));
             }
 
-            //سيرش على اسم الإعلان
-            if (!string.IsNullOrWhiteSpace(request.SearchName))
+            //سيرش على اسم الإعلان او اسم المدرسة
+            var term = request.SearchName.Trim();
+            if (lang == AppLanguage.Arabic)
             {
-                var term = request.SearchName.Trim();
                 jobAdsQueryable = jobAdsQueryable.Where(j =>
-                    EF.Functions.Like(lang.Localize(j.Name, j.NameEn) ?? "", $"%{term}%")
-                );
+                    EF.Functions.Like(j.Name ?? "", $"%{term}%") ||
+                    EF.Functions.Like(j.SchoolBranches.School.NameAr ?? "", $"%{term}%"));
+            }
+            else
+            {
+                jobAdsQueryable = jobAdsQueryable.Where(j =>
+                    EF.Functions.Like(j.NameEn ?? "", $"%{term}%") ||
+                    EF.Functions.Like(j.SchoolBranches.School.NameEn ?? "", $"%{term}%"));
             }
 
             // Material
@@ -154,14 +160,6 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             if (request.SchoolGender.HasValue)
                 branchesQuery = branchesQuery.Where(b => b.School.SchoolGender == request.SchoolGender.Value);
 
-            //سيرش ع اسم المدرسة
-            if (!string.IsNullOrWhiteSpace(request.SearchName))
-            {
-                var term = request.SearchName.Trim();
-                branchesQuery = branchesQuery.Where(b =>
-                    EF.Functions.Like(lang.Localize(b.School.NameAr, b.School.NameEn) ?? "", $"%{term}%")
-                );
-            }
 
             var branches = await branchesQuery
                 .Select(b => new

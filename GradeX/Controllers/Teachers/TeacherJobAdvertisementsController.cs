@@ -1,4 +1,6 @@
-﻿namespace GradeX.Controllers.Teachers
+﻿using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.CancelMyApplyJob;
+
+namespace GradeX.Controllers.Teachers
 {
     public class TeacherJobAdvertisementsController : BaseController
     {
@@ -31,11 +33,11 @@
             return Ok(result);
         }
 
-        [HttpDelete("MyApplicationJob/{applicationJobId}")]
+        [HttpPut("MyApplicationJob/{applicationJobId}")]
         public async Task<IActionResult> MyApplicationJob(Guid applicationJobId)
         {
             var result = await _mediator.Send(
-                new DeleteApplyForJobAdvertismentCommand(applicationJobId)
+                new CancelApplyForJobAdvertismentCommand(applicationJobId)
             );
 
             return Ok(result);
