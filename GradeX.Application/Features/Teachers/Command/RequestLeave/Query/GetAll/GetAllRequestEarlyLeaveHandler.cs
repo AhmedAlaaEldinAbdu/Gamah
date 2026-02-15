@@ -1,5 +1,4 @@
-﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
+﻿using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
 using GradeX.Application.Helpers;
 using GradeX.Infrastructure.Interfaces;
 
@@ -37,9 +36,6 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetAll
                     }).ToList()
                 })
                 .ToList();
-
-            if (entity == null)
-                throw new NotFoundException("NOT_FOUND");
 
             var response = new GetAllRequestEarlyLeaveDto
             {

@@ -194,7 +194,7 @@ public enum ApplicationStatus
     Accept = 1, //مقبول
     Reject = 2, //مرفوض
     Pending = 3, //قيد المراجعة
-    Deleted = 4, //محذوف
+    Cancelled = 4, //تم الالغاء
     Archived = 5, //مؤرشف
     InterviewScheduled = 6 // تم تحديد مقابلة
 }
