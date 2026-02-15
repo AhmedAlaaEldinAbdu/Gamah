@@ -6,7 +6,8 @@ using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.Preparation.Command.Create
 {
-    public class CreatePreparationHandler(IUnitOfWork _unitOfWork , IMapper _mapper , IWebHostEnvironment _hosting , IMediator _mediator) : IRequestHandler<CreatePreparationCommand, ResponseResult<Preparation.Dto.PreparationDto>>
+    public class CreatePreparationHandler(IUnitOfWork _unitOfWork , IMapper _mapper , IWebHostEnvironment _hosting , IMediator _mediator) 
+        : IRequestHandler<CreatePreparationCommand, ResponseResult<Preparation.Dto.PreparationDto>>
     {
         public async Task<ResponseResult<PreparationDto>> Handle(CreatePreparationCommand request, CancellationToken cancellationToken)
         {

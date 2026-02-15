@@ -25,9 +25,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetByIdMobile
                     GradeName= lang.Localize(
                             x.Grade.NameAr,
                             x.Grade.NameEn),
-                    Content = lang.Localize(
-                            x.ContentAr,
-                           x.ContentEn),
+                    Content = x.Content,
                     FromPage = x.FromPage,
                     MaterialId = x.MaterialId,
                     MaterialName = lang.Localize(
@@ -35,9 +33,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetByIdMobile
                             x.Material.NameEn),
                     PreparationDate = x.PreparationDate,
                     ToPage = x.ToPage,
-                    Topic= lang.Localize(
-                            x.TopicAr,
-                            x.TopicEn),
+                    Topic= x.Topic,
                     SchoolBrancheId = x.SchoolBrancheId ?? Guid.Empty,
                     ClassRooms = x.PreparationClassRooms.Select(x => new PreparationClassRoomMobileDto()
                     {

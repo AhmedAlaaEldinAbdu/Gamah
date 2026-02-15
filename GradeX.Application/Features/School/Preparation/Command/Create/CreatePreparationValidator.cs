@@ -10,23 +10,6 @@ namespace GradeX.Application.Features.School.Preparation.Command.Create
         public CreatePreparationValidator(IUnitOfWork unitOfWork) 
         {
             _unitOfWork = unitOfWork;
-            RuleFor(x => x.Request.ContentAr)
-                .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage("CONTENTAR_MUST_BE_ARABIC");
-
-            RuleFor(x => x.Request.TopicAr)
-                .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage("TOPICAR_MUST_BE_ARABIC");
-
-            RuleFor(x => x.Request.ContentEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("CONTENTEN_MUST_BE_ENGLISH");
-
-            RuleFor(x => x.Request.TopicEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("TOPICEN_MUST_BE_ENGLISH");
             RuleFor(s => s)
             .Must(s =>
             {

@@ -19,16 +19,15 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetById
                     GradeId = x.GradeId,
                     GradeNameAr = x.Grade.NameAr ?? "",
                     GradeNameEn = x.Grade.NameEn ?? "",
-                    ContentAr = x.ContentAr,
-                    ContentEn = x.ContentEn,
+                    Topic = x.Topic,
+                    Content = x.Content,
                     FromPage = x.FromPage,
                     MaterialId = x.MaterialId,
                     MaterialNameAr = x.Material.Name,
                     MaterialNameEn = x.Material.NameEn,
                     PreparationDate = x.PreparationDate,
                     ToPage = x.ToPage,
-                    TopicAr = x.TopicAr,
-                    TopicEn = x.TopicEn,
+
                     SchoolBrancheId = x.SchoolBrancheId ?? Guid.Empty,
                     ClassRooms = x.PreparationClassRooms.Select(x=> new PreparationClassRoomDto()
                     {
