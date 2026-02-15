@@ -16,7 +16,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetAll
                 .GetAllAsNoTracking(x => 
                 x.SchoolBrancheId == request.SchoolBranchId
                 && (request.Request.GradeId == null || x.GradeId == request.Request.GradeId)
-                && (string.IsNullOrEmpty(request.Request.Search) || x.TopicAr.Contains(request.Request.Search) || x.TopicAr.Contains(request.Request.Search))
+                && (string.IsNullOrEmpty(request.Request.Search) || x.Topic.Contains(request.Request.Search))
                 && (request.Request.ClassRoomId == null || x.PreparationClassRooms.Select(x=> x.ClassRoomId).ToList().Contains(request.Request.ClassRoomId ?? Guid.Empty))
                 && (request.Request.Date == null || x.PreparationDate == request.Request.Date)
                  , request.Request.PageIndex , request.Request.PageSize ,ref pagination)
@@ -29,16 +29,14 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetAll
                     GradeId = x.GradeId,
                     GradeNameAr = x.Grade.NameAr ?? "",
                     GradeNameEn = x.Grade.NameEn ?? "",
-                    ContentAr = x.ContentAr,
-                    ContentEn = x.ContentEn,
+                    Topic = x.Topic,
+                    Content = x.Content,
                     FromPage = x.FromPage,
                     MaterialId = x.MaterialId,
                     MaterialNameAr = x.Material.Name,
                     MaterialNameEn = x.Material.NameEn,
                     PreparationDate = x.PreparationDate,
                     ToPage = x.ToPage,
-                    TopicAr = x.TopicAr,
-                    TopicEn = x.TopicEn,
                     SchoolBrancheId = x.SchoolBrancheId ?? Guid.Empty,
                     ClassRooms = x.PreparationClassRooms.Select(x => new PreparationClassRoomDto()
                     {

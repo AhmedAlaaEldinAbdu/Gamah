@@ -3070,10 +3070,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid?>("BookId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("ContentAr")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ContentEn")
+                    b.Property<string>("Content")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("Created")
@@ -3112,10 +3109,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int?>("ToPage")
                         .HasColumnType("int");
 
-                    b.Property<string>("TopicAr")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("TopicEn")
+                    b.Property<string>("Topic")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

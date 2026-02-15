@@ -7,7 +7,8 @@ using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.Preparation.Command.Update
 {
-    public class UpdatePreparationHandler(IUnitOfWork _unitOfWork , IMediator _mediator , IWebHostEnvironment _hosting, IMapper _mapper) : IRequestHandler<UpdatePreparationCommand, ResponseResult<Preparation.Dto.PreparationDto>>
+    public class UpdatePreparationHandler(IUnitOfWork _unitOfWork , IMediator _mediator , IWebHostEnvironment _hosting, IMapper _mapper) 
+        : IRequestHandler<UpdatePreparationCommand, ResponseResult<Preparation.Dto.PreparationDto>>
     {
         public async Task<ResponseResult<PreparationDto>> Handle(UpdatePreparationCommand request, CancellationToken cancellationToken)
         {

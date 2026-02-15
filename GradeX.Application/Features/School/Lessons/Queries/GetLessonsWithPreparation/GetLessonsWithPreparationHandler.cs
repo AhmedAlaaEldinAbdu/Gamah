@@ -68,14 +68,10 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                     {
                         BookId = p.BookId,
                         PreparationDate = p.PreparationDate,
-                        Content = lang.Localize(
-                            p.ContentAr,
-                            p.ContentEn),
+                        Content = p.Content,
                         ToPage = p.ToPage,
                         FromPage = p.FromPage,
-                        Topic = lang.Localize(
-                           p.TopicAr,
-                           p.TopicEn),
+                        Topic = p.Topic,
                         BookName = p.Book.Name ??"",
                         PreparationNumber = p.PreparationNumber,
                         Attachments = p.Attachments.Select(x=> new Preparation.Dto.PreparationAttachmentDto()
