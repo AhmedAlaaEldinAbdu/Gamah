@@ -1,4 +1,5 @@
 ﻿using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.CancelMyApplyJob;
+using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.ConfirmApproval;
 
 namespace GradeX.Controllers.Teachers
 {
@@ -44,9 +45,16 @@ namespace GradeX.Controllers.Teachers
         }
 
         [HttpPut("ConfirmAppointment")]
-        public async Task<IActionResult> ConfirmAppointment(ConfirmAppointmentQuery query)
+        public async Task<IActionResult> ConfirmAppointment(ConfirmAppointmentCommand command)
         {
-            var result = await _mediator.Send(query);
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpPut("ConfirmApproval")]
+        public async Task<IActionResult> ConfirmApproval(ConfirmApprovalCommand command)
+        {
+            var result = await _mediator.Send(command);
             return Ok(result);
         }
 

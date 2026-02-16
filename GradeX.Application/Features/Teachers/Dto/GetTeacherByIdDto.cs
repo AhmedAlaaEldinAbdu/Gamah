@@ -5,6 +5,8 @@
         public Guid TeacherId { get; set; }
         public string UserId { get; set; }
         public string FullName { get; set; }
+        public Guid? SchoolBranchId { get; set; }
+        public string? SchoolBranchName { get; set; }
         public Guid LKCountryId { get; set; }
         public string CountryName { get; set; }
         public AppLanguage appLanguage { get; set; }

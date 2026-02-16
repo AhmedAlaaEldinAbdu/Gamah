@@ -1,7 +1,6 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Helpers;
-using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.Teachers.Query.GetById
@@ -33,6 +32,8 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         CountryCode = x.User.CountryCode ?? "",
                         PhoneNumber = x.User.PhoneNumber ?? "",
                         Email = x.User.Email ?? "",
+                        SchoolBranchId = x.SchoolBrancheId ?? Guid.Empty,
+                        SchoolBranchName = x.SchoolBranches == null ? "" : lang.Localize(x.SchoolBranches.School.NameAr ?? "", x.SchoolBranches.School.NameEn ?? ""),
                         appLanguage = x.User.appLanguage,
                         UserType = x.User.userType,
                         BuildingNumber = x.User.BuildingNumber,
