@@ -76,18 +76,22 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             }
 
             //سيرش على اسم الإعلان او اسم المدرسة
-            var term = request.SearchName.Trim();
-            if (lang == AppLanguage.Arabic)
+            var term = request.SearchName?.Trim();
+
+            if (!string.IsNullOrWhiteSpace(term))
             {
-                jobAdsQueryable = jobAdsQueryable.Where(j =>
-                    EF.Functions.Like(j.Name ?? "", $"%{term}%") ||
-                    EF.Functions.Like(j.SchoolBranches.School.NameAr ?? "", $"%{term}%"));
-            }
-            else
-            {
-                jobAdsQueryable = jobAdsQueryable.Where(j =>
-                    EF.Functions.Like(j.NameEn ?? "", $"%{term}%") ||
-                    EF.Functions.Like(j.SchoolBranches.School.NameEn ?? "", $"%{term}%"));
+                if (lang == AppLanguage.Arabic)
+                {
+                    jobAdsQueryable = jobAdsQueryable.Where(j =>
+                        EF.Functions.Like(j.Name ?? "", $"%{term}%") ||
+                        EF.Functions.Like(j.SchoolBranches.School.NameAr ?? "", $"%{term}%"));
+                }
+                else
+                {
+                    jobAdsQueryable = jobAdsQueryable.Where(j =>
+                        EF.Functions.Like(j.NameEn ?? "", $"%{term}%") ||
+                        EF.Functions.Like(j.SchoolBranches.School.NameEn ?? "", $"%{term}%"));
+                }
             }
 
             // Material
