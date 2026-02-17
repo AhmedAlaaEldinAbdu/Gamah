@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Messages;
+﻿using GradeX.Domain.Entities.DailyReports;
+using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.Students;
@@ -33,6 +34,7 @@ namespace GradeX.Domain.Entities.Teachers
         public string? IntroVideo { get; set; }
         public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
         public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
+        public virtual ICollection<DailyReport> DailyReports { get; set; } = new HashSet<DailyReport>();
 
         public virtual ICollection<ApplicationsJobAdvertisement> ApplicationsJobAdvertisements { get; set; } = new HashSet<ApplicationsJobAdvertisement>(); //المزايا
         public virtual ICollection<Interview> Interviews { get; set; } = new HashSet<Interview>(); // المعلم

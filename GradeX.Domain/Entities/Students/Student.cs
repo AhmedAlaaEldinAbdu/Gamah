@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Messages;
+﻿using GradeX.Domain.Entities.DailyReports;
+using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.School.Lesson;
@@ -47,7 +48,7 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<Attendance.Attendance> Attendances { get; set; } = new HashSet<Attendance.Attendance>();
         public virtual ICollection<MessageStudents> MessageStudents { get; set; } = new HashSet<MessageStudents>();
         public virtual ICollection<NoteStudents> NoteStudents { get; set; } = new HashSet<NoteStudents>();
-
+        public virtual ICollection<DailyReportStudent> DailyReportStudents { get; set; } = new List<DailyReportStudent>();
 
     }
 }

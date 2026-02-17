@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities.Calendar;
+using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.School.Lesson;
@@ -17,6 +18,7 @@ namespace GradeX.Domain.Entities.Education
         public Guid? SchoolBrancheId { get; set; }
         public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
         public virtual ICollection<Message> Messages { get; set; } = new HashSet<Message>();
+        public virtual ICollection<DailyReport> DailyReports { get; set; } = new HashSet<DailyReport>();
 
         public string Name { get; set; }
         public string? NameEn { get; set; }

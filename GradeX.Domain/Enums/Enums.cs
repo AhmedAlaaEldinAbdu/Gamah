@@ -437,10 +437,10 @@ public enum RequestStatus
 
 public enum EvaluationLevel
 {
-    Excellent = 1,      // ممتاز
-    VeryGood = 2,       // جيد جدا
+    Excellent = 5,      // ممتاز
+    VeryGood = 4,       // جيد جدا
     Good = 3,           // جيد
-    Acceptable = 4,     // مقبول
-    Weak = 5,           // ضعيف
-    Unsatisfactory = 6  // غير مرضي
+    Acceptable = 2,     // مقبول
+    Weak = 1,           // ضعيف
+    Unsatisfactory = 0  // غير مرضي
 }

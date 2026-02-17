@@ -26,6 +26,8 @@ global using GradeX.Domain.Entities.RegistrationAdvertisements;
 global using GradeX.Application.Features.School.School.Queries.GetById;
 global using GradeX.Application.Helpers.UploadHelper;
 global using Microsoft.AspNetCore.Hosting;
+global using GradeX.Domain.Entities.DailyReports;
+
 
 
 
