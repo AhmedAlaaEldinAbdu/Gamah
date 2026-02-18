@@ -29,7 +29,7 @@ namespace GradeX.Application.Features.DailyReports.Commands.Create
                 studentIds = request.StudentIds;
             }
 
-            var entity = new DailyReport
+            var entity = new Domain.Entities.DailyReports.DailyReport
             {
                 ClassroomId = request.ClassroomId,
                 GradeId = request.GradeId,
@@ -49,7 +49,7 @@ namespace GradeX.Application.Features.DailyReports.Commands.Create
             };
 
 
-            await _unitOfWork.Repository<DailyReport>().AddAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 

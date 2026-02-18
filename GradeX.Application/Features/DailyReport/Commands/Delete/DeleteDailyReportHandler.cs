@@ -9,12 +9,12 @@ namespace GradeX.Application.Features.DailyReports.Commands.Delete
 
         public async Task<TeacherResponseResult<Guid>> Handle(DeleteDailyReportCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _unitOfWork.Repository<DailyReport>().GetByIdAsync(request.Id);
+            var entity = await _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>().GetByIdAsync(request.Id);
 
             if (entity == null)
                 throw new NotFoundException("NOT_FOUND");
 
-            await _unitOfWork.Repository<DailyReport>().DeleteAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 

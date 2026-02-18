@@ -4,6 +4,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 {
     public class PostRequestLeaveCommand : IRequest<TeacherResponseResult<bool>>
     {
+        public Guid TeacherId { get; set; }
         public Guid SchoolBranchId { get; set; }
 
         public DateTime Date { get; set; }

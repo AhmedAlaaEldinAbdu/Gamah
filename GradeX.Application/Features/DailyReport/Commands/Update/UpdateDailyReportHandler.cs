@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.DailyReports.Commands.Update
 
         public async Task<TeacherResponseResult<DailyReportDto>> Handle(UpdateDailyReportCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _unitOfWork.Repository<DailyReport>().GetByIdAsync(request.Id);
+            var entity = await _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>().GetByIdAsync(request.Id);
 
             if (entity == null)
                 throw new NotFoundException("NOT_FOUND");
@@ -47,7 +47,7 @@ namespace GradeX.Application.Features.DailyReports.Commands.Update
                     .ToList();
 
 
-            await _unitOfWork.Repository<DailyReport>().UpdateAsync(entity);
+            await _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 

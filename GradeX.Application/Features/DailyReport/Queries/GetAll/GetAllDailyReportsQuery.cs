@@ -1,11 +1,12 @@
-﻿
-namespace GradeX.Application.Features.DailyReports.Queries.GetAll
+﻿public class GetAllDailyReportsQuery : IRequest<TeacherResponseResult<GetAllDailyReportDto>>
 {
-    public class GetAllDailyReportsQuery : IRequest<TeacherResponseResult<GetAllDailyReportDto>>
-    {
-        public int PageIndex { get; set; } = 1;
-        public int PageSize { get; set; } = 10;
+    public int PageIndex { get; set; } = 1;
+    public int PageSize { get; set; } = 10;
 
+    public DateTime? Date { get; set; }
+    public Guid? StudentId { get; set; }
 
-    }
+    public EvaluationLevel? AcademicLevel { get; set; }
+    public EvaluationLevel? BehaviorLevel { get; set; }
+    public EvaluationLevel? HealthLevel { get; set; }
 }
