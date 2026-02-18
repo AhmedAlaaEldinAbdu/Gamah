@@ -5,6 +5,5 @@
         public Guid SchoolTaskId { get; set; }
         public virtual SchoolTask SchoolTask { get; set; }
         public string FileUrl { get; set; }
-
     }
 }

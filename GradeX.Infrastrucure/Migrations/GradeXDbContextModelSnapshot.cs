@@ -402,6 +402,96 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("MonthlyCalendarGrades", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.DailyReports.DailyReport", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AcademicLevel")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AssignmentType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BehaviorLevel")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ClassroomId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("GradeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("HealthLevel")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClassroomId");
+
+                    b.HasIndex("GradeId");
+
+                    b.HasIndex("TeacherId");
+
+                    b.ToTable("DailyReports", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.DailyReports.DailyReportStudent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("DailyReportId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("DailyReportId", "StudentId")
+                        .IsUnique();
+
+                    b.ToTable("DailyReportStudents", (string)null);
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicSubSystem", b =>
                 {
                     b.Property<Guid>("Id")
@@ -5827,6 +5917,52 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("MonthlyCalendar");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.DailyReports.DailyReport", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Education.Classroom", "Classroom")
+                        .WithMany("DailyReports")
+                        .HasForeignKey("ClassroomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
+                        .WithMany("DailyReports")
+                        .HasForeignKey("GradeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Teacher")
+                        .WithMany("DailyReports")
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Classroom");
+
+                    b.Navigation("Grade");
+
+                    b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.DailyReports.DailyReportStudent", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.DailyReports.DailyReport", "DailyReport")
+                        .WithMany("DailyReportStudents")
+                        .HasForeignKey("DailyReportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("DailyReportStudents")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DailyReport");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicSystemCountry", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.AcademicSystem", "AcademicSystem")
@@ -7707,6 +7843,11 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("MonthlyCalendarGrade");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.DailyReports.DailyReport", b =>
+                {
+                    b.Navigation("DailyReportStudents");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Education.AcademicSubSystem", b =>
                 {
                     b.Navigation("AcademicSubSystemSchools");
@@ -7733,6 +7874,8 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.Navigation("Classrooms");
 
+                    b.Navigation("DailyReports");
+
                     b.Navigation("Lessons");
 
                     b.Navigation("Messages");
@@ -7755,6 +7898,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("BookGrades");
 
                     b.Navigation("Classrooms");
+
+                    b.Navigation("DailyReports");
 
                     b.Navigation("Lessons");
 
@@ -8110,6 +8255,8 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.Navigation("Attendances");
 
+                    b.Navigation("DailyReportStudents");
+
                     b.Navigation("LessonsStudent");
 
                     b.Navigation("MessageStudents");
@@ -8188,6 +8335,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("ApplicationsJobAdvertisements");
 
                     b.Navigation("Attendances");
+
+                    b.Navigation("DailyReports");
 
                     b.Navigation("Experainces");
 

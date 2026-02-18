@@ -434,3 +434,13 @@ public enum RequestStatus
     Approved = 2,
     Rejected = 3
 }
+
+public enum EvaluationLevel
+{
+    Excellent = 5,      // ممتاز
+    VeryGood = 4,       // جيد جدا
+    Good = 3,           // جيد
+    Acceptable = 2,     // مقبول
+    Weak = 1,           // ضعيف
+    Unsatisfactory = 0  // غير مرضي
+}

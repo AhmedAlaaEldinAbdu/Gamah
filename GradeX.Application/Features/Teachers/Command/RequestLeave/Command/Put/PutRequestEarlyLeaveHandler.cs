@@ -1,13 +1,11 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Domain.Entities.Attendance;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
 {
     public class PutRequestEarlyLeaveHandler(
         IUnitOfWork _unitOfWork,
-        IWebHostEnvironment _hosting, ICurrentUser _currentUser)
+        IWebHostEnvironment _hosting)
         : IRequestHandler<PutRequestEarlyLeaveCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(
@@ -15,11 +13,10 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
             CancellationToken cancellationToken)
         {
             var today = DateTime.UtcNow.Date;
-            var userId = _currentUser.Id.ToString();
 
             // ===== Get Teacher =====
             var teacher = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
-                .GetAllAsTracking(x => x.UserId == userId)
+                .GetAllAsTracking(x => x.Id == request.TeacherId)
                 .FirstOrDefault();
 
             if (teacher == null)
@@ -27,7 +24,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
 
             // ===== Get Today Attendance =====
             var attendance = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
-                .GetAllAsTracking(a => a.TeacherId == teacher.Id && a.Date == today)
+                .GetAllAsTracking(a => a.TeacherId == request.TeacherId && a.Date == today)
                 .FirstOrDefault();
 
             if (attendance == null)
@@ -41,7 +38,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
             if (entity == null)
                 throw new NotFoundException("REQUEST_NOT_FOUND");
 
-            entity.TeacherId = teacher.Id;
+            entity.TeacherId = request.TeacherId;
             entity.AttendanceId = attendance.Id;
             entity.SchoolBranchId = request.SchoolBranchId;
             entity.Date = request.Date;
