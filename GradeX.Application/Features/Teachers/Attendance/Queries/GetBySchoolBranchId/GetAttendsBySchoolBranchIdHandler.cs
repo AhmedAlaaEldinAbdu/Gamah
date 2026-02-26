@@ -1,11 +1,9 @@
-﻿
-
-using GradeX.Application.Features.Teachers.Attendance.Dto;
-using GradeX.Domain.Entities.Teachers;
+﻿using GradeX.Application.Features.Teachers.Attendance.Dto;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBranchId
 {
-    public class GetAttendsBySchoolBranchIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAttendsBySchoolBranchIdQuery, ResponseResult<GetAttendsBySchoolBranchIdDto>>
+    public class GetAttendsBySchoolBranchIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAttendsBySchoolBranchIdQuery, ResponseResult<GetAttendsBySchoolBranchIdDto>>
     {
         public async Task<ResponseResult<GetAttendsBySchoolBranchIdDto>> Handle(GetAttendsBySchoolBranchIdQuery request, CancellationToken cancellationToken)
         {
@@ -52,7 +50,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
 
 
             if (!list.Any())
-                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(null, "RETRIEVED_SUCCESSFULLY"); 
+                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]); 
 
             var user = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().GetAllAsNoTracking(x => !x.IsDeleted && list.Select(c => c.CreatedBy.CreatedById.ToString()).ToList().Contains(x.UserId)).ToList();
 
@@ -73,7 +71,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                 PageSize = pagination.PageSize,
             };
 
-            return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

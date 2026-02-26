@@ -4,7 +4,7 @@ using ValidationException = GradeX.Application.Common.Response.Exceptions.Valida
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.ConfirmApproval
 {
-    public class ConfirmApprovalHandler(IUnitOfWork _unitOfWork, ICurrentUser _currentUser) :
+    public class ConfirmApprovalHandler(IUnitOfWork _unitOfWork, ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<ConfirmApprovalCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(ConfirmApprovalCommand request, CancellationToken cancellationToken)
@@ -15,15 +15,15 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                     .FirstOrDefault();
 
             if (teacher == null)
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
             var applicationJob = _unitOfWork.Repository<Domain.Entities.School.ApplicationsJobAdvertisement>()
                     .GetAllAsNoTracking(j => j.Id == request.ApplicationJobId).FirstOrDefault();
             if (applicationJob == null)
-                throw new NotFoundException("APPLICATION_JOB_NOT_FOUND");
+                throw new NotFoundException(_localizer["APPLICATION_JOB_NOT_FOUND"]);
 
             if (applicationJob.ApplicationStatus != ApplicationStatus.Accept)
                 throw new ValidationException(new Error(
-                    message: "APPLICATION_JOB_NOT_ACCEPTED",
+                    message: _localizer["APPLICATION_JOB_NOT_ACCEPTED"],
                     code: "APPLICATION_JOB_NOT_ACCEPTED",
                     type: "ValidationError",
                     details: null
@@ -36,7 +36,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "CONFIRMED_SUCCESSFULLY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["CONFIRMED_SUCCESSFULLY"]);
         }
     }
 }

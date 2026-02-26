@@ -3,7 +3,7 @@ using GradeX.Application.Common.Response.Exceptions;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetStatusByTeacherId
 {
-    public class GetAttendanceStatusByTeacherIdHandler(IUnitOfWork _unitOfWork) :
+    public class GetAttendanceStatusByTeacherIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetAttendanceStatusByTeacherIdQuery, TeacherResponseResult<GetAttendanceStatusByTeacherIdResponse>>
     {
         public async Task<TeacherResponseResult<GetAttendanceStatusByTeacherIdResponse>> Handle(GetAttendanceStatusByTeacherIdQuery request, CancellationToken cancellationToken)
@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetStatusByTea
 
             if (teacher == null)
             {
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
             }
 
             var date = request.Request.Date ?? DateTime.Now;
@@ -33,7 +33,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetStatusByTea
                 if (attendace != null)
                     response.Status = attendace.Status;
             }
-            return TeacherResponseResult<GetAttendanceStatusByTeacherIdResponse>.Success(response, "RETRIVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetAttendanceStatusByTeacherIdResponse>.Success(response, _localizer["RETRIVED_SUCCESSFULLY"]);
         }
     }
 }

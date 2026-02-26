@@ -5,7 +5,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 {
     public class PostRequestLeaveHandler(
         IUnitOfWork _unitOfWork,
-        IWebHostEnvironment _hosting)
+        IWebHostEnvironment _hosting, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<PostRequestLeaveCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(
@@ -21,7 +21,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
                 .FirstOrDefault();
 
             if (teacher == null)
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             // ===== Get Today Attendance =====
             var attendance = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
@@ -29,7 +29,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
                 .FirstOrDefault();
 
             if (attendance == null)
-                throw new NotFoundException("ATTENDANCE_NOT_FOUND_FOR_TODAY");
+                throw new NotFoundException(_localizer["ATTENDANCE_NOT_FOUND_FOR_TODAY"]);
             var attachments = new List<EarlyLeaveAttachment>();
 
             if (request.Attachment != null)
@@ -64,7 +64,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

@@ -1,12 +1,12 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
+
 
 namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetById
 {
     public class GetRequestEarlyLeaveByIdHandler(
-        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, ICurrentLanguage _currentLanguage) :
+        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, ICurrentLanguage _currentLanguage,
+        IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetRequestEarlyLeaveByIdQuery, TeacherResponseResult<RequestEarlyLeaveDto>>
     {
         public async Task<TeacherResponseResult<RequestEarlyLeaveDto>> Handle(GetRequestEarlyLeaveByIdQuery request, CancellationToken cancellationToken)
@@ -37,10 +37,10 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetByI
                 .FirstOrDefault();
 
             if (entity == null)
-                throw new NotFoundException("NOT_FOUND");
+                throw new NotFoundException(_localizer["NOT_FOUND"]);
 
 
-            return TeacherResponseResult<RequestEarlyLeaveDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<RequestEarlyLeaveDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

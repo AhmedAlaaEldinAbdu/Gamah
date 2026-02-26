@@ -4,7 +4,7 @@ using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Command.TeachCheckIn
 {
-    public class PostTeacherCheck_InHandler(IUnitOfWork _unitOfWork, IMediator _mediator) :
+    public class PostTeacherCheck_InHandler(IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<PostTeacherCheck_InCommand, TeacherResponseResult<AttendanceDto>>
     {
         public async Task<TeacherResponseResult<AttendanceDto>> Handle(PostTeacherCheck_InCommand request, CancellationToken cancellationToken)
@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.TeachCheckIn
 
             if (teacher == null)
             {
-                 throw new NotFoundException("TEACHER_NOT_FOUND");
+                 throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
             }
             var date = request.Request.Date.Date;
             var nextDate = date.AddDays(1);
@@ -45,7 +45,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.TeachCheckIn
             await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(new GetAttendanceByIdQuery(attendance.Id));
-            return TeacherResponseResult<AttendanceDto>.Success(result.Data, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<AttendanceDto>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

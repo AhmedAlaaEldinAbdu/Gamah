@@ -1,7 +1,4 @@
 ﻿using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
-using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetAll
 {

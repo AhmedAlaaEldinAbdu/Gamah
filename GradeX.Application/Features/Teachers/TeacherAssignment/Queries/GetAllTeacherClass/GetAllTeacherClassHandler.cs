@@ -1,12 +1,10 @@
 ﻿using GradeX.Application.Features.Teachers.TeacherAssignment.Dtos;
-using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllTeacherClass
 {
-    public class GetAllTeacherClassHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllTeacherClassQuery, ResponseResult<GetAllTeacherClassDto>>
+    public class GetAllTeacherClassHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllTeacherClassQuery, ResponseResult<GetAllTeacherClassDto>>
     {
-
-
         public async Task<ResponseResult<GetAllTeacherClassDto>> Handle(GetAllTeacherClassQuery request, CancellationToken cancellationToken)
         {
             try
@@ -57,7 +55,7 @@ namespace GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllT
                         {
                             Id = g.Id,
                             Name = g.NameAr,
-                            NameEN=g.NameEn,
+                            NameEN = g.NameEn,
 
                             ClassRooms = assignments
                             .SelectMany(a => a.Classrooms)
@@ -69,26 +67,19 @@ namespace GradeX.Application.Features.Teachers.TeacherAssignment.Queries.GetAllT
                                 {
                                     Id = c.Id,
                                     Name = c.Name,
-                                    NameEN=c.NameEn
-                                    
+                                    NameEN = c.NameEn
+
                                 }).ToList()
                         }).ToList()
                 };
 
 
 
-
-
-
-
-
-
-
                 if (entity == null)
-                    return ResponseResult<GetAllTeacherClassDto>.Error("NOT_FOUND");
+                    return ResponseResult<GetAllTeacherClassDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<GetAllTeacherClassDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<GetAllTeacherClassDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

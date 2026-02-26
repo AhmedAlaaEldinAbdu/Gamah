@@ -5,6 +5,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
     public class CreateAttendanceValidator : AbstractValidator<CreateAttendanceDto>
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer<SharedResource> _localizer;
 
         public CreateAttendanceValidator(IUnitOfWork unitOfWork)
         {
@@ -12,7 +13,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
 
             RuleFor(x => x.Status)
            .Must(status => Enum.IsDefined(typeof(AttendanceStatus), status))
-           .WithMessage("Invalid AttendanceStatus value.");
+           .WithMessage(_localizer[_localizer["INVALID_ATTENDANCE_STATUS_VALUE"]]);
 
             RuleFor(s => s)
            .Must(s =>
@@ -21,14 +22,14 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
 
                return entity != null;
 
-           }).WithMessage("TeacherNotFound")
+           }).WithMessage(_localizer[_localizer["TEACHER_NOT_FOUND"]])
           .Must(s =>
           {
               var entity = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().GetAllAsNoTracking(x => !x.IsDeleted && x.TeacherId == s.TeacherId && x.Date == s.Date).FirstOrDefault();
 
               return entity == null;
 
-          }).WithMessage("AddedBefore");
+          }).WithMessage(_localizer["ADDED_BEFORE"]);
 
 
             RuleFor(x => x.CheckOutTime)
@@ -45,7 +46,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
                 // الشرط: وقت الخروج أكبر من وقت الدخول
                 return checkOut > model.CheckInTime;
             })
-            .WithMessage("Check-out time must be greater than check-in time.");
+            .WithMessage(_localizer["CheckOutTimeMustBeGreaterThanCheckInTime"]);
         }
     }
 }

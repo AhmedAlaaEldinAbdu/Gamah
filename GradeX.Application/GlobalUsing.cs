@@ -28,6 +28,7 @@ global using GradeX.Application.Helpers.UploadHelper;
 global using Microsoft.AspNetCore.Hosting;
 global using GradeX.Domain.Entities.DailyReports;
 global using GradeX.Application.Resources;
-
-
+global using Microsoft.Extensions.Localization;
+global using GradeX.Application.Helpers;
+global using GradeX.Infrastructure.Interfaces;
 

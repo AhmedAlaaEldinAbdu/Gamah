@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetAll
 {
-    public class GetAllAttendanceHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllAttendanceQuery, ResponseResult<GetAllAttendanceDto>>
+    public class GetAllAttendanceHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllAttendanceQuery, ResponseResult<GetAllAttendanceDto>>
     {
         public async Task<ResponseResult<GetAllAttendanceDto>> Handle(GetAllAttendanceQuery request, CancellationToken cancellationToken)
         {
@@ -27,7 +28,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetAll
                             }).ToList();
 
             if (!list.Any())
-                return ResponseResult<GetAllAttendanceDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllAttendanceDto>.Error(_localizer["NOT_FOUND"]);
 
             var totalAttendance = list.Count(x => x.Status == AttendanceStatus.Present);
             var totalAbsence = list.Count(x => x.Status == AttendanceStatus.Absent);
@@ -46,7 +47,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetAll
 
             };
 
-            return ResponseResult<GetAllAttendanceDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllAttendanceDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
         }
     }

@@ -3,14 +3,12 @@
 namespace GradeX.Application.Features.TeacherAssignments.Commands.Create
 
 {
-    public class CreateTeacherAssignmentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateTeacherAssignmentCommand, ResponseResult<TeacherAssignmentDto>>
+    public class CreateTeacherAssignmentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, 
+        IMediator _mediator, IStringLocalizer<SharedResource> _localizer) : 
+        IRequestHandler<CreateTeacherAssignmentCommand, ResponseResult<TeacherAssignmentDto>>
     {
-
-
         public async Task<ResponseResult<TeacherAssignmentDto>> Handle(CreateTeacherAssignmentCommand request, CancellationToken cancellationToken)
         {
-
-
             var entity = new TeacherAssignment
             {
                 SchoolBranchesId=request.Dto.SchoolBranchesId,
@@ -35,8 +33,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Create
 
             var dto = await _mediator.Send(new GetTeacherAssignmentByIdQuery { Id = entity.Id });
 
-            return ResponseResult<TeacherAssignmentDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<TeacherAssignmentDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
-
 }

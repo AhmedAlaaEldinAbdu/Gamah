@@ -1,6 +1,4 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobAdvertismentByDistance
@@ -9,7 +7,8 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
         IUnitOfWork _unitOfWork,
         ICurrentUser currentUser,
         ICurrentLanguage _currentLanguage,
-        UserManager<Domain.Entities.UserManagement.ApplicationUser> userManager, ICurrentUser _currentUser)
+        UserManager<Domain.Entities.UserManagement.ApplicationUser> userManager,
+        ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllJobAdvertismentByDistanceQuery,
             TeacherResponseResult<GetAllJobAdvertismentByDistanceResponse>>
     {
@@ -38,7 +37,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                     .FirstOrDefaultAsync(cancellationToken);
 
                 if (user?.Latitude == null || user?.Longitude == null)
-                    throw new NotFoundException("UserLocationNotFound");
+                    throw new NotFoundException(_localizer["USER_LOCATION_NOT_FOUND"]);
 
                 userLat = user.Latitude.Value;
                 userLng = user.Longitude.Value;
@@ -51,7 +50,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
             .FirstOrDefaultAsync(cancellationToken);
 
             if (teacher == null)
-                throw new NotFoundException("TeacherNotFound");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             var favoriteJobIds = await _unitOfWork
                 .Repository<TeacherFavoriteJobAdvertisement>()
@@ -148,7 +147,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                 .Distinct()
                 .ToListAsync(cancellationToken);
 
-        
+
             #endregion
 
             #region 2) Load ONLY accepted branches that have ads (DB) + branch filters (Address, SchoolGender)
@@ -197,7 +196,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                 })
                 .ToListAsync(cancellationToken);
 
-        
+
             #endregion
 
             #region 3) Distance (IN MEMORY)
@@ -303,7 +302,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                             Id = j.Id,
                             Name = lang.Localize(j.Name, j.NameEn),
                             QualificationType = j.QualificationType,
-                            FavoriteId=j.TeacherFavoriteJobAdvertisements.Select(x=>x.Id).FirstOrDefault(),
+                            FavoriteId = j.TeacherFavoriteJobAdvertisements.Select(x => x.Id).FirstOrDefault(),
                             LKAdministrativePositionId = j.LKAdministrativePositionId ?? Guid.Empty,
                             LKAdministrativePositionName = lang.Localize(j.LKAdministrativePosition?.ArabicName, j.LKAdministrativePosition?.EnglishName),
                             LKTeacherLevelId = j.LKTeacherLevelId ?? Guid.Empty,
@@ -401,7 +400,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobA
                     PageIndex = pageIndex,
                     PageSize = pageSize
                 },
-                "RETRIEVED_SUCCESSFULLY");
+                _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

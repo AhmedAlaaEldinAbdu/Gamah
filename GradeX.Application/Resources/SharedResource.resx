@@ -321,4 +321,85 @@
   <data name="LOCATION" xml:space="preserve">
     <value />
   </data>
+  <data name="DELETED_SUCCESSFULY" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ONLY_PENDING_REQUEST_CAN_BE_DELETED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ATTENDANCE_NOT_FOUND_FOR_TODAY" xml:space="preserve">
+    <value />
+  </data>
+  <data name="FromTimeMustBeEarlierThanToTime" xml:space="preserve">
+    <value />
+  </data>
+  <data name="YouAlreadySubmittedALeaveRequestForToday" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SCHOOL_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CheckOutTimeMustBeGreaterThanCheckInTime" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ADDED_BEFORE" xml:space="preserve">
+    <value />
+  </data>
+  <data name="INVALID_ATTENDANCE_STATUS_VALUE" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CANCELLED_SUCCESSFULY" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CONFIRMED_SUCCESSFULLY" xml:space="preserve">
+    <value />
+  </data>
+  <data name="APPLICATION_JOB_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="APPLICATION_JOB_NOT_ACCEPTED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="RESUME_FILE_IS_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NOTICE_PERIOD_DATE_CANNOT_BE_IN_THE_PAST" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NOTICE_PERIOD_DATE_IS_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="YOU_HAVE_ALREADY_APPLIED_FOR_THIS_JOB" xml:space="preserve">
+    <value />
+  </data>
+  <data name="JOB_ADVERTISMENT_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="JOB_ADVERTISMENT_ID_IS_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="USER_LOCATION_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="BOOK_NOT_FOUND_IN_MATERIAL" xml:space="preserve">
+    <value />
+  </data>
+  <data name="TEACHER_ALREADY_ASSIGNED_FOR_THIS_GRADE_AND_MATERIAL" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CLASSROOM_NOT_FOUND_IN_GRADE" xml:space="preserve">
+    <value />
+  </data>
+  <data name="GRADE_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="TeacherAssignmentIdRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="UPDATED_SUCCESSFULLY" xml:space="preserve">
+    <value />
+  </data>
+  <data name="TEACHER_ASSIGNMENT_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
 </root>

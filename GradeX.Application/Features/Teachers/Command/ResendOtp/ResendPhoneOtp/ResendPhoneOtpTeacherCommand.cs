@@ -1,6 +1,4 @@
-﻿using GradeX.Application.Features.Teachers.Dto;
-
-namespace GradeX.Application.Features.Teachers.Command.ResendOtp.ResendPhoneOtp
+﻿namespace GradeX.Application.Features.Teachers.Command.ResendOtp.ResendPhoneOtp
 {
     public class ResendPhoneOtpTeacherCommand : IRequest<TeacherResponseResult<bool>>
     {

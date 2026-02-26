@@ -1,11 +1,9 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.Post
 {
     public class ApplyForJobAdvertismentHandler(IUnitOfWork _unitOfWork, ICurrentUser _currentUser,
-        IWebHostEnvironment _hosting) : 
+        IWebHostEnvironment _hosting, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<ApplyForJobAdvertismentCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(ApplyForJobAdvertismentCommand request, CancellationToken cancellationToken)
@@ -16,7 +14,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             .FirstOrDefaultAsync(cancellationToken);
 
             if (teacher == null)
-                throw new NotFoundException("TeacherNotFound");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             string? resumeFilePath = null;
 
@@ -53,7 +51,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

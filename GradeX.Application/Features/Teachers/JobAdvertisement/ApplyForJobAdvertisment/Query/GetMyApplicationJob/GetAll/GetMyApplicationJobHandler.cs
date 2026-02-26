@@ -1,11 +1,7 @@
-﻿using GradeX.Application.Common.Exceptions;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
-
-namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Query.GetMyApplicationJob.GetAll
+﻿namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Query.GetMyApplicationJob.GetAll
 {
-    public class GetMyApplicationJobHandler(IUnitOfWork _unitOfWork, ICurrentUser _requestInfo, 
-        ICurrentLanguage _currentLanguage)
+    public class GetMyApplicationJobHandler(IUnitOfWork _unitOfWork, ICurrentUser _requestInfo,
+        ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetMyApplicationJobQuery, TeacherResponseResult<GetMyApplicationJobResponse>>
     {
         public async Task<TeacherResponseResult<GetMyApplicationJobResponse>> Handle(GetMyApplicationJobQuery request, CancellationToken cancellationToken)
@@ -50,14 +46,14 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
 
 
 
-            var items = _unitOfWork.Repository<ApplicationsJobAdvertisement>() 
+            var items = _unitOfWork.Repository<ApplicationsJobAdvertisement>()
                 .GetAll(
                     where: x =>
-                        x.Teacher.UserId == teacherUserId && 
+                        x.Teacher.UserId == teacherUserId &&
                         (
                             request.ApplicationStatus == null ||
                             request.ApplicationStatus.Count == 0 ||
-                            request.ApplicationStatus.Contains(x.ApplicationStatus) 
+                            request.ApplicationStatus.Contains(x.ApplicationStatus)
                         ) &&
                         (
                             !start.HasValue || (x.Created >= start.Value && x.Created < endExclusive!.Value)
@@ -69,7 +65,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                     pageNumber: request.PageIndex,
                     pageSize: request.PageSize,
                     ref pagination,
-                    orderBy: x => x.Created,  
+                    orderBy: x => x.Created,
                     descending: true
                 )
                 .Select(x => new GetMyApplicationJobDto
@@ -88,14 +84,14 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                         x.JobAdvertisement.Material.NameEn
                     ),
 
-                    Status = x.ApplicationStatus, 
-                    WorkShedule = x.JobAdvertisement.WorkShedule, 
-                    Date = x.Created, 
+                    Status = x.ApplicationStatus,
+                    WorkShedule = x.JobAdvertisement.WorkShedule,
+                    Date = x.Created,
 
-                    Stages = x.JobAdvertisement.JobAdvertisementSchoolStage 
+                    Stages = x.JobAdvertisement.JobAdvertisementSchoolStage
                         .Select(s => new ApplicationJobStageDto
                         {
-                            Id = s.LKSchoolStageId,     
+                            Id = s.LKSchoolStageId,
                             Name = lang.Localize(s.LKSchoolStage.ArabicName, s.LKSchoolStage.EnglishName)
                         })
                         .ToList()
@@ -112,7 +108,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                 PageSize = pagination.PageSize
             };
 
-            return TeacherResponseResult<GetMyApplicationJobResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetMyApplicationJobResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

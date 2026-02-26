@@ -3,7 +3,8 @@ using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
 {
-    public class CreateAttendanceHandler(IUnitOfWork _unitOfWork , IMediator _mediator) : IRequestHandler<CreateAttendanceCommand, ResponseResult<AttendanceDto>>
+    public class CreateAttendanceHandler(IUnitOfWork _unitOfWork , IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateAttendanceCommand, ResponseResult<AttendanceDto>>
     {
         public async Task<ResponseResult<AttendanceDto>> Handle(CreateAttendanceCommand request, CancellationToken cancellationToken)
         {
@@ -33,7 +34,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
             await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(new GetAttendanceByIdQuery(entity.Id));
-            return ResponseResult<AttendanceDto>.Success(result.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<AttendanceDto>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

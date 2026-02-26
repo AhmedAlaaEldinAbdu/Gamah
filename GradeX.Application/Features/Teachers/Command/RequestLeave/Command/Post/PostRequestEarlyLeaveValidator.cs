@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
-
+        private readonly IStringLocalizer<SharedResource> _localizer;
         public PostRequestLeaveValidator(IUnitOfWork unitOfWork, ICurrentUser currentUser)
         {
             _unitOfWork = unitOfWork;
@@ -20,7 +20,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
                         .AnyAsync(ct);
                     return exists;
                 })
-                .WithMessage("SCHOOL_NOT_FOUND");
+                .WithMessage(_localizer["SCHOOL_NOT_FOUND"]);
 
             RuleFor(x => x)
                 .MustAsync(async (cmd, ct) =>
@@ -41,11 +41,11 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 
                     return !existingLeave;
                 })
-                .WithMessage("YouAlreadySubmittedALeaveRequestForTodayOrNoAttendance");
+                .WithMessage(_localizer["YouAlreadySubmittedALeaveRequestForToday"]);
 
             RuleFor(x => x)
                 .Must(cmd => cmd.FromTime < cmd.ToTime)
-                .WithMessage("FromTimeMustBeEarlierThanToTime");
+                .WithMessage(_localizer["FromTimeMustBeEarlierThanToTime"]);
         }
     }
 }
