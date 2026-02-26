@@ -2,13 +2,14 @@
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Helpers;
 using GradeX.Infrastructure.Interfaces;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Query.GetById
 {
     public class GetTeacherByIdMobileHandler(
         IUnitOfWork unitOfWork,
         UrlHelperService _urlHelperService, ICurrentLanguage _currentLanguage,
-        ICurrentUser _currentUser)
+        ICurrentUser _currentUser , IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetTeacherByIdMobileQuery, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
@@ -133,10 +134,10 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                     .FirstOrDefault();
 
                 if (entity == null)
-                    throw new NotFoundException("Teacher not found");
+                    throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
                 return TeacherResponseResult<GetTeacherByIdDto>
-                    .Success(entity, "RETRIEVED_SUCCESSFULLY");
+                    .Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception)
             {

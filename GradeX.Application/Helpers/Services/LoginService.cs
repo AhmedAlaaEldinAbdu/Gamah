@@ -51,7 +51,7 @@ namespace Services.SharedServices.Auth
                 UserId=user.Id,
                 PhoneNumberConfirmed=user.PhoneNumberConfirmed,
             };
-            return Result.Success(response, "LOGED_IN_SECCUSSEFUL");
+            return Result.Success(response, "LOGGED_IN_SECCUSSEFULY");
         }
     }
 }

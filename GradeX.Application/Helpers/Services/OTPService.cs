@@ -79,7 +79,7 @@ namespace Services.SharedServices.Auth
 
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
-                return Result.Error("Otp.InvalidOrExpired");
+                return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
             otpEntry.IsUsed = true;
             var user = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == phone && x.CountryCode == CountryCode);
@@ -99,7 +99,7 @@ namespace Services.SharedServices.Auth
 
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
-                return Result.Error("Otp.InvalidOrExpired");
+                return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
             otpEntry.IsUsed = true;
             var user = _userManager.Users.FirstOrDefault(x => x.Email == Email);
@@ -140,7 +140,7 @@ namespace Services.SharedServices.Auth
         {
             var user = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == phone && x.CountryCode == CountryCode);
             if (user == null)
-                return Result.Error("User.NotFound");
+                return Result.Error("USER_NOT_FOUND");
             var lastOtp = await _unitOfWork.Repository<OtpEntry>().GetAllAsNoTracking(o => o.phoneNumber == phone && o.CountryCode == CountryCode)
                          .OrderByDescending(o => o.Created)
                          .FirstOrDefaultAsync();
@@ -172,7 +172,7 @@ namespace Services.SharedServices.Auth
         {
             var user = _userManager.Users.FirstOrDefault(x => x.Email == Email);
             if (user == null)
-                return Result.Error("User.NotFound");
+                return Result.Error("USER_NOT_FOUND");
             var lastOtp = await _unitOfWork.Repository<OtpEntry>()
                 .GetAllAsNoTracking(o => o.Email == Email)
                 .OrderByDescending(o => o.Created)

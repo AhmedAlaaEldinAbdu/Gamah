@@ -1,13 +1,14 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.Edit
 {
     public class EditTeacherHandler(
         IUnitOfWork _unitOfWork,
         IMediator _mediator,
-        IWebHostEnvironment _hosting)
+        IWebHostEnvironment _hosting, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<EditTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
@@ -21,7 +22,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                 .FirstOrDefault();
 
             if (teacher == null)
-                throw new NotFoundException("Teacher not found");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             #region UserData
 
@@ -419,7 +420,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             await _unitOfWork.CommitAsync();
 
             var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
-            return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "UPDATED_SUCCESSFULY");
+            return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, _localizer["UPDATED_SUCCESSFULY"]);
         }
     }
 }

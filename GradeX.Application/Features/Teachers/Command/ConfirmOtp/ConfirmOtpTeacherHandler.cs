@@ -3,13 +3,14 @@ using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Interface;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
 {
     public class ConfirmOtpTeacherHandler(
         ITokenService tokenService,
         IMediator mediator,
-        IOTPService otpService)
+        IOTPService otpService, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<ConfirmOtpTeacherCommand, TeacherResponseResult<TokenDto>>
     {
         public async Task<TeacherResponseResult<TokenDto>> Handle(
@@ -30,11 +31,12 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
                     new()
                     {
                         parameter = "otp",
-                        message = error
+                        message = _localizer[error]
                     }
                 };
                 throw new UnauthenticatedException(
                     "OTP_FAILED",
+                    _localizer,
                     details
                 );
             }
@@ -48,7 +50,7 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
                 Token = teacher.Data.PhoneNumberConfirmed ? token : string.Empty
             };
 
-            return TeacherResponseResult<TokenDto>.Success(tokenDto, "OTP_CONFIRMED");
+            return TeacherResponseResult<TokenDto>.Success(tokenDto, _localizer["OTP_CONFIRMED"]);
         }
     }
 }

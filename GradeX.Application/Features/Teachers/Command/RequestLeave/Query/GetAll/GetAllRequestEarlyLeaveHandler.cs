@@ -1,11 +1,13 @@
 ﻿using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
 using GradeX.Application.Helpers;
 using GradeX.Infrastructure.Interfaces;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetAll
 {
     public class GetAllRequestEarlyLeaveHandler(
-        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, ICurrentLanguage _currentLanguage) :
+        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, ICurrentLanguage _currentLanguage,
+        IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetAllRequestEarlyLeaveQuery, TeacherResponseResult<GetAllRequestEarlyLeaveDto>>
     {
         public async Task<TeacherResponseResult<GetAllRequestEarlyLeaveDto>> Handle(GetAllRequestEarlyLeaveQuery request, CancellationToken cancellationToken)
@@ -46,7 +48,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return TeacherResponseResult<GetAllRequestEarlyLeaveDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetAllRequestEarlyLeaveDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

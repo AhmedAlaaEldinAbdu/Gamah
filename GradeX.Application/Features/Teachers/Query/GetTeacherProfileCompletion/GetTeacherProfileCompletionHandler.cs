@@ -1,9 +1,10 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetTeacherProfileCompletion;
+using Microsoft.Extensions.Localization;
 
 public class GetTeacherProfileCompletionHandler(
-    IUnitOfWork _unitOfWork, ICurrentUser _currentUser)
+    IUnitOfWork _unitOfWork, ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer)
     : IRequestHandler<GetTeacherProfileCompletionQuery, TeacherResponseResult<GetTeacherProfileCompletionDto>>
 {
     public async Task<TeacherResponseResult<GetTeacherProfileCompletionDto>> Handle(
@@ -39,7 +40,7 @@ public class GetTeacherProfileCompletionHandler(
             .FirstOrDefault();
 
         if (entity == null)
-            throw new NotFoundException("TEACHER_NOT_FOUND");
+            throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
         int percentage = 0;
         var missing = new List<string>();
@@ -57,37 +58,37 @@ public class GetTeacherProfileCompletionHandler(
 
         var basicScore = (double)basicFilled / basicTotal * 30;
         percentage += (int)Math.Round(basicScore);
-        if (basicFilled == 0) missing.Add("Basic Info");
+        if (basicFilled == 0) missing.Add(_localizer["BASIC_INFO"]);
 
         // ================= EXPERIENCE (25%) =================
         if (entity.Experience)
             percentage += 25;
         else
-            missing.Add("Experience");
+            missing.Add(_localizer["EXPERIENCE"]);
 
         // ================= QUALIFICATIONS (15%) =================
         if (entity.Qualifications)
             percentage += 15;
         else
-            missing.Add("Qualifications");
+            missing.Add(_localizer["QUALIFICATIONS"]);
 
         // ================= COURSES (10%) =================
         if (entity.Courses)
             percentage += 10;
         else
-            missing.Add("Courses");
+            missing.Add(_localizer["COURSES"]);
 
         // ================= LANGUAGES (10%) =================
         if (entity.Languages)
             percentage += 10;
         else
-            missing.Add("Languages");
+            missing.Add(_localizer["LANGUAGES"]);
 
         // ================= MATERIALS (5%) =================
         if (entity.Materials)
             percentage += 5;
         else
-            missing.Add("Materials");
+            missing.Add(_localizer["MATERIALS"]);
 
         // ================= LOCATION (5%) =================
         bool hasLocation =
@@ -99,7 +100,7 @@ public class GetTeacherProfileCompletionHandler(
         if (hasLocation)
             percentage += 5;
         else
-            missing.Add("Location");
+            missing.Add(_localizer["LOCATION"]);
 
         var result = new GetTeacherProfileCompletionDto
         {
@@ -108,6 +109,6 @@ public class GetTeacherProfileCompletionHandler(
         };
 
         return TeacherResponseResult<GetTeacherProfileCompletionDto>
-                .Success(result, "RETRIEVED_SUCCESSFULLY");
+                .Success(result, _localizer["RETRIEVED_SUCCESSFULLY"]);
     }
 }

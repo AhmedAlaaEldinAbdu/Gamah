@@ -1,6 +1,8 @@
 ﻿// =============================
 // ✅ Configure Serilog (top-level)
 // =============================
+using Microsoft.Extensions.Options;
+
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
     .WriteTo.File(
@@ -126,6 +128,7 @@ try
     builder.UseCustomBuilderHandler();
     builder.AddApplicationServices();
     builder.AddInfrastructureServices();
+    builder.Services.AddLocalizationOptions();
 
     var app = builder.Build();
 
@@ -149,6 +152,11 @@ try
         }
         await next();
     });
+
+    #region Localization Middleware
+    var localization = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
+    app.UseRequestLocalization(localization.Value);
+    #endregion
 
     app.UseHttpsRedirection();
     app.UseStaticFiles();

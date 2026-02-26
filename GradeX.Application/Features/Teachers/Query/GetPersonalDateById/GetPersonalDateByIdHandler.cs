@@ -1,11 +1,13 @@
 ﻿using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Query.GetPersonalDateById
 {
-    public class GetPersonalDateByIdHandler(UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork,
-        ICurrentUser _currentUser)
+    public class GetPersonalDateByIdHandler(
+        UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork,
+        ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetPersonalDateByIdQuery, ResponseResult<GetPersonalDateByIdDto>>
     {
         public async Task<ResponseResult<GetPersonalDateByIdDto>> Handle(GetPersonalDateByIdQuery request, CancellationToken cancellationToken)
@@ -83,9 +85,9 @@ namespace GradeX.Application.Features.Teachers.Query.GetPersonalDateById
 
 
                 if (entity == null)
-                    return ResponseResult<GetPersonalDateByIdDto>.Error("Not Found");
+                    return ResponseResult<GetPersonalDateByIdDto>.Error(_localizer["NOT_FOUND"]);
                 
-                return ResponseResult<GetPersonalDateByIdDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<GetPersonalDateByIdDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

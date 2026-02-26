@@ -11,15 +11,11 @@ public class CurrentLanguage(IHttpContextAccessor _httpContextAccessor) : ICurre
             var langHeader = _httpContextAccessor.HttpContext?
                 .Request.Headers["lang"]
                 .ToString()
-                .Trim()
-                .ToLower();
+                .Trim();
 
-            return langHeader switch
-            {
-                "en" => AppLanguage.English,
-                "ar" => AppLanguage.Arabic,
-                _ => AppLanguage.Arabic
-            };
+            return string.Equals(langHeader, "en", StringComparison.OrdinalIgnoreCase)
+                ? AppLanguage.English
+                : AppLanguage.Arabic;
         }
     }
 }
