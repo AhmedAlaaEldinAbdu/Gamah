@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.CancelMyApplyJob
 {
-    public class CancelApplyForJobAdvertismentHandler(IUnitOfWork _unitOfWork) :
+    public class CancelApplyForJobAdvertismentHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<CancelApplyForJobAdvertismentCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(CancelApplyForJobAdvertismentCommand request, CancellationToken cancellationToken)
@@ -12,7 +12,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                 .FirstOrDefault();
 
             if (applicationJob == null)
-                throw new NotFoundException("NotFound");
+                throw new NotFoundException(_localizer["NOT_FOUND"]);
 
             applicationJob.ApplicationStatus = ApplicationStatus.Cancelled;
 
@@ -21,7 +21,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "CANCELLED_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["CANCELLED_SUCCESSFULY"]);
         }
     }
 }

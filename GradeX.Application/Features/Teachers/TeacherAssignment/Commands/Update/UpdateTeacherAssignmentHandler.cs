@@ -2,16 +2,16 @@
 
 namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
 {
-    public class UpdateTeacherAssignmentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateTeacherAssignmentCommand, ResponseResult<TeacherAssignmentDto>>
+    public class UpdateTeacherAssignmentHandler(IUnitOfWork _unitOfWork, IMapper _mapper,
+        IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateTeacherAssignmentCommand, ResponseResult<TeacherAssignmentDto>>
     {
-
-
         public async Task<ResponseResult<TeacherAssignmentDto>> Handle(UpdateTeacherAssignmentCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<TeacherAssignment>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<TeacherAssignmentDto>.Error("NOT_FOUND");
+                return ResponseResult<TeacherAssignmentDto>.Error(_localizer["NOT_FOUND"]);
 
 
 
@@ -52,7 +52,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
             // return updated DTO
             var dto = await _mediator.Send(new GetTeacherAssignmentByIdQuery { Id = entity.Id });
 
-            return ResponseResult<TeacherAssignmentDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<TeacherAssignmentDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

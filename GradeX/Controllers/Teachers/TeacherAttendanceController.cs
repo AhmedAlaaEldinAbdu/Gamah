@@ -1,6 +1,4 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Student.Attendance.Queries.GetStatusByStudentId;
-using GradeX.Application.Features.Teachers.Attendance.Command.Create;
+﻿using GradeX.Application.Features.Teachers.Attendance.Command.Create;
 using GradeX.Application.Features.Teachers.Attendance.Command.CreateList;
 using GradeX.Application.Features.Teachers.Attendance.Command.Edit;
 using GradeX.Application.Features.Teachers.Attendance.Command.TeachCheckIn;
@@ -10,7 +8,6 @@ using GradeX.Application.Features.Teachers.Attendance.Queries.GetAll;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBranchId;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetStatusByTeacherId;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Teachers
 {
@@ -35,14 +32,14 @@ namespace GradeX.Controllers.Teachers
         public async Task<IActionResult> Get([FromQuery] GetAllAttendanceRequest request)
         {
             var result = await _mediator.Send(new GetAllAttendanceQuery(request));
-            return Ok(result.Data);
+            return Ok(result);
         }
 
         [HttpGet("{Id:guid}")]
         public async Task<IActionResult> GetById(Guid Id)
         {
             var result = await _mediator.Send(new GetAttendanceByIdQuery(Id));
-            return Ok(result.Data);
+            return Ok(result);
         }
 
 

@@ -1,11 +1,9 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Query.GetMyApplicationJob.GetById
 {
     public class GetMyApplicationJobByIdHandler(
-        IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage)
+        IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetMyApplicationJobByIdQuery, TeacherResponseResult<GetMyApplicationJobByIdDto>>
     {
         public async Task<TeacherResponseResult<GetMyApplicationJobByIdDto>> Handle(
@@ -71,9 +69,9 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (dto == null)
-                throw new NotFoundException("NOT_FOUND");
+                throw new NotFoundException(_localizer["NOT_FOUND"]);
 
-            return TeacherResponseResult<GetMyApplicationJobByIdDto>.Success(dto, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetMyApplicationJobByIdDto>.Success(dto, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

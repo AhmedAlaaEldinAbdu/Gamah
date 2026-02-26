@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Command.Delete
 {
-    public class DeleteFavoriteJobAdvertisementHandler(IUnitOfWork _unitOfWork) :
+    public class DeleteFavoriteJobAdvertisementHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<DeleteFavoriteJobAdvertisementCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(DeleteFavoriteJobAdvertisementCommand request, CancellationToken cancellationToken)
@@ -13,7 +13,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdver
 
             if (favoriteJobAds == null)
             {
-                throw new NotFoundException("NotFound");
+                throw new NotFoundException(_localizer["NOT_FOUND"]);
             }
 
             await _unitOfWork.Repository<TeacherFavoriteJobAdvertisement>().DeleteAsync(favoriteJobAds);
@@ -21,7 +21,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdver
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "DELETED_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["DELETED_SUCCESSFULY"]);
         }
     }
 }

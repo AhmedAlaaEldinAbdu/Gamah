@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.Teachers.Attendance.Command.CreateList
 {
-    public class CreateAttendsListHandler(IUnitOfWork _unitOfWork) : IRequestHandler<CreateAttendsListCommand, ResponseResult<CreateAttendsListResponse>>
+    public class CreateAttendsListHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateAttendsListCommand, ResponseResult<CreateAttendsListResponse>>
     {
         public async Task<ResponseResult<CreateAttendsListResponse>> Handle(CreateAttendsListCommand request, CancellationToken cancellationToken)
         {
@@ -14,7 +15,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.CreateList
 
                 if(teacher == null)
                 {
-                    return ResponseResult<CreateAttendsListResponse>.Error($"TeachNotFound{item.TeacherId}");
+                    return ResponseResult<CreateAttendsListResponse>.Error(_localizer[$"TEACHER_NOT_FOUND{item.TeacherId}"]);
                 }
                 var attend =  new Domain.Entities.Attendance.Attendance()
                 {
@@ -48,7 +49,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.CreateList
                 await _unitOfWork.CommitAsync();
             }
 
-            return ResponseResult<CreateAttendsListResponse>.Success(new CreateAttendsListResponse() , "ADDED_SUCCESSFULY");
+            return ResponseResult<CreateAttendsListResponse>.Success(new CreateAttendsListResponse() , _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

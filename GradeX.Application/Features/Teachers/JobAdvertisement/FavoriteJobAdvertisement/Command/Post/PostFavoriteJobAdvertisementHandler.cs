@@ -3,7 +3,7 @@
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Command.Post
 {
     public class PostFavoriteJobAdvertisementHandler(
-        IUnitOfWork _unitOfWork, ICurrentUser _currentUser) :
+        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<PostFavoriteJobAdvertisementCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(PostFavoriteJobAdvertisementCommand request, CancellationToken cancellationToken)
@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdver
             .FirstOrDefaultAsync(cancellationToken);
 
             if (teacher == null)
-                throw new NotFoundException("TeacherNotFound");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             var favoriteJobAdvertisement = new TeacherFavoriteJobAdvertisement
             {
@@ -27,7 +27,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdver
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

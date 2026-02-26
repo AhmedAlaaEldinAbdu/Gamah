@@ -1,9 +1,9 @@
 ﻿using GradeX.Application.Features.TermsAndConditions.TermsProviderHelper;
-using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.TermsAndConditions.Query.GetAll
 {
-    public class GetTermsQueryHandler(IClientLocationService _locationService, ITermsProvider _termsProvider)
+    public class GetTermsQueryHandler(IClientLocationService _locationService, 
+        ITermsProvider _termsProvider, IStringLocalizer<SharedResource> _localizer)
     : IRequestHandler<GetTermsQuery, ResponseResult<string>>
     {
         public async Task<ResponseResult<string>> Handle(
@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.TermsAndConditions.Query.GetAll
 
             var html = _termsProvider.GetTermsHtml(countryCode, request.Lang);
 
-            return ResponseResult<string>.Success(html, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<string>.Success(html, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

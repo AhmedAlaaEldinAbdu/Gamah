@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetById
 {
-    public class GetAttendanceByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAttendanceByIdQuery, ResponseResult<AttendanceDto>>
+    public class GetAttendanceByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) 
+        : IRequestHandler<GetAttendanceByIdQuery, ResponseResult<AttendanceDto>>
     {
         public async Task<ResponseResult<AttendanceDto>> Handle(GetAttendanceByIdQuery request, CancellationToken cancellationToken)
         {
@@ -22,10 +23,10 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetById
 
 
             if (entity == null)
-                return ResponseResult<AttendanceDto>.Error("NOT_FOUND");
+                return ResponseResult<AttendanceDto>.Error(_localizer["NOT_FOUND"]);
 
 
-            return ResponseResult<AttendanceDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<AttendanceDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
 
     }

@@ -7,7 +7,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
         public Guid InterviewId { get; set; }
     }
 
-    public class ConfirmAppointmentHandler(IUnitOfWork unitOfWork, ICurrentUser currentUser)
+    public class ConfirmAppointmentHandler(IUnitOfWork unitOfWork, ICurrentUser currentUser, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<ConfirmAppointmentCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(ConfirmAppointmentCommand request, CancellationToken cancellationToken)
@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             var UserId = currentUser.Id.ToString();
             var Interview = await unitOfWork.Repository<Interview>().GetAllAsNoTracking(x => x.Id == request.InterviewId && x.Teacher.UserId == UserId).FirstOrDefaultAsync();
             if (Interview == null)
-                throw new NotFoundException("NOT_FOUND");
+                throw new NotFoundException(_localizer["NOT_FOUND"]);
 
             Interview.IsConfirmed = true;
 
@@ -25,7 +25,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             await unitOfWork.SaveChangesAsync();
             await unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "RETRIEVED_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["RETRIEVED_SUCCESSFULY"]);
         }
     }
 }

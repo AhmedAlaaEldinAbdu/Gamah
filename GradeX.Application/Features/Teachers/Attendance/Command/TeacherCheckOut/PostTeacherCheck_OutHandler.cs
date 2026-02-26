@@ -1,11 +1,9 @@
-﻿
-
-using GradeX.Application.Features.Teachers.Attendance.Dto;
+﻿using GradeX.Application.Features.Teachers.Attendance.Dto;
 using GradeX.Application.Features.Teachers.Attendance.Queries.GetById;
 using GradeX.Application.Common.Response.Exceptions;
 namespace GradeX.Application.Features.Teachers.Attendance.Command.TeacherCheckOut
 {
-    public class PostTeacherCheck_OutHandler(IUnitOfWork _unitOfWork, IMediator _mediator) :
+    public class PostTeacherCheck_OutHandler(IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<PostTeacherCheck_OutCommand, TeacherResponseResult<AttendanceDto>>
     {
         public async Task<TeacherResponseResult<AttendanceDto>> Handle(PostTeacherCheck_OutCommand request, CancellationToken cancellationToken)
@@ -16,7 +14,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.TeacherCheckOu
 
             if (teacher == null)
             {
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
             }
 
             var date = request.Request.Date.Date;
@@ -47,7 +45,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.TeacherCheckOu
             await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(new GetAttendanceByIdQuery(attendance.Id));
-            return TeacherResponseResult<AttendanceDto>.Success(result.Data, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<AttendanceDto>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }
