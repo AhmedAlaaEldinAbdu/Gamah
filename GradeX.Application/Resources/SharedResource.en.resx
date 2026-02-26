@@ -1,0 +1,324 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LOGGED_IN_SECCUSSEFULY" xml:space="preserve">
+    <value>Logged in successfully</value>
+  </data>
+  <data name="LOGIN_FAILED" xml:space="preserve">
+    <value>Login failed</value>
+  </data>
+  <data name="LOGIN_SUCCESSFULY" xml:space="preserve">
+    <value>Login successfully</value>
+  </data>
+  <data name="PASSWORD_INCORRECT" xml:space="preserve">
+    <value>Password incorrect</value>
+  </data>
+  <data name="PHONE_NUMBER_NOT_REGISTER" xml:space="preserve">
+    <value>Phone number not register</value>
+  </data>
+  <data name="OTP_INVALID_OR_EXPIRED" xml:space="preserve">
+    <value>OTP invalid or expired</value>
+  </data>
+  <data name="USER_NOT_FOUND" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="RESET_PASSWORD_FAILED" xml:space="preserve">
+    <value>Reset password failed</value>
+  </data>
+  <data name="RESEND_OTP_FAILED" xml:space="preserve">
+    <value>Resend OTP failed</value>
+  </data>
+  <data name="OTP_SENT" xml:space="preserve">
+    <value>OTP sent</value>
+  </data>
+  <data name="RESET_PASSWORD_SUCCESSFULY" xml:space="preserve">
+    <value>Reset password successfully</value>
+  </data>
+  <data name="INVALID_OTP" xml:space="preserve">
+    <value>Invalid OTP</value>
+  </data>
+  <data name="OTP_VERIFIED_SUCCESSFULLY" xml:space="preserve">
+    <value>OTP verified successfully </value>
+  </data>
+  <data name="CHANGE_PASSWORD_FAILED" xml:space="preserve">
+    <value>Change password failed</value>
+  </data>
+  <data name="CHANGE_PASSWORD_SUCCESSFULY" xml:space="preserve">
+    <value>Change password successfully </value>
+  </data>
+  <data name="OTP_FAILED" xml:space="preserve">
+    <value>OTP failed</value>
+  </data>
+  <data name="OTP_CONFIRMED" xml:space="preserve">
+    <value>OTP confirmed </value>
+  </data>
+  <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
+    <value>Phone number invalid format</value>
+  </data>
+  <data name="PHONE_NUMBER_REQUIRED" xml:space="preserve">
+    <value>Phone number is required </value>
+  </data>
+  <data name="EMAIL_ALREADY_EXISTS" xml:space="preserve">
+    <value>Email already exist </value>
+  </data>
+  <data name="EMAIL_REQUIRED" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="FULLNAME_MUST_BE_LESS_THAN_150_CHARACTERS" xml:space="preserve">
+    <value>Full Name must be les than 150 characters</value>
+  </data>
+  <data name="FULLNAME_REQUIRED" xml:space="preserve">
+    <value>Full Name is required</value>
+  </data>
+  <data name="INVALID_BIRTH_DATE_FUTURE" xml:space="preserve">
+    <value>Invalid birthdate future </value>
+  </data>
+  <data name="COUNTRY_NOT_FOUND" xml:space="preserve">
+    <value>Country not found</value>
+  </data>
+  <data name="COUNTRY_ID_REQUIRED" xml:space="preserve">
+    <value>Country Id required</value>
+  </data>
+  <data name="INVALID_GRADUATION_YEAR" xml:space="preserve">
+    <value>Invalid graduation year</value>
+  </data>
+  <data name="COUNTRY_CODE_NOT_MATCH_COUNTRY" xml:space="preserve">
+    <value>Country code not match country</value>
+  </data>
+  <data name="COUNTRY_CODE_MAX_LENGTH_5" xml:space="preserve">
+    <value>Country code max length 5</value>
+  </data>
+  <data name="COUNTRY_CODE_INVALID_FORMAT" xml:space="preserve">
+    <value>Country code invalid format</value>
+  </data>
+  <data name="COUNTRY_CODE_REQUIRED" xml:space="preserve">
+    <value>Country code required</value>
+  </data>
+  <data name="NATIONALITY_REQUIRED" xml:space="preserve">
+    <value>Nationality required</value>
+  </data>
+  <data name="NATIONALITY_NOT_FOUND" xml:space="preserve">
+    <value>Nationality not found</value>
+  </data>
+  <data name="END_DATE_MUST_BE_AFTER_DATE" xml:space="preserve">
+    <value>End date must be after start date</value>
+  </data>
+  <data name="END_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
+    <value>End date cannot be in the future </value>
+  </data>
+  <data name="END_DATE_CANNOT_BE_BEFORE_START_DATE" xml:space="preserve">
+    <value>End date cannot be before start date</value>
+  </data>
+  <data name="END_DATE_IS_REQUIRED_IF_EXPERIENCE_IS_NOT_CURRENT" xml:space="preserve">
+    <value>End date is required if experience is not current </value>
+  </data>
+  <data name="START_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
+    <value>Start date cannot be in the future</value>
+  </data>
+  <data name="TEACHER_NOT_FOUND" xml:space="preserve">
+    <value>Teacher not found</value>
+  </data>
+  <data name="UPDATED_SUCCESSFULY" xml:space="preserve">
+    <value>Updated successfully</value>
+  </data>
+  <data name="BIRTH_DATE_REQUIRED" xml:space="preserve">
+    <value>Birthdate required </value>
+  </data>
+  <data name="INVALID_JOB_TYPE" xml:space="preserve">
+    <value>Invalid job type</value>
+  </data>
+  <data name="JOB_TYPE_REQUIRED" xml:space="preserve">
+    <value>Job type required </value>
+  </data>
+  <data name="INVALID_USER_TYPE" xml:space="preserve">
+    <value>Invalid user type</value>
+  </data>
+  <data name="USER_TYPE_REQUIRED" xml:space="preserve">
+    <value>User type required</value>
+  </data>
+  <data name="INVALID_LANGUAGE" xml:space="preserve">
+    <value>Invalid language</value>
+  </data>
+  <data name="APP_LANGUAGE_REQUIRED" xml:space="preserve">
+    <value>App language required</value>
+  </data>
+  <data name="PASSWORD_CONFIRMATION_MISMATCH" xml:space="preserve">
+    <value>Password confirmation mismatch  </value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Password must contain special character </value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_NUMBER" xml:space="preserve">
+    <value>Password must contain number</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_LOWERCASE" xml:space="preserve">
+    <value>Password must contain lower case</value>
+  </data>
+  <data name="INVALID_MATERIAL" xml:space="preserve">
+    <value>Invalid material  </value>
+  </data>
+  <data name="MATERIAL_REQUIRED" xml:space="preserve">
+    <value>Material required </value>
+  </data>
+  <data name="PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Password required</value>
+  </data>
+  <data name="PASSWORD_MIN_LENGTH_6" xml:space="preserve">
+    <value>Password min length 6 </value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_UPPERCASE" xml:space="preserve">
+    <value>Password must contain upper case  </value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>An error occurred </value>
+  </data>
+  <data name="ADDED_SUCCESSFULY" xml:space="preserve">
+    <value>Added successfully </value>
+  </data>
+  <data name="REGISTRATION_FAILED" xml:space="preserve">
+    <value>Registration failed </value>
+  </data>
+  <data name="RETRIEVED_SUCCESSFULLY" xml:space="preserve">
+    <value>Retrieved successfully </value>
+  </data>
+  <data name="NOT_FOUND" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="BASIC_INFO" xml:space="preserve">
+    <value>Basic Info</value>
+  </data>
+  <data name="EXPERIENCE" xml:space="preserve">
+    <value>Experience</value>
+  </data>
+  <data name="QUALIFICATIONS" xml:space="preserve">
+    <value>Qualifications</value>
+  </data>
+  <data name="COURSES" xml:space="preserve">
+    <value>Courses </value>
+  </data>
+  <data name="LANGUAGES" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="MATERIALS" xml:space="preserve">
+    <value>Materials</value>
+  </data>
+  <data name="LOCATION" xml:space="preserve">
+    <value>Location</value>
+  </data>
+</root>
