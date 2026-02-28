@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.Books.Commands.Delete
             _unitOfWork = unitOfWork;
             RuleFor(x => x.Id)
             .NotEmpty()
-            .WithMessage("Book.IdRequired");
+            .WithMessage("BookIdRequired");
         }
     }
 }

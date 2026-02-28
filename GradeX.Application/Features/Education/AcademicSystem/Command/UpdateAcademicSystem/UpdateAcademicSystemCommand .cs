@@ -1,5 +1,4 @@
 ﻿using GradeX.Application.Features.Education.AcademicSystem.Dtos;
-using GradeX.Domain.Entities.Education;
 
 namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAcademicSystem
 {
@@ -8,15 +7,9 @@ namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAc
         public AcademicSystemDto Dto { get; set; } = new();
     }
 
-    public class UpdateAcademicSystemCommandHandler : IRequestHandler<UpdateAcademicSystemCommand, Ardalis.Result.Result<AcademicSystemDto>>
+    public class UpdateAcademicSystemCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateAcademicSystemCommand, Ardalis.Result.Result<AcademicSystemDto>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public UpdateAcademicSystemCommandHandler(IUnitOfWork unitOfWork)
-        {
-            _unitOfWork = unitOfWork;
-        }
-
         public async Task<Ardalis.Result.Result<AcademicSystemDto>> Handle(UpdateAcademicSystemCommand request, CancellationToken cancellationToken)
         {
             try
@@ -28,7 +21,7 @@ namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAc
                     .GetByIdAsync(dto.Id);
 
                 if (academicSystem == null)
-                    return Ardalis.Result.Result.NotFound("Academic system not found");
+                    return Ardalis.Result.Result.NotFound(_localizer["NOT_FOUND"]);
 
                 // تحديث الاسم
                 academicSystem.NameAr = dto.NameAr;
@@ -93,11 +86,11 @@ namespace GradeX.Application.Features.Education.AcademicSystems.Command.UpdateAc
                     CountryIds = dto.CountryIds
                 };
 
-                return Ardalis.Result.Result.Success(updatedDto, "UPDATED_SUCCESSFULLY");
+                return Ardalis.Result.Result.Success(updatedDto, _localizer["UPDATED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {
-                return Ardalis.Result.Result.Error($"Error updating Academic System: {ex.Message}");
+                return Ardalis.Result.Result.Error(_localizer[$"AnErrorOccurred {ex.Message}"]);
             }
         }
     }

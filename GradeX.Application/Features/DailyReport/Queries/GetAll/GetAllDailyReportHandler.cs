@@ -1,9 +1,7 @@
-﻿using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
-
-namespace GradeX.Application.Features.DailyReports.Queries.GetAll
+﻿namespace GradeX.Application.Features.DailyReports.Queries.GetAll
 {
-    public class GetAllDailyReportHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage) :
+    public class GetAllDailyReportHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage,
+        IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetAllDailyReportsQuery, TeacherResponseResult<GetAllDailyReportDto>>
     {
         public async Task<TeacherResponseResult<GetAllDailyReportDto>> Handle(GetAllDailyReportsQuery request, CancellationToken cancellationToken)
@@ -12,7 +10,7 @@ namespace GradeX.Application.Features.DailyReports.Queries.GetAll
             var lang = _currentLanguage.Language;
 
             var items = _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>()
-                .GetAllAsTracking(x => 
+                .GetAllAsTracking(x =>
                 (request.StudentId == null || x.DailyReportStudents.Any(s => s.StudentId == request.StudentId)) &&
                 (request.AcademicLevel == null || x.AcademicLevel == request.AcademicLevel) &&
                 (request.BehaviorLevel == null || x.BehaviorLevel == request.BehaviorLevel) &&
@@ -50,7 +48,7 @@ namespace GradeX.Application.Features.DailyReports.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return TeacherResponseResult<GetAllDailyReportDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetAllDailyReportDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

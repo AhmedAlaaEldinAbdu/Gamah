@@ -1,20 +1,17 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.DailyReports.Queries.GetById;
-using GradeX.Domain.Entities.DailyReports;
-using GradeX.Domain.Entities.Education;
 
 namespace GradeX.Application.Features.DailyReports.Commands.Update
 {
-    public class UpdateDailyReportHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateDailyReportCommand, TeacherResponseResult<DailyReportDto>>
+    public class UpdateDailyReportHandler(IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateDailyReportCommand, TeacherResponseResult<DailyReportDto>>
     {
-
-
         public async Task<TeacherResponseResult<DailyReportDto>> Handle(UpdateDailyReportCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                throw new NotFoundException("NOT_FOUND");
+                throw new NotFoundException(_localizer["NOT_FOUND"]);
 
             entity.ClassroomId = request.ClassroomId;
             entity.GradeId = request.GradeId;
@@ -53,7 +50,7 @@ namespace GradeX.Application.Features.DailyReports.Commands.Update
 
             var dto = await _mediator.Send(new GetDailyReportByIdQuery { Id = entity.Id });
 
-            return TeacherResponseResult<DailyReportDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return TeacherResponseResult<DailyReportDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

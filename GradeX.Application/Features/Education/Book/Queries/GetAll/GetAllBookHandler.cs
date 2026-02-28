@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.Books.Queries.GetAll
 {
-    public class GetAllBookHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllBooksQuery, ResponseResult<GetAllBookDto>>
+    public class GetAllBookHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllBooksQuery, ResponseResult<GetAllBookDto>>
     {public async Task<ResponseResult<GetAllBookDto>> Handle(GetAllBooksQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
@@ -56,7 +57,7 @@ namespace GradeX.Application.Features.Books.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllBookDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllBookDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllBookDto
@@ -68,7 +69,7 @@ namespace GradeX.Application.Features.Books.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllBookDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllBookDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

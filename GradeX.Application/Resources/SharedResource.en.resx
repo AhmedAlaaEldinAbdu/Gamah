@@ -154,28 +154,28 @@
     <value>Invalid OTP</value>
   </data>
   <data name="OTP_VERIFIED_SUCCESSFULLY" xml:space="preserve">
-    <value>OTP verified successfully </value>
+    <value>OTP verified successfully</value>
   </data>
   <data name="CHANGE_PASSWORD_FAILED" xml:space="preserve">
     <value>Change password failed</value>
   </data>
   <data name="CHANGE_PASSWORD_SUCCESSFULY" xml:space="preserve">
-    <value>Change password successfully </value>
+    <value>Change password successfully</value>
   </data>
   <data name="OTP_FAILED" xml:space="preserve">
     <value>OTP failed</value>
   </data>
   <data name="OTP_CONFIRMED" xml:space="preserve">
-    <value>OTP confirmed </value>
+    <value>OTP confirmed</value>
   </data>
   <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
     <value>Phone number invalid format</value>
   </data>
   <data name="PHONE_NUMBER_REQUIRED" xml:space="preserve">
-    <value>Phone number is required </value>
+    <value>Phone number is required</value>
   </data>
   <data name="EMAIL_ALREADY_EXISTS" xml:space="preserve">
-    <value>Email already exist </value>
+    <value>Email already exist</value>
   </data>
   <data name="EMAIL_REQUIRED" xml:space="preserve">
     <value>Email is required</value>
@@ -187,7 +187,7 @@
     <value>Full Name is required</value>
   </data>
   <data name="INVALID_BIRTH_DATE_FUTURE" xml:space="preserve">
-    <value>Invalid birthdate future </value>
+    <value>Invalid birthdate future</value>
   </data>
   <data name="COUNTRY_NOT_FOUND" xml:space="preserve">
     <value>Country not found</value>
@@ -220,13 +220,13 @@
     <value>End date must be after start date</value>
   </data>
   <data name="END_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
-    <value>End date cannot be in the future </value>
+    <value>End date cannot be in the future</value>
   </data>
   <data name="END_DATE_CANNOT_BE_BEFORE_START_DATE" xml:space="preserve">
     <value>End date cannot be before start date</value>
   </data>
   <data name="END_DATE_IS_REQUIRED_IF_EXPERIENCE_IS_NOT_CURRENT" xml:space="preserve">
-    <value>End date is required if experience is not current </value>
+    <value>End date is required if experience is not current</value>
   </data>
   <data name="START_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
     <value>Start date cannot be in the future</value>
@@ -238,13 +238,13 @@
     <value>Updated successfully</value>
   </data>
   <data name="BIRTH_DATE_REQUIRED" xml:space="preserve">
-    <value>Birthdate required </value>
+    <value>Birthdate required</value>
   </data>
   <data name="INVALID_JOB_TYPE" xml:space="preserve">
     <value>Invalid job type</value>
   </data>
   <data name="JOB_TYPE_REQUIRED" xml:space="preserve">
-    <value>Job type required </value>
+    <value>Job type required</value>
   </data>
   <data name="INVALID_USER_TYPE" xml:space="preserve">
     <value>Invalid user type</value>
@@ -259,10 +259,10 @@
     <value>App language required</value>
   </data>
   <data name="PASSWORD_CONFIRMATION_MISMATCH" xml:space="preserve">
-    <value>Password confirmation mismatch  </value>
+    <value>Password confirmation mismatch</value>
   </data>
   <data name="PASSWORD_MUST_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
-    <value>Password must contain special character </value>
+    <value>Password must contain special character</value>
   </data>
   <data name="PASSWORD_MUST_CONTAIN_NUMBER" xml:space="preserve">
     <value>Password must contain number</value>
@@ -271,31 +271,28 @@
     <value>Password must contain lower case</value>
   </data>
   <data name="INVALID_MATERIAL" xml:space="preserve">
-    <value>Invalid material  </value>
+    <value>Invalid material </value>
   </data>
   <data name="MATERIAL_REQUIRED" xml:space="preserve">
-    <value>Material required </value>
+    <value>Material required</value>
   </data>
   <data name="PASSWORD_REQUIRED" xml:space="preserve">
     <value>Password required</value>
   </data>
   <data name="PASSWORD_MIN_LENGTH_6" xml:space="preserve">
-    <value>Password min length 6 </value>
+    <value>Password min length 6</value>
   </data>
   <data name="PASSWORD_MUST_CONTAIN_UPPERCASE" xml:space="preserve">
-    <value>Password must contain upper case  </value>
-  </data>
-  <data name="AnErrorOccurred" xml:space="preserve">
-    <value>An error occurred </value>
+    <value>Password must contain upper case</value>
   </data>
   <data name="ADDED_SUCCESSFULY" xml:space="preserve">
-    <value>Added successfully </value>
+    <value>Added successfully</value>
   </data>
   <data name="REGISTRATION_FAILED" xml:space="preserve">
-    <value>Registration failed </value>
+    <value>Registration failed</value>
   </data>
   <data name="RETRIEVED_SUCCESSFULLY" xml:space="preserve">
-    <value>Retrieved successfully </value>
+    <value>Retrieved successfully</value>
   </data>
   <data name="NOT_FOUND" xml:space="preserve">
     <value>Not found</value>
@@ -310,7 +307,7 @@
     <value>Qualifications</value>
   </data>
   <data name="COURSES" xml:space="preserve">
-    <value>Courses </value>
+    <value>Courses</value>
   </data>
   <data name="LANGUAGES" xml:space="preserve">
     <value>Languages</value>
@@ -322,7 +319,7 @@
     <value>Location</value>
   </data>
   <data name="DELETED_SUCCESSFULY" xml:space="preserve">
-    <value>Deleted successfully </value>
+    <value>Deleted successfully</value>
   </data>
   <data name="ONLY_PENDING_REQUEST_CAN_BE_DELETED" xml:space="preserve">
     <value>Only pending requests can be deleted</value>
@@ -376,7 +373,7 @@
     <value>Job advertisement not found</value>
   </data>
   <data name="JOB_ADVERTISMENT_ID_IS_REQUIRED" xml:space="preserve">
-    <value>Job Advertisement Id required </value>
+    <value>Job Advertisement Id required</value>
   </data>
   <data name="USER_LOCATION_NOT_FOUND" xml:space="preserve">
     <value>User location not found</value>
@@ -394,12 +391,60 @@
     <value>Grade not found</value>
   </data>
   <data name="TeacherAssignmentIdRequired" xml:space="preserve">
-    <value>Teacher sssignment Id required</value>
+    <value>Teacher assignment Id required</value>
   </data>
   <data name="UPDATED_SUCCESSFULLY" xml:space="preserve">
     <value>Updated successfully</value>
   </data>
   <data name="TEACHER_ASSIGNMENT_NOT_FOUND" xml:space="preserve">
-    <value>Teacher assignment not found </value>
+    <value>Teacher assignment not found</value>
+  </data>
+  <data name="NAME_AR_REQUIRED" xml:space="preserve">
+    <value>Name-AR required</value>
+  </data>
+  <data name="NAME_AR_INVALID_FORMAT" xml:space="preserve">
+    <value>Name-AR invalid format</value>
+  </data>
+  <data name="NAME_AR_ALREADY_EXISTS" xml:space="preserve">
+    <value>Name-AR already exists</value>
+  </data>
+  <data name="NAME_EN_REQUIRED" xml:space="preserve">
+    <value>Name-EN required</value>
+  </data>
+  <data name="NAME_EN_ALREADY_EXISTS" xml:space="preserve">
+    <value>Name-EN already exists</value>
+  </data>
+  <data name="NAME_EN_INVALID_FORMAT" xml:space="preserve">
+    <value>Name-EN invalid format</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>An error occurred</value>
+  </data>
+  <data name="ONE_OR_MORE_COUNTRIES_NOT_FOUND" xml:space="preserve">
+    <value>One or more countries not found</value>
+  </data>
+  <data name="ONE_OR_MORE_SUBSYSTEMS_NOT_FOUND" xml:space="preserve">
+    <value>One or more subsystem not found</value>
+  </data>
+  <data name="NAME_IS_REQUIRED" xml:space="preserve">
+    <value>Name is required</value>
+  </data>
+  <data name="NAME_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>Name must be English</value>
+  </data>
+  <data name="NAME_MUST_BE_ARABIC" xml:space="preserve">
+    <value>Name must be Arabic</value>
+  </data>
+  <data name="SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>Subsystem not found</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NAME_IS_REQUIRED" xml:space="preserve">
+    <value>Academic system name is required</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>Academic system not found</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_ID_IS_REQUIRED" xml:space="preserve">
+    <value>Academic system Id is required </value>
   </data>
 </root>

@@ -1,10 +1,10 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.DailyReports.Queries.GetById
 {
-    public class GetDailyReportByIdHandler(IUnitOfWork _unitOfWork,ICurrentLanguage _currentLanguage) : IRequestHandler<GetDailyReportByIdQuery, TeacherResponseResult<DailyReportDto>>
+    public class GetDailyReportByIdHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage,
+        IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetDailyReportByIdQuery, TeacherResponseResult<DailyReportDto>>
     {
         public async Task<TeacherResponseResult<DailyReportDto>> Handle(GetDailyReportByIdQuery request, CancellationToken cancellationToken)
         {
@@ -38,7 +38,7 @@ namespace GradeX.Application.Features.DailyReports.Queries.GetById
                     throw new NotFoundException("NOT_FOUND");
 
 
-                return TeacherResponseResult<DailyReportDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return TeacherResponseResult<DailyReportDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {
@@ -46,5 +46,4 @@ namespace GradeX.Application.Features.DailyReports.Queries.GetById
             }
         }
     }
-
 }

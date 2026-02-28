@@ -1,5 +1,4 @@
-﻿
-namespace GradeX.Application.Features.DailyReports.Commands.Delete
+﻿namespace GradeX.Application.Features.DailyReports.Commands.Delete
 {
     public class DeleteDailyReportValidator : AbstractValidator<DeleteDailyReportCommand>
     {
@@ -10,7 +9,7 @@ namespace GradeX.Application.Features.DailyReports.Commands.Delete
             _unitOfWork = unitOfWork;
             RuleFor(x => x.Id)
             .NotEmpty()
-            .WithMessage("DailyReport.IdRequired");
+            .WithMessage("DailyReportIdRequired");
         }
     }
 }

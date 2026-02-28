@@ -285,9 +285,6 @@
   <data name="PASSWORD_MUST_CONTAIN_UPPERCASE" xml:space="preserve">
     <value>يجب أن تحتوي كلمة المرور على أحرف كبيرة</value>
   </data>
-  <data name="AnErrorOccurred" xml:space="preserve">
-    <value>حدث خطأ</value>
-  </data>
   <data name="ADDED_SUCCESSFULY" xml:space="preserve">
     <value>تمت الإضافة بنجاح</value>
   </data>
@@ -401,5 +398,53 @@
   </data>
   <data name="TEACHER_ASSIGNMENT_NOT_FOUND" xml:space="preserve">
     <value>لم يتم العثور على مهمة المعلم</value>
+  </data>
+  <data name="NAME_AR_REQUIRED" xml:space="preserve">
+    <value>الاسم عربي مطلوب</value>
+  </data>
+  <data name="NAME_AR_INVALID_FORMAT" xml:space="preserve">
+    <value>تنسيق الاسم عربي غير صالح</value>
+  </data>
+  <data name="NAME_AR_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم عربي موجود بالفعل</value>
+  </data>
+  <data name="NAME_EN_REQUIRED" xml:space="preserve">
+    <value>الاسم الإنجليزية مطلوب</value>
+  </data>
+  <data name="NAME_EN_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم الإنجليزية موجود بالفعل</value>
+  </data>
+  <data name="NAME_EN_INVALID_FORMAT" xml:space="preserve">
+    <value>تنسيق الاسم الإنجليزية غير صالح</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>حدث خطأ</value>
+  </data>
+  <data name="ONE_OR_MORE_COUNTRIES_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على دولة واحدة أو أكثر</value>
+  </data>
+  <data name="ONE_OR_MORE_SUBSYSTEMS_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على نظام فرعي واحد أو أكثر</value>
+  </data>
+  <data name="NAME_IS_REQUIRED" xml:space="preserve">
+    <value>الاسم مطلوب</value>
+  </data>
+  <data name="NAME_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>يجب أن يكون الاسم باللغة الإنجليزية</value>
+  </data>
+  <data name="NAME_MUST_BE_ARABIC" xml:space="preserve">
+    <value>يجب أن يكون الاسم عربيًا</value>
+  </data>
+  <data name="SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>النظام الفرعي غير موجود</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NAME_IS_REQUIRED" xml:space="preserve">
+    <value>اسم النظام الأكاديمي مطلوب</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>النظام الأكاديمي غير موجود</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_ID_IS_REQUIRED" xml:space="preserve">
+    <value>معرف النظام الأكاديمي مطلوب</value>
   </data>
 </root>

@@ -1,6 +1,6 @@
 ﻿namespace GradeX.Application.Features.Education.Book.Queries.GetBookById
 {
-    public class GetBookByIdQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetBookByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetBookByIdQuery, ResponseResult<BookDto>>
     {
         public async Task<ResponseResult<BookDto>> Handle(GetBookByIdQuery request, CancellationToken cancellationToken)
@@ -25,9 +25,9 @@
                             .FirstOrDefaultAsync(cancellationToken);
 
                 if (entity == null)
-                    return ResponseResult<BookDto>.Error("NOT_FOUND");
+                    return ResponseResult<BookDto>.Error(_localizer["NOT_FOUND"]);
 
-                return ResponseResult<BookDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<BookDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

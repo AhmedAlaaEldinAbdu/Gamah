@@ -7,13 +7,13 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateAcademicSystemCommandValidator(IUnitOfWork unitOfWork)
+        public UpdateAcademicSystemCommandValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             // تحقق من كل عنصر في القائمة
             RuleFor(x => x.Dto)
-                .SetValidator(new AcademicSystemItemValidator(_unitOfWork));
+                .SetValidator(new AcademicSystemItemValidator(_unitOfWork, _localizer));
         }
     }
 
@@ -24,36 +24,36 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public AcademicSystemItemValidator(IUnitOfWork unitOfWork)
+        public AcademicSystemItemValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             // التحقق من ID النظام
             RuleFor(x => x.Id)
-                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_ID_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["ACADEMIC_SYSTEM_ID_IS_REQUIRED"])
                 .MustAsync(AcademicSystemExists)
-                .WithMessage("ACADEMIC_SYSTEM_NOT_FOUND");
+                .WithMessage(_localizer["ACADEMIC_SYSTEM_NOT_FOUND"]);
 
             // التحقق من الاسم
             RuleFor(x => x.NameAr)
-                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["ACADEMIC_SYSTEM_NAME_IS_REQUIRED"])
                 .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage("NAME_MUST_BE_ARABIC");
+                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.NameEn)
-                .NotEmpty().WithMessage("ACADEMIC_SYSTEM_NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["ACADEMIC_SYSTEM_NAME_IS_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             // التحقق من الأنظمة الفرعية
             RuleForEach(x => x.SubSystemIds)
                 .MustAsync(SubSystemExists)
-                .WithMessage((dto, subId) => $"SUBSYSTEM_NOT_FOUND: {subId}");
+                .WithMessage((dto, subId) => _localizer[$"SUBSYSTEM_NOT_FOUND {subId}"]);
 
             // التحقق من الدول
             RuleForEach(x => x.CountryIds)
                 .MustAsync(CountryExists)
-                .WithMessage((dto, countryId) => $"COUNTRY_NOT_FOUND: {countryId}");
+                .WithMessage((dto, countryId) => _localizer[$"COUNTRY_NOT_FOUND {countryId}"]);
         }
 
         // ✅ تحقق من وجود النظام في قاعدة البيانات
