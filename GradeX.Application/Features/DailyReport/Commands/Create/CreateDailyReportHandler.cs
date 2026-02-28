@@ -1,20 +1,14 @@
 ﻿using GradeX.Application.Features.DailyReports.Queries.GetById;
-using GradeX.Domain.Entities.DailyReports;
-using GradeX.Domain.Entities.Tasks;
 
 namespace GradeX.Application.Features.DailyReports.Commands.Create
 
 {
-    public class CreateDailyReportHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateDailyReportCommand, TeacherResponseResult<DailyReportDto>>
+    public class CreateDailyReportHandler(IUnitOfWork _unitOfWork, IMediator _mediator,
+        IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateDailyReportCommand, TeacherResponseResult<DailyReportDto>>
     {
-
-
         public async Task<TeacherResponseResult<DailyReportDto>> Handle(CreateDailyReportCommand request, CancellationToken cancellationToken)
         {
-
-
-           
-
             List<Guid> studentIds;
 
             if (request.AssignmentType == AssignmentType.AllStudents)
@@ -55,7 +49,7 @@ namespace GradeX.Application.Features.DailyReports.Commands.Create
 
             var dto = await _mediator.Send(new GetDailyReportByIdQuery { Id = entity.Id });
 
-            return TeacherResponseResult<DailyReportDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<DailyReportDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

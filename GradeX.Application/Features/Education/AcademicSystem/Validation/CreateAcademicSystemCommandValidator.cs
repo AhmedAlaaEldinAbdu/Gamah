@@ -3,7 +3,7 @@
     public class CreateAcademicSystemCommandValidator : AbstractValidator<CreateAcademicSystemCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
-        public CreateAcademicSystemCommandValidator(IUnitOfWork unitOfWork)
+        public CreateAcademicSystemCommandValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
@@ -11,12 +11,12 @@
                 .ChildRules(dto =>
                 {
                     dto.RuleFor(ac => ac.NameAr)
-                        .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                        .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("NAME_MUST_BE_ARABIC");
+                        .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+                        .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
                     dto.RuleFor(ac => ac.NameEn)
-                        .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                        .Matches(@"^[A-Za-z\s]+$").WithMessage("NAME_MUST_BE_ENGLISH");
+                        .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+                        .Matches(@"^[A-Za-z\s]+$").WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
                 });
 
         }

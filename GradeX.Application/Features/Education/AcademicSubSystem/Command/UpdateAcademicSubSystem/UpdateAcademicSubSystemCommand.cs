@@ -9,21 +9,15 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Updat
         public string NameEn { get; set; }
     }
 
-    public class UpdateAcademicSubSystemCommandHandler : IRequestHandler<UpdateAcademicSubSystemCommand, Ardalis.Result.Result<AcademicSubSystemDto>>
+    public class UpdateAcademicSubSystemCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateAcademicSubSystemCommand, Ardalis.Result.Result<AcademicSubSystemDto>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public UpdateAcademicSubSystemCommandHandler(IUnitOfWork unitOfWork)
-        {
-            _unitOfWork = unitOfWork;
-        }
-
         public async Task<Ardalis.Result.Result<AcademicSubSystemDto>> Handle(UpdateAcademicSubSystemCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Domain.Entities.Education.AcademicSubSystem>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
             entity.NameAr = request.NameAr;
             entity.NameEn = request.NameEn;
@@ -39,7 +33,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Updat
                 NameEn = entity.NameEn
             };
 
-            return Ardalis.Result.Result.Success(dto, "UPDATED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(dto, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

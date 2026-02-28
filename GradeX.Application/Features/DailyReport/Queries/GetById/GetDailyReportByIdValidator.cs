@@ -1,6 +1,4 @@
-﻿
-
-namespace GradeX.Application.Features.DailyReports.Queries.GetById
+﻿namespace GradeX.Application.Features.DailyReports.Queries.GetById
 {
     public class GetDailyReportByIdValidator : AbstractValidator<GetDailyReportByIdQuery>
     {
@@ -8,7 +6,7 @@ namespace GradeX.Application.Features.DailyReports.Queries.GetById
         {
             RuleFor(x => x.Id)
                 .NotEmpty()
-                .WithMessage("DailyReport.IdRequired");
+                .WithMessage("DailyReportIdRequired");
         }
     }
 }

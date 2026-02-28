@@ -1,6 +1,4 @@
-﻿
-
-namespace GradeX.Application.Features.DailyReports.Commands.Create
+﻿namespace GradeX.Application.Features.DailyReports.Commands.Create
 {
     public class CreateDailyReportValidator : AbstractValidator<CreateDailyReportCommand>
     {
@@ -9,10 +7,6 @@ namespace GradeX.Application.Features.DailyReports.Commands.Create
         public CreateDailyReportValidator(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
-
-
         }
-
-
     }
 }

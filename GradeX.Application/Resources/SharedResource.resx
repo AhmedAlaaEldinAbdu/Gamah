@@ -285,9 +285,6 @@
   <data name="PASSWORD_MUST_CONTAIN_UPPERCASE" xml:space="preserve">
     <value />
   </data>
-  <data name="AnErrorOccurred" xml:space="preserve">
-    <value />
-  </data>
   <data name="ADDED_SUCCESSFULY" xml:space="preserve">
     <value />
   </data>
@@ -400,6 +397,54 @@
     <value />
   </data>
   <data name="TEACHER_ASSIGNMENT_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_AR_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_AR_INVALID_FORMAT" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_AR_ALREADY_EXISTS" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_EN_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_EN_ALREADY_EXISTS" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_EN_INVALID_FORMAT" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ONE_OR_MORE_COUNTRIES_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ONE_OR_MORE_SUBSYSTEMS_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_IS_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_MUST_BE_ENGLISH" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_MUST_BE_ARABIC" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ACADEMIC_SYSTEM_NAME_IS_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ACADEMIC_SYSTEM_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ACADEMIC_SYSTEM_ID_IS_REQUIRED" xml:space="preserve">
     <value />
   </data>
 </root>

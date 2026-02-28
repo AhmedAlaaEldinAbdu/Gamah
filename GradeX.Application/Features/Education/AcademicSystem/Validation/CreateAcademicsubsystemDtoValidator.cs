@@ -5,29 +5,30 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
     public class CreateAcademicsubsystemDtoValidator : AbstractValidator<CreateAcademicsubsystemDto>
     {
         private readonly IUnitOfWork _unitOfWork;
+        
 
-        public CreateAcademicsubsystemDtoValidator(IUnitOfWork unitOfWork)
+        public CreateAcademicsubsystemDtoValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
 
             RuleFor(x => x.NameAr)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage("NAME_MUST_BE_ARABIC");
+                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.NameEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x.SubSystemIds)
                 .MustAsync(AllSubSystemsExist)
-                .WithMessage("ONE_OR_MORE_SUBSYSTEMS_NOT_FOUND");
+                .WithMessage(_localizer["ONE_OR_MORE_SUBSYSTEMS_NOT_FOUND"]);
 
             RuleFor(x => x.CountryIds)
                 .MustAsync(AllCountriesExist)
-                .WithMessage("ONE_OR_MORE_COUNTRIES_NOT_FOUND");
+                .WithMessage(_localizer["ONE_OR_MORE_COUNTRIES_NOT_FOUND"]);
         }
 
         private async Task<bool> AllSubSystemsExist(List<Guid> subSystemIds, CancellationToken cancellationToken)
@@ -41,7 +42,6 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Validation
 
             return !subSystemIds.Except(existing).Any();
         }
-
         private async Task<bool> AllCountriesExist(List<Guid> countryIds, CancellationToken cancellationToken)
         {
             if (countryIds == null || !countryIds.Any()) return true;

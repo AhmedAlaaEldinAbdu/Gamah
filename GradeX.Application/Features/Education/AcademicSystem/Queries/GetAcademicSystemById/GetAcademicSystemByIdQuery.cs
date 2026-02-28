@@ -8,16 +8,9 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAcadem
         public Guid Id { get; set; }
     }
 
-    public class GetAcademicSystemByIdQueryHandler : IRequestHandler<GetAcademicSystemByIdQuery, Ardalis.Result.Result<AcademicSubSystemResponse>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAcademicSystemByIdQuery, Ardalis.Result.Result<AcademicSubSystemResponse>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-
-        public GetAcademicSystemByIdQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
-        {
-            _unitOfWork = unitOfWork;
-            _mapper = mapper;
-        }
 
         public async Task<Ardalis.Result.Result<AcademicSubSystemResponse>> Handle(GetAcademicSystemByIdQuery request, CancellationToken cancellationToken)
         {
@@ -58,10 +51,10 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAcadem
                 .FirstOrDefaultAsync(cancellationToken);
 
                 if (academicSystem == null)
-                    return Ardalis.Result.Result.Error("NOT_FOUND");
+                    return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
 
-                return Ardalis.Result.Result.Success(academicSystem, "RETRIEVED_SUCCESSFULLY");
+                return Ardalis.Result.Result.Success(academicSystem, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {
