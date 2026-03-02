@@ -1,117 +1,141 @@
-﻿using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
-using Error = GradeX.Application.Common.Response.Error;
+﻿
+using ValidationException = GradeX.Application.Common.Response.Exceptions.ValidationException;
 
-namespace GradeX.Application.Helpers.UploadHelper
+namespace GradeX.Infrastructure.Services
 {
-    public static class Upload
+    public class UploadService : IUploadService
     {
-        public static async Task<string> UploadFileSmartAsync(
-    IFormFile file,
-    Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting,
-    string folderName = "General")
+        private readonly IWebHostEnvironment _hosting;
+        private readonly IStringLocalizer _localizer;
+
+        public UploadService(
+            IWebHostEnvironment hosting,
+            IStringLocalizer localizer)
         {
-            if (file.Length == 0)
-                ThrowUploadValidation("File is empty.");
+            _hosting = hosting;
+            _localizer = localizer;
+        }
+
+        #region Public Methods
+
+        public async Task<string> UploadFileSmartAsync(
+            IFormFile file,
+            string folderName = "General")
+        {
+            if (file == null || file.Length == 0)
+                ThrowUploadValidation(_localizer["THE_FILE_IS_EMPTY"]);
 
             var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
             var contentType = file.ContentType;
 
-            // تحديد أنواع الملفات
             var imageExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
             var imageMimeTypes = new[] { "image/jpeg", "image/png", "image/gif" };
-            var maxImageSize = 10 * 1024 * 1024; // 10 MB
+            var maxImageSize = 10 * 1024 * 1024;
 
-            var documentExtensions = new[] { ".pdf", ".docx", ".xlsx", ".txt" };
+            var documentExtensions = new[] { ".pdf", ".docx", ".xlsx", ".txt", ".doc" };
             var documentMimeTypes = new[]
             {
                 "application/pdf",
                 "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                "text/plain"
+                "text/plain",
+                "application/msword",
+                "application/octet-stream"
             };
-            var maxDocumentSize = 10 * 1024 * 1024; // 10 MB
+            var maxDocumentSize = 10 * 1024 * 1024;
 
             var videoExtensions = new[] { ".mp4", ".avi", ".mov", ".mkv", ".webm" };
             var videoMimeTypes = new[]
             {
                 "video/mp4",
-                "video/x-msvideo", // avi
-                "video/quicktime", // mov
-                "video/x-matroska", // mkv
+                "video/x-msvideo",
+                "video/quicktime",
+                "video/x-matroska",
                 "video/webm"
             };
-            var maxVideoSize = 100 * 1024 * 1024; // 200 MB
+            var maxVideoSize = 100 * 1024 * 1024;
 
-            // تحديد نوع الملف
             if (imageExtensions.Contains(extension) && imageMimeTypes.Contains(contentType))
             {
                 if (file.Length > maxImageSize)
-                    ThrowUploadValidation("Image size exceeds the allowed limit of 10 MB.");
+                    ThrowUploadValidation(_localizer["IMAGE_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB"]);
             }
             else if (documentExtensions.Contains(extension) && documentMimeTypes.Contains(contentType))
             {
                 if (file.Length > maxDocumentSize)
-                    ThrowUploadValidation("Document size exceeds the allowed limit of 10 MB.");
+                    ThrowUploadValidation(_localizer["DOCUMENT_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB"]);
             }
             else if (videoExtensions.Contains(extension) && videoMimeTypes.Contains(contentType))
             {
                 if (file.Length > maxVideoSize)
-                    ThrowUploadValidation("Video size exceeds the allowed limit of 100 MB.");
+                    ThrowUploadValidation(_localizer["VEDIO_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_100MB"]);
             }
             else
             {
-                ThrowUploadValidation("File type is not allowed.");
+                ThrowUploadValidation(_localizer["FILE_TYPE_IS_NOT_ALLOWED"]);
             }
 
-            // رفع الملف
-            var uploadPath = Path.Combine(hosting.WebRootPath, "Uploads", folderName);
+            return await SaveFileAsync(file, folderName, extension);
+        }
+
+        public async Task<string> UploadImageAsync(
+            IFormFile file,
+            string folderName)
+        {
+            var allowedExtensions = new HashSet<string>
+            { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp" };
+
+            var allowedMimeTypes = new HashSet<string>
+            { "image/jpeg", "image/png", "image/gif", "image/bmp", "image/webp" };
+
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+            if (!allowedExtensions.Contains(extension) ||
+                !allowedMimeTypes.Contains(file.ContentType))
+            {
+                ThrowUploadValidation(
+                    _localizer["ONLY_IMAGE_FILES_ARE_ALLOWED_WHEN_UPLOAD_FILE_IMAGE"]);
+            }
+
+            return await SaveFileAsync(file, folderName, extension);
+        }
+
+        public void DeleteFile(string filePath)
+        {
+            var fullPath = Path.Combine(_hosting.WebRootPath, filePath);
+
+            if (File.Exists(fullPath))
+                File.Delete(fullPath);
+        }
+
+        #endregion
+
+        #region Private Helpers
+
+        private async Task<string> SaveFileAsync(
+            IFormFile file,
+            string folderName,
+            string extension)
+        {
+            var uploadPath = Path.Combine(
+                _hosting.WebRootPath,
+                "Uploads",
+                folderName);
+
             if (!Directory.Exists(uploadPath))
                 Directory.CreateDirectory(uploadPath);
 
             var fileName = $"{Guid.NewGuid()}{extension}";
             var fullPath = Path.Combine(uploadPath, fileName);
 
-            using (var stream = new FileStream(fullPath, FileMode.Create))
-            {
-                await file.CopyToAsync(stream);
-            }
-            return Path.Combine("Uploads", folderName, fileName).Replace("\\", "/");
+            using var stream = new FileStream(fullPath, FileMode.Create);
+            await file.CopyToAsync(stream);
+
+            return Path.Combine("Uploads", folderName, fileName)
+                .Replace("\\", "/");
         }
 
-
-        private static string GetRandomName()
-        {
-            List<int> numbers = new List<int>() { 1, 2, 3, 4, 5, 6, 7, 8, 9, 0 };
-            List<char> characters = new List<char>()
-                {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n',
-                'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'A', 'B',
-                'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
-                'Q', 'R', 'S',  'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '-', '_'};
-
-            string Name = "";
-            Random rand = new Random();
-            // run the loop till I get a string of 10 characters
-            for (int i = 0; i < 25; i++)
-            {
-                // Get random numbers, to get either a character or a number...
-                int random = rand.Next(0, 3);
-                if (random == 1)
-                {
-                    // use a number
-                    random = rand.Next(0, numbers.Count);
-                    Name += numbers[random].ToString();
-                }
-                else
-                {
-                    random = rand.Next(0, characters.Count);
-                    Name += characters[random].ToString();
-                }
-            }
-            return Name;
-        }
-        #region Private Helpers
-        private static void ThrowUploadValidation(string message)
+        private void ThrowUploadValidation(string message)
         {
             var errorDetails = new List<details>
             {
@@ -122,8 +146,8 @@ namespace GradeX.Application.Helpers.UploadHelper
                 }
             };
 
-            throw new GradeX.Application.Common.Response.Exceptions.ValidationException(
-                new Error(
+            throw new ValidationException(
+                new Application.Common.Response.Error(
                     message: "UPLOAD_FAILED",
                     code: "VALIDATION_ERROR",
                     type: "ValidationError",
@@ -133,105 +157,5 @@ namespace GradeX.Application.Helpers.UploadHelper
         }
 
         #endregion
-        public static void DeleteFile(string filePath, IWebHostEnvironment hosting)
-        {
-            var fullPath = Path.Combine(hosting.WebRootPath, filePath);
-
-            if (File.Exists(fullPath))
-                File.Delete(fullPath);
-        }
-        public static async Task<string> UploadFiles(IFormFile file, Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting, string pathName, string property)
-        {
-            if (!string.IsNullOrEmpty(property))
-            {
-                string path = Path.Combine(hosting.WebRootPath, "Uploads", property, pathName);
-                if (!Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-                var filesNames = Directory.GetFiles(path);
-                var isNotFinished = true;
-                var newFileName = "";
-                while (isNotFinished)
-                {
-                    newFileName = GetRandomName() + "." + file.FileName.Split(".").Last();
-                    if (!filesNames.Contains(newFileName))
-                    {
-                        isNotFinished = false;
-                    }
-                }
-                using (FileStream stream = new FileStream(Path.Combine(path, newFileName), FileMode.Create))
-                {
-                    file.CopyTo(stream);
-                }
-                return "Uploads/" + property + "/" + pathName + "/" + newFileName;
-            }
-            else
-            {
-                return await UploadFiles(file, hosting, pathName);
-            }
-        }
-        public static async Task<string> UploadFiles(IFormFile file, Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting, string pathName)
-        {
-            string path = Path.Combine(hosting.WebRootPath, "Uploads", pathName.ToString());
-            if (!Directory.Exists(path))
-            {
-                Directory.CreateDirectory(path);
-            }
-
-            var filesNames = Directory.GetFiles(path);
-            var isNotFinished = true;
-            var newFileName = "";
-            while (isNotFinished)
-            {
-                newFileName = GetRandomName() + "." + file.FileName.Split(".").Last();
-                if (!filesNames.Contains(newFileName))
-                {
-                    isNotFinished = false;
-                }
-            }
-            using (FileStream stream = new FileStream(Path.Combine(path, newFileName), FileMode.Create))
-            {
-                file.CopyTo(stream);
-            }
-            return "Uploads/" + pathName + "/" + newFileName;
-        }
-        public static async Task<string> UploadImage(IFormFile file, Microsoft.AspNetCore.Hosting.IWebHostEnvironment hosting, string pathName)
-        {
-            // Allowed image MIME types and extensions
-            var allowedExtensions = new HashSet<string> { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp" };
-            var allowedMimeTypes = new HashSet<string> { "image/jpeg", "image/png", "image/gif", "image/bmp", "image/webp" };
-
-            // Validate file type
-            var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
-            if (!allowedExtensions.Contains(fileExtension) || !allowedMimeTypes.Contains(file.ContentType))
-            {
-                throw new InvalidOperationException("Only image files are allowed when upload fileImage. ");
-            }
-            string path = Path.Combine(hosting.WebRootPath, "Uploads", pathName.ToString());
-            if (!Directory.Exists(path))
-            {
-                Directory.CreateDirectory(path);
-            }
-
-            var filesNames = Directory.GetFiles(path);
-            var isNotFinished = true;
-            var newFileName = "";
-            while (isNotFinished)
-            {
-                newFileName = GetRandomName() + "." + file.FileName.Split(".").Last();
-                if (!filesNames.Contains(newFileName))
-                {
-                    isNotFinished = false;
-                }
-            }
-            using (FileStream stream = new FileStream(Path.Combine(path, newFileName), FileMode.Create))
-            {
-                file.CopyTo(stream);
-            }
-            return Path.Combine("Uploads", pathName, newFileName).Replace("\\", "/");
-
-
-        }
     }
 }

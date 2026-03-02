@@ -1,17 +1,10 @@
-﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Features.School.Preparation.Command.Create;
-using GradeX.Application.Features.School.Preparation.Dto;
-using GradeX.Application.Features.School.Preparation.Query.GetById;
+﻿using GradeX.Application.Features.School.Preparation.Dto;
 using GradeX.Application.Features.School.Preparation.Query.GetByIdMobile;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GradeX.Application.Features.School.Preparation.Command.CreateMobile
 {
-    public class CreatePreparationMoabileHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IWebHostEnvironment _hosting, IMediator _mediator)
+    public class CreatePreparationMoabileHandler(
+        IUnitOfWork _unitOfWork, IMapper _mapper, IUploadService _uploadService, IMediator _mediator)
         : IRequestHandler<CreatePreparationMoabileCommand, TeacherResponseResult<Preparation.Dto.GetPreparationByIdMobileDto>>
     {
         public async Task<TeacherResponseResult<GetPreparationByIdMobileDto>> Handle(CreatePreparationMoabileCommand request, CancellationToken cancellationToken)
@@ -23,20 +16,13 @@ namespace GradeX.Application.Features.School.Preparation.Command.CreateMobile
                 foreach (var attachment in request.Request.Attachments)
                 {
                     var att = new Domain.Entities.School.PreparationAttachment();
-                    var path = await Upload.UploadFileSmartAsync(
-                     attachment, _hosting, "Preparation/" + Guid.NewGuid() + "Attachments");
-
-                    if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                    {
-                        throw new NotFoundException(path);
-                    }
+                    var path = await _uploadService.UploadFileSmartAsync(
+                     attachment, "Preparation/" + Guid.NewGuid() + "Attachments");
 
                     att.FilePath = path;
                     att.FileName = attachment.FileName;
                     entity.Attachments.Add(att);
                 }
-
-
             }
 
             if (request.Request.ClassRoomIds != null)

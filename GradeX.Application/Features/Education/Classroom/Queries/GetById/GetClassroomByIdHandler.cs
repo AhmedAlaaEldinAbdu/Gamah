@@ -1,10 +1,9 @@
 ﻿
 namespace GradeX.Application.Features.Classrooms.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetClassroomByIdQuery, ResponseResult<ClassroomDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetClassroomByIdQuery, ResponseResult<ClassroomDto>>
     {
-
-
         public async Task<ResponseResult<ClassroomDto>> Handle(GetClassroomByIdQuery request, CancellationToken cancellationToken)
         {
             try
@@ -32,15 +31,11 @@ namespace GradeX.Application.Features.Classrooms.Queries.GetById
                             .FirstOrDefaultAsync(cancellationToken);
 
 
-
-
-
-
                 if (entity == null)
-                    return ResponseResult<ClassroomDto>.Error("NOT_FOUND");
+                    return ResponseResult<ClassroomDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<ClassroomDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<ClassroomDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

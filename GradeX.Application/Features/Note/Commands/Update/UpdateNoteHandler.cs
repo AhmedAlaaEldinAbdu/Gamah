@@ -1,25 +1,23 @@
 ﻿using GradeX.Application.Features.Notes.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Notes.Commands.Update
 {
-    public class UpdateNoteHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateNoteCommand, ResponseResult<NoteDto>>
+    public class UpdateNoteHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateNoteCommand, ResponseResult<NoteDto>>
     {
-
-
         public async Task<ResponseResult<NoteDto>> Handle(UpdateNoteCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Note>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<NoteDto>.Error("NOT_FOUND");
+                return ResponseResult<NoteDto>.Error(_localizer["NOT_FOUND"]);
 
             entity.SchoolBranchesId = request.SchoolBranchesId;
-            
-            entity.StudentId= request.StudentId;
+
+            entity.StudentId = request.StudentId;
             entity.note = request.note;
-            entity.NoteType=request.NoteType;
+            entity.NoteType = request.NoteType;
             entity.NoteAttachments = new List<NoteAttachment>();
 
 
@@ -31,7 +29,7 @@ namespace GradeX.Application.Features.Notes.Commands.Update
             {
                 foreach (var file in request.Attachments.Where(f => f != null && f.Length > 0))
                 {
-                    var fileUrl = await Upload.UploadImage(file, _hosting, "MessageAtachment");
+                    var fileUrl = await _uploadService.UploadImageAsync(file, "MessageAtachment");
 
                     entity.NoteAttachments.Add(new NoteAttachment
                     {
@@ -47,9 +45,8 @@ namespace GradeX.Application.Features.Notes.Commands.Update
 
             var dto = await _mediator.Send(new GetNoteByIdQuery { Id = entity.Id });
 
-            return ResponseResult<NoteDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<NoteDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }
-
 }

@@ -3,7 +3,7 @@
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.Post
 {
     public class ApplyForJobAdvertismentHandler(IUnitOfWork _unitOfWork, ICurrentUser _currentUser,
-        IWebHostEnvironment _hosting, IStringLocalizer<SharedResource> _localizer) :
+        IUploadService _uploadService, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<ApplyForJobAdvertismentCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(ApplyForJobAdvertismentCommand request, CancellationToken cancellationToken)
@@ -26,9 +26,8 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             }
             else if (dto.ResumeFile != null)
             {
-                resumeFilePath = await Upload.UploadFileSmartAsync(
+                resumeFilePath = await _uploadService.UploadFileSmartAsync(
                     dto.ResumeFile,
-                    _hosting,
                     "Teachers/Resumes");
             }
 

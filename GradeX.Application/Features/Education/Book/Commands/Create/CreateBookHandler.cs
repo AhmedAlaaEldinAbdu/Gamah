@@ -4,7 +4,8 @@ namespace GradeX.Application.Features.Books.Commands.Create
 {
     public class CreateBookHandler(IUnitOfWork _unitOfWork,
         IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer,
-        IWebHostEnvironment _hosting) : IRequestHandler<CreateBookCommand, ResponseResult<BookGradeDto>>
+        IUploadService _uploadService)
+        : IRequestHandler<CreateBookCommand, ResponseResult<BookGradeDto>>
     {
         public async Task<ResponseResult<BookGradeDto>> Handle(CreateBookCommand request, CancellationToken cancellationToken)
         {
@@ -36,7 +37,7 @@ namespace GradeX.Application.Features.Books.Commands.Create
             var book = _mapper.Map<Book>(dto);
             if (dto.FilePath != null)
             {
-                book.FilePath = await Upload.UploadFileSmartAsync(dto.FilePath, _hosting, $"Books/{request.Dto.Name}/Files");
+                book.FilePath = await _uploadService.UploadFileSmartAsync(dto.FilePath, $"Books/{request.Dto.Name}/Files");
             }
             book.BookGradeId = existingBookGrade.Id;
 

@@ -1,13 +1,11 @@
 ﻿using GradeX.Application.Features.School.Lessons.Dto;
 using GradeX.Application.Features.School.Lessons.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.Lessons.Command.Edit
 {
     public class EditLessonCommandHandler(
         IUnitOfWork _unitOfWork,
-        IWebHostEnvironment _hosting,
+        IUploadService _uploadService,
         IMediator _mediator)
         : IRequestHandler<EditLessonCommand, ResponseResult<List<LessonDto>>>
     {
@@ -101,9 +99,8 @@ namespace GradeX.Application.Features.School.Lessons.Command.Edit
                     if (attachment.FileUrl == null)
                         continue;
 
-                    var path = await Upload.UploadFileSmartAsync(
+                    var path = await _uploadService.UploadFileSmartAsync(
                         attachment.FileUrl,
-                        _hosting,
                         $"Lessons/{Guid.NewGuid()}Attachments");
 
                     entity.Attachments.Add(new Domain.Entities.School.Lesson.LessonsAttachment

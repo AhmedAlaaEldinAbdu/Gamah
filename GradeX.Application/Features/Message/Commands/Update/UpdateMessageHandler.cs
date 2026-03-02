@@ -1,22 +1,19 @@
 ﻿using GradeX.Application.Features.Messages.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.Messages;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Messages.Commands.Update
 {
-    public class UpdateMessageHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateMessageCommand, ResponseResult<MessageDto>>
+    public class UpdateMessageHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateMessageCommand, ResponseResult<MessageDto>>
     {
-
-
         public async Task<ResponseResult<MessageDto>> Handle(UpdateMessageCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Message>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<MessageDto>.Error("NOT_FOUND");
-            entity.SchoolBranchesId=request.SchoolBranchesId;
-            entity.StudentId=request.StudentId;
+                return ResponseResult<MessageDto>.Error(_localizer["NOT_FOUND"]);
+            entity.SchoolBranchesId = request.SchoolBranchesId;
+            entity.StudentId = request.StudentId;
             entity.message = request.message;
 
             await _unitOfWork.Repository<MessageTeachers>().DeleteRangeAsync(entity.MessageTeachers);
@@ -41,7 +38,7 @@ namespace GradeX.Application.Features.Messages.Commands.Update
             {
                 foreach (var file in request.Atachments.Where(f => f != null && f.Length > 0))
                 {
-                    var fileUrl = await Upload.UploadImage(file, _hosting, "MessageAtachment");
+                    var fileUrl = await _uploadService.UploadImageAsync(file, "MessageAtachment");
 
                     entity.MessageAtachments.Add(new MessageAtachment
                     {
@@ -59,7 +56,7 @@ namespace GradeX.Application.Features.Messages.Commands.Update
 
             var dto = await _mediator.Send(new GetMessageByIdQuery { Id = entity.Id });
 
-            return ResponseResult<MessageDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<MessageDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

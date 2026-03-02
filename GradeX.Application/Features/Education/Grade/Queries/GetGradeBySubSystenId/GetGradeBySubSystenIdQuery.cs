@@ -9,7 +9,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
         public int PageSize { get; set; }
     }
 
-    public class GetGradeBySubSystemIdQueryHandler(IUnitOfWork unitOfWork)
+    public class GetGradeBySubSystemIdQueryHandler(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetGradeBySubSystemIdQuery, Ardalis.Result.Result<GetlAllGradeResponse>>
     {
         public async Task<Ardalis.Result.Result<GetlAllGradeResponse>> Handle(GetGradeBySubSystemIdQuery request, CancellationToken cancellationToken)
@@ -51,7 +51,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
 .ToList();
 
             if (grades == null || !grades.Any())
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
             var response = new GetlAllGradeResponse
             {
                 gradeDtos = grades,
@@ -61,7 +61,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
                 PageSize = paginationInfo.PageSize
             };
 
-            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(response, _localizer["RETRIEVED_SUCCESSFULY"]);
         }
     }
 }

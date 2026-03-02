@@ -1,6 +1,5 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Domain.Entities.School;
 
 namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
 {
@@ -15,7 +14,8 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
         public Guid? SchoolBranchId { get; set; }
     }
 
-    public class GetAllGradesQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllGradesQuery, Result<GetlAllGradeResponse>>
+    public class GetAllGradesQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllGradesQuery, Result<GetlAllGradeResponse>>
     {
         public async Task<Result<GetlAllGradeResponse>> Handle(GetAllGradesQuery request, CancellationToken cancellationToken)
         {
@@ -34,7 +34,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
 
                 // ✅ لو مفيش IDs يبقى الفرع مش موجود/مش مرتبط (حسب تصميمك)
                 if (!academicsubSystemIds.Any())
-                    return Result<GetlAllGradeResponse>.Error("SCHOOL_BRANCH_NOT_FOUND");
+                    return Result<GetlAllGradeResponse>.Error(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
             }
 
 
@@ -46,7 +46,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                  (!request.AcdemicSubsystemId.HasValue || g.AcademicSubSystemId == request.AcdemicSubsystemId.Value) &&
                  (!request.AcdemicsystemId.HasValue ||
                      g.AcademicSubSystem.AcademicsystemSubSystems.Any(a => a.AcademicSystemId == request.AcdemicsystemId.Value))
-                     && (!academicsubSystemIds.Any() ||academicsubSystemIds.Contains(g.AcademicSubSystemId)),
+                     && (!academicsubSystemIds.Any() || academicsubSystemIds.Contains(g.AcademicSubSystemId)),
 
 
              pageNumber: request.PageIndex,
@@ -59,7 +59,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
              Id = x.Id,
              age = x.age,
              NameAr = x.NameAr,
-             CreatedDate=x.Created,
+             CreatedDate = x.Created,
              NameEn = x.NameEn,
              AcademicSubSystemGradeId = x.AcademicSubSystemId,
              LKSchoolStageId = x.LKSchoolStageId,
@@ -88,9 +88,9 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
 
 
             if (!grades.Any())
-                return Result<GetlAllGradeResponse>.Error("NOT_FOUND");
+                return Result<GetlAllGradeResponse>.Error(_localizer["NOT_FOUND"]);
 
-        
+
 
             var response = new GetlAllGradeResponse
             {
@@ -101,7 +101,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                 PageSize = pagination.PageSize
             };
 
-            return Result<GetlAllGradeResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Result<GetlAllGradeResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

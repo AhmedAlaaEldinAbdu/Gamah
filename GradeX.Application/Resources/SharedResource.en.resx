@@ -447,4 +447,82 @@
   <data name="ACADEMIC_SYSTEM_ID_IS_REQUIRED" xml:space="preserve">
     <value>Academic system Id is required </value>
   </data>
+  <data name="GRADE_DOESNT_EXSIT" xml:space="preserve">
+    <value>Grade doesn't exist </value>
+  </data>
+  <data name="GRADE_REQUIRED" xml:space="preserve">
+    <value>Grade required</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_REQUIRED" xml:space="preserve">
+    <value>Academic system required </value>
+  </data>
+  <data name="NOTE_CANNOT_EXCEED_500_CHARACTERS" xml:space="preserve">
+    <value>Note cannot exceed 500 characters</value>
+  </data>
+  <data name="AT_LEAST_ONE_CLASSROOM_REQUIRED" xml:space="preserve">
+    <value>At least one classroom required</value>
+  </data>
+  <data name="CLASSROOM_NAME_REQUIRED" xml:space="preserve">
+    <value>Classroom name required</value>
+  </data>
+  <data name="CLASSROOM_NAME_CANNOT_EXCEED_200_CHARACTERS" xml:space="preserve">
+    <value>Classroom name cannot exceed 200 characters </value>
+  </data>
+  <data name="ALIAS_CANNOT_EXCEED_100_CHARACTERS" xml:space="preserve">
+    <value>Alias cannot exceed 100 characters</value>
+  </data>
+  <data name="STUDENT_NUMBER_MUST_BE_GREATER_THAN_ZERO" xml:space="preserve">
+    <value>Student number must be greater than zero</value>
+  </data>
+  <data name="ONLY_IMAGE_FILES_ARE_ALLOWED_WHEN_UPLOAD_FILE_IMAGE" xml:space="preserve">
+    <value>Only images file are allowed when upload file image</value>
+  </data>
+  <data name="FILE_TYPE_IS_NOT_ALLOWED" xml:space="preserve">
+    <value>File type isn't allowed</value>
+  </data>
+  <data name="VEDIO_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_100MB" xml:space="preserve">
+    <value>Video size exceeds the allowed limit of 100MB</value>
+  </data>
+  <data name="DOCUMENT_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>Document size exceeds the allowed limit of 10MB</value>
+  </data>
+  <data name="IMAGE_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>Image size exceeds the allowed limit of 10MB</value>
+  </data>
+  <data name="THE_FILE_IS_EMPTY" xml:space="preserve">
+    <value>The file is empty</value>
+  </data>
+  <data name="CLASSROOM_NOT_FOUND" xml:space="preserve">
+    <value>Classroom not found</value>
+  </data>
+  <data name="CLASSROOM_DATA_REQUIRED" xml:space="preserve">
+    <value>Classroom data required</value>
+  </data>
+  <data name="CLASSROOM_ID_REQUIRED" xml:space="preserve">
+    <value>Classroom Id required</value>
+  </data>
+  <data name="SCHOOL_BRANCH_NOT_FOUND" xml:space="preserve">
+    <value>School branch not found</value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>Academic subsystem not found</value>
+  </data>
+  <data name="AGE_REQUIRED" xml:space="preserve">
+    <value>Age required</value>
+  </data>
+  <data name="GRADES_LIST_REQUIRED" xml:space="preserve">
+    <value>Grads list required </value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_ID_REQUIRED" xml:space="preserve">
+    <value>Academic subsystem Id required</value>
+  </data>
+  <data name="GRADE_ID_REQUIRED" xml:space="preserve">
+    <value>Grade Id required</value>
+  </data>
+  <data name="THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE" xml:space="preserve">
+    <value>The combination of NameAr and NameEn must be unique</value>
+  </data>
+  <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
+    <value>This material is linked to one or more books. Are you sure you want to delete it?</value>
+  </data>
 </root>

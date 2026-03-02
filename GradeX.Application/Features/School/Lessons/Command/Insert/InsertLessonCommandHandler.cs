@@ -1,11 +1,10 @@
 ﻿using GradeX.Application.Features.School.Lessons.Dto;
 using GradeX.Application.Features.School.Lessons.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.School.Lessons.Command.Insert
 {
-    public class InsertLessonCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator)
+    public class InsertLessonCommandHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator)
         : IRequestHandler<InsertLessonCommand, ResponseResult<LessonDto>>
     {
         public async Task<ResponseResult<LessonDto>> Handle(InsertLessonCommand request, CancellationToken cancellationToken)
@@ -66,13 +65,9 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
             {
                 foreach (var attachment in dto.Attachments)
                 {
-                    var path = await Upload.UploadFileSmartAsync(
-                     attachment.FileUrl, _hosting, "Lessons/" + Guid.NewGuid() + "Attachments");
+                    var path = await _uploadService.UploadFileSmartAsync(
+                     attachment.FileUrl, "Lessons/" + Guid.NewGuid() + "Attachments");
 
-                    if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                    {
-                        return ResponseResult<LessonDto>.Error(path);
-                    }
                     entity.Attachments.Add(new Domain.Entities.School.Lesson.LessonsAttachment
                     {
                         FileName = attachment.FileName,

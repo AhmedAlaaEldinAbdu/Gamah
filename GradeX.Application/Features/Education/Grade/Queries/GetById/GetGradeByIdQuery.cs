@@ -7,7 +7,8 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeById
         public Guid Id { get; set; }
     }
 
-    public class GetGradeByIdQueryHandler(IUnitOfWork unitOfWork) : IRequestHandler<GetGradeByIdQuery, Ardalis.Result.Result<GetAllGradeDto>>
+    public class GetGradeByIdQueryHandler(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetGradeByIdQuery, Ardalis.Result.Result<GetAllGradeDto>>
     {
         public async Task<Ardalis.Result.Result<GetAllGradeDto>> Handle(GetGradeByIdQuery request, CancellationToken cancellationToken)
         {
@@ -46,10 +47,10 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeById
             })
 .FirstOrDefault();
             if (grade == null)
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
           
-            return Ardalis.Result.Result.Success(grade, "RETRIEVED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(grade, _localizer["RETRIEVED_SUCCESSFULY"]);
 
         }
     }

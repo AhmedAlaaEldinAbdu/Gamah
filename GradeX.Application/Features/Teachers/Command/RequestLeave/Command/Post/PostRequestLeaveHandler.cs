@@ -5,7 +5,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 {
     public class PostRequestLeaveHandler(
         IUnitOfWork _unitOfWork,
-        IWebHostEnvironment _hosting, IStringLocalizer<SharedResource> _localizer)
+        IUploadService _uploadService, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<PostRequestLeaveCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(
@@ -34,9 +34,8 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 
             if (request.Attachment != null)
             {
-                var path = await Upload.UploadFileSmartAsync(
+                var path = await _uploadService.UploadFileSmartAsync(
                     request.Attachment,
-                    _hosting,
                     "RequestLeaves");
 
                 attachments.Add(new EarlyLeaveAttachment

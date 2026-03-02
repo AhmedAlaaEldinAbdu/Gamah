@@ -1,11 +1,11 @@
 ﻿using GradeX.Application.Features.SchoolTasks.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.SchoolTasks.Commands.Create
 
 {
-    public class CreateSchoolTaskHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateSchoolTaskCommand, ResponseResult<SchoolTaskDto>>
+    public class CreateSchoolTaskHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateSchoolTaskCommand, ResponseResult<SchoolTaskDto>>
     {
 
 
@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
                 DescriptionAr = request.DescriptionAr,
                 DescriptionEn = request.DescriptionEn,
                 AssignmentType = request.AssignmentType,
-                SchoolBranchesId= request.SchoolBranchesId,
+                SchoolBranchesId = request.SchoolBranchesId,
             };
 
             await _unitOfWork.Repository<Domain.Entities.Tasks.SchoolTask>().AddAsync(schoolTask);
@@ -39,12 +39,12 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
             // ===============================
             // 2️⃣ Upload Task Attachments
             // ===============================
-           
+
             if (request.Attachment.Any())
             {
                 foreach (var file in request.Attachment)
                 {
-                    var fileUrl = await Upload.UploadImage(file, _hosting, "ShcoolTask");
+                    var fileUrl = await _uploadService.UploadImageAsync(file, "ShcoolTask");
 
                     schoolTask.Attachments.Add(new SchoolTaskAttachment
                     {
@@ -93,7 +93,7 @@ namespace GradeX.Application.Features.SchoolTasks.Commands.Create
                 cancellationToken);
 
             return ResponseResult<SchoolTaskDto>
-                .Success(dto.Data, "ADDED_SUCCESSFULLY");
+                .Success(dto.Data, _localizer["ADDED_SUCCESSFULLY"]);
         }
     }
 

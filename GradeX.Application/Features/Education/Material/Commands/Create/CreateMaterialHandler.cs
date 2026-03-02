@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.Materials.Commands.Create
 {
-    public class CreateMaterialHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateMaterialCommand, ResponseResult<MaterialDto>>
+    public class CreateMaterialHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
+        : IRequestHandler<CreateMaterialCommand, ResponseResult<MaterialDto>>
     {
         public async Task<ResponseResult<MaterialDto>> Handle(CreateMaterialCommand request, CancellationToken cancellationToken)
         {
@@ -30,7 +31,7 @@ namespace GradeX.Application.Features.Materials.Commands.Create
 
             var dto = await _mediator.Send(new GetMaterialByIdQuery { Id = entity.Id });
 
-            return ResponseResult<MaterialDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<MaterialDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

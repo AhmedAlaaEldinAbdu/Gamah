@@ -1,74 +1,57 @@
-﻿using FluentValidation;
-using GradeX.Domain.Entities.Education;
-using System.IO;
-
-namespace GradeX.Application.Features.Classrooms.Commands.Update
+﻿namespace GradeX.Application.Features.Classrooms.Commands.Update
 {
     public class UpdateClassroomValidator : AbstractValidator<UpdateClassroomCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateClassroomValidator(IUnitOfWork unitOfWork)
+        public UpdateClassroomValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.Id)
-                .NotEmpty().WithMessage("Classroom ID is required.")
+                .NotEmpty().WithMessage(_localizer["CLASSROOM_ID_REQUIRED"])
                 .MustAsync(async (id, cancellation) =>
                 {
                     var exists = await _unitOfWork.Repository<Classroom>().ExistsAsync(id);
                     return exists;
                 })
-                .WithMessage("Classroom not found.");
+                .WithMessage(_localizer["CLASSROOM_NOT_FOUND"]);
 
             RuleFor(x => x.Dto)
-                .NotNull().WithMessage("Classroom data is required.");
+                .NotNull().WithMessage(_localizer["CLASSROOM_DATA_REQUIRED"]);
 
             When(x => x.Dto != null, () =>
             {
                 RuleFor(x => x.Dto.Name)
-                    .NotEmpty().WithMessage("Classroom name is required.")
-                    .MaximumLength(200).WithMessage("Classroom name cannot exceed 200 characters.");
+                    .NotEmpty().WithMessage(_localizer["CLASSROOM_NAME_REQUIRED"])
+                    .MaximumLength(200).WithMessage("CLASSROOM_NAME_CANNOT_EXCEED_200_CHARACTERS");
 
                 RuleFor(x => x.Dto.Alias)
-                    .MaximumLength(100).WithMessage("Alias cannot exceed 100 characters.");
+                    .MaximumLength(100).WithMessage(_localizer["ALIAS_CANNOT_EXCEED_100_CHARACTERS"]);
 
                 RuleFor(x => x.Dto.StudentNumber)
-                    .GreaterThan(0).WithMessage("Student number must be greater than zero.");
+                    .GreaterThan(0).WithMessage(_localizer["STUDENT_NUMBER_MUST_BE_GREATER_THAN_ZERO"]);
 
                 RuleFor(x => x.Dto.Note)
-                    .MaximumLength(500).WithMessage("Note cannot exceed 500 characters.");
+                    .MaximumLength(500).WithMessage(_localizer["NOTE_CANNOT_EXCEED_500_CHARACTERS"]);
 
                 // التحقق من وجود AcademicSystemId
                 RuleFor(x => x.Dto.AcademicSystemId)
-                    .NotEmpty().WithMessage("Academic system is required.")
+                    .NotEmpty().WithMessage(_localizer["ACADEMIC_SYSTEM_REQUIRED"])
                     .MustAsync(async (id, cancellation) =>
                     {
                         var exists = await _unitOfWork.Repository<AcademicSystem>().ExistsAsync(id);
                         return exists;
-                    }).WithMessage("Academic system does not exist.");
+                    }).WithMessage(_localizer["ACADEMIC_SYSTEM_DOSENT_EXSIT"]);
 
                 // التحقق من أن الـ Grade يتبع نفس AcademicSystem
                 RuleFor(x => x.Dto.GradeId)
-                       .NotEmpty().WithMessage("Grade is required.")
+                       .NotEmpty().WithMessage(_localizer["GRADE_REQUIRED"])
                        .MustAsync(async (id, cancellation) =>
                        {
                            var exists = await _unitOfWork.Repository<Grade>().ExistsAsync(id);
                            return exists;
-                       }).WithMessage("Grade does not exist.");
-
-                // التحقق من الصورة (اختيارية)
-                RuleFor(x => x.Dto.Image)
-                    .Must(file =>
-                    {
-                        if (file == null)
-                            return true;
-
-                        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
-                        var extension = Path.GetExtension(file.FileName)?.ToLower();
-                        return extension != null && allowedExtensions.Contains(extension);
-                    })
-                    .WithMessage("The file must be a valid image (jpg, jpeg, png, gif).");
+                       }).WithMessage(_localizer["GRADE_DOESNT_EXSIT"]);
             });
         }
     }

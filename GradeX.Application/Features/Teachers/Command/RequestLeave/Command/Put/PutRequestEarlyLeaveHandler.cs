@@ -5,7 +5,8 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
 {
     public class PutRequestEarlyLeaveHandler(
         IUnitOfWork _unitOfWork,
-        IWebHostEnvironment _hosting)
+        IUploadService _uploadService,
+        IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<PutRequestEarlyLeaveCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(
@@ -20,7 +21,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
                 .FirstOrDefault();
 
             if (teacher == null)
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             // ===== Get Today Attendance =====
             var attendance = _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
@@ -28,7 +29,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
                 .FirstOrDefault();
 
             if (attendance == null)
-                throw new NotFoundException("ATTENDANCE_NOT_FOUND_FOR_TODAY");
+                throw new NotFoundException(_localizer["ATTENDANCE_NOT_FOUND_FOR_TODAY"]);
 
             var entity = await _unitOfWork.Repository<RequestEarlyLeave>()
                 .GetAllAsTracking(x => x.Id == request.Id)
@@ -36,7 +37,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (entity == null)
-                throw new NotFoundException("REQUEST_NOT_FOUND");
+                throw new NotFoundException(_localizer["REQUEST_NOT_FOUND"]);
 
             entity.TeacherId = request.TeacherId;
             entity.AttendanceId = attendance.Id;
@@ -58,9 +59,8 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
 
                 var attachments = new List<EarlyLeaveAttachment>();
 
-                var path = await Upload.UploadFileSmartAsync(
+                var path = await _uploadService.UploadFileSmartAsync(
                     request.Attachment,
-                    _hosting,
                     "RequestLeaves");
 
                 attachments.Add(new EarlyLeaveAttachment
@@ -76,7 +76,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "UPDATED_SUCCESSFULLY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

@@ -5,13 +5,12 @@ using Microsoft.AspNetCore.Hosting;
 namespace GradeX.Application.Features.Messages.Commands.Create
 
 {
-    public class CreateMessageHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateMessageCommand, ResponseResult<MessageDto>>
+    public class CreateMessageHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateMessageCommand, ResponseResult<MessageDto>>
     {
-
-
         public async Task<ResponseResult<MessageDto>> Handle(CreateMessageCommand request, CancellationToken cancellationToken)
         {
-
 
             var entity = new Message
             {
@@ -42,7 +41,7 @@ namespace GradeX.Application.Features.Messages.Commands.Create
             {
                 foreach (var file in request.Atachments.Where(f => f != null && f.Length > 0))
                 {
-                    var fileUrl = await Upload.UploadImage(file, _hosting, "MessageAtachment");
+                    var fileUrl = await _uploadService.UploadImageAsync(file, "MessageAtachment");
 
                     entity.MessageAtachments.Add(new MessageAtachment
                     {
@@ -58,7 +57,7 @@ namespace GradeX.Application.Features.Messages.Commands.Create
 
             var dto = await _mediator.Send(new GetMessageByIdQuery { Id = entity.Id });
 
-            return ResponseResult<MessageDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<MessageDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

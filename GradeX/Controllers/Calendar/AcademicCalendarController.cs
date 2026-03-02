@@ -1,5 +1,4 @@
-﻿
-using GradeX.Api.Controllers;
+﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.School.AcademicCalendar.Command.Create;
 using GradeX.Application.Features.School.AcademicCalendar.Command.Delete;
 using GradeX.Application.Features.School.AcademicCalendar.Command.Update;
@@ -10,7 +9,7 @@ using GradeX.Application.Features.School.AcademicCalendar.Query.GetByStudentId;
 using GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacherId;
 using Microsoft.AspNetCore.Mvc;
 
-namespace GradeX.Controllers.School
+namespace GradeX.Controllers.Calendar
 {
 
     public class AcademicCalendarController : BaseController
