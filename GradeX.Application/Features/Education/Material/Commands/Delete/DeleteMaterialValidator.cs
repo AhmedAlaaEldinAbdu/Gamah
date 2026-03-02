@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.Materials.Commands.Delete
             _unitOfWork = unitOfWork;
             RuleFor(x => x.Id)
             .NotEmpty()
-            .WithMessage("Material.IdRequired");
+            .WithMessage("MaterialIdRequired");
         }
     }
 }

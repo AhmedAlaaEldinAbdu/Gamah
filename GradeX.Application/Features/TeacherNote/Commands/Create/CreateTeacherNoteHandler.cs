@@ -1,18 +1,14 @@
 ﻿using GradeX.Application.Features.TeacherNotes.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.TeacherNotes.Commands.Create
 
 {
-    public class CreateTeacherNoteHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateTeacherNoteCommand, TeacherResponseResult<TeacherNoteDto>>
+    public class CreateTeacherNoteHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
+        : IRequestHandler<CreateTeacherNoteCommand, TeacherResponseResult<TeacherNoteDto>>
     {
-
-
         public async Task<TeacherResponseResult<TeacherNoteDto>> Handle(CreateTeacherNoteCommand request, CancellationToken cancellationToken)
         {
-
-
             var entity = new Note
             {
                 ClassroomId = request.ClassroomId,
@@ -22,7 +18,7 @@ namespace GradeX.Application.Features.TeacherNotes.Commands.Create
                 NoteType = request.NoteType,
                 SendType = request.SendType,
             };
-            List<Guid> studentIds = new List<Guid> ();
+            List<Guid> studentIds = new List<Guid>();
 
             if (request.SendType == SendType.SelectedStudents)
             {
@@ -41,7 +37,7 @@ namespace GradeX.Application.Features.TeacherNotes.Commands.Create
                     .Select(x => x.Id)
                     .ToList();
             }
-         
+
 
             entity.NoteStudents = studentIds
                 .Select(id => new NoteStudents
@@ -54,7 +50,7 @@ namespace GradeX.Application.Features.TeacherNotes.Commands.Create
             {
                 foreach (var file in request.Attachments.Where(f => f != null && f.Length > 0))
                 {
-                    var fileUrl = await Upload.UploadImage(file, _hosting, "NoteAttachment");
+                    var fileUrl = await _uploadService.UploadImageAsync(file, "NoteAttachment");
 
                     entity.NoteAttachments.Add(new NoteAttachment
                     {
@@ -69,8 +65,7 @@ namespace GradeX.Application.Features.TeacherNotes.Commands.Create
 
             var dto = await _mediator.Send(new GetTeacherNoteByIdQuery { Id = entity.Id });
 
-            return TeacherResponseResult<TeacherNoteDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<TeacherNoteDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
-
 }

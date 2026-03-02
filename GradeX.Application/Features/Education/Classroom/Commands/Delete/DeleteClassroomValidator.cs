@@ -1,5 +1,4 @@
-﻿
-namespace GradeX.Application.Features.Classrooms.Commands.Delete
+﻿namespace GradeX.Application.Features.Classrooms.Commands.Delete
 {
     public class DeleteClassroomValidator : AbstractValidator<DeleteClassroomCommand>
     {
@@ -10,7 +9,7 @@ namespace GradeX.Application.Features.Classrooms.Commands.Delete
             _unitOfWork = unitOfWork;
             RuleFor(x => x.Id)
             .NotEmpty()
-            .WithMessage("Classroom.IdRequired");
+            .WithMessage("ClassroomIdRequired");
         }
     }
 }

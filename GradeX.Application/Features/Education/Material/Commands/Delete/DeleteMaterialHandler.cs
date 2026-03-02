@@ -1,12 +1,13 @@
 ﻿namespace GradeX.Application.Features.Materials.Commands.Delete
 {
-    public class DeleteMaterialHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteMaterialCommand, ResponseResult<Guid>>
+    public class DeleteMaterialHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<DeleteMaterialCommand, ResponseResult<Guid>>
     {
         public async Task<ResponseResult<Guid>> Handle(DeleteMaterialCommand request, CancellationToken cancellationToken)
         {
             var material = await _unitOfWork.Repository<Material>().GetByIdAsync(request.Id);
             if (material == null)
-                return ResponseResult<Guid>.Error("NOT_FOUND");
+                return ResponseResult<Guid>.Error(_localizer["NOT_FOUND"]);
 
             var linkedBooks = _unitOfWork.Repository<BookGrade>()
                                 .GetAllAsNoTracking(bg => bg.MaterialId == material.Id);
@@ -15,7 +16,7 @@
             if (linkedBooks.Any() && !request.ForceDelete)
             {
                 return ResponseResult<Guid>.Error(
-                    "This material is linked to one or more books. Are you sure you want to delete it?");
+                    _localizer["This material is linked to one or more books. Are you sure you want to delete it?"]);
             }
 
             // لو ForceDelete=true أو مش مرتبطة بأي كتب، نمسح كل شيء
@@ -27,7 +28,7 @@
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return ResponseResult<Guid>.Success(material.Id, "DELETED_SUCCESSFULLY");
+            return ResponseResult<Guid>.Success(material.Id, _localizer["DELETED_SUCCESSFULLY"]);
         }
     }
 }

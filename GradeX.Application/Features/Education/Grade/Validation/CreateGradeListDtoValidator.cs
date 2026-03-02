@@ -1,9 +1,5 @@
-﻿
-using FluentValidation;
-using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
+﻿using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
 using GradeX.Application.Features.Education.Grade.Dtos;
-using GradeX.Infrastructure.UnitOfWorks;
-using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.Education.Grade.Validation
 {
@@ -11,14 +7,14 @@ namespace GradeX.Application.Features.Education.Grade.Validation
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateGradeListDtoValidator(IUnitOfWork unitOfWork)
+        public CreateGradeListDtoValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.createGradeDtos)
-                .NotEmpty().WithMessage("GRADES_LIST_REQUIRED");
+                .NotEmpty().WithMessage(_localizer["GRADES_LIST_REQUIRED"]);
 
-            RuleForEach(x => x.createGradeDtos).SetValidator(new CreateGradeDtoValidator(_unitOfWork));
+            RuleForEach(x => x.createGradeDtos).SetValidator(new CreateGradeDtoValidator(_unitOfWork, _localizer));
         }
     }
 
@@ -26,23 +22,23 @@ namespace GradeX.Application.Features.Education.Grade.Validation
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateGradeDtoValidator(IUnitOfWork unitOfWork)
+        public CreateGradeDtoValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.NameAr)
-                .NotEmpty().WithMessage("NAME_AR_REQUIRED")
-                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("NAME_AR_INVALID_FORMAT");
+                .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
+                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage(_localizer["NAME_AR_INVALID_FORMAT"]);
 
             RuleFor(x => x.NameEn)
-                .NotEmpty().WithMessage("NAME_EN_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$").WithMessage("NAME_EN_INVALID_FORMAT");
+                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
+                .Matches(@"^[A-Za-z\s]+$").WithMessage(_localizer["NAME_EN_INVALID_FORMAT"]);
 
             RuleFor(x => x.age)
-                .NotNull().WithMessage("AGE_REQUIRED");
+                .NotNull().WithMessage(_localizer["AGE_REQUIRED"]);
             RuleFor(x => x.AcademicSubSystemId)
-                           .NotEmpty().WithMessage("ACADEMIC_SUBSYSTEM_ID_REQUIRED")
-                           .MustAsync(AcademicSubSystemExists).WithMessage("ACADEMIC_SUBSYSTEM_NOT_FOUND");
+                           .NotEmpty().WithMessage(_localizer["ACADEMIC_SUBSYSTEM_ID_REQUIRED"])
+                           .MustAsync(AcademicSubSystemExists).WithMessage(_localizer["ACADEMIC_SUBSYSTEM_NOT_FOUND"]);
         }
         private async Task<bool> AcademicSubSystemExists(Guid academicSubSystemId, CancellationToken cancellationToken)
         {

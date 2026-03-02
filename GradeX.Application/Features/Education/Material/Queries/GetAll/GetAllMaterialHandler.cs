@@ -1,6 +1,7 @@
 ﻿namespace GradeX.Application.Features.Materials.Queries.GetAll
 {
-    public class GetAllMaterialHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllMaterialsQuery, ResponseResult<GetAllMaterialDto>>
+    public class GetAllMaterialHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllMaterialsQuery, ResponseResult<GetAllMaterialDto>>
     {
         public async Task<ResponseResult<GetAllMaterialDto>> Handle(GetAllMaterialsQuery request, CancellationToken cancellationToken)
         {
@@ -30,7 +31,7 @@
                         .ToList();
 
             if (!items.Any())
-                return ResponseResult<GetAllMaterialDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllMaterialDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllMaterialDto
@@ -42,7 +43,7 @@
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllMaterialDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllMaterialDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

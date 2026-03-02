@@ -447,4 +447,82 @@
   <data name="ACADEMIC_SYSTEM_ID_IS_REQUIRED" xml:space="preserve">
     <value>معرف النظام الأكاديمي مطلوب</value>
   </data>
+  <data name="GRADE_DOESNT_EXSIT" xml:space="preserve">
+    <value>المرحلة التعليمية غير موجودة</value>
+  </data>
+  <data name="GRADE_REQUIRED" xml:space="preserve">
+    <value>المرحلة التعليمية مطلوبة</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_REQUIRED" xml:space="preserve">
+    <value>النظام الأكاديمي مطلوب</value>
+  </data>
+  <data name="NOTE_CANNOT_EXCEED_500_CHARACTERS" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز الملاحظة عدد الأحرف 500 حرفًا</value>
+  </data>
+  <data name="AT_LEAST_ONE_CLASSROOM_REQUIRED" xml:space="preserve">
+    <value>مطلوب فصل دراسي واحد على الأقل</value>
+  </data>
+  <data name="CLASSROOM_NAME_REQUIRED" xml:space="preserve">
+    <value>اسم الفصل الدراسي مطلوب</value>
+  </data>
+  <data name="CLASSROOM_NAME_CANNOT_EXCEED_200_CHARACTERS" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز اسم الفصل الدراسي 200 حرفًا</value>
+  </data>
+  <data name="ALIAS_CANNOT_EXCEED_100_CHARACTERS" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز الاسم المستعار 100 حرف</value>
+  </data>
+  <data name="STUDENT_NUMBER_MUST_BE_GREATER_THAN_ZERO" xml:space="preserve">
+    <value>يجب أن يكون رقم الطالب أكبر من صفر</value>
+  </data>
+  <data name="ONLY_IMAGE_FILES_ARE_ALLOWED_WHEN_UPLOAD_FILE_IMAGE" xml:space="preserve">
+    <value>يُسمح فقط بملفات الصور عند تحميل ملف صورة</value>
+  </data>
+  <data name="FILE_TYPE_IS_NOT_ALLOWED" xml:space="preserve">
+    <value>نوع الملف غير مسموح به</value>
+  </data>
+  <data name="VEDIO_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_100MB" xml:space="preserve">
+    <value>حجم الفيديو يتجاوز الحد المسموح به وهو 100 ميجابايت</value>
+  </data>
+  <data name="DOCUMENT_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>حجم المستند يتجاوز الحد المسموح به وهو 10 ميجابايت</value>
+  </data>
+  <data name="IMAGE_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>حجم الصورة يتجاوز الحد المسموح به وهو 10 ميجابايت</value>
+  </data>
+  <data name="THE_FILE_IS_EMPTY" xml:space="preserve">
+    <value>الملف فارغ</value>
+  </data>
+  <data name="CLASSROOM_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الفصل الدراسي</value>
+  </data>
+  <data name="CLASSROOM_DATA_REQUIRED" xml:space="preserve">
+    <value>بيانات الفصل الدراسي مطلوبة</value>
+  </data>
+  <data name="CLASSROOM_ID_REQUIRED" xml:space="preserve">
+    <value>رقم تعريف الفصل الدراسي مطلوب</value>
+  </data>
+  <data name="SCHOOL_BRANCH_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على فرع المدرسة</value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>النظام الفرعي الأكاديمي غير موجود</value>
+  </data>
+  <data name="AGE_REQUIRED" xml:space="preserve">
+    <value>العمر المطلوب</value>
+  </data>
+  <data name="GRADES_LIST_REQUIRED" xml:space="preserve">
+    <value>قائمة المراحل التعليمية المطلوبة</value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_ID_REQUIRED" xml:space="preserve">
+    <value>معرف النظام الفرعي الأكاديمي مطلوب</value>
+  </data>
+  <data name="GRADE_ID_REQUIRED" xml:space="preserve">
+    <value>معرف المرحلة التعليمية مطلوبة</value>
+  </data>
+  <data name="THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE" xml:space="preserve">
+    <value>يجب أن يكون الاسم العربي و الاسم الإنجليزي فريدًا</value>
+  </data>
+  <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
+    <value>هذه المادة مرتبطة بكتاب واحد أو أكثر. هل أنت متأكد من رغبتك في حذفها؟</value>
+  </data>
 </root>

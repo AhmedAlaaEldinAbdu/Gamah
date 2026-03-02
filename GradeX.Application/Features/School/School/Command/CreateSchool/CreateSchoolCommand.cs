@@ -6,7 +6,7 @@
     }
 
     public class CreateSchoolCommandHandler(
-        IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator) :
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<CreateSchoolCommand, Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(CreateSchoolCommand request, CancellationToken cancellationToken)
@@ -80,9 +80,8 @@
                 {
                     var licenseTasks = request.createSchoolDto.LicensesAttachments.Select(async attachment =>
                     {
-                        var path = await Upload.UploadFileSmartAsync(
+                        var path = await _uploadService.UploadFileSmartAsync(
                             attachment.AttachmentFile,
-                            _hosting,
                             "Schools/" + Guid.NewGuid() + "LicensesAttachments");
 
                         return new LicensesAttachment
@@ -105,7 +104,7 @@
                     foreach (var facilityDto in request.createSchoolDto.Facilities)
                     {
                         var imagePath = facilityDto.ImageUrl != null
-                            ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
+                            ? await _uploadService.UploadImageAsync(facilityDto.ImageUrl, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
                             : null;
 
                         LKFacilities facilityToAdd = null;
@@ -147,9 +146,8 @@
                         {
                             var attachTasks = facilityDto.LicensesAttachmentFacilitiesDto.Select(async attach =>
                             {
-                                var path = await Upload.UploadFileSmartAsync(
+                                var path = await _uploadService.UploadFileSmartAsync(
                                     attach.AttachmentFile,
-                                    _hosting,
                                     $"Facilities/{facilityDto.ArabicName}/Attachments"
                                 );
 
@@ -210,9 +208,8 @@
                         {
                             var uploadTasks = branchDto.SchoolImageAttachmentsDto.Select(async file =>
                             {
-                                var path = await Upload.UploadFileSmartAsync(
+                                var path = await _uploadService.UploadFileSmartAsync(
                                     file.AttachmentFile,
-                                    _hosting,
                                     $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
                                 );
 
@@ -239,7 +236,7 @@
 
                 var result = await _mediator.Send(new GetSchoolByIdQuery { Id = school.Id });
 
-                return Ardalis.Result.Result.Success(result, "ADDED_SUCCESSFULY");
+                return Ardalis.Result.Result.Success(result, _localizer["ADDED_SUCCESSFULY"]);
             }
             catch (Exception ex)
             {

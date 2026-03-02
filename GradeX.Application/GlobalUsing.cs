@@ -31,4 +31,5 @@ global using GradeX.Application.Resources;
 global using Microsoft.Extensions.Localization;
 global using GradeX.Application.Helpers;
 global using GradeX.Infrastructure.Interfaces;
-
+global using GradeX.Application.Contracts.Services;
+global using Microsoft.AspNetCore.Http;

@@ -4,7 +4,8 @@ namespace GradeX.Application.Features.Books.Commands.Update
 {
     public class UpdateBookHandler(IUnitOfWork _unitOfWork,
         IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer,
-        IWebHostEnvironment _hosting) : IRequestHandler<UpdateBookCommand, ResponseResult<BookGradeDto>>
+        IUploadService _uploadService)
+        : IRequestHandler<UpdateBookCommand, ResponseResult<BookGradeDto>>
     {
         public async Task<ResponseResult<BookGradeDto>> Handle(UpdateBookCommand request, CancellationToken cancellationToken)
         {
@@ -17,9 +18,8 @@ namespace GradeX.Application.Features.Books.Commands.Update
             entity.FilePath = request.FilePath;
             if (request.Dto.FilePath != null)
             {
-                entity.FilePath = await Upload.UploadImage(
+                entity.FilePath = await _uploadService.UploadImageAsync(
                     request.Dto.FilePath,
-                    _hosting,
                     $"Classrooms/{request.Dto.Name}/Files"
                );
             }

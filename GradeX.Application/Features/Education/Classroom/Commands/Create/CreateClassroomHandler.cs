@@ -1,6 +1,4 @@
 ﻿using GradeX.Application.Features.Classrooms.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Classrooms.Commands.Create
 {
@@ -8,7 +6,8 @@ namespace GradeX.Application.Features.Classrooms.Commands.Create
         IUnitOfWork _unitOfWork,
         IMapper _mapper,
         IMediator _mediator,
-        IWebHostEnvironment _hosting
+        IStringLocalizer<SharedResource> _localizer,
+        IUploadService _uploadService
     ) : IRequestHandler<CreateClassroomCommand, ResponseResult<List<ClassroomDto>>>
     {
         public async Task<ResponseResult<List<ClassroomDto>>> Handle(CreateClassroomCommand request, CancellationToken cancellationToken)
@@ -21,7 +20,7 @@ namespace GradeX.Application.Features.Classrooms.Commands.Create
 
                 if (dto.Image != null)
                 {
-                    entity.ImagePath = await Upload.UploadImage(dto.Image, _hosting, "Classrooms/Images");
+                    entity.ImagePath = await _uploadService.UploadImageAsync(dto.Image, "Classrooms/Images");
                 }
 
                 await _unitOfWork.Repository<Classroom>().AddAsync(entity);
@@ -34,7 +33,7 @@ namespace GradeX.Application.Features.Classrooms.Commands.Create
 
             await _unitOfWork.CommitAsync();
 
-            return ResponseResult<List<ClassroomDto>>.Success(resultList, "ADDED_SUCCESSFULLY");
+            return ResponseResult<List<ClassroomDto>>.Success(resultList, _localizer["ADDED_SUCCESSFULLY"]);
         }
     }
 }

@@ -1,7 +1,7 @@
-﻿
-namespace GradeX.Application.Features.Materials.Queries.GetById
+﻿namespace GradeX.Application.Features.Materials.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetMaterialByIdQuery, ResponseResult<MaterialDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetMaterialByIdQuery, ResponseResult<MaterialDto>>
     {
 
 
@@ -32,10 +32,10 @@ namespace GradeX.Application.Features.Materials.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<MaterialDto>.Error("NOT_FOUND");
+                    return ResponseResult<MaterialDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<MaterialDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<MaterialDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

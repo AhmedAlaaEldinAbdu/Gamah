@@ -6,7 +6,8 @@
         public SchoolDto SchoolDto { get; set; } = new();
     }
 
-    public class UpdateSchoolCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator)
+    public class UpdateSchoolCommandHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdateSchoolCommand, Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(UpdateSchoolCommand request, CancellationToken cancellationToken)
@@ -161,9 +162,8 @@
                             {
                                 if (imageDto.AttachmentFile != null)
                                 {
-                                    var path = await Upload.UploadFileSmartAsync(
+                                    var path = await _uploadService.UploadFileSmartAsync(
                                         imageDto.AttachmentFile,
-                                        _hosting,
                                         $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
                                     );
 
@@ -173,9 +173,8 @@
                             }
                             else
                             {
-                                var path = await Upload.UploadFileSmartAsync(
+                                var path = await _uploadService.UploadFileSmartAsync(
                                     imageDto.AttachmentFile,
-                                    _hosting,
                                     $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
                                 );
 
@@ -217,9 +216,8 @@
                         // رفع كل الصور الجديدة
                         foreach (var imageDto in branchDto.SchoolImageAttachmentsDto)
                         {
-                            var path = await Upload.UploadFileSmartAsync(
+                            var path = await _uploadService.UploadFileSmartAsync(
                                 imageDto.AttachmentFile,
-                                _hosting,
                                 $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
                             );
 
@@ -271,7 +269,7 @@
                 {
                     // رفع الصورة الأساسية لو موجودة
                     var imagePath = facilityDto.ImageUrl != null
-                        ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
+                        ? await _uploadService.UploadImageAsync(facilityDto.ImageUrl, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
                         : null;
 
                     // تهيئة المرفق الجديد
@@ -304,9 +302,8 @@
                     {
                         foreach (var attachment in facilityDto.LicensesAttachmentFacilitiesDto)
                         {
-                            var path = await Upload.UploadFileSmartAsync(
+                            var path = await _uploadService.UploadFileSmartAsync(
                                 attachment.AttachmentFile,
-                                _hosting,
                                 "Schools/" + Guid.NewGuid() + "/LicensesAttachments");
 
                             if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
@@ -354,15 +351,10 @@
             {
                 foreach (var attachment in request.SchoolDto.LicensesAttachments)
                 {
-                    var path = await Upload.UploadFileSmartAsync(
+                    var path = await _uploadService.UploadFileSmartAsync(
                         attachment.AttachmentFile,
-                        _hosting,
                         "Schools/" + Guid.NewGuid() + "/LicensesAttachments"
                     );
-
-                    if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                        return Ardalis.Result.Result.Error(path);
-
                     school.LicensesAttachments.Add(new LicensesAttachment
                     {
                         AttachmentName = attachment.AttachmentName,
@@ -379,7 +371,7 @@
 
             var result = await _mediator.Send(new GetSchoolByIdQuery { Id = school.Id });
 
-            return Ardalis.Result.Result.Success(result, "UPDATED_SUCCESSFUL");
+            return Ardalis.Result.Result.Success(result, _localizer["UPDATED_SUCCESSFUL"]);
         }
     }
 }

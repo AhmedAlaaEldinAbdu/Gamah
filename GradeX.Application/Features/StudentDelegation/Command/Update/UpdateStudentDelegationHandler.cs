@@ -1,12 +1,10 @@
-﻿
-using GradeX.Application.Features.StudentDelegation.Dto;
+﻿using GradeX.Application.Features.StudentDelegation.Dto;
 using GradeX.Application.Features.StudentDelegation.Query.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.StudentDelegation.Command.Update
 {
-    public class UpdateStudentDelegationHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator) : 
+    public class UpdateStudentDelegationHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<UpdateStudentDelegationCommand, ResponseResult<StudentDelegationDto>>
     {
         public async Task<ResponseResult<StudentDelegationDto>> Handle(UpdateStudentDelegationCommand request, CancellationToken cancellationToken)
@@ -28,24 +26,16 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Update
 
             if (request.Dto.IdentityImagePath != null)
             {
-                var path = await Upload.UploadFileSmartAsync(
-                    request.Dto.IdentityImagePath, _hosting, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
+                var path = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.IdentityImagePath, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
 
-                if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                {
-                    return ResponseResult<StudentDelegationDto>.Error(path);
-                }
                 entity.IdentityImagePath = path;
             }
             if (request.Dto.DrivingLicenseImagePath != null)
             {
-                var path = await Upload.UploadFileSmartAsync(
-                    request.Dto.DrivingLicenseImagePath, _hosting, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
+                var path = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.DrivingLicenseImagePath, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
 
-                if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                {
-                    return ResponseResult<StudentDelegationDto>.Error(path);
-                }
                 entity.DrivingLicenseImagePath = path;
             }
 
@@ -55,7 +45,7 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Update
 
             var dto = await _mediator.Send(new GetStudentDelegationByIdQuery(entity.Id));
 
-            return ResponseResult<StudentDelegationDto>.Success(dto.Data, "UPDATED_SUCCESSFULY");
+            return ResponseResult<StudentDelegationDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULY"]);
         }
     }
 }

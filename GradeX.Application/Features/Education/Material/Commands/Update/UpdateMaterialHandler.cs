@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.Materials.Commands.Update
 {
-    public class UpdateMaterialHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateMaterialCommand, ResponseResult<MaterialDto>>
+    public class UpdateMaterialHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateMaterialCommand, ResponseResult<MaterialDto>>
     {
 
 
@@ -11,7 +12,7 @@ namespace GradeX.Application.Features.Materials.Commands.Update
             var entity = await _unitOfWork.Repository<Material>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<MaterialDto>.Error("NOT_FOUND");
+                return ResponseResult<MaterialDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -22,7 +23,7 @@ namespace GradeX.Application.Features.Materials.Commands.Update
 
             var dto = await _mediator.Send(new GetMaterialByIdQuery { Id = entity.Id });
 
-            return ResponseResult<MaterialDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<MaterialDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

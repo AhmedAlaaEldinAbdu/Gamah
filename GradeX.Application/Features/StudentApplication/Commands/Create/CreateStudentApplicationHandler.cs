@@ -6,14 +6,12 @@ using Microsoft.AspNetCore.Hosting;
 namespace GradeX.Application.Features.StudentApplications.Commands.Create
 
 {
-    public class CreateStudentApplicationHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateStudentApplicationCommand, ResponseResult<StudentApplicationDto>>
+    public class CreateStudentApplicationHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
+        : IRequestHandler<CreateStudentApplicationCommand, ResponseResult<StudentApplicationDto>>
     {
-
-
         public async Task<ResponseResult<StudentApplicationDto>> Handle(CreateStudentApplicationCommand request, CancellationToken cancellationToken)
         {
-
-
             var entity = new Domain.Entities.Students.StudentApplication
             {
                 SchoolBrancheId =request.Dto.SchoolBrancheId,
@@ -38,24 +36,24 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
 
             if (request.Dto.StudentPhoto != null)
             {
-                entity.StudentPhotoPath = await Upload.UploadImage(request.Dto.StudentPhoto, _hosting, "StudentApplication/Images");
+                entity.StudentPhotoPath = await _uploadService.UploadImageAsync(request.Dto.StudentPhoto, "StudentApplication/Images");
             }
 
             if (request.Dto.EducationalCustody != null)
             {
-                entity.EducationalCustodyPath = await Upload.UploadImage(request.Dto.EducationalCustody, _hosting, "StudentApplication/Images");
+                entity.EducationalCustodyPath = await _uploadService.UploadImageAsync(request.Dto.EducationalCustody, "StudentApplication/Images");
             }
             if (request.Dto.GuardianIdentity != null)
             {
-                entity.GuardianIdentityPath = await Upload.UploadImage(request.Dto.GuardianIdentity, _hosting, "StudentApplication/Images");
+                entity.GuardianIdentityPath = await _uploadService.UploadImageAsync(request.Dto.GuardianIdentity, "StudentApplication/Images");
             }
             if (request.Dto.VaccinationCertificate != null)
             {
-                entity.VaccinationCertificatePath = await Upload.UploadImage(request.Dto.VaccinationCertificate, _hosting, "StudentApplication/Images");
+                entity.VaccinationCertificatePath = await _uploadService.UploadImageAsync(request.Dto.VaccinationCertificate, "StudentApplication/Images");
             }
             if (request.Dto.LastEducationCertificate != null)
             {
-                entity.LastEducationCertificatePath = await Upload.UploadImage(request.Dto.LastEducationCertificate, _hosting, "StudentApplication/Images");
+                entity.LastEducationCertificatePath = await _uploadService.UploadImageAsync(request.Dto.LastEducationCertificate, "StudentApplication/Images");
             }
 
             await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().AddAsync(entity);
@@ -64,7 +62,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
 
             var dto = await _mediator.Send(new GetStudentApplicationByIdQuery { Id = entity.Id });
 
-            return ResponseResult<StudentApplicationDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<StudentApplicationDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

@@ -1,14 +1,11 @@
-﻿
-
-using GradeX.Application.Features.StudentDelegation.Command.Create;
+﻿using GradeX.Application.Features.StudentDelegation.Command.Create;
 using GradeX.Application.Features.StudentDelegation.Dto;
 using GradeX.Application.Features.StudentDelegation.Query.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.StudentDelegation.Command.Post
 {
-    public class CreateStudentDelegationHandler(IUnitOfWork _unitOfWork , IWebHostEnvironment _hosting, IMediator _mediator)
+    public class CreateStudentDelegationHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreateStudentDelegationCommand, ResponseResult<StudentDelegationDto>>
     {
         public async Task<ResponseResult<StudentDelegationDto>> Handle(CreateStudentDelegationCommand request, CancellationToken cancellationToken)
@@ -21,32 +18,23 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Post
             entity.CarPlateNumbers = request.Dto.CarPlateNumbers;
             entity.CarPlateLetters = request.Dto.CarPlateLetters;
             entity.PersonType = request.Dto.PersonType;
-            entity.IdentityNumber = request.Dto.IdentityNumber; 
+            entity.IdentityNumber = request.Dto.IdentityNumber;
             entity.DurationType = request.Dto.DurationType;
             entity.EndDate = request.Dto.EndDate;
-            entity.StartDate = request.Dto.StartDate;   
-           
+            entity.StartDate = request.Dto.StartDate;
+
 
             if (request.Dto.IdentityImagePath != null)
             {
-                var path = await Upload.UploadFileSmartAsync(
-                    request.Dto.IdentityImagePath, _hosting, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
+                var path = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.IdentityImagePath, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
 
-                if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                {
-                    return ResponseResult<StudentDelegationDto>.Error(path);
-                }
                 entity.IdentityImagePath = path;
             }
             if (request.Dto.DrivingLicenseImagePath != null)
             {
-                var path = await Upload.UploadFileSmartAsync(
-                    request.Dto.DrivingLicenseImagePath, _hosting, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
-
-                if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                {
-                    return ResponseResult<StudentDelegationDto>.Error(path);
-                }
+                var path = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.DrivingLicenseImagePath, "StudentDelegation/" + Guid.NewGuid() + "Attachments");
                 entity.DrivingLicenseImagePath = path;
             }
 
@@ -56,7 +44,7 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Post
 
             var dto = await _mediator.Send(new GetStudentDelegationByIdQuery(entity.Id));
 
-            return ResponseResult<StudentDelegationDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<StudentDelegationDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }
