@@ -38,6 +38,7 @@ namespace GradeX.Application
             builder.Services.AddScoped<IOTPService, OTPService>();
             builder.Services.AddScoped<IUserRegistration, UserRegistration>();
             builder.Services.AddScoped<ILoginService, LoginService>();
+            builder.Services.AddScoped<IUploadService, UploadService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IPasswordService, PasswordService>();
             builder.Services.AddScoped<UrlHelperService>();

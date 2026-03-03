@@ -6,11 +6,11 @@ namespace GradeX.Infrastructure.Services
     public class UploadService : IUploadService
     {
         private readonly IWebHostEnvironment _hosting;
-        private readonly IStringLocalizer _localizer;
+        private readonly IStringLocalizer<UploadService> _localizer;
 
         public UploadService(
             IWebHostEnvironment hosting,
-            IStringLocalizer localizer)
+            IStringLocalizer<UploadService> localizer)
         {
             _hosting = hosting;
             _localizer = localizer;
