@@ -10,7 +10,8 @@ namespace GradeX.Application.Features.LookUps.LKFacalities.Queries.GetByIdMobile
         public string Language { get; set; } = "ar";
     }
 
-    public class GetLKFacilityByIdMobileHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKFacilityByIdMobileQuery, ResponseResult<Dtos.GetLKFacilityByIdMobileDto>>
+    public class GetLKFacilityByIdMobileHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetLKFacilityByIdMobileQuery, ResponseResult<Dtos.GetLKFacilityByIdMobileDto>>
     {
         public async Task<ResponseResult<GetLKFacilityByIdMobileDto>> Handle(GetLKFacilityByIdMobileQuery request, CancellationToken cancellationToken)
         {
@@ -26,10 +27,10 @@ namespace GradeX.Application.Features.LookUps.LKFacalities.Queries.GetByIdMobile
                 }).FirstOrDefault();
                 ;
             if (entity == null)
-                return ResponseResult<GetLKFacilityByIdMobileDto>.Error("NOT_FOUND");
+                return ResponseResult<GetLKFacilityByIdMobileDto>.Error(_localizer["NOT_FOUND"]);
 
 
-            return ResponseResult<GetLKFacilityByIdMobileDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetLKFacilityByIdMobileDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

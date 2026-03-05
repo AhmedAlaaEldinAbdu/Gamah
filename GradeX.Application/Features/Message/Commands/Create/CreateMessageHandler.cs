@@ -1,6 +1,4 @@
 ﻿using GradeX.Application.Features.Messages.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Messages.Commands.Create
 

@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.LKTeacherLevels.Commands.Update
 {
-    public class UpdateLKTeacherLevelHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateLKTeacherLevelCommand, ResponseResult<LKTeacherLevelDto>>
+    public class UpdateLKTeacherLevelHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateLKTeacherLevelCommand, ResponseResult<LKTeacherLevelDto>>
     {
 
 
@@ -11,7 +12,7 @@ namespace GradeX.Application.Features.LKTeacherLevels.Commands.Update
             var entity = await _unitOfWork.LKRepository<LKTeacherLevel>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<LKTeacherLevelDto>.Error("NOT_FOUND");
+                return ResponseResult<LKTeacherLevelDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -22,7 +23,7 @@ namespace GradeX.Application.Features.LKTeacherLevels.Commands.Update
 
             var dto = await _mediator.Send(new GetLKTeacherLevelByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKTeacherLevelDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<LKTeacherLevelDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

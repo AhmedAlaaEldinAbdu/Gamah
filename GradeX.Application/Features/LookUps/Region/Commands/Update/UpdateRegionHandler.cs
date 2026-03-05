@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.Regions.Commands.Update
 {
-    public class UpdateRegionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateRegionCommand, Ardalis.Result.Result<RegionDto>>
+    public class UpdateRegionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator,
+        IStringLocalizer<SharedResource> _localizer) : IRequestHandler<UpdateRegionCommand, Ardalis.Result.Result<RegionDto>>
     {
 
 
@@ -11,7 +12,7 @@ namespace GradeX.Application.Features.Regions.Commands.Update
             var entity = await _unitOfWork.LKRepository<Region>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -22,7 +23,7 @@ namespace GradeX.Application.Features.Regions.Commands.Update
 
             var dto = _mediator.Send(new GetRegionByIdQuery { Id = entity.Id });
 
-            return Ardalis.Result.Result.Success(dto.Result, "UPDATED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(dto.Result, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

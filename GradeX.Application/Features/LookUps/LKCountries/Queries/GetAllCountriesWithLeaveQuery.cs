@@ -6,7 +6,8 @@ public class GetAllCountriesWithLeaveQuery : IRequest<ResponseResult<GetallCount
     public int PageSize { get; set; } = 10;
 }
 
-public class GetAllCountriesWithLeaveHandler(IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<GetAllCountriesWithLeaveQuery, ResponseResult<GetallCountriesWithLeaveDto>>
+public class GetAllCountriesWithLeaveHandler(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer) 
+    : IRequestHandler<GetAllCountriesWithLeaveQuery, ResponseResult<GetallCountriesWithLeaveDto>>
 {
     public async Task<ResponseResult<GetallCountriesWithLeaveDto>> Handle(GetAllCountriesWithLeaveQuery request, CancellationToken cancellationToken)
     {
@@ -26,7 +27,7 @@ public class GetAllCountriesWithLeaveHandler(IUnitOfWork unitOfWork, IMapper map
                 .ToList();
 
             if (countries == null || !countries.Any())
-                return ResponseResult<GetallCountriesWithLeaveDto>.Error("NO_COUNTRY_FOUND");
+                return ResponseResult<GetallCountriesWithLeaveDto>.Error(_localizer["NOT_FOUND"]);
             var response = new GetallCountriesWithLeaveDto
             {
                 countriesWithLeaves = countries,

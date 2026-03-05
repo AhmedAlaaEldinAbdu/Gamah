@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.LKJobBenefit.Queries.GetAll
 {
-    public class GetAllLKJobBenefitHandler(IUnitOfWork _unitOfWork)
+    public class GetAllLKJobBenefitHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllLKJobBenefitQuery, ResponseResult<GetAllLKJobBenefitDto>>
     {
         public async Task<ResponseResult<GetAllLKJobBenefitDto>> Handle(GetAllLKJobBenefitQuery request, CancellationToken cancellationToken)
@@ -19,7 +19,7 @@ namespace GradeX.Application.Features.LKJobBenefit.Queries.GetAll
                         .ToList();
 
             if (!items.Any())
-                return ResponseResult<GetAllLKJobBenefitDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllLKJobBenefitDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllLKJobBenefitDto
@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.LKJobBenefit.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllLKJobBenefitDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllLKJobBenefitDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

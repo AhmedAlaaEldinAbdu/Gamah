@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Delete
 {
-    public class DeleteLKAdministrativePositionHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteLKAdministrativePositionCommand, ResponseResult<Guid>>
+    public class DeleteLKAdministrativePositionHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<DeleteLKAdministrativePositionCommand, ResponseResult<Guid>>
     {
 
 
@@ -10,13 +11,13 @@ namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Delete
             var entity = await _unitOfWork.LKRepository<LKAdministrativePosition>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<Guid>.Error("NOT_FOUND");
+                return ResponseResult<Guid>.Error(_localizer["NOT_FOUND"]);
 
             await _unitOfWork.LKRepository<LKAdministrativePosition>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return ResponseResult<Guid>.Success(request.Id, "DELETED_SUCCESSFULLY");
+            return ResponseResult<Guid>.Success(request.Id, _localizer["DELETED_SUCCESSFULLY"]);
         }
     }
 

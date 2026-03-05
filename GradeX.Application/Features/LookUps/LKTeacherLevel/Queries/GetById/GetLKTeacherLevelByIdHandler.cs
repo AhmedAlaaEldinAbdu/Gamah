@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.LKTeacherLevels.Queries.GetById
 {
-    public class GetLKTeacherLevelByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKTeacherLevelByIdQuery, ResponseResult<LKTeacherLevelDto>>
+    public class GetLKTeacherLevelByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetLKTeacherLevelByIdQuery, ResponseResult<LKTeacherLevelDto>>
     {
 
 
@@ -26,10 +26,10 @@ namespace GradeX.Application.Features.LKTeacherLevels.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<LKTeacherLevelDto>.Error("NOT_FOUND");
+                    return ResponseResult<LKTeacherLevelDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<LKTeacherLevelDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<LKTeacherLevelDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

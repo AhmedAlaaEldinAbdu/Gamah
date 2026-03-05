@@ -7,7 +7,8 @@ namespace GradeX.Application.Features.LookUps.LKApplicationFeatures.Command.Crea
     {
         public CreateLKApplicationFeatuersDto Dto { get; set; }
     }
-    public class CreateLKApplicationFeaturesCommandHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateLKApplicationFeaturesCommand, Ardalis.Result.Result<LKApplicationFeaturesDto>>
+    public class CreateLKApplicationFeaturesCommandHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateLKApplicationFeaturesCommand, Ardalis.Result.Result<LKApplicationFeaturesDto>>
     {
         public async Task<Result<LKApplicationFeaturesDto>> Handle(CreateLKApplicationFeaturesCommand request, CancellationToken cancellationToken)
         {
@@ -30,7 +31,7 @@ namespace GradeX.Application.Features.LookUps.LKApplicationFeatures.Command.Crea
                 NameEn = entity.EnglishName
             };
 
-            return Ardalis.Result.Result.Success(response, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(response, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

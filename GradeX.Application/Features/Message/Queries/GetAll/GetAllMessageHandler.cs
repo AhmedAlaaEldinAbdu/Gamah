@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Messages.Queries.GetAll
 {
-    public class GetAllMessageHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser) : IRequestHandler<GetAllMessagesQuery, ResponseResult<GetAllMessageDto>>
+    public class GetAllMessageHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllMessagesQuery, ResponseResult<GetAllMessageDto>>
     {
 
 
@@ -37,7 +37,7 @@ namespace GradeX.Application.Features.Messages.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllMessageDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllMessageDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllMessageDto
@@ -49,7 +49,7 @@ namespace GradeX.Application.Features.Messages.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllMessageDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllMessageDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 
