@@ -4,7 +4,8 @@ using GradeX.Application.Features.LookUps.Dtos;
 namespace GradeX.Application.Features.LookUps.LKFacalities.Queries
 {
     public class GetAllLKFacilitiesQuery : IRequest<Ardalis.Result.Result<List<Dtos.LKFacalitiesDto>>>{}
-    public class GetAllLKFacilitiesQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllLKFacilitiesQuery, Result<List<LKFacalitiesDto>>>
+    public class GetAllLKFacilitiesQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllLKFacilitiesQuery, Result<List<LKFacalitiesDto>>>
     {
         public async Task<Result<List<LKFacalitiesDto>>> Handle(GetAllLKFacilitiesQuery request, CancellationToken cancellationToken)
         {
@@ -26,9 +27,9 @@ namespace GradeX.Application.Features.LookUps.LKFacalities.Queries
                 .ToList();
 
             if (!distinctEntity.Any())
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
-            return Ardalis.Result.Result.Success(distinctEntity, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(distinctEntity, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
 
         }

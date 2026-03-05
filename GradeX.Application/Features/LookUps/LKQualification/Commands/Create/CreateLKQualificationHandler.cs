@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.LKQualifications.Commands.Create
 
 {
     public class CreateLKQualificationHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator,
-        IWebHostEnvironment _hosting)
+         IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreateLKQualificationCommand, ResponseResult<LKQualificationDto>>
     {
         public async Task<ResponseResult<LKQualificationDto>> Handle(CreateLKQualificationCommand request, CancellationToken cancellationToken)
@@ -21,7 +21,7 @@ namespace GradeX.Application.Features.LKQualifications.Commands.Create
 
             var dto = await _mediator.Send(new GetLKQualificationByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKQualificationDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<LKQualificationDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

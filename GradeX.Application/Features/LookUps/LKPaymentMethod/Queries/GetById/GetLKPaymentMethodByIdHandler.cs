@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.LKPaymentMethods.Queries.GetById
 {
-    public class GetLKPaymentMethodByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKPaymentMethodByIdQuery, ResponseResult<LKPaymentMethodDto>>
+    public class GetLKPaymentMethodByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetLKPaymentMethodByIdQuery, ResponseResult<LKPaymentMethodDto>>
     {
 
 
@@ -26,10 +27,10 @@ namespace GradeX.Application.Features.LKPaymentMethods.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<LKPaymentMethodDto>.Error("NOT_FOUND");
+                    return ResponseResult<LKPaymentMethodDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<LKPaymentMethodDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<LKPaymentMethodDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

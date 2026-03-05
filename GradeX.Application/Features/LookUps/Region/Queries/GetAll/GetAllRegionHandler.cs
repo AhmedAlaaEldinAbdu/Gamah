@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Regions.Queries.GetAll
 {
-    public class GetAllRegionHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllRegionsQuery, Ardalis.Result.Result<GetAllRegionDto>>
+    public class GetAllRegionHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllRegionsQuery, Ardalis.Result.Result<GetAllRegionDto>>
     {
 
 
@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.Regions.Queries.GetAll
 
 
             if (!items.Any())
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllRegionDto
@@ -43,7 +43,7 @@ namespace GradeX.Application.Features.Regions.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

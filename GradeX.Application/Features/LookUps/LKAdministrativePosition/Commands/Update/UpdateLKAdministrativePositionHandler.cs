@@ -2,7 +2,9 @@
 
 namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Update
 {
-    public class UpdateLKAdministrativePositionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateLKAdministrativePositionCommand, ResponseResult<LKAdministrativePositionDto>>
+    public class UpdateLKAdministrativePositionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateLKAdministrativePositionCommand, ResponseResult<LKAdministrativePositionDto>>
     {
 
 
@@ -11,7 +13,7 @@ namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Update
             var entity = await _unitOfWork.LKRepository<LKAdministrativePosition>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<LKAdministrativePositionDto>.Error("NOT_FOUND");
+                return ResponseResult<LKAdministrativePositionDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -22,7 +24,7 @@ namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Update
 
             var dto = await _mediator.Send(new GetLKAdministrativePositionByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKAdministrativePositionDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<LKAdministrativePositionDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

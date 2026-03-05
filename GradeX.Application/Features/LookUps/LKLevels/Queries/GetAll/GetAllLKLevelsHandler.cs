@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.LKLevels.Queries.GetAll
 {
-    public class GetAllLKLevelsHandler(IUnitOfWork _unitOfWork)
+    public class GetAllLKLevelsHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllLKLevelsQuery, ResponseResult<GetAllLKLevelsDto>>
     {
         public async Task<ResponseResult<GetAllLKLevelsDto>> Handle(GetAllLKLevelsQuery request, CancellationToken cancellationToken)
@@ -19,7 +19,7 @@ namespace GradeX.Application.Features.LKLevels.Queries.GetAll
                         .ToList();
 
             if (!items.Any())
-                return ResponseResult<GetAllLKLevelsDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllLKLevelsDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllLKLevelsDto
@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.LKLevels.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllLKLevelsDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllLKLevelsDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

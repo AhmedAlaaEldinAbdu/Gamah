@@ -525,4 +525,28 @@
   <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
     <value>هذه المادة مرتبطة بكتاب واحد أو أكثر. هل أنت متأكد من رغبتك في حذفها؟</value>
   </data>
+  <data name="ARABIC_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم العربي مطلوب</value>
+  </data>
+  <data name="ARABIC_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>الاسم العربي، الحد الأقصى للطول 100</value>
+  </data>
+  <data name="ARABIC_NAME_MUST_BE_IN_ARABIC" xml:space="preserve">
+    <value>يجب أن يكون الاسم العربي باللغة العربية</value>
+  </data>
+  <data name="ARABIC_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم العربي موجود بالفعل</value>
+  </data>
+  <data name="ENGLISH_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم باللغة الإنجليزية مطلوب</value>
+  </data>
+  <data name="ENGLISH_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>الاسم الإنجليزي، الحد الأقصى للطول 100</value>
+  </data>
+  <data name="ENGLISH_NAME_MUST_BE_IN_ENGLISH" xml:space="preserve">
+    <value>يجب أن يكون الاسم باللغة الإنجليزية</value>
+  </data>
+  <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم الإنجليزي موجود بالفعل</value>
+  </data>
 </root>

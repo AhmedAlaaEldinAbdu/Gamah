@@ -3,7 +3,8 @@
 namespace GradeX.Application.Features.Leaves.Commands.Update
 {
     public class UpdateLeaveHandler(
-        IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IUploadService _uploadService)
+        IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IUploadService _uploadService,
+        IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdateLeaveCommand, Ardalis.Result.Result<LeaveDto>>
     {
         public async Task<Ardalis.Result.Result<LeaveDto>> Handle(UpdateLeaveCommand request, CancellationToken cancellationToken)
@@ -11,7 +12,7 @@ namespace GradeX.Application.Features.Leaves.Commands.Update
             var entity = await _unitOfWork.Repository<Leave>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -35,7 +36,7 @@ namespace GradeX.Application.Features.Leaves.Commands.Update
 
             var dto = _mediator.Send(new GetLeaveByIdQuery { Id = entity.Id });
 
-            return Ardalis.Result.Result.Success(dto.Result, "UPDATED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(dto.Result, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

@@ -3,7 +3,9 @@
 namespace GradeX.Application.Features.Interviews.Commands.Create
 
 {
-    public class CreateInterviewHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateInterviewCommand, ResponseResult<InterviewDto>>
+    public class CreateInterviewHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator,
+        IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateInterviewCommand, ResponseResult<InterviewDto>>
     {
         public async Task<ResponseResult<InterviewDto>> Handle(CreateInterviewCommand request, CancellationToken cancellationToken)
         {
@@ -15,7 +17,7 @@ namespace GradeX.Application.Features.Interviews.Commands.Create
 
             var dto = await _mediator.Send(new GetInterviewByIdQuery { Id = entity.Id });
 
-            return ResponseResult<InterviewDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<InterviewDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

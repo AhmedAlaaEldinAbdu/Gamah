@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.LKAdministrativePositions.Queries.GetById
 {
-    public class GetLKAdministrativePositionByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKAdministrativePositionByIdQuery, ResponseResult<LKAdministrativePositionDto>>
+    public class GetLKAdministrativePositionByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetLKAdministrativePositionByIdQuery, ResponseResult<LKAdministrativePositionDto>>
     {
 
 
@@ -25,10 +26,10 @@ namespace GradeX.Application.Features.LKAdministrativePositions.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<LKAdministrativePositionDto>.Error("NOT_FOUND");
+                    return ResponseResult<LKAdministrativePositionDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<LKAdministrativePositionDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<LKAdministrativePositionDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {
