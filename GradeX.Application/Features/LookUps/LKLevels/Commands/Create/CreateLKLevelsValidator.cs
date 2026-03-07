@@ -4,7 +4,7 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateLKLevelsValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer
+        public CreateLKLevelsValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer) 
         {
             _unitOfWork = unitOfWork;
 

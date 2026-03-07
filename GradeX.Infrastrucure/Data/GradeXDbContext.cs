@@ -4,6 +4,7 @@ using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.LookUps.City;
+using GradeX.Domain.Entities.Notifications;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School;
@@ -206,6 +207,9 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<DailyReport> DailyReports { get; set; }
 
     public DbSet<DailyReportStudent> DailyReportStudents { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
+    public DbSet<DeviceToken> DeviceTokens { get; set; }
+
 
 
 
