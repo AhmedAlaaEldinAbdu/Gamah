@@ -1,6 +1,8 @@
 ﻿// =============================
 // ✅ Configure Serilog (top-level)
 // =============================
+using FirebaseAdmin;
+using Google.Apis.Auth.OAuth2;
 using Microsoft.Extensions.Options;
 
 Log.Logger = new LoggerConfiguration()
@@ -99,6 +101,7 @@ try
     // ✅ JWT Authentication
     // =============================
     var jwtSettingsSection = builder.Configuration.GetSection("JwtSettings");
+
     builder.Services.Configure<JwtSettings>(jwtSettingsSection);
     var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
     var key = Encoding.UTF8.GetBytes(jwtSettings.Key);
@@ -120,6 +123,13 @@ try
             ValidAudience = jwtSettings.Audience,
             IssuerSigningKey = new SymmetricSecurityKey(key)
         };
+    });
+
+    var path = builder.Configuration["Firebase:CredentialsPath"];
+
+    FirebaseApp.Create(new AppOptions()
+    {
+        Credential = GoogleCredential.FromFile("Firebase/gradex-8ee7d-firebase-adminsdk-fbsvc-98d2048a98.json")
     });
 
     // =============================

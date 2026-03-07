@@ -2,6 +2,7 @@
 using GradeX.Application.Features.TermsAndConditions.TermsProviderHelper;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Interface;
+using GradeX.Application.Helpers.Notifications;
 using GradeX.Application.Helpers.UploadHelper;
 using GradeX.Infrastructure.Interfaces;
 using GradeX.Infrastructure.Services;
@@ -45,6 +46,9 @@ namespace GradeX.Application
             builder.Services.AddScoped<ITermsProvider, TermsProvider>();
             builder.Services.AddSingleton<IClientLocationService, ClientLocationService>();
             builder.Services.AddScoped<ICurrentLanguage, CurrentLanguage>();
+            builder.Services.AddScoped<IFCMNotificationService, FCMNotificationService>();
+            builder.Services.AddScoped<IDeviceTokenService, DeviceTokenService>();
+
         }
     }
 }

@@ -44,6 +44,8 @@ namespace GradeX.Application.Helpers.Notifications
                 };
                 await _unitOfWork.Repository<DeviceToken>().AddAsync(newToken);
             }
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
             // Return success response
             return new ReturnModelDTO
             {

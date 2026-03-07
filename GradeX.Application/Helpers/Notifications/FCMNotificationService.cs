@@ -39,7 +39,7 @@ namespace GradeX.Application.Helpers.Notifications
             };
             // Save the notification record to the database
             await _unitOfWork.Repository<Notification>().AddAsync(notification);
-            // Commit the changes
+            await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
             // Return success message
             return new ReturnModelDTO
