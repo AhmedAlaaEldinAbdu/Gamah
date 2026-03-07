@@ -4,7 +4,8 @@ namespace GradeX.Application.Features.Leaves.Commands.Create
 
 {
     public class CreateLeaveHandler(
-        IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IUploadService _uploadService)
+        IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IUploadService _uploadService,
+        IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreateLeaveCommand, Ardalis.Result.Result<LeaveDto>>
     {
         public async Task<Ardalis.Result.Result<LeaveDto>> Handle(CreateLeaveCommand request, CancellationToken cancellationToken)
@@ -31,7 +32,7 @@ namespace GradeX.Application.Features.Leaves.Commands.Create
 
             var dto = _mediator.Send(new GetLeaveByIdQuery { Id = entity.Id });
 
-            return Ardalis.Result.Result.Success(dto.Result, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(dto.Result, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

@@ -8,22 +8,22 @@ namespace GradeX.Application.Features.LKTeacherLevels.Commands.Create
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateLKTeacherLevelValidator(IUnitOfWork unitOfWork)
+        public CreateLKTeacherLevelValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
                 _unitOfWork = unitOfWork;
                 RuleFor(x => x.Dto.ArabicName)
-        .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+        .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
         .Matches(@"^[\u0600-\u06FF\s]+$")
-        .WithMessage("NAME_MUST_BE_ARABIC");
+        .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.Dto.EnglishName)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
-                .WithMessage("The combination of NameAr and NameEn must be unique.");
+                .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
 
 
         }

@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.LKJobBenefit.Queries.GetById
 {
-    public class GetLKJobBenefitByIdHandler(IUnitOfWork _unitOfWork)
+    public class GetLKJobBenefitByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetLKJobBenefitByIdQuery, ResponseResult<LKJobBenefitDto>>
     {
         public async Task<ResponseResult<LKJobBenefitDto>> Handle(GetLKJobBenefitByIdQuery request, CancellationToken cancellationToken)
@@ -20,10 +20,10 @@ namespace GradeX.Application.Features.LKJobBenefit.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<LKJobBenefitDto>.Error("NOT_FOUND");
+                    return ResponseResult<LKJobBenefitDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<LKJobBenefitDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<LKJobBenefitDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.LookUps.Language.Queries.GetById
 {
-    public class GetLanguageByIdQueryHandler(IUnitOfWork _unitOfWork) :
+    public class GetLanguageByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetLanguageByIdQuery, ResponseResult<LanguageDto>>
     {
         public async Task<ResponseResult<LanguageDto>> Handle(GetLanguageByIdQuery request, CancellationToken cancellationToken)
@@ -20,10 +20,10 @@ namespace GradeX.Application.Features.LookUps.Language.Queries.GetById
                             .FirstOrDefaultAsync(cancellationToken);
 
                 if (entity == null)
-                    return ResponseResult<LanguageDto>.Error("NOT_FOUND");
+                    return ResponseResult<LanguageDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<LanguageDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<LanguageDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

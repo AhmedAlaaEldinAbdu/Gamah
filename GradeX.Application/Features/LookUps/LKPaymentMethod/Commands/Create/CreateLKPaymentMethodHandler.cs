@@ -3,7 +3,9 @@
 namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
 
 {
-    public class CreateLKPaymentMethodHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateLKPaymentMethodCommand, ResponseResult<LKPaymentMethodDto>>
+    public class CreateLKPaymentMethodHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateLKPaymentMethodCommand, ResponseResult<LKPaymentMethodDto>>
     {
 
 
@@ -20,7 +22,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
 
             var dto = await _mediator.Send(new GetLKPaymentMethodByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKPaymentMethodDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<LKPaymentMethodDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Messages.Queries.GetById
 {
-    public class GetMessageByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetMessageByIdQuery, ResponseResult<MessageDto>>
+    public class GetMessageByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetMessageByIdQuery, ResponseResult<MessageDto>>
     {
 
 
@@ -42,10 +42,10 @@ namespace GradeX.Application.Features.Messages.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<MessageDto>.Error("NOT_FOUND");
+                    return ResponseResult<MessageDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<MessageDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<MessageDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

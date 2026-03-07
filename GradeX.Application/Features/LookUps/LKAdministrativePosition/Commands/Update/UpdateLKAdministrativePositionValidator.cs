@@ -1,29 +1,26 @@
-﻿
-using GradeX.Application.Features.LKQualifications.Commands.Update;
-
-namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Update
+﻿namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Update
 {
     public class UpdateLKAdministrativePositionValidator : AbstractValidator<UpdateLKAdministrativePositionCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateLKAdministrativePositionValidator(IUnitOfWork unitOfWork)
+        public UpdateLKAdministrativePositionValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.Dto.ArabicName)
-    .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-    .Matches(@"^[\u0600-\u06FF\s]+$")
-    .WithMessage("NAME_MUST_BE_ARABIC");
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+                .Matches(@"^[\u0600-\u06FF\s]+$")
+                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
-            RuleFor(x => x.Dto.EnglishName)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+            RuleFor(x => x.Dto.EnglishName) 
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
-                .WithMessage("The combination of NameAr and NameEn must be unique.");
+                .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
 
 
 

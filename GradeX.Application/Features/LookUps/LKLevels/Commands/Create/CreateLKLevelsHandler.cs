@@ -3,7 +3,8 @@
 namespace GradeX.Application.Features.LKLevels.Commands.Create
 
 {
-    public class CreateLKLevelsHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator)
+    public class CreateLKLevelsHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreateLKLevelsCommand, ResponseResult<LKLevelsDto>>
     {
         public async Task<ResponseResult<LKLevelsDto>> Handle(CreateLKLevelsCommand request, CancellationToken cancellationToken)
@@ -18,7 +19,7 @@ namespace GradeX.Application.Features.LKLevels.Commands.Create
 
             var dto = await _mediator.Send(new GetLKLevelByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKLevelsDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<LKLevelsDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

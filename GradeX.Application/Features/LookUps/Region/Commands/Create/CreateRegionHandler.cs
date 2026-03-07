@@ -3,7 +3,8 @@
 namespace GradeX.Application.Features.Regions.Commands.Create
 
 {
-    public class CreateRegionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateRegionCommand, Ardalis.Result.Result<RegionDto>>
+    public class CreateRegionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateRegionCommand, Ardalis.Result.Result<RegionDto>>
     {
 
 
@@ -20,7 +21,7 @@ namespace GradeX.Application.Features.Regions.Commands.Create
 
             var dto = _mediator.Send(new GetRegionByIdQuery { Id = entity.Id });
 
-            return Ardalis.Result.Result.Success(dto.Result, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(dto.Result, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

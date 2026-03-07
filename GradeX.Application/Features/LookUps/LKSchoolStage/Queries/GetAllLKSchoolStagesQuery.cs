@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.LookUps.LKSchoolStage.Queries
     {
         public LKSchoolStageDto dto { get; set; }
     }
-    public class GetAllLKSchoolStagesQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetAllLKSchoolStagesQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllLKSchoolStagesQuery, Ardalis.Result.Result<List<LKSchoolStageDto>>>
     {
         public async Task<Ardalis.Result.Result<List<LKSchoolStageDto>>> Handle(GetAllLKSchoolStagesQuery request, CancellationToken cancellationToken)
@@ -20,7 +20,7 @@ namespace GradeX.Application.Features.LookUps.LKSchoolStage.Queries
                     NameEN = ls.EnglishName
                 })
                 .ToListAsync(cancellationToken);
-            return Ardalis.Result.Result.Success(lkSchoolStages, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(lkSchoolStages, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

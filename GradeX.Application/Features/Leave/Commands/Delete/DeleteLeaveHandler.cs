@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.Leaves.Commands.Delete
 {
-    public class DeleteLeaveHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteLeaveCommand, Ardalis.Result.Result<Guid>>
+    public class DeleteLeaveHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<DeleteLeaveCommand, Ardalis.Result.Result<Guid>>
     {
 
 
@@ -10,13 +11,13 @@ namespace GradeX.Application.Features.Leaves.Commands.Delete
             var entity = await _unitOfWork.Repository<Leave>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
             await _unitOfWork.Repository<Leave>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return Ardalis.Result.Result.Success(request.Id, "DELETED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(request.Id, _localizer["DELETED_SUCCESSFULLY"]);
         }
     }
 

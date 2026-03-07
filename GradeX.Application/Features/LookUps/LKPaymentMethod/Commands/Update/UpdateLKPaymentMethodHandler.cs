@@ -2,7 +2,9 @@
 
 namespace GradeX.Application.Features.LKPaymentMethods.Commands.Update
 {
-    public class UpdateLKPaymentMethodHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateLKPaymentMethodCommand, ResponseResult<LKPaymentMethodDto>>
+    public class UpdateLKPaymentMethodHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateLKPaymentMethodCommand, ResponseResult<LKPaymentMethodDto>>
     {
 
 
@@ -11,7 +13,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Commands.Update
             var entity = await _unitOfWork.LKRepository<LKPaymentMethod>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<LKPaymentMethodDto>.Error("NOT_FOUND");
+                return ResponseResult<LKPaymentMethodDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -22,7 +24,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Commands.Update
 
             var dto = await _mediator.Send(new GetLKPaymentMethodByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKPaymentMethodDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<LKPaymentMethodDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

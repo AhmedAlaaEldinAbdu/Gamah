@@ -1,6 +1,6 @@
 ﻿namespace GradeX.Application.Features.LKQualifications.Queries.GetById
 {
-    public class GetLKQualificationByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLKQualificationByIdQuery, ResponseResult<LKQualificationDto>>
+    public class GetLKQualificationByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetLKQualificationByIdQuery, ResponseResult<LKQualificationDto>>
     {
         public async Task<ResponseResult<LKQualificationDto>> Handle(GetLKQualificationByIdQuery request, CancellationToken cancellationToken)
         {
@@ -17,10 +17,10 @@
                             .FirstOrDefaultAsync(cancellationToken);
 
                 if (entity == null)
-                    return ResponseResult<LKQualificationDto>.Error("NOT_FOUND");
+                    return ResponseResult<LKQualificationDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<LKQualificationDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<LKQualificationDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

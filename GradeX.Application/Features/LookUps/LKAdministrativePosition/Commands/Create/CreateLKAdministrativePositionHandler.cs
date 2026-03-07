@@ -3,7 +3,9 @@
 namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Create
 
 {
-    public class CreateLKAdministrativePositionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateLKAdministrativePositionCommand, ResponseResult<LKAdministrativePositionDto>>
+    public class CreateLKAdministrativePositionHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateLKAdministrativePositionCommand, ResponseResult<LKAdministrativePositionDto>>
     {
 
 
@@ -20,7 +22,7 @@ namespace GradeX.Application.Features.LKAdministrativePositions.Commands.Create
 
             var dto = await _mediator.Send(new GetLKAdministrativePositionByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKAdministrativePositionDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<LKAdministrativePositionDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

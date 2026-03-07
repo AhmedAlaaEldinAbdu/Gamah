@@ -4,23 +4,23 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateLKLKJobBenefitValidator(IUnitOfWork unitOfWork)
+        public CreateLKLKJobBenefitValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.Dto.NameAr)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage("NAME_MUST_BE_ARABIC");
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+                .Matches(_localizer[@"^[\u0600-\u06FF\s]+$"])
+                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.Dto.NameEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+                .Matches(_localizer[@"^[A-Za-z\s]+$"])
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
-                .WithMessage("The combination of NameAr and NameEn must be unique.");
+                .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
 
         }
         private bool IsUniqueNameCombination(CreateLKJobBenefitCommand command)

@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.LKAdministrativePositions.Queries.GetAll
 {
-    public class GetAllLKAdministrativePositionHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllLKAdministrativePositionsQuery, ResponseResult<GetAllLKAdministrativePositionDto>>
+    public class GetAllLKAdministrativePositionHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllLKAdministrativePositionsQuery, ResponseResult<GetAllLKAdministrativePositionDto>>
     {
 
 
@@ -23,7 +24,7 @@ namespace GradeX.Application.Features.LKAdministrativePositions.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllLKAdministrativePositionDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllLKAdministrativePositionDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllLKAdministrativePositionDto
@@ -35,7 +36,7 @@ namespace GradeX.Application.Features.LKAdministrativePositions.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllLKAdministrativePositionDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllLKAdministrativePositionDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 
