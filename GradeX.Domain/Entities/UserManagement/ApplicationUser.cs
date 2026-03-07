@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities.LookUps.City;
+using GradeX.Domain.Entities.Notifications;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Domain.Entities.UserManagement;
@@ -33,4 +34,7 @@ public class ApplicationUser : IdentityUser
     public Guid? LastModifiedById { get; set; }
     public bool IsDeleted { get; set; } = false;
     public virtual ICollection<ApplicationUserRole> UserRoles { get; set; } = new List<ApplicationUserRole>();
+    public virtual ICollection<DeviceToken> DeviceTokens { get; set; } = new List<DeviceToken>();
+    public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+
 }

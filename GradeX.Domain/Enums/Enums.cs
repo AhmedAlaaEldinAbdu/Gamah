@@ -1,5 +1,43 @@
 ﻿namespace GradeX.Domain.Enums;
 
+public enum Platform
+{
+    Android = 1,
+    iOS = 2,
+    Web = 3
+}
+public enum NotificationTypes
+{
+    Read = 1,
+    Unread = 2,
+    All = 3
+}
+public enum NotificationSources
+{
+    // System & Security
+    System = 1,
+
+    Security = 2,
+
+    // Academic
+    Course = 3,
+
+    Assessment = 4,
+    Feedback = 5,
+
+    // Financial
+    Payment = 6,
+
+    Subscription = 7,
+
+    // Others
+    Family = 8,
+
+    ContactUs = 9,
+    SessionReminder = 10,
+    AssessmentReminder = 11,
+    PlanScheduleRequest = 12,
+}
 public enum DateFilterType
 {
     Today = 1,
