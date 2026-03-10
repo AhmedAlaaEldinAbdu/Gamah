@@ -1,64 +1,51 @@
-﻿using FluentValidation;
-using GradeX.Application.Features.MonthlyCalendars.Commands.Create;
-using GradeX.Domain.Entities;
-using GradeX.Domain.Entities.Calendar;
-using GradeX.Domain.Entities.School;
-using System;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-
-namespace GradeX.Application.Features.MonthlyCalendars.Commands.Create
+﻿namespace GradeX.Application.Features.MonthlyCalendars.Commands.Create
 {
     public class CreateMonthlyCalendarValidator
         : AbstractValidator<CreateMonthlyCalendarCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateMonthlyCalendarValidator(IUnitOfWork unitOfWork)
+        public CreateMonthlyCalendarValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             // ================= Basic Validation =================
 
-            RuleFor(x => x.Dto)
-                .NotNull().WithMessage("Request data is required");
-
             RuleFor(x => x.Dto.NameAr)
-                .NotEmpty().WithMessage("Arabic name is required")
+                .NotEmpty().WithMessage(_localizer["ARABIC_NAME_REQUIRED"])
                 .MaximumLength(200);
 
             RuleFor(x => x.Dto.NameEn)
-                .NotEmpty().WithMessage("English name is required")
+                .NotEmpty().WithMessage(_localizer["ENGLISH_NAME_REQUIRED"])
                 .MaximumLength(200);
 
             RuleFor(x => x.Dto.Day)
-                .NotEmpty().WithMessage("Day is required");
+                .NotEmpty().WithMessage(_localizer["DAY_REQUIRED"]);
 
             RuleFor(x => x.Dto.SchoolBranchesId)
-                .NotEmpty().WithMessage("School branch is required")
+                .NotEmpty().WithMessage(_localizer["SCHOOL_BRANCH_REQUIRED"])
                 .MustAsync(SchoolBranchExists)
-                .WithMessage("School branch does not exist");
+                .WithMessage(_localizer["SCHOOL_BRANCH_DOESN'T_EXSIT"]);
 
             // ================= Duration Rules =================
 
             RuleFor(x => x.Dto)
                 .Must(ValidDuration)
-                .WithMessage("Invalid duration and time values");
+                .WithMessage(_localizer["INVALID_DURATION_AND_TIME_VALUES"]);
 
             // ================= Target Rules =================
 
             RuleFor(x => x.Dto)
                 .Must(HasAtLeastOneTarget)
-                .WithMessage("At least one grade or classroom must be selected");
+                .WithMessage(_localizer["AtLeastOneGradeOrClassroomMustBeSelected"]);
 
             RuleFor(x => x.Dto)
                 .MustAsync(GradesBelongToSchool)
-                .WithMessage("One or more grades do not belong to the selected school branch");
+                .WithMessage(_localizer["OneOrMoreGradesDon'tBelongToTheSelectedSchoolBranch"]);
 
             RuleFor(x => x.Dto)
                 .MustAsync(ClassesBelongToBranch)
-                .WithMessage("One or more classrooms do not belong to the selected school branch");
+                .WithMessage(_localizer["OneOrMoreClassroomsDon'tBelongToTheSelectedSchoolBranch"]);
         }
 
         // ================= Helper Methods =================
@@ -132,7 +119,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Commands.Create
             if (dto.ClassRomms == null || !dto.ClassRomms.Any())
                 return true;
 
-       
+
 
             var count = await _unitOfWork.Repository<Classroom>()
                 .GetAllAsTracking(c =>

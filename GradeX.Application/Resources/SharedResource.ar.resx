@@ -549,4 +549,109 @@
   <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
     <value>الاسم الإنجليزي موجود بالفعل</value>
   </data>
+  <data name="MessageRequired" xml:space="preserve">
+    <value>مطلوب رسالة</value>
+  </data>
+  <data name="StudentNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الطالب</value>
+  </data>
+  <data name="StudentIdRequired" xml:space="preserve">
+    <value>معرف الطالب مطلوب</value>
+  </data>
+  <data name="MessageIdRequired" xml:space="preserve">
+    <value>معرف الرسالة مطلوب</value>
+  </data>
+  <data name="YOU_MUST_PTOVIDE_EITHER_SCHOOL_BRANCHS_ID_OR_TEACHER_IDs_BUT_NOT_BOTH" xml:space="preserve">
+    <value>يجب عليك تقديم إما معرفات فروع المدارس أو معرفات المعلمين، وليس كليهما.</value>
+  </data>
+  <data name="AttachmentsRequired" xml:space="preserve">
+    <value>المرفقات مطلوبة</value>
+  </data>
+  <data name="AtLeastOneAttachmentRequired" xml:space="preserve">
+    <value>يلزم وجود مرفق واحد على الأقل</value>
+  </data>
+  <data name="Max5AttachmentsAreAllowed" xml:space="preserve">
+    <value>يُسمح بحد أقصى 5 مرفقات</value>
+  </data>
+  <data name="MessageIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value>الرسالة طويلة جدًا (الحد الأقصى 2000 حرف)</value>
+  </data>
+  <data name="TeacherIdsContainsDuplicates" xml:space="preserve">
+    <value>يحتوي رقم تعريف المعلم على نسخ مكررة</value>
+  </data>
+  <data name="OneOrMoreClassroomsDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value>لا ينتمي صف دراسي واحد أو أكثر إلى الفرع المدرسي المحدد</value>
+  </data>
+  <data name="OneOrMoreGradesDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value>لا تنتمي مرحلة تعليمية أو أكثر إلى الفرع المدرسي المحدد</value>
+  </data>
+  <data name="DAY_REQUIRED" xml:space="preserve">
+    <value>اليوم المطلوب</value>
+  </data>
+  <data name="AtLeastOneGradeOrClassroomMustBeSelected" xml:space="preserve">
+    <value>يجب اختيار صف دراسي أو مرحلة تعليمية واحد على الأقل</value>
+  </data>
+  <data name="SCHOOL_BRANCH_REQUIRED" xml:space="preserve">
+    <value>الفرع المدرسي مطلوب</value>
+  </data>
+  <data name="SCHOOL_BRANCH_DOESN'T_EXSIT" xml:space="preserve">
+    <value>فرع المدرسة غير موجود</value>
+  </data>
+  <data name="INVALID_DURATION_AND_TIME_VALUES" xml:space="preserve">
+    <value>قيم غير صالحة للمدة والوقت</value>
+  </data>
+  <data name="InvalidNoteTypeValue" xml:space="preserve">
+    <value>قيمة نوع الملاحظة غير صالحة</value>
+  </data>
+  <data name="NoteTypeRequired" xml:space="preserve">
+    <value>نوع الملاحظة مطلوب</value>
+  </data>
+  <data name="NoteIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value>الملاحظة طويلة جدًا (الحد الأقصى 2000 حرف)</value>
+  </data>
+  <data name="NOTE_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على ملاحظة</value>
+  </data>
+  <data name="NOTE_ID_REQUIRED" xml:space="preserve">
+    <value>رقم الملاحظة مطلوب</value>
+  </data>
+  <data name="CONFIRM_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>تأكيد كلمة المرور مطلوب</value>
+  </data>
+  <data name="PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
+    <value>كلمات المرور غير متطابقة</value>
+  </data>
+  <data name="PHONE_REQUIRED" xml:space="preserve">
+    <value>رقم الهاتف مطلوب</value>
+  </data>
+  <data name="INVALID_LATITUDE_RANGE" xml:space="preserve">
+    <value>نطاق خط العرض غير صالح</value>
+  </data>
+  <data name="INVALID_LONGITUDE_RANGE" xml:space="preserve">
+    <value>نطاق خط الطول غير صالح</value>
+  </data>
+  <data name="PHONE_NUMBER_ALREADY_EXISTS" xml:space="preserve">
+    <value>رقم الهاتف موجود بالفعل</value>
+  </data>
+  <data name="FULL_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value>الاسم الكامل الحد الأقصى للطول 150</value>
+  </data>
+  <data name="FULL_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم الكامل مطلوب</value>
+  </data>
+  <data name="USER_DATA_REQUIRED" xml:space="preserve">
+    <value>بيانات المستخدم مطلوبة</value>
+  </data>
+  <data name="STREET_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value>اسم الشارع أقصى_طول 150</value>
+  </data>
+  <data name="DISTRICT_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>اسم المنطقة الحد الأقصى للطول 100</value>
+  </data>
+  <data name="BUILDING_NUMBER_MAX_LENGTH_50" xml:space="preserve">
+    <value>رقم المبنى الأقصى للطول 50</value>
+  </data>
+  <data name="LOCATION_URL_MAX_LENGTH_500" xml:space="preserve">
+    <value>عنوان للموقع، الحد الأقصى للطول 500</value>
+  </data>
 </root>

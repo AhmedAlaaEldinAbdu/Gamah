@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Notes.Queries.GetById
 {
-    public class GetNoteByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetNoteByIdQuery, ResponseResult<NoteDto>>
+    public class GetNoteByIdHandler(IUnitOfWork _unitOfWork,IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetNoteByIdQuery, ResponseResult<NoteDto>>
     {
 
 
@@ -34,10 +34,10 @@ namespace GradeX.Application.Features.Notes.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<NoteDto>.Error("NOT_FOUND");
+                    return ResponseResult<NoteDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<NoteDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<NoteDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

@@ -549,4 +549,109 @@
   <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
     <value />
   </data>
+  <data name="MessageRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="StudentNotFound" xml:space="preserve">
+    <value />
+  </data>
+  <data name="StudentIdRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="MessageIdRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="YOU_MUST_PTOVIDE_EITHER_SCHOOL_BRANCHS_ID_OR_TEACHER_IDs_BUT_NOT_BOTH" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AttachmentsRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AtLeastOneAttachmentRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Max5AttachmentsAreAllowed" xml:space="preserve">
+    <value />
+  </data>
+  <data name="MessageIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value />
+  </data>
+  <data name="TeacherIdsContainsDuplicates" xml:space="preserve">
+    <value />
+  </data>
+  <data name="OneOrMoreClassroomsDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value />
+  </data>
+  <data name="OneOrMoreGradesDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DAY_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AtLeastOneGradeOrClassroomMustBeSelected" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SCHOOL_BRANCH_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SCHOOL_BRANCH_DOESN'T_EXSIT" xml:space="preserve">
+    <value />
+  </data>
+  <data name="INVALID_DURATION_AND_TIME_VALUES" xml:space="preserve">
+    <value />
+  </data>
+  <data name="InvalidNoteTypeValue" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NoteTypeRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NoteIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NOTE_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NOTE_ID_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CONFIRM_PASSWORD_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PHONE_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="INVALID_LATITUDE_RANGE" xml:space="preserve">
+    <value />
+  </data>
+  <data name="INVALID_LONGITUDE_RANGE" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PHONE_NUMBER_ALREADY_EXISTS" xml:space="preserve">
+    <value />
+  </data>
+  <data name="FULL_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value />
+  </data>
+  <data name="FULL_NAME_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="USER_DATA_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="STREET_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DISTRICT_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value />
+  </data>
+  <data name="BUILDING_NUMBER_MAX_LENGTH_50" xml:space="preserve">
+    <value />
+  </data>
+  <data name="LOCATION_URL_MAX_LENGTH_500" xml:space="preserve">
+    <value />
+  </data>
 </root>

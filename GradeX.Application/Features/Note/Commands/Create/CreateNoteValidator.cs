@@ -7,48 +7,37 @@ namespace GradeX.Application.Features.Notes.Commands.Create
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateNoteValidator(IUnitOfWork unitOfWork)
+        public CreateNoteValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             // School Branch
             RuleFor(x => x.SchoolBranchesId)
-                .NotEmpty().WithMessage("SchoolBranchesId is required.")
-                .MustAsync(SchoolBranchExists).WithMessage("School branch not found.");
+                .NotEmpty().WithMessage(_localizer["SCHOOL_BRANCH_REQUIRED"])
+                .MustAsync(SchoolBranchExists).WithMessage(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
 
             // Student
             RuleFor(x => x.StudentId)
-                .NotEmpty().WithMessage("StudentId is required.")
-                .MustAsync(StudentExists).WithMessage("Student not found.");
+                .NotEmpty().WithMessage(_localizer["StudentIdRequired"])
+                .MustAsync(StudentExists).WithMessage(_localizer["StudentNotFound"]);
 
             // Note text
             RuleFor(x => x.note)
-                .NotEmpty().WithMessage("Note is required.")
-                .MaximumLength(2000).WithMessage("Note is too long (max 2000 characters).");
+                .NotEmpty().WithMessage(_localizer["NOTE_REQUIRED"])
+                .MaximumLength(2000).WithMessage(_localizer["NoteIsTooLong(Max2000Characters)"]);
 
             RuleFor(x => x.NoteType)
               .NotEqual(default(NoteType))
-              .WithMessage("NoteType is required.")
+              .WithMessage(_localizer["NoteTypeRequired"])
               .IsInEnum()
-              .WithMessage("Invalid NoteType value.");
+              .WithMessage(_localizer["InvalidNoteTypeValue"]);
 
 
             // Attachments (REQUIRED)
             RuleFor(x => x.Attachments)
-                .NotNull().WithMessage("Attachments are required.")
-                .Must(list => list.Any()).WithMessage("At least one attachment is required.")
-                .Must(list => list.Count <= 5).WithMessage("Max 5 attachments are allowed.");
-
-            RuleForEach(x => x.Attachments).ChildRules(file =>
-            {
-                file.RuleFor(f => f.Length)
-                    .GreaterThan(0).WithMessage("Empty file is not allowed.")
-                    .LessThanOrEqualTo(5 * 1024 * 1024).WithMessage("Max file size is 5MB.");
-
-                file.RuleFor(f => f.FileName)
-                    .Must(HaveAllowedExtension)
-                    .WithMessage("Invalid file extension. Allowed: .jpg, .jpeg, .png, .pdf");
-            });
+                .NotNull().WithMessage(_localizer["AttachmentsRequired"])
+                .Must(list => list.Any()).WithMessage(_localizer["AtLeastOneAttachmentRequired"])
+                .Must(list => list.Count <= 5).WithMessage(_localizer["Max5AttachmentsAreAllowed"]);
         }
 
         private async Task<bool> SchoolBranchExists(Guid branchId, CancellationToken ct)
@@ -61,14 +50,6 @@ namespace GradeX.Application.Features.Notes.Commands.Create
         {
             return await _unitOfWork.Repository<Domain.Entities.Students.Student>()
                 .ExistsAsync(x => x.Id == studentId);
-        }
-
-        private static bool HaveAllowedExtension(string fileName)
-        {
-            if (string.IsNullOrWhiteSpace(fileName)) return false;
-
-            var ext = System.IO.Path.GetExtension(fileName).ToLowerInvariant();
-            return ext is ".jpg" or ".jpeg" or ".png" or ".pdf";
         }
     }
 }

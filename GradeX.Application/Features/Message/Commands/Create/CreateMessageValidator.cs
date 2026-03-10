@@ -1,11 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Domain.Entities.School;
-using System;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-
-namespace GradeX.Application.Features.Messages.Commands.Create
+﻿namespace GradeX.Application.Features.Messages.Commands.Create
 {
     public class CreateMessageValidator : AbstractValidator<CreateMessageCommand>
     {
@@ -17,23 +10,23 @@ namespace GradeX.Application.Features.Messages.Commands.Create
 
             // Basic fields
             RuleFor(x => x.StudentId)
-                .NotEmpty().WithMessage("StudentId is required.")
-                .MustAsync(StudentExists).WithMessage("Student not found.");
+                .NotEmpty().WithMessage("StudentIdRequired")
+                .MustAsync(StudentExists).WithMessage("StudentNotFound");
 
             RuleFor(x => x.message)
-                .NotEmpty().WithMessage("Message is required.")
-                .MaximumLength(2000).WithMessage("Message is too long (max 2000 characters).");
+                .NotEmpty().WithMessage("MessageRequired")
+                .MaximumLength(2000).WithMessage("MessageIsTooLong(Max2000Characters)");
 
             // XOR rule: exactly one of SchoolBranchesId or TeacherIds must be provided
             RuleFor(x => x)
                 .Must(HasExactlyOneRecipientType)
-                .WithMessage("You must provide either SchoolBranchesId or TeacherIds, but not both.");
+                .WithMessage("YOU_MUST_PTOVIDE_EITHER_SCOOL_BRANCH_ID_OR_TEACHER_IDs_BUT_NOT_BOTH");
 
             // If SchoolBranchesId is provided -> must exist
             When(x => x.SchoolBranchesId.HasValue, () =>
             {
                 RuleFor(x => x.SchoolBranchesId!.Value)
-                    .MustAsync(SchoolBranchExists).WithMessage("School branch not found.");
+                    .MustAsync(SchoolBranchExists).WithMessage("SCHOOL_BRANCH_NOT_FOUND");
             });
 
             // If TeacherIds is provided -> validate list + each teacher exists
@@ -41,29 +34,17 @@ namespace GradeX.Application.Features.Messages.Commands.Create
             {
                 RuleFor(x => x.TeacherIds)
                     .Must(list => list.Distinct().Count() == list.Count)
-                    .WithMessage("TeacherIds contains duplicates.");
+                    .WithMessage("TeacherIdsContainsDuplicates");
 
                 RuleForEach(x => x.TeacherIds)
-                    .MustAsync(TeacherExists).WithMessage("One or more teachers not found.");
+                    .MustAsync(TeacherExists).WithMessage("TEACHER_NOT_FOUND");
             });
 
             // (Optional) Attachments rules
-          RuleFor(x => x.Atachments)
-    .NotNull().WithMessage("Attachments are required.")
-    .Must(list => list.Any()).WithMessage("At least one attachment is required.")
-    .Must(list => list.Count <= 5).WithMessage("Max 5 attachments are allowed.");
-
-
-            RuleForEach(x => x.Atachments).ChildRules(file =>
-            {
-                file.RuleFor(f => f.Length)
-                    .GreaterThan(0).WithMessage("Empty file is not allowed.")
-                    .LessThanOrEqualTo(5 * 1024 * 1024).WithMessage("Max file size is 5MB.");
-
-                file.RuleFor(f => f.FileName)
-                    .Must(HaveAllowedExtension)
-                    .WithMessage("Invalid file extension. Allowed: .jpg, .jpeg, .png, .pdf");
-            });
+            RuleFor(x => x.Atachments)
+          .NotNull().WithMessage("AttachmentsRequired")
+          .Must(list => list.Any()).WithMessage("AtLeastOneAttachmentRequired")
+          .Must(list => list.Count <= 5).WithMessage("Max5AttachmentsAreAllowed");
         }
 
         // ✅ XOR check
@@ -97,14 +78,6 @@ namespace GradeX.Application.Features.Messages.Commands.Create
 
             return await _unitOfWork.Repository<Teacher>()
                 .ExistsAsync(x => x.Id == teacherId);
-        }
-
-        private static bool HaveAllowedExtension(string fileName)
-        {
-            if (string.IsNullOrWhiteSpace(fileName)) return false;
-
-            var ext = System.IO.Path.GetExtension(fileName).ToLowerInvariant();
-            return ext is ".jpg" or ".jpeg" or ".png" or ".pdf";
         }
     }
 }

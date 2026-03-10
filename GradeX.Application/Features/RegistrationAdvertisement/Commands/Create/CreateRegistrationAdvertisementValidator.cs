@@ -1,9 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Application.Common.Interfaces; // عدّل حسب مكان IUnitOfWork عندك
-using GradeX.Domain.Entities.RegistrationAdvertisements;
-using Microsoft.EntityFrameworkCore;
-
-namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Create
+﻿namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Create
 {
     public class CreateRegistrationAdvertisementValidator : AbstractValidator<CreateRegistrationAdvertisementCommand>
     {
