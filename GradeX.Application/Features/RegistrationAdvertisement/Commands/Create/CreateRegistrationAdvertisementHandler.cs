@@ -3,7 +3,7 @@
 namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Create
 
 {
-    public class CreateRegistrationAdvertisementHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateRegistrationAdvertisementCommand, ResponseResult<RegistrationAdvertisementDto>>
+    public class CreateRegistrationAdvertisementHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator) : IRequestHandler<CreateRegistrationAdvertisementCommand, ResponseResult<RegistrationAdvertisementDto>>
     {
 
 
@@ -25,7 +25,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Create
 
             var dto = await _mediator.Send(new GetRegistrationAdvertisementByIdQuery { Id = entity.Id });
 
-            return ResponseResult<RegistrationAdvertisementDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<RegistrationAdvertisementDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

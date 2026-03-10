@@ -2,7 +2,9 @@
 
 namespace GradeX.Application.Features.MonthlyCalendars.Commands.Update
 {
-    public class UpdateMonthlyCalendarHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateMonthlyCalendarCommand, ResponseResult<MonthlyCalendarDto>>
+    public class UpdateMonthlyCalendarHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator,
+        IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateMonthlyCalendarCommand, ResponseResult<MonthlyCalendarDto>>
     {
 
 
@@ -11,7 +13,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Commands.Update
             var entity = await _unitOfWork.Repository<MonthlyCalendar>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<MonthlyCalendarDto>.Error("NOT_FOUND");
+                return ResponseResult<MonthlyCalendarDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -45,7 +47,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Commands.Update
 
             var dto = await _mediator.Send(new GetMonthlyCalendarByIdQuery { Id = entity.Id });
 
-            return ResponseResult<MonthlyCalendarDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<MonthlyCalendarDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

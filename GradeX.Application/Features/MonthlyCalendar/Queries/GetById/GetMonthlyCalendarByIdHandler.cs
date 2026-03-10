@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetById
 {
-    public class GetMonthlyCalendarByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetMonthlyCalendarByIdQuery, ResponseResult<MonthlyCalendarDto>>
+    public class GetMonthlyCalendarByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetMonthlyCalendarByIdQuery, ResponseResult<MonthlyCalendarDto>>
     {
 
 
@@ -43,10 +43,10 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<MonthlyCalendarDto>.Error("NOT_FOUND");
+                    return ResponseResult<MonthlyCalendarDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<MonthlyCalendarDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<MonthlyCalendarDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {
