@@ -5,7 +5,9 @@ using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.TeacherNotes.Queries.GetById
 {
-    public class GetTeacherNoteByIdHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage) : IRequestHandler<GetTeacherNoteByIdQuery, TeacherResponseResult<TeacherNoteDto>>
+    public class GetTeacherNoteByIdHandler(
+        IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer) 
+        : IRequestHandler<GetTeacherNoteByIdQuery, TeacherResponseResult<TeacherNoteDto>>
     {
 
 
@@ -51,10 +53,10 @@ namespace GradeX.Application.Features.TeacherNotes.Queries.GetById
 
 
                 if (entity == null)
-                    throw new NotFoundException("NOT_FOUND");
+                    throw new NotFoundException(_localizer["NOT_FOUND"]);
 
 
-                return TeacherResponseResult<TeacherNoteDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return TeacherResponseResult<TeacherNoteDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

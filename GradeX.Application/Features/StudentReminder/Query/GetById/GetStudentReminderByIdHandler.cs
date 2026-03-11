@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.StudentReminder.Query.GetById
 {
-    public class GetStudentReminderByIdHandler(IUnitOfWork _unitOfWork) :
+    public class GetStudentReminderByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetStudentReminderByIdQuery, ResponseResult<StudentReminderDto>>
     {
         public async Task<ResponseResult<StudentReminderDto>> Handle(GetStudentReminderByIdQuery request, CancellationToken cancellationToken)
@@ -27,7 +27,7 @@ namespace GradeX.Application.Features.StudentReminder.Query.GetById
           })
           .FirstOrDefault();
 
-            return ResponseResult<StudentReminderDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<StudentReminderDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

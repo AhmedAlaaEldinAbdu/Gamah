@@ -4,7 +4,7 @@ using RazorLight.Extensions;
 
 namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 {
-    public class GetMyStudentApplicationsHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser) : IRequestHandler<GetMyStudentApplicationsQuery, ResponseResult<GetMyStudentApplicationsDto>>
+    public class GetMyStudentApplicationsHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetMyStudentApplicationsQuery, ResponseResult<GetMyStudentApplicationsDto>>
     {
 
 
@@ -76,7 +76,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetMyStudentApplicationsDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetMyStudentApplicationsDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

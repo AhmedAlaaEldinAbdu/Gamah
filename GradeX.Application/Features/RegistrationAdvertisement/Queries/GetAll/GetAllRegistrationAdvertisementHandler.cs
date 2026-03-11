@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetAll
 {
-    public class GetAllRegistrationAdvertisementHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllRegistrationAdvertisementsQuery, ResponseResult<GetAllRegistrationAdvertisementDto>>
+    public class GetAllRegistrationAdvertisementHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllRegistrationAdvertisementsQuery, ResponseResult<GetAllRegistrationAdvertisementDto>>
     {
 
 
@@ -27,7 +27,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllRegistrationAdvertisementDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllRegistrationAdvertisementDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllRegistrationAdvertisementDto
@@ -39,7 +39,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllRegistrationAdvertisementDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllRegistrationAdvertisementDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

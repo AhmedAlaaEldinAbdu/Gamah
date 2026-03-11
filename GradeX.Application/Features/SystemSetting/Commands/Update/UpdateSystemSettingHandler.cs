@@ -1,9 +1,10 @@
-﻿using GradeX.Application.Features.Leaves.Queries.GetById;
-using GradeX.Application.Features.SystemSettings.Queries.GetById;
+﻿using GradeX.Application.Features.SystemSettings.Queries.GetById;
 
 namespace GradeX.Application.Features.SystemSettings.Commands.Update
 {
-    public class UpdateSystemSettingHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateSystemSettingCommand, Ardalis.Result.Result<SystemSettingDto>>
+    public class UpdateSystemSettingHandler(
+        IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateSystemSettingCommand, Ardalis.Result.Result<SystemSettingDto>>
     {
 
 
@@ -13,7 +14,7 @@ namespace GradeX.Application.Features.SystemSettings.Commands.Update
 
             if (systemsetting == null)
             {
-                 systemsetting = _mapper.Map<SystemSetting>(request.Dto);
+                systemsetting = _mapper.Map<SystemSetting>(request.Dto);
 
                 await _unitOfWork.Repository<SystemSetting>().AddAsync(systemsetting);
 
@@ -26,14 +27,14 @@ namespace GradeX.Application.Features.SystemSettings.Commands.Update
 
             }
 
-      
+
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
             var dto = _mediator.Send(new GetSystemSettingByIdQuery { Id = systemsetting.Id });
 
-            return Ardalis.Result.Result.Success(dto.Result, "UPDATED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(dto.Result, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

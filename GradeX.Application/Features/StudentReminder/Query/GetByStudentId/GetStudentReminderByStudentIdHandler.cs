@@ -4,7 +4,7 @@ using GradeX.Application.Features.StudentReminder.Dto;
 
 namespace GradeX.Application.Features.StudentReminder.Query.GetByStudentId
 {
-    public class GetStudentReminderByStudentIdHandler(IUnitOfWork _unitOfWork) :
+    public class GetStudentReminderByStudentIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetStudentReminderByStudentIdQuery, ResponseResult<GetStudentReminderByStudentIdResponse>>
     {
         public async Task<ResponseResult<GetStudentReminderByStudentIdResponse>> Handle(GetStudentReminderByStudentIdQuery request, CancellationToken cancellationToken)
@@ -29,7 +29,7 @@ namespace GradeX.Application.Features.StudentReminder.Query.GetByStudentId
                       })
                       .ToList();
 
-            return ResponseResult<GetStudentReminderByStudentIdResponse>.Success(new GetStudentReminderByStudentIdResponse() { StudentReminders = list} , "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetStudentReminderByStudentIdResponse>.Success(new GetStudentReminderByStudentIdResponse() { StudentReminders = list} , _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }
