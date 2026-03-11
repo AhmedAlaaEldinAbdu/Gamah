@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
 {
-    public class UpdateRegistrationAdvertisementHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateRegistrationAdvertisementCommand, ResponseResult<RegistrationAdvertisementDto>>
+    public class UpdateRegistrationAdvertisementHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator) : IRequestHandler<UpdateRegistrationAdvertisementCommand, ResponseResult<RegistrationAdvertisementDto>>
     {
 
 
@@ -11,7 +12,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
             var entity = await _unitOfWork.Repository<RegistrationAdvertisement>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<RegistrationAdvertisementDto>.Error("NOT_FOUND");
+                return ResponseResult<RegistrationAdvertisementDto>.Error(_localizer["NOT_FOUND"]);
 
                 
             entity.EndDate=request.Dto.EndDate;
@@ -25,7 +26,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
 
             var dto = await _mediator.Send(new GetRegistrationAdvertisementByIdQuery { Id = entity.Id });
 
-            return ResponseResult<RegistrationAdvertisementDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<RegistrationAdvertisementDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

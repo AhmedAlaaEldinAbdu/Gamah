@@ -1,7 +1,5 @@
 ﻿using GradeX.Application.Features.SchoolTasks.Commands.Update;
 using GradeX.Application.Features.SchoolTasks.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 public class UpdateSchoolTaskHandler(
     IUploadService _uploadService,

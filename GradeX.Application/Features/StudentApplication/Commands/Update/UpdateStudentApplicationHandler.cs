@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.StudentApplications.Commands.Update
 {
-    public class UpdateStudentApplicationHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateStudentApplicationCommand, ResponseResult<StudentApplicationDto>>
+    public class UpdateStudentApplicationHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator) : IRequestHandler<UpdateStudentApplicationCommand, ResponseResult<StudentApplicationDto>>
     {
 
 
@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             var entity = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<StudentApplicationDto>.Error("NOT_FOUND");
+                return ResponseResult<StudentApplicationDto>.Error(_localizer["NOT_FOUND"]);
 
             entity.SchoolBrancheId = request.Dto.SchoolBrancheId;
             entity.StudentId = request.Dto.StudentId;
@@ -55,7 +55,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
 
             var dto = await _mediator.Send(new GetStudentApplicationByIdQuery { Id = entity.Id });
 
-            return ResponseResult<StudentApplicationDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<StudentApplicationDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

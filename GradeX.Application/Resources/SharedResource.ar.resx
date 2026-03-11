@@ -654,4 +654,148 @@
   <data name="LOCATION_URL_MAX_LENGTH_500" xml:space="preserve">
     <value>عنوان للموقع، الحد الأقصى للطول 500</value>
   </data>
+  <data name="ThereIsAlreadyAnAdvertisementForThisStageThatOverlapsWithTheSelectedDateRange" xml:space="preserve">
+    <value>يوجد بالفعل إعلان لهذه المرحلة يتداخل مع نطاق التاريخ المحدد</value>
+  </data>
+  <data name="StartDateCannotBeInThePast" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ البدء في الماضي</value>
+  </data>
+  <data name="EndDateMustBeGreaterThanStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء أكبر من تاريخ البدء</value>
+  </data>
+  <data name="EndDateRequired" xml:space="preserve">
+    <value>تاريخ الانتهاء مطلوب</value>
+  </data>
+  <data name="StartDateRequired" xml:space="preserve">
+    <value>تاريخ البدء مطلوب</value>
+  </data>
+  <data name="SCHOOL_STAGE_REQUIRED" xml:space="preserve">
+    <value>المرحلة الدراسية مطلوبة</value>
+  </data>
+  <data name="SCHOOL_REQUIRED" xml:space="preserve">
+    <value>المدرسة مطلوبة</value>
+  </data>
+  <data name="RegistrationAdvertisementNotFound" xml:space="preserve">
+    <value>لم يتم العثور على إعلان التسجيل</value>
+  </data>
+  <data name="ReasonRequired" xml:space="preserve">
+    <value>السبب مطلوب</value>
+  </data>
+  <data name="ReasonIsTooLong(Max500Characters)" xml:space="preserve">
+    <value>السبب طويل جدًا (بحد أقصى 500 حرف)</value>
+  </data>
+  <data name="AppointmentSenderAndAppointmentReciverCannotBeTheSame" xml:space="preserve">
+    <value>لا يمكن أن يكون مُرسِل الموعد ومُستقبِله هما نفس الشخص</value>
+  </data>
+  <data name="DateMustBeInTheFuture" xml:space="preserve">
+    <value>يجب أن يكون التاريخ في المستقبل</value>
+  </data>
+  <data name="DateRequired" xml:space="preserve">
+    <value>التاريخ مطلوب</value>
+  </data>
+  <data name="InvalidAppointmentReciverValue" xml:space="preserve">
+    <value>قيمة مستلم الموعد غير صالحة</value>
+  </data>
+  <data name="AppointmentReciverRequired" xml:space="preserve">
+    <value>مطلوب مستقبل الموعد</value>
+  </data>
+  <data name="AppointmentSenderRequired" xml:space="preserve">
+    <value>مطلوب مُرسِل المواعيد</value>
+  </data>
+  <data name="ParentIdRequired" xml:space="preserve">
+    <value>مطلوب هوية الوالدين</value>
+  </data>
+  <data name="PARENT_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الوالدين</value>
+  </data>
+  <data name="InvalidAppointmenSenderValue" xml:space="preserve">
+    <value>قيمة مرسل الموعد غير صالحة</value>
+  </data>
+  <data name="RequestAppointmentNotFound" xml:space="preserve">
+    <value>لم يتم العثور على طلب الموعد</value>
+  </data>
+  <data name="RequestAppointmentIdRequired" xml:space="preserve">
+    <value>رقم طلب الموعد مطلوب</value>
+  </data>
+  <data name="TUITION_FEES_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على رسوم الدراسة</value>
+  </data>
+  <data name="PAYMENT_METHOD_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على طريقة الدفع</value>
+  </data>
+  <data name="PREVIOUS_SCHOOL_NAME_REQUIRED" xml:space="preserve">
+    <value>اسم المدرسة السابقة مطلوب</value>
+  </data>
+  <data name="PAID_SERVICE_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الخدمة المدفوعة</value>
+  </data>
+  <data name="MATERIAL_NOT_FOUND" xml:space="preserve">
+    <value>المادة غير موجودة</value>
+  </data>
+  <data name="EndDateMustBeGreaterThanOrEqualStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء أكبر من أو يساوي تاريخ البدء</value>
+  </data>
+  <data name="STUDENTS_NOT_ALLOWED" xml:space="preserve">
+    <value>الطلاب غير مسموحين</value>
+  </data>
+  <data name="GRADE_NOT_ALLOWED" xml:space="preserve">
+    <value>المرحلة التعليمية غير مسموحة</value>
+  </data>
+  <data name="CLASSROOM_NOT_ALLOWED" xml:space="preserve">
+    <value>الصف الدراسي غير مسموح</value>
+  </data>
+  <data name="CLASSROOM_REQUIRED" xml:space="preserve">
+    <value>الصف الدراسي مطلوب</value>
+  </data>
+  <data name="STUDENTS_REQUIRED" xml:space="preserve">
+    <value>الطلاب مطلوبة</value>
+  </data>
+  <data name="INVALID_MESSAGE_TYPE" xml:space="preserve">
+    <value>نوع الرسالة غير صالح</value>
+  </data>
+  <data name="MESSAGE_TOO_LONG" xml:space="preserve">
+    <value>رسالة طويلة جدًا</value>
+  </data>
+  <data name="MESSAGE_REQUIRED" xml:space="preserve">
+    <value>الرسالة مطلوبة</value>
+  </data>
+  <data name="SCHOOL_DISTANCE_TOO_LARGE" xml:space="preserve">
+    <value>مسافة المدرسة طويلة جدًا</value>
+  </data>
+  <data name="SCHOOL_DISTANCE_MUST_BE_GREATER_THAN_ZERO" xml:space="preserve">
+    <value>يجب أن تكون مسافة المدرسة أكبر من الصفر</value>
+  </data>
+  <data name="OTP_DURATION_CANNOT_EXCEED_30_MINUTES" xml:space="preserve">
+    <value>لا يمكن أن تتجاوز مدة رمز التحقق لمرة واحدة 30 دقيقة</value>
+  </data>
+  <data name="SYSTEM_SETTINGS_REQUIRED" xml:space="preserve">
+    <value>إعدادات النظام مطلوبة</value>
+  </data>
+  <data name="DELIVERY_DATE_REQUIRED" xml:space="preserve">
+    <value>تاريخ التسليم مطلوب</value>
+  </data>
+  <data name="DELIVERY_DATE_INVALID" xml:space="preserve">
+    <value>تاريخ التسليم غير صالح</value>
+  </data>
+  <data name="INVALID_ASSIGNMENT_TYPE" xml:space="preserve">
+    <value>نوع التعيين غير صالح</value>
+  </data>
+  <data name="START_PAGE_REQUIRED" xml:space="preserve">
+    <value>صفحة البداية مطلوبة</value>
+  </data>
+  <data name="END_PAGE_REQUIRED" xml:space="preserve">
+    <value>نهاية الصفحة مطلوبة</value>
+  </data>
+  <data name="END_PAGE_INVALID" xml:space="preserve">
+    <value>نهاية الصفحة غير صالحة</value>
+  </data>
+  <data name="ATTACHMENT_REQUIRED" xml:space="preserve">
+    <value>المرفق مطلوب</value>
+  </data>
+  <data name="TASK_ID_REQUIRED" xml:space="preserve">
+    <value>مطلوب معرفة المهمة</value>
+  </data>
+  <data name="TASK_NOT_FOUND" xml:space="preserve">
+    <value>المهمة غير موجودة</value>
+  </data>
 </root>

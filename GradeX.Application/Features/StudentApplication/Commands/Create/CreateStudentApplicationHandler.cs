@@ -1,7 +1,4 @@
 ﻿using GradeX.Application.Features.StudentApplications.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.Students;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.StudentApplications.Commands.Create
 
@@ -14,23 +11,23 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
         {
             var entity = new Domain.Entities.Students.StudentApplication
             {
-                SchoolBrancheId =request.Dto.SchoolBrancheId,
-                StudentId=request.Dto.StudentId,
-                GradeId=request.Dto.GradeId,
-                TuitionFeesId=request.Dto.TuitionFeesId,
-                lKPaymentMethodId=request.Dto.lKPaymentMethodId,
+                SchoolBrancheId = request.Dto.SchoolBrancheId,
+                StudentId = request.Dto.StudentId,
+                GradeId = request.Dto.GradeId,
+                TuitionFeesId = request.Dto.TuitionFeesId,
+                lKPaymentMethodId = request.Dto.lKPaymentMethodId,
                 Status = StudentApplicationStatus.Pending,
-                Total=request.Dto.Total,
-                HasPreviousSchool=request.Dto.HasPreviousSchool,
-                PreviousSchoolName=request.Dto.PreviousSchoolName,
-                GuardianName=request.Dto.GuardianName,
-                RelationshipType=request.Dto.RelationshipType,
-                
+                Total = request.Dto.Total,
+                HasPreviousSchool = request.Dto.HasPreviousSchool,
+                PreviousSchoolName = request.Dto.PreviousSchoolName,
+                GuardianName = request.Dto.GuardianName,
+                RelationshipType = request.Dto.RelationshipType,
+
                 StudentAspplicationPaidService = request.Dto.PaidServiceIds
                 .Select(id => new StudentApplicationPaidService { TuitionFeesPaidServiceId = id })
                 .ToList(),
 
-             
+
 
             };
 

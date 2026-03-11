@@ -1,12 +1,10 @@
 ﻿using GradeX.Application.Features.SchoolTasks.Commands.Update;
-using GradeX.Domain.Entities.School;
-using Microsoft.AspNetCore.Http;
 
 public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskCommand>
 {
     private readonly IUnitOfWork _unitOfWork;
 
-    public UpdateSchoolTaskValidator(IUnitOfWork unitOfWork)
+    public UpdateSchoolTaskValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
     {
         _unitOfWork = unitOfWork;
 
@@ -14,9 +12,9 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
         // 0️⃣ Task Id
         // ===============================
         RuleFor(x => x.Id)
-            .NotEmpty().WithMessage("TASK_ID_REQUIRED")
+            .NotEmpty().WithMessage(_localizer["TASK_ID_REQUIRED"])
             .MustAsync(TaskExists)
-            .WithMessage("TASK_NOT_FOUND");
+            .WithMessage(_localizer["TASK_NOT_FOUND"]);
 
 
         // ===============================
@@ -28,52 +26,52 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
         //    .WithMessage("SCHOOL_STAGE_NOT_FOUND");
 
         RuleFor(x => x.SchoolBranchesId)
-            .NotEmpty().WithMessage("SCHOOL_REQUIRED")
+            .NotEmpty().WithMessage(_localizer["SCHOOL_REQUIRED"])
             .MustAsync(SchoolExists)
-            .WithMessage("SCHOOL_NOT_FOUND");
+            .WithMessage(_localizer["SCHOOL_NOT_FOUND"]);
 
         RuleFor(x => x.ClassroomId)
-            .NotEmpty().WithMessage("CLASSROOM_REQUIRED")
+            .NotEmpty().WithMessage(_localizer["CLASSROOM_REQUIRED"])
             .MustAsync(ClassroomExists)
-            .WithMessage("CLASSROOM_NOT_FOUND");
+            .WithMessage(_localizer["CLASSROOM_NOT_FOUND"]);
 
         RuleFor(x => x.MaterialId)
-            .NotEmpty().WithMessage("MATERIAL_REQUIRED")
+            .NotEmpty().WithMessage(_localizer["MATERIAL_REQUIRED"])
             .MustAsync(MaterialExists)
-            .WithMessage("MATERIAL_NOT_FOUND");
+            .WithMessage(_localizer["MATERIAL_NOT_FOUND"]);
 
         RuleFor(x => x.NameAr)
-            .NotEmpty().WithMessage("NAME_AR_REQUIRED")
+            .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
             .MaximumLength(200);
 
         RuleFor(x => x.NameEn)
-            .NotEmpty().WithMessage("NAME_EN_REQUIRED")
+            .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
             .MaximumLength(200);
 
         // ===============================
         // 2️⃣ Dates
         // ===============================
         RuleFor(x => x.Date)
-            .NotEmpty().WithMessage("DATE_REQUIRED");
+            .NotEmpty().WithMessage(_localizer["DATE_REQUIRED"]);
 
         RuleFor(x => x.DeliveryDate)
-            .NotEmpty().WithMessage("DELIVERY_DATE_REQUIRED")
+            .NotEmpty().WithMessage(_localizer["DELIVERY_DATE_REQUIRED"])
             .GreaterThanOrEqualTo(x => x.Date)
-            .WithMessage("DELIVERY_DATE_INVALID");
+            .WithMessage(_localizer["DELIVERY_DATE_INVALID"]);
 
         // ===============================
         // 3️⃣ Assignment Logic
         // ===============================
         RuleFor(x => x.AssignmentType)
             .IsInEnum()
-            .WithMessage("INVALID_ASSIGNMENT_TYPE");
+            .WithMessage(_localizer["INVALID_ASSIGNMENT_TYPE"]);
 
         When(x => x.AssignmentType == AssignmentType.SelectedStudents, () =>
         {
             RuleFor(x => x.StudentIds)
-                .NotEmpty().WithMessage("STUDENTS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["STUDENTS_REQUIRED"])
                 .MustAsync(AllStudentsExist)
-                .WithMessage("ONE_OR_MORE_STUDENTS_NOT_FOUND");
+                .WithMessage(_localizer["StudentNotFound"]);
         });
 
         // ===============================
@@ -82,12 +80,12 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
         When(x => x.StartPageNumber.HasValue || x.EndPageNumber.HasValue, () =>
         {
             RuleFor(x => x.StartPageNumber)
-                .NotNull().WithMessage("START_PAGE_REQUIRED");
+                .NotNull().WithMessage(_localizer["START_PAGE_REQUIRED"]);
 
             RuleFor(x => x.EndPageNumber)
-                .NotNull().WithMessage("END_PAGE_REQUIRED")
+                .NotNull().WithMessage(_localizer["END_PAGE_REQUIRED"])
                 .GreaterThanOrEqualTo(x => x.StartPageNumber)
-                .WithMessage("END_PAGE_INVALID");
+                .WithMessage(_localizer["END_PAGE_INVALID"]);
         });
 
         // ===============================
@@ -98,18 +96,8 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
                 (x.AttachmentUrls != null && x.AttachmentUrls.Any()) ||
                 (x.Attachment != null && x.Attachment.Any())
             )
-            .WithMessage("ATTACHMENT_REQUIRED");
+            .WithMessage(_localizer["ATTACHMENT_REQUIRED"]);
 
-
-        // ===============================
-        // 6️⃣ New Attachments
-        // ===============================
-        When(x => x.Attachment != null && x.Attachment.Any(), () =>
-        {
-            RuleForEach(x => x.Attachment)
-                .Must(IsValidFile)
-                .WithMessage("INVALID_FILE");
-        });
     }
 
     // ===============================
@@ -142,21 +130,5 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
             .CountAsync(x => ids.Contains(x.Id), ct);
 
         return count == ids.Count;
-    }
-
-    // ===============================
-    // Helpers
-    // ===============================
-
-    private bool IsValidFile(IFormFile file)
-    {
-        var allowed = new[] { ".jpg", ".png", ".pdf", ".docx" };
-        var maxSize = 5 * 1024 * 1024;
-
-        var ext = Path.GetExtension(file.FileName).ToLower();
-
-        return allowed.Contains(ext)
-               && file.Length > 0
-               && file.Length <= maxSize;
     }
 }

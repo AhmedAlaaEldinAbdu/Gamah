@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
 {
-    public class GetAllStudentInterviewHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllStudentInterviewsQuery, ResponseResult<GetAllStudentInterviewDto>>
+    public class GetAllStudentInterviewHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllStudentInterviewsQuery, ResponseResult<GetAllStudentInterviewDto>>
     {
 
 
@@ -45,7 +45,7 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllStudentInterviewDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllStudentInterviewDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllStudentInterviewDto
@@ -57,7 +57,7 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllStudentInterviewDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllStudentInterviewDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 
