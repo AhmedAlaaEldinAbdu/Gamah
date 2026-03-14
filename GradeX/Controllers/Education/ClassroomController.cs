@@ -6,6 +6,7 @@ using GradeX.Application.Features.Classrooms.Commands.Update;
 using GradeX.Application.Features.Classrooms.Queries.GetAll;
 using GradeX.Application.Features.Classrooms.Queries.GetById;
 using GradeX.Application.Features.Education.Classroom.Commands.Create;
+using GradeX.Application.Features.Education.Classroom.Queries.GetAllTeacher;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -22,6 +23,13 @@ public class ClassroomController : BaseController
         return Ok(result);
     }
 
+    [HttpGet("bySchoolId")]
+    public async Task<IActionResult> GetAll([FromQuery] GetAllclaasroombuscloolIdQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
     /// <summary>
     /// ?? Get  by ID
     /// </summary>
