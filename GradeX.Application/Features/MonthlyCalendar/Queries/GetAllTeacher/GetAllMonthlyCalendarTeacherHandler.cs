@@ -5,7 +5,7 @@ using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
 {
-    public class GetAllMonthlyCalendarTeacherHandler(IUnitOfWork _unitOfWork,ICurrentLanguage _currentLanguage) : IRequestHandler<GetAllMonthlyCalendarsTeacherQuery, ResponseResult<GetAllMonthlyCalendarMobileDto>>
+    public class GetAllMonthlyCalendarTeacherHandler(IUnitOfWork _unitOfWork,ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllMonthlyCalendarsTeacherQuery, ResponseResult<GetAllMonthlyCalendarMobileDto>>
     {
 
 
@@ -65,7 +65,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllMonthlyCalendarMobileDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllMonthlyCalendarMobileDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

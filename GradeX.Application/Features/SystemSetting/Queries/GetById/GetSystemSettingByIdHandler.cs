@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.SystemSettings.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetSystemSettingByIdQuery, Ardalis.Result.Result<SystemSettingDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetSystemSettingByIdQuery, Ardalis.Result.Result<SystemSettingDto>>
     {
 
 
@@ -25,10 +25,10 @@ namespace GradeX.Application.Features.SystemSettings.Queries.GetById
 
 
                 if (entity == null)
-                    return Ardalis.Result.Result.Error("NOT_FOUND");
+                    return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
 
-                return Ardalis.Result.Result.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return Ardalis.Result.Result.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

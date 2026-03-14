@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetById
 {
-    public class GetRegistrationAdvertisementByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetRegistrationAdvertisementByIdQuery, ResponseResult<RegistrationAdvertisementDto>>
+    public class GetRegistrationAdvertisementByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetRegistrationAdvertisementByIdQuery, ResponseResult<RegistrationAdvertisementDto>>
     {
 
 
@@ -30,10 +30,10 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<RegistrationAdvertisementDto>.Error("NOT_FOUND");
+                    return ResponseResult<RegistrationAdvertisementDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<RegistrationAdvertisementDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<RegistrationAdvertisementDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

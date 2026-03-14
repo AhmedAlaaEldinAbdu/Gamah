@@ -3,7 +3,7 @@
 namespace GradeX.Application.Features.StudentInterviews.Commands.Create
 
 {
-    public class CreateStudentInterviewHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateStudentInterviewCommand, ResponseResult<StudentInterviewDto>>
+    public class CreateStudentInterviewHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator) : IRequestHandler<CreateStudentInterviewCommand, ResponseResult<StudentInterviewDto>>
     {
 
 
@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.StudentInterviews.Commands.Create
 
             var dto = await _mediator.Send(new GetStudentInterviewByIdQuery { Id = entity.Id });
 
-            return ResponseResult<StudentInterviewDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<StudentInterviewDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

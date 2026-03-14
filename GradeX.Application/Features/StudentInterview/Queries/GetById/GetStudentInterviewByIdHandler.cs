@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.StudentInterviews.Queries.GetById
 {
-    public class GetStudentInterviewByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetStudentInterviewByIdQuery, ResponseResult<StudentInterviewDto>>
+    public class GetStudentInterviewByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetStudentInterviewByIdQuery, ResponseResult<StudentInterviewDto>>
     {
 
 
@@ -34,10 +34,10 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<StudentInterviewDto>.Error("NOT_FOUND");
+                    return ResponseResult<StudentInterviewDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<StudentInterviewDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<StudentInterviewDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

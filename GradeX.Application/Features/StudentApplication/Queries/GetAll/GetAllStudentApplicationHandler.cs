@@ -1,10 +1,9 @@
 ﻿
 using GradeX.Application.Features.StudentApplication.Queries.GetAll;
-using RazorLight.Extensions;
 
 namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 {
-    public class GetAllStudentApplicationHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllStudentApplicationsQuery, ResponseResult<GetAllStudentApplicationsResponse>>
+    public class GetAllStudentApplicationHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllStudentApplicationsQuery, ResponseResult<GetAllStudentApplicationsResponse>>
     {
 
 
@@ -12,16 +11,16 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
         {
             var pagination = new PaginationResultDto();
 
-            var items = _unitOfWork.Repository <Domain.Entities.Students.StudentApplication>()
-                       .GetAllAsTracking(x=> 
+            var items = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
+                       .GetAllAsTracking(x =>
                        (request.Request.LKSchoolStageId == null || x.Grade.LKSchoolStageId == request.Request.LKSchoolStageId) &&
                        (request.Request.Status == null || x.Status == request.Request.Status) &&
-                       (string.IsNullOrEmpty(request.Request.Search) || 
-                       x.Student.FirstName.Contains( request.Request.Search) ||
-                       x.Student.SecondName.Contains( request.Request.Search) ||
-                       x.Student.ThirdName.Contains( request.Request.Search) ||
-                       x.Student.FourthName.Contains( request.Request.Search) 
-                       ) ,
+                       (string.IsNullOrEmpty(request.Request.Search) ||
+                       x.Student.FirstName.Contains(request.Request.Search) ||
+                       x.Student.SecondName.Contains(request.Request.Search) ||
+                       x.Student.ThirdName.Contains(request.Request.Search) ||
+                       x.Student.FourthName.Contains(request.Request.Search)
+                       ),
                        request.Request.PageIndex, request.Request.PageSize, ref pagination)
                       .Select(x => new GetAllStudentApplicationDto
                       {
@@ -31,19 +30,19 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
                           FirstName = x.Student.FirstName,
                           ThirdName = x.Student.ThirdName,
                           FourthName = x.Student.FourthName,
-                          Created = x.Created,              
+                          Created = x.Created,
                           Status = x.Status,
                           StudentPhotoPath = x.StudentPhotoPath,
                           HasPreviousSchool = x.HasPreviousSchool,
                           PreviousSchoolName = x.PreviousSchoolName,
-                          GuardianIdentityPath = x.GuardianIdentityPath,                       
-                          EducationalCustodyPath = x.EducationalCustodyPath,                        
-                          VaccinationCertificatePath = x.VaccinationCertificatePath,                        
+                          GuardianIdentityPath = x.GuardianIdentityPath,
+                          EducationalCustodyPath = x.EducationalCustodyPath,
+                          VaccinationCertificatePath = x.VaccinationCertificatePath,
                           LastEducationCertificatePath = x.LastEducationCertificatePath,
                           LKSchoolStageId = x.Student.Grade.LKSchoolStageId,
-                          LKSchoolStageNameEn = x.Grade.LKSchoolStage != null? x.Grade.LKSchoolStage.EnglishName : null ,
+                          LKSchoolStageNameEn = x.Grade.LKSchoolStage != null ? x.Grade.LKSchoolStage.EnglishName : null,
                           LKSchoolStageNameAr = x.Grade.LKSchoolStage != null ? x.Grade.LKSchoolStage.ArabicName : null,
-                          
+
 
                       })
                         .ToList();
@@ -58,7 +57,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllStudentApplicationsResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllStudentApplicationsResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

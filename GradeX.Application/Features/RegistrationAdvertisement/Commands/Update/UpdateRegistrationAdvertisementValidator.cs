@@ -8,38 +8,33 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateRegistrationAdvertisementValidator(IUnitOfWork unitOfWork)
+        public UpdateRegistrationAdvertisementValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
-            RuleFor(x => x.Id)
-                .NotEmpty().WithMessage("Id is required.");
-
-            RuleFor(x => x.Dto)
-                .NotNull().WithMessage("Dto is required.");
 
             When(x => x.Dto != null, () =>
             {
                 RuleFor(x => x.Dto.LKSchoolStageId)
-                    .NotEmpty().WithMessage("School stage is required.");
+                    .NotEmpty().WithMessage(_localizer["SCHOOL_STAGE_REQUIRED"]);
 
                 RuleFor(x => x.Dto.StartDate)
-                    .NotEmpty().WithMessage("StartDate is required.");
+                    .NotEmpty().WithMessage(_localizer["StartDateRequired"]);
 
                 RuleFor(x => x.Dto.EndDate)
-                    .NotEmpty().WithMessage("EndDate is required.")
+                    .NotEmpty().WithMessage(_localizer["EndDateRequired"])
                     .GreaterThan(x => x.Dto.StartDate)
-                    .WithMessage("EndDate must be greater than StartDate.");
+                    .WithMessage(_localizer["EndDateMustBeGreaterThanStartDate"]);
 
                 // ✅ يتأكد إن السجل موجود
                 RuleFor(x => x.Id)
                     .MustAsync(AdvertisementExists)
-                    .WithMessage("RegistrationAdvertisement not found.");
+                    .WithMessage(_localizer["RegistrationAdvertisementNotFound"]);
 
                 // ✅ منع التداخل مع استثناء نفس الإعلان
                 RuleFor(x => x)
                     .MustAsync(NoOverlappingAdvertisementExceptSelf)
-                    .WithMessage("There is already an advertisement for this stage that overlaps with the selected date range.");
+                    .WithMessage(_localizer["ThereIsAlreadyAnAdvertisementForThisStageThatOverlapsWithTheSelectedDateRange"]);
             });
         }
 

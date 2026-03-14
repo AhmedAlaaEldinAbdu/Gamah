@@ -3,7 +3,7 @@ using GradeX.Application.Features.MonthlyCalendars.Dtos;
 
 namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
 {
-    public class GetAllMonthlyCalendarMobileHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllMonthlyCalendarsMoblieQuery, ResponseResult<GetAllMonthlyCalendarMobileDto>>
+    public class GetAllMonthlyCalendarMobileHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllMonthlyCalendarsMoblieQuery, ResponseResult<GetAllMonthlyCalendarMobileDto>>
     {
 
 
@@ -58,7 +58,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllMonthlyCalendarMobileDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllMonthlyCalendarMobileDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllMonthlyCalendarMobileDto
@@ -70,7 +70,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllMonthlyCalendarMobileDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllMonthlyCalendarMobileDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

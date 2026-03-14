@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.RequestAppointments.Queries.GetAll
 {
-    public class GetAllRequestAppointmentHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllRequestAppointmentsQuery, ResponseResult<GetAllRequestAppointmentDto>>
+    public class GetAllRequestAppointmentHandler(IUnitOfWork _unitOfWork,IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllRequestAppointmentsQuery, ResponseResult<GetAllRequestAppointmentDto>>
     {
 
 
@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.RequestAppointments.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllRequestAppointmentDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllRequestAppointmentDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllRequestAppointmentDto
@@ -43,7 +43,7 @@ namespace GradeX.Application.Features.RequestAppointments.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllRequestAppointmentDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllRequestAppointmentDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

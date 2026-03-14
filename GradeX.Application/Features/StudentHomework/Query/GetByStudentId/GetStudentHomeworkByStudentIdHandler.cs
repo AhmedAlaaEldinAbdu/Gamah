@@ -3,7 +3,7 @@ using GradeX.Application.Features.StudentHomework.Dto;
 
 namespace GradeX.Application.Features.StudentHomework.Query.GetByStudentId
 {
-    public class GetStudentHomeworkByStudentIdHandler(IUnitOfWork _unitOfWork) :
+    public class GetStudentHomeworkByStudentIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetStudentHomeworkByStudentIdQuery, ResponseResult<GetStudentHomeworkByStudentIdResponse>>
     {
         public async Task<ResponseResult<GetStudentHomeworkByStudentIdResponse>> Handle(GetStudentHomeworkByStudentIdQuery request, CancellationToken cancellationToken)
@@ -28,7 +28,7 @@ namespace GradeX.Application.Features.StudentHomework.Query.GetByStudentId
                      })
                      .ToList();
 
-            return ResponseResult<GetStudentHomeworkByStudentIdResponse>.Success(new GetStudentHomeworkByStudentIdResponse() { StudentHomeworks = list }, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetStudentHomeworkByStudentIdResponse>.Success(new GetStudentHomeworkByStudentIdResponse() { StudentHomeworks = list }, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

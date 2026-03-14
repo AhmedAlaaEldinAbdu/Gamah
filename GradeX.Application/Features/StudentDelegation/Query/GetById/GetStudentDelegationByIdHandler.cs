@@ -4,7 +4,7 @@ using GradeX.Application.Features.StudentDelegation.Dto;
 
 namespace GradeX.Application.Features.StudentDelegation.Query.GetById
 {
-    public class GetStudentDelegationByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetStudentDelegationByIdQuery, ResponseResult<StudentDelegationDto>>
+    public class GetStudentDelegationByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetStudentDelegationByIdQuery, ResponseResult<StudentDelegationDto>>
     {
         public async Task<ResponseResult<StudentDelegationDto>> Handle(GetStudentDelegationByIdQuery request, CancellationToken cancellationToken)
         {
@@ -29,7 +29,7 @@ namespace GradeX.Application.Features.StudentDelegation.Query.GetById
                      })
                      .FirstOrDefault();
 
-            return ResponseResult<StudentDelegationDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<StudentDelegationDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

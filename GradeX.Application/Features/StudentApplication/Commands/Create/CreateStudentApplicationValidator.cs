@@ -1,16 +1,11 @@
-﻿using FluentValidation;
-using GradeX.Application.Common.Interfaces;
-using GradeX.Domain.Entities.Students;
-using Microsoft.AspNetCore.Http;
-
-namespace GradeX.Application.Features.StudentApplications.Commands.Create
+﻿namespace GradeX.Application.Features.StudentApplications.Commands.Create
 {
     public class CreateStudentApplicationValidator
         : AbstractValidator<CreateStudentApplicationCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateStudentApplicationValidator(IUnitOfWork unitOfWork)
+        public CreateStudentApplicationValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
@@ -23,27 +18,27 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
             RuleFor(x => x.Dto.StudentId)
                 .NotEmpty()
                 .MustAsync(StudentExists)
-                .WithMessage("Student not found");
+                .WithMessage(_localizer["StudentNotFound"]);
 
             RuleFor(x => x.Dto.GradeId)
                 .NotEmpty()
                 .MustAsync(GradeExists)
-                .WithMessage("Grade not found");
+                .WithMessage(_localizer["GRADE_NOT_FOUND"]);
 
             RuleFor(x => x.Dto.TuitionFeesId)
                 .NotEmpty()
                 .MustAsync(TuitionFeesExists)
-                .WithMessage("Tuition fees not found");
+                .WithMessage(_localizer["TUITION_FEES_NOT_FOUND"]);
 
             RuleFor(x => x.Dto.SchoolBrancheId)
                 .NotEmpty()
                 .MustAsync(SchoolBranchExists)
-                .WithMessage("School branch not found");
+                .WithMessage(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
 
             RuleFor(x => x.Dto.lKPaymentMethodId)
                 .NotEmpty()
                 .MustAsync(PaymentMethodExists)
-                .WithMessage("Payment method not found");
+                .WithMessage(_localizer["PAYMENT_METHOD_NOT_FOUND"]);
 
             // ===============================
             // Optional IDs
@@ -62,13 +57,13 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
             RuleFor(x => x.Dto.PreviousSchoolName)
                 .NotEmpty()
                 .When(x => x.Dto.HasPreviousSchool)
-                .WithMessage("Previous school name is required");
+                .WithMessage(_localizer["PREVIOUS_SCHOOL_NAME_REQUIRED"]);
 
             // ===============================
             // Required Attachments
             // ===============================
 
-      
+
 
 
             // ===============================
@@ -81,7 +76,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
 
             RuleForEach(x => x.Dto.PaidServiceIds)
                 .MustAsync(PaidServiceExists)
-                .WithMessage("Paid service not found");
+                .WithMessage(_localizer["PAID_SERVICE_NOT_FOUND"]);
         }
 
         // ===============================

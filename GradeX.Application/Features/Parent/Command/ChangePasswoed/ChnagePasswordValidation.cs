@@ -1,32 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GradeX.Application.Features.Parent.Command.ChangePasswoed
+﻿namespace GradeX.Application.Features.Parent.Command.ChangePasswoed
 {
-    public class ChnagePasswordValidation :AbstractValidator<ChangePasswordCommand>
+    public class ChnagePasswordValidation : AbstractValidator<ChangePasswordCommand>
     {
-        public ChnagePasswordValidation()
+        public ChnagePasswordValidation(IStringLocalizer<SharedResource> _localizer)
         {
             RuleFor(x => x.DTO.OldPassword)
-                .NotEmpty().WithMessage("PHONE_REQUIRED");
+                .NotEmpty().WithMessage(_localizer["PHONE_REQUIRED"]);
 
-         
+
 
             RuleFor(x => x.DTO.NewPassword)
-                .NotEmpty().WithMessage("PASSWORD_REQUIRED")
-                .MinimumLength(6).WithMessage("PASSWORD_MIN_LENGTH_6")
-                .Matches(@"[A-Z]").WithMessage("PASSWORD_MUST_CONTAIN_UPPERCASE")
-                .Matches(@"[a-z]").WithMessage("PASSWORD_MUST_CONTAIN_LOWERCASE")
-                .Matches(@"[0-9]").WithMessage("PASSWORD_MUST_CONTAIN_NUMBER")
-                .Matches(@"[\W_]").WithMessage("PASSWORD_MUST_CONTAIN_SPECIAL_CHARACTER");
+                .NotEmpty().WithMessage(_localizer["PASSWORD_REQUIRED"])
+                .MinimumLength(6).WithMessage(_localizer["PASSWORD_MIN_LENGTH_6"])
+                .Matches(@"[A-Z]").WithMessage(_localizer["PASSWORD_MUST_CONTAIN_UPPERCASE"])
+                .Matches(@"[a-z]").WithMessage(_localizer["PASSWORD_MUST_CONTAIN_LOWERCASE"])
+                .Matches(@"[0-9]").WithMessage(_localizer["PASSWORD_MUST_CONTAIN_NUMBER"])
+                .Matches(@"[\W_]").WithMessage(_localizer["PASSWORD_MUST_CONTAIN_SPECIAL_CHARACTER"]);
 
 
             RuleFor(x => x.DTO.ConfiremPassword)
-                .NotEmpty().WithMessage("CONFIRM_PASSWORD_REQUIRED")
-                .Equal(x => x.DTO.NewPassword).WithMessage("PASSWORDS_DO_NOT_MATCH");
+                .NotEmpty().WithMessage(_localizer["CONFIRM_PASSWORD_REQUIRED"])
+                .Equal(x => x.DTO.NewPassword).WithMessage(_localizer["PASSWORDS_DO_NOT_MATCH"]);
         }
     }
 }

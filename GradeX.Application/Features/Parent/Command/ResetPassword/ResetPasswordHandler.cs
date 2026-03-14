@@ -4,7 +4,7 @@ using GradeX.Application.Helpers.Interface;
 
 namespace GradeX.Application.Features.Parent.Command.ResetPassword
 {
-    public class ResetPasswordHandler(IMediator _mediator, IPasswordService _passwordService) 
+    public class ResetPasswordHandler(IMediator _mediator, IPasswordService _passwordService, IStringLocalizer<SharedResource> _localizer) 
         : IRequestHandler<ResetPasswordCommand, ResponseResult<GetParentByIdDto>>
     {
         public async Task<ResponseResult<GetParentByIdDto>> Handle(ResetPasswordCommand request, CancellationToken cancellationToken)
@@ -18,7 +18,7 @@ namespace GradeX.Application.Features.Parent.Command.ResetPassword
 
             var response = await _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
 
-            return ResponseResult<GetParentByIdDto>.Success(response.Data, "RESET_PASSWORD_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Data, _localizer["RESET_PASSWORD_SUCCESSFULY"]);
         }
     }
 }

@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.StudentApplications.Queries.GetById
 {
-    public class GetStudentApplicationByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetStudentApplicationByIdQuery, ResponseResult<StudentApplicationDto>>
+    public class GetStudentApplicationByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetStudentApplicationByIdQuery, ResponseResult<StudentApplicationDto>>
     {
 
 
@@ -86,10 +86,10 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<StudentApplicationDto>.Error("NOT_FOUND");
+                    return ResponseResult<StudentApplicationDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<StudentApplicationDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<StudentApplicationDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Identity;
 namespace GradeX.Application.Features.Parent.Query.GetById
 {
  
-        public class GetParentByIdHandler(UserManager<ApplicationUser> _userManager,IUnitOfWork _unitOfWork ,ICurrentUser _currentUser) : IRequestHandler<GetParentByIdQuery, ResponseResult<GetParentByIdDto>>
+        public class GetParentByIdHandler(IStringLocalizer<SharedResource> _localizer,IUnitOfWork _unitOfWork ,ICurrentUser _currentUser) : IRequestHandler<GetParentByIdQuery, ResponseResult<GetParentByIdDto>>
         {
 
 
@@ -56,10 +56,10 @@ namespace GradeX.Application.Features.Parent.Query.GetById
 
 
                     if (entity == null)
-                        return ResponseResult<GetParentByIdDto>.Error("NOT_FOUND");
+                        return ResponseResult<GetParentByIdDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                    return ResponseResult<GetParentByIdDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                    return ResponseResult<GetParentByIdDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
                 }
                 catch (Exception ex)
                 {

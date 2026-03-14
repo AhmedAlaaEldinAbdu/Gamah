@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.StudentHomework.Query.GetById
 {
-    public class GetStudentHomeworkByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetStudentHomeworkByIdQuery, ResponseResult<StudentHomeworkDto>>
+    public class GetStudentHomeworkByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetStudentHomeworkByIdQuery, ResponseResult<StudentHomeworkDto>>
     {
         public async Task<ResponseResult<StudentHomeworkDto>> Handle(GetStudentHomeworkByIdQuery request, CancellationToken cancellationToken)
         {
@@ -26,7 +26,7 @@ namespace GradeX.Application.Features.StudentHomework.Query.GetById
                      })
                      .FirstOrDefault();
 
-            return ResponseResult<StudentHomeworkDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<StudentHomeworkDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
         }
     }

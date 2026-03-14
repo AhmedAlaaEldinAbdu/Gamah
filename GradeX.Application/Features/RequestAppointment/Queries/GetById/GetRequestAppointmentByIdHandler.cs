@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.RequestAppointments.Queries.GetById
 {
-    public class GetRequestAppointmentByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetRequestAppointmentByIdQuery, ResponseResult<RequestAppointmentDto>>
+    public class GetRequestAppointmentByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetRequestAppointmentByIdQuery, ResponseResult<RequestAppointmentDto>>
     {
 
 
@@ -32,10 +32,10 @@ namespace GradeX.Application.Features.RequestAppointments.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<RequestAppointmentDto>.Error("NOT_FOUND");
+                    return ResponseResult<RequestAppointmentDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<RequestAppointmentDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<RequestAppointmentDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

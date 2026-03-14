@@ -3,7 +3,7 @@ using GradeX.Application.Common.Response.Exceptions;
 
 namespace GradeX.Application.Features.TeacherNotes.Commands.Delete
 {
-    public class DeleteTeacherNoteHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteTeacherNoteCommand, TeacherResponseResult<Guid>>
+    public class DeleteTeacherNoteHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<DeleteTeacherNoteCommand, TeacherResponseResult<Guid>>
     {
 
 
@@ -12,13 +12,13 @@ namespace GradeX.Application.Features.TeacherNotes.Commands.Delete
             var entity = await _unitOfWork.Repository<Note>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                throw new NotFoundException ("NOT_FOUND");
+                throw new NotFoundException (_localizer["NOT_FOUND"]);
 
             await _unitOfWork.Repository<Note>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<Guid>.Success(request.Id, "DELETED_SUCCESSFULLY");
+            return TeacherResponseResult<Guid>.Success(request.Id, _localizer["DELETED_SUCCESSFULLY"]);
         }
     }
 

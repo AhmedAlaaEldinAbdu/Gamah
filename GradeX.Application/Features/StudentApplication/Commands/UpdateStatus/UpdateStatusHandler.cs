@@ -4,7 +4,7 @@ using GradeX.Application.Features.StudentApplications.Queries.GetById;
 
 namespace GradeX.Application.Features.StudentApplication.Commands.UpdateStatus
 {
-    public class UpdateStatusHandler(IUnitOfWork _unitOfWork ,IMediator _mediator)
+    public class UpdateStatusHandler(IUnitOfWork _unitOfWork ,IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdateStatusCommand, ResponseResult<StudentApplicationDto>>
     {
         public async Task<ResponseResult<StudentApplicationDto>> Handle(UpdateStatusCommand request, CancellationToken cancellationToken)
@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.StudentApplication.Commands.UpdateStatus
                 FirstOrDefault();
 
             if (entity == null)
-                return ResponseResult<StudentApplicationDto>.Error("NOT_FOUND");
+                return ResponseResult<StudentApplicationDto>.Error(_localizer["NOT_FOUND"]);
 
             entity.Status = request.Status;
 
@@ -24,7 +24,7 @@ namespace GradeX.Application.Features.StudentApplication.Commands.UpdateStatus
 
             var dto = await _mediator.Send(new GetStudentApplicationByIdQuery { Id = entity.Id });
 
-            return ResponseResult<StudentApplicationDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<StudentApplicationDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }
