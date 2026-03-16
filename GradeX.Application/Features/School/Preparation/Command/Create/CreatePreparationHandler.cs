@@ -4,7 +4,8 @@ using GradeX.Application.Features.School.Preparation.Query.GetById;
 namespace GradeX.Application.Features.School.Preparation.Command.Create
 {
     public class CreatePreparationHandler(
-        IUnitOfWork _unitOfWork, IMapper _mapper, IUploadService _uploadService, IMediator _mediator)
+        IUnitOfWork _unitOfWork, IMapper _mapper, IUploadService _uploadService, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreatePreparationCommand, ResponseResult<Preparation.Dto.PreparationDto>>
     {
         public async Task<ResponseResult<PreparationDto>> Handle(CreatePreparationCommand request, CancellationToken cancellationToken)
@@ -40,7 +41,7 @@ namespace GradeX.Application.Features.School.Preparation.Command.Create
             _unitOfWork.Commit();
 
             var result = await _mediator.Send(new GetPreparationByIdQuery(entity.Id));
-            return ResponseResult<PreparationDto>.Success(result.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<PreparationDto>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

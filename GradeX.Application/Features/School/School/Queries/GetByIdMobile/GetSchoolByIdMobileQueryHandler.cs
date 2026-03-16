@@ -1,7 +1,7 @@
 ﻿using GradeX.Application.Features.School.School.Queries.GetByIdMobile;
 
 public class GetSchoolByIdMobileQueryHandler(
-    IUnitOfWork _unitOfWork)
+    IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
     : IRequestHandler<GetSchoolByIdMobileQuery, ResponseResult<GetSchoolByIdMobileDto>>
 {
     public async Task<ResponseResult<GetSchoolByIdMobileDto>> Handle(
@@ -64,11 +64,11 @@ public class GetSchoolByIdMobileQueryHandler(
             })
             .FirstOrDefaultAsync(cancellationToken);
             if (schoolData == null)
-                return ResponseResult<GetSchoolByIdMobileDto>.Error("NOT_FOUND");
+                return ResponseResult<GetSchoolByIdMobileDto>.Error(_localizer["NOT_FOUND"]);
 
             return ResponseResult<GetSchoolByIdMobileDto>.Success(
                 schoolData,
-                "RETRIEVED_SUCCESSFULLY");
+                _localizer["RETRIEVED_SUCCESSFULLY"]);
 
         }
         catch

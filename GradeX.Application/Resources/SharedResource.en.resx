@@ -168,9 +168,6 @@
   <data name="OTP_CONFIRMED" xml:space="preserve">
     <value>OTP confirmed</value>
   </data>
-  <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
-    <value>Phone number invalid format</value>
-  </data>
   <data name="PHONE_NUMBER_REQUIRED" xml:space="preserve">
     <value>Phone number is required</value>
   </data>
@@ -858,13 +855,178 @@
   <data name="InstallmentsCountRequired" xml:space="preserve">
     <value>Installments count required</value>
   </data>
-  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
-    <value>Percentage mustn't be provided when distribution type is equal</value>
-  </data>
   <data name="LESSON_REQUIRED" xml:space="preserve">
     <value>Lesson required</value>
   </data>
   <data name="LKSchoolStageNotFound" xml:space="preserve">
     <value>LK School stage not found</value>
+  </data>
+  <data name="WorkEndTimeMustBeAfterWorkStartTime" xml:space="preserve">
+    <value>Work end time must be after work start time</value>
+  </data>
+  <data name="AdvertisementEndDateMustBeAfterAdvertisementStartDate" xml:space="preserve">
+    <value>Advertisement end date must be after advertisement start date</value>
+  </data>
+  <data name="NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate" xml:space="preserve">
+    <value>Notice period date is required when notice period is determine date</value>
+  </data>
+  <data name="MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate" xml:space="preserve">
+    <value>Maximum salary must be greater than minimum salary when salary is approximate</value>
+  </data>
+  <data name="MinimumSalaryIsRequiredWhenSalaryIsApproximate" xml:space="preserve">
+    <value>Minimum salary is required when salary is approximate</value>
+  </data>
+  <data name="YouMustSelectCountriesWhenNationalityIsDeterminNationality" xml:space="preserve">
+    <value>You must select countries when nationality is determine nationality</value>
+  </data>
+  <data name="PersonalSkillNameRequired" xml:space="preserve">
+    <value>Personal skill name required</value>
+  </data>
+  <data name="TechnicalSkillNameRequired" xml:space="preserve">
+    <value>Technical skill name required</value>
+  </data>
+  <data name="InvalidTeacherLevel" xml:space="preserve">
+    <value>Invalid teacher level</value>
+  </data>
+  <data name="TeacherLevelRequired" xml:space="preserve">
+    <value>Teacher lever required </value>
+  </data>
+  <data name="InvalidAdministrativePosition" xml:space="preserve">
+    <value>Invalid administrative position</value>
+  </data>
+  <data name="InvalidMaterial" xml:space="preserve">
+    <value>Invalid material</value>
+  </data>
+  <data name="MaterialRequired" xml:space="preserve">
+    <value>Material required</value>
+  </data>
+  <data name="InvalidSchoolBranch" xml:space="preserve">
+    <value>Invalid school branch</value>
+  </data>
+  <data name="JobNameRequired" xml:space="preserve">
+    <value>Job name required</value>
+  </data>
+  <data name="CreateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>Create job advertisement dto required</value>
+  </data>
+  <data name="JobResponsibilitiesEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>Job responsibilities EN must be English</value>
+  </data>
+  <data name="JobResponsibilitiesEn_REQUIRED" xml:space="preserve">
+    <value>Job responsibilities EN required </value>
+  </data>
+  <data name="JobResponsibilities_MUST_BE_ARABIC" xml:space="preserve">
+    <value>Job responsibilities must be Arabic</value>
+  </data>
+  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
+    <value>Job responsibilities AR required</value>
+  </data>
+  <data name="JobDescriptionEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>Job description EN must be English</value>
+  </data>
+  <data name="JobDescriptionEn_REQUIRED" xml:space="preserve">
+    <value>Job description EN required</value>
+  </data>
+  <data name="JobDescription_MUST_BE_ARABIC" xml:space="preserve">
+    <value>Job description must be Arabic</value>
+  </data>
+  <data name="JobDescription_REQUIRED" xml:space="preserve">
+    <value>Job description required</value>
+  </data>
+  <data name="NoticePeriodDateCannotBeInThePast" xml:space="preserve">
+    <value>Notice period date cannot be in the past</value>
+  </data>
+  <data name="UpdateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>Update job advertisement dto required</value>
+  </data>
+  <data name="StartDateMustBeBeforeEndDate" xml:space="preserve">
+    <value>Start date must be before end date</value>
+  </data>
+  <data name="AmountIsRequiredForAmountOffers" xml:space="preserve">
+    <value>Amount is required for Amount offers</value>
+  </data>
+  <data name="AmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>The amount must be greater than zero</value>
+  </data>
+  <data name="PercentageMustBeEmptyOrAmountOffers" xml:space="preserve">
+    <value>Percentage must be empty or amount offers</value>
+  </data>
+  <data name="PercentageIsRequiredForPercentageOffers" xml:space="preserve">
+    <value>Percentage is required for Percentage offers</value>
+  </data>
+  <data name="PercentageMustBeGreaterThanZero" xml:space="preserve">
+    <value>Percentage must be greater than zero</value>
+  </data>
+  <data name="percentageMustBeLessThanOrEqualTo100" xml:space="preserve">
+    <value>The percentage must be less than or equal to 100</value>
+  </data>
+  <data name="AmountMustBeEmptyForPercentageOffers" xml:space="preserve">
+    <value>Amount must be empty for percentage offers</value>
+  </data>
+  <data name="GradeIdConditionValueMustBeAGuidOrGuidList" xml:space="preserve">
+    <value>Grade Id condition value must be a GUID or GUID list</value>
+  </data>
+  <data name="AmountValueMustBeDecimalOr'min|max'" xml:space="preserve">
+    <value>Amount value must be decimal or 'min|max'</value>
+  </data>
+  <data name="PaymentMethodIdValueMustBeAGuid" xml:space="preserve">
+    <value>Payment method Id value must be a GUID </value>
+  </data>
+  <data name="PaymentDateValueMustBeAValidDate(e.g., 2026-02-01)" xml:space="preserve">
+    <value>Payment date value must be a valid date (e.g., 2026-02-01)</value>
+  </data>
+  <data name="BooleanConditionValueMustBe(true/false)" xml:space="preserve">
+    <value>Boolean condition value must be true/false</value>
+  </data>
+  <data name="DuplicateConditionsAren'tAllowed" xml:space="preserve">
+    <value>Duplicate conditions aren't allowed</value>
+  </data>
+  <data name="BOOK_NOT_FOUND" xml:space="preserve">
+    <value>Book not found</value>
+  </data>
+  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
+    <value>Percentage mustn't be provided when distribution type is equal</value>
+  </data>
+  <data name="REQUESTTEXT_REQUIRED" xml:space="preserve">
+    <value>Request text required</value>
+  </data>
+  <data name="REJECTIONREASON_REQUIRED" xml:space="preserve">
+    <value>Rejection reason required</value>
+  </data>
+  <data name="SchoolWithNameAlreadyExists" xml:space="preserve">
+    <value>A school with Name already exists</value>
+  </data>
+  <data name="ApplicationFeaturesIdNOT_FOUND" xml:space="preserve">
+    <value>Application features Id not found</value>
+  </data>
+  <data name="FacilitiesNOT_FOUND" xml:space="preserve">
+    <value>Facilities not found</value>
+  </data>
+  <data name="FoundingDateCannotBeInTheFuture" xml:space="preserve">
+    <value>Founding date cannot be in the future</value>
+  </data>
+  <data name="IBAN_REQUIRED" xml:space="preserve">
+    <value>IBAN required</value>
+  </data>
+  <data name="InvalidIBANFormatForTheProvidedCountries" xml:space="preserve">
+    <value>Invalid IBAN format for the provided countries</value>
+  </data>
+  <data name="ThisIBANIsAlreadyUsedByAnotherSchool" xml:space="preserve">
+    <value>This IBAN is already used by another school</value>
+  </data>
+  <data name="ACCOUNT_NUMBER_REQUIRED" xml:space="preserve">
+    <value>Account number required</value>
+  </data>
+  <data name="AccountNumberMustContainOnlyDigits(6-20 length)" xml:space="preserve">
+    <value>Account number must contain only digits (6-20 length)</value>
+  </data>
+  <data name="InvalidEmailFormat" xml:space="preserve">
+    <value>Invalid email format</value>
+  </data>
+  <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
+    <value>Phone number invalid format</value>
+  </data>
+  <data name="WebsiteMustStartWith(http:// or https://)" xml:space="preserve">
+    <value>Website must start with (http:// or https://)</value>
   </data>
 </root>

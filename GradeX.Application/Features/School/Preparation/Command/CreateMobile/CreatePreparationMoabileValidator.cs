@@ -1,17 +1,10 @@
-﻿using GradeX.Application.Features.School.Preparation.Command.Create;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GradeX.Application.Features.School.Preparation.Command.CreateMobile
+﻿namespace GradeX.Application.Features.School.Preparation.Command.CreateMobile
 {
     internal class CreatePreparationMoabileValidator : AbstractValidator<CreatePreparationMoabileCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreatePreparationMoabileValidator(IUnitOfWork unitOfWork)
+        public CreatePreparationMoabileValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
 
         {
             _unitOfWork = unitOfWork;
@@ -22,14 +15,14 @@ namespace GradeX.Application.Features.School.Preparation.Command.CreateMobile
 
                 return entity != null;
 
-            }).WithMessage("SchoolNotFound")
+            }).WithMessage(_localizer["SCHOOL_NOT_FOUND"])
            .Must(s =>
            {
                var entity = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.GradeId).FirstOrDefault();
 
                return entity != null;
 
-           }).WithMessage("GradeNotFound")
+           }).WithMessage(_localizer["GRADE_NOT_FOUND"])
            .Must(s =>
            {
                if (s.Request.BookId == null)
@@ -40,14 +33,14 @@ namespace GradeX.Application.Features.School.Preparation.Command.CreateMobile
 
                return entity != null;
 
-           }).WithMessage("BookNotFound")
+           }).WithMessage(_localizer["BOOK_NOT_FOUND"])
            .Must(s =>
            {
                var entity = _unitOfWork.Repository<Domain.Entities.Education.Material>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.MaterialId).FirstOrDefault();
 
                return entity != null;
 
-           }).WithMessage("MaterialNotFound")
+           }).WithMessage(_localizer["MATERIAL_NOT_FOUND"])
            .Must(s =>
            {
                if (s.Request.ClassRoomIds == null || !s.Request.ClassRoomIds.Any())
@@ -61,8 +54,8 @@ namespace GradeX.Application.Features.School.Preparation.Command.CreateMobile
 
                return count == s.Request.ClassRoomIds.Count;
            })
-          .WithMessage("OneOrMoreClassRoomsNotFound");
+          .WithMessage(_localizer["CLASSROOM_NOT_FOUND"]);
         }
     }
-  
+
 }

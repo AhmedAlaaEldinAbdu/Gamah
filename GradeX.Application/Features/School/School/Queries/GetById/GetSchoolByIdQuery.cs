@@ -5,7 +5,7 @@
         public Guid Id { get; set; }
     }
 
-    public class GetSchoolByIdQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetSchoolByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetSchoolByIdQuery, Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(GetSchoolByIdQuery request, CancellationToken cancellationToken)
@@ -15,7 +15,7 @@
                 .FirstOrDefaultAsync(s => s.Id == request.Id, cancellationToken);
 
             if (school == null)
-                return Ardalis.Result.Result.NotFound("SCHOOL_NOT_FOUND");
+                return Ardalis.Result.Result.NotFound(_localizer["SCHOOL_NOT_FOUND"]);
 
             var dto = new GetAllSchoolDto
             {
@@ -103,7 +103,7 @@
                 }).ToList()
             };
 
-            return Ardalis.Result.Result.Success(dto, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(dto, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

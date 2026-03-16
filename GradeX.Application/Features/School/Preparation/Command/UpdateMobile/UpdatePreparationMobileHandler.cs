@@ -4,7 +4,8 @@ using GradeX.Application.Features.School.Preparation.Query.GetByIdMobile;
 namespace GradeX.Application.Features.School.Preparation.Command.UpdateMobile
 {
     public class UpdatePreparationMobileHandler(
-        IUnitOfWork _unitOfWork, IMediator _mediator, IUploadService _uploadService, IMapper _mapper)
+        IUnitOfWork _unitOfWork, IMediator _mediator, IUploadService _uploadService, IMapper _mapper
+        , IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdatePreparationMobileCommand, TeacherResponseResult<Preparation.Dto.GetPreparationByIdMobileDto>>
     {
         public async Task<TeacherResponseResult<GetPreparationByIdMobileDto>> Handle(UpdatePreparationMobileCommand request, CancellationToken cancellationToken)
@@ -51,7 +52,7 @@ namespace GradeX.Application.Features.School.Preparation.Command.UpdateMobile
             _unitOfWork.Commit();
 
             var result = await _mediator.Send(new GetPreparationByIdMobileQuery(entity.Id));
-            return TeacherResponseResult<GetPreparationByIdMobileDto>.Success(result.Data, "UPDATED_SUCCESSFULLY");
+            return TeacherResponseResult<GetPreparationByIdMobileDto>.Success(result.Data, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

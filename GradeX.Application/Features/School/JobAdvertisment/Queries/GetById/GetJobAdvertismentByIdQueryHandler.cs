@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetById
 {
-    public class GetJobAdvertismentByIdQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetJobAdvertismentByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetJobAdvertismentByIdQuery, ResponseResult<JobAdvertismentDto>>
     {
         public async Task<ResponseResult<JobAdvertismentDto>> Handle(GetJobAdvertismentByIdQuery request, CancellationToken cancellationToken)
@@ -105,10 +105,10 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetById
                             .FirstOrDefaultAsync(cancellationToken);
 
                 if (entity == null)
-                    return ResponseResult<JobAdvertismentDto>.Error("NOT_FOUND");
+                    return ResponseResult<JobAdvertismentDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<JobAdvertismentDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<JobAdvertismentDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

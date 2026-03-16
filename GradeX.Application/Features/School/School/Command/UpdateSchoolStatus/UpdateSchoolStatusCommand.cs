@@ -7,7 +7,7 @@
         public string? RejectionReason { get; set; }
     }
 
-    public class UpdateSchoolStatusCommandHandler(IUnitOfWork _unitOfWork)
+    public class UpdateSchoolStatusCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdateSchoolStatusCommand, Ardalis.Result.Result<string>>
     {
         public async Task<Ardalis.Result.Result<string>> Handle(UpdateSchoolStatusCommand request, CancellationToken cancellationToken)
@@ -16,10 +16,10 @@
                 .GetByIdAsync(request.SchoolId);
 
             if (school == null)
-                return Ardalis.Result.Result.NotFound("NOT_FOUND");
+                return Ardalis.Result.Result.NotFound(_localizer["NOT_FOUND"]);
 
             if (request.SchoolStatus == Domain.Enums.SchoolStatus.Reject && string.IsNullOrWhiteSpace(request.RejectionReason))
-                return Ardalis.Result.Result.Error("REJECTIONREASON_REQUIRED");
+                return Ardalis.Result.Result.Error(_localizer["REJECTIONREASON_REQUIRED"]);
 
             (school.SchoolStatus, school.IsDeleted, school.RejectionReason) = request.SchoolStatus switch
             {
@@ -32,7 +32,7 @@
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return Ardalis.Result.Result.Success<string>("UPDATED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success<string>(_localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

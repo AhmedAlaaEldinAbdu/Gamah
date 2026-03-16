@@ -1,13 +1,9 @@
-﻿
-
-using GradeX.Application.Features.School.Preparation.Dto;
-using GradeX.Application.Features.School.Preparation.Query.GetById;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
+﻿using GradeX.Application.Features.School.Preparation.Dto;
 
 namespace GradeX.Application.Features.School.Preparation.Query.GetByIdMobile
 {
-    public class GetPreparationByIdMobileHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage) :
+    public class GetPreparationByIdMobileHandler(
+        IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetPreparationByIdMobileQuery, TeacherResponseResult<Preparation.Dto.GetPreparationByIdMobileDto>>
     {
         public async Task<TeacherResponseResult<GetPreparationByIdMobileDto>> Handle(GetPreparationByIdMobileQuery request, CancellationToken cancellationToken)
@@ -22,7 +18,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetByIdMobile
                     PreparationNumber = x.PreparationNumber,
                     BookName = x.Book.Name,
                     GradeId = x.GradeId,
-                    GradeName= lang.Localize(
+                    GradeName = lang.Localize(
                             x.Grade.NameAr,
                             x.Grade.NameEn),
                     Content = x.Content,
@@ -33,7 +29,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetByIdMobile
                             x.Material.NameEn),
                     PreparationDate = x.PreparationDate,
                     ToPage = x.ToPage,
-                    Topic= x.Topic,
+                    Topic = x.Topic,
                     SchoolBrancheId = x.SchoolBrancheId ?? Guid.Empty,
                     ClassRooms = x.PreparationClassRooms.Select(x => new PreparationClassRoomMobileDto()
                     {
@@ -56,7 +52,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetByIdMobile
 
 
 
-            return TeacherResponseResult<GetPreparationByIdMobileDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetPreparationByIdMobileDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

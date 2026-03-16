@@ -74,46 +74,43 @@
                                         .ExistsAsync(id))
                                 .WithMessage(_localizer["InvalidMaterial"]);
                         })
-                        .When(x => x.CreateJobAdvertismentDto?.JobAdvertismentMaterialDto != null)
-                        .OverridePropertyName(_localizer["JobAdvertismentMaterialDto"]);
+                        .When(x => x.CreateJobAdvertismentDto?.JobAdvertismentMaterialDto != null);
 
                     // النوع الإداري
                     RuleFor(x => x.CreateJobAdvertismentDto.LKAdministrativePositionId)
-                        .NotEmpty().WithMessage(_localizer["AdministrativePositionIsRequired"])
+                        .NotEmpty().WithMessage(_localizer["AdministrativePositionRequired"])
                         .MustAsync(async (id, cancellation) =>
                             await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKAdministrativePosition>()
                                 .ExistsAsync(id.Value))
                         .When(x => x.CreateJobAdvertismentDto.QualificationType == QualificationType.Administrative)
-                        .WithMessage(_localizer["InvalidAdministrativePositionId"]);
+                        .WithMessage(_localizer["InvalidAdministrativePosition"]);
 
                     // النوع التعليمي
                     RuleFor(x => x.CreateJobAdvertismentDto.LKTeacherLevelId)
-                        .NotEmpty().WithMessage(_localizer["TeacherLevelIsRequired"])
+                        .NotEmpty().WithMessage(_localizer["TeacherLevelRequired"])
                         .MustAsync(async (id, cancellation) =>
                             await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKTeacherLevel>()
                                 .ExistsAsync(id.Value))
                         .When(x => x.CreateJobAdvertismentDto.QualificationType == QualificationType.Teaching)
-                        .WithMessage(_localizer["InvalidTeacherLevelId"]);
+                        .WithMessage(_localizer["InvalidTeacherLevel"]);
 
                     // المهارات التقنية
                     RuleForEach(x => x.CreateJobAdvertismentDto.JobAdvertismentTechnicalSkillsDto)
                         .ChildRules(ts =>
                         {
                             ts.RuleFor(t => t.TechnicalAppName)
-                                .NotEmpty().WithMessage(_localizer["TechnicalSkillNameIsRequired"]);
+                                .NotEmpty().WithMessage(_localizer["TechnicalSkillNameRequired"]);
                         })
-                        .When(x => x.CreateJobAdvertismentDto?.JobAdvertismentTechnicalSkillsDto != null)
-                        .OverridePropertyName(_localizer["JobAdvertismentTechnicalSkillsDto"]);
+                        .When(x => x.CreateJobAdvertismentDto?.JobAdvertismentTechnicalSkillsDto != null);
 
                     // المهارات الشخصية
                     RuleForEach(x => x.CreateJobAdvertismentDto.JobAdvertismentPersonalSkillsDto)
                         .ChildRules(ps =>
                         {
                             ps.RuleFor(p => p.PersonalSkillName)
-                                .NotEmpty().WithMessage(_localizer["PersonalSkillNameIsRequired"]);
+                                .NotEmpty().WithMessage(_localizer["PersonalSkillNameRequired"]);
                         })
-                        .When(x => x.CreateJobAdvertismentDto?.JobAdvertismentPersonalSkillsDto != null)
-                        .OverridePropertyName(_localizer["JobAdvertismentPersonalSkillsDto"]);
+                        .When(x => x.CreateJobAdvertismentDto?.JobAdvertismentPersonalSkillsDto != null);
 
                     // الدول عند تحديد جنسية معينة
                     RuleFor(x => x.CreateJobAdvertismentDto.JobAdvertisementCountryDto)

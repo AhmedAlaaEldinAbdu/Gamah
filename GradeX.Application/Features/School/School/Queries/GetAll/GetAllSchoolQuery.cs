@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public string? Neighborhood { get; set; }
     }
 
-    public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllSchoolQuery, Result<GetAllSchoolResponseDto>>
     {
         public async Task<Result<GetAllSchoolResponseDto>> Handle(GetAllSchoolQuery request, CancellationToken cancellationToken)
@@ -151,7 +151,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 .ToListAsync(cancellationToken);
 
             if (schools == null || !schools.Any())
-                return Result.NotFound("NOT_FOUND");
+                return Result.NotFound(_localizer["NOT_FOUND"]);
 
             var response = new GetAllSchoolResponseDto
             {
@@ -162,7 +162,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 PageSize = request.PageSize
             };
 
-            return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Result.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }
