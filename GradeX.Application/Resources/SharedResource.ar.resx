@@ -168,9 +168,6 @@
   <data name="OTP_CONFIRMED" xml:space="preserve">
     <value>تم تأكيد رمز التحقق</value>
   </data>
-  <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
-    <value>تنسيق رقم الهاتف غير صالح</value>
-  </data>
   <data name="PHONE_NUMBER_REQUIRED" xml:space="preserve">
     <value>رقم الهاتف مطلوب</value>
   </data>
@@ -858,13 +855,178 @@
   <data name="InstallmentsCountRequired" xml:space="preserve">
     <value>عدد الأقساط مطلوب</value>
   </data>
-  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
-    <value>لا يجب تقديم النسبة المئوية عندما يكون نوع التوزيع متساوياً</value>
-  </data>
   <data name="LESSON_REQUIRED" xml:space="preserve">
     <value>الدرس مطلوب</value>
   </data>
   <data name="LKSchoolStageNotFound" xml:space="preserve">
     <value>لم يتم العثور على المرحلة التعليمية</value>
+  </data>
+  <data name="WorkEndTimeMustBeAfterWorkStartTime" xml:space="preserve">
+    <value>يجب أن يكون وقت انتهاء العمل بعد وقت بدء العمل</value>
+  </data>
+  <data name="AdvertisementEndDateMustBeAfterAdvertisementStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ انتهاء الإعلان بعد تاريخ بدء الإعلان</value>
+  </data>
+  <data name="NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate" xml:space="preserve">
+    <value>يُشترط تحديد تاريخ فترة الإشعار عند تحديد تاريخ فترة الإشعار</value>
+  </data>
+  <data name="MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate" xml:space="preserve">
+    <value>يجب أن يكون الحد الأقصى للراتب أكبر من الحد الأدنى للراتب عندما يكون الراتب تقريبيًا</value>
+  </data>
+  <data name="MinimumSalaryIsRequiredWhenSalaryIsApproximate" xml:space="preserve">
+    <value>يُشترط الحد الأدنى للأجور عندما يكون الراتب تقريبيًا</value>
+  </data>
+  <data name="YouMustSelectCountriesWhenNationalityIsDeterminNationality" xml:space="preserve">
+    <value>يجب عليك اختيار البلدان عند تحديد الجنسية</value>
+  </data>
+  <data name="PersonalSkillNameRequired" xml:space="preserve">
+    <value>اسم المهارة الشخصية مطلوب</value>
+  </data>
+  <data name="TechnicalSkillNameRequired" xml:space="preserve">
+    <value>اسم المهارة التقنية مطلوب</value>
+  </data>
+  <data name="InvalidTeacherLevel" xml:space="preserve">
+    <value>منصب المعلم غير صالح</value>
+  </data>
+  <data name="TeacherLevelRequired" xml:space="preserve">
+    <value>منصب المعلم مطلوب</value>
+  </data>
+  <data name="InvalidAdministrativePosition" xml:space="preserve">
+    <value>منصب إداري غير صالح</value>
+  </data>
+  <data name="InvalidMaterial" xml:space="preserve">
+    <value>المادة غير صالحة</value>
+  </data>
+  <data name="MaterialRequired" xml:space="preserve">
+    <value>المادة مطلوبة</value>
+  </data>
+  <data name="InvalidSchoolBranch" xml:space="preserve">
+    <value>فرع المدرسة غير صالح</value>
+  </data>
+  <data name="JobNameRequired" xml:space="preserve">
+    <value>اسم الوظيفة مطلوب</value>
+  </data>
+  <data name="CreateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>إنشاء إعلان وظيفة مطلوب</value>
+  </data>
+  <data name="JobResponsibilitiesEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>يجب أن تكون مسؤوليات الوظيفية باللغة الإنجليزية</value>
+  </data>
+  <data name="JobResponsibilitiesEn_REQUIRED" xml:space="preserve">
+    <value>المسؤوليات الوظيفية باللغة الإنجليزية مطلوبة</value>
+  </data>
+  <data name="JobResponsibilities_MUST_BE_ARABIC" xml:space="preserve">
+    <value>مسؤوليات الوظيفة يجب أن تكون باللغة العربية</value>
+  </data>
+  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
+    <value>المسؤوليات الوظيفية باللغة العربية مطلوبة</value>
+  </data>
+  <data name="JobDescriptionEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>وصف الوظيفة باللغة الإنجليزية يجب أن تكون باللغة الإنجليزية</value>
+  </data>
+  <data name="JobDescriptionEn_REQUIRED" xml:space="preserve">
+    <value>وصف الوظيفة باللغة الإنجليزية مطلوب</value>
+  </data>
+  <data name="JobDescription_MUST_BE_ARABIC" xml:space="preserve">
+    <value>يجب أن يكون وصف الوظيفة باللغة العربية</value>
+  </data>
+  <data name="JobDescription_REQUIRED" xml:space="preserve">
+    <value>وصف الوظيفة باللغة العربية مطلوب</value>
+  </data>
+  <data name="NoticePeriodDateCannotBeInThePast" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ فترة الإشعار في الماضي</value>
+  </data>
+  <data name="UpdateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>تحديث إعلان الوظيفة مطلوب</value>
+  </data>
+  <data name="StartDateMustBeBeforeEndDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ البدء قبل تاريخ الانتهاء</value>
+  </data>
+  <data name="AmountIsRequiredForAmountOffers" xml:space="preserve">
+    <value>المبلغ مطلوب لعروض المبلغ</value>
+  </data>
+  <data name="AmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>يجب أن يكون المبلغ أكبر من صفر</value>
+  </data>
+  <data name="PercentageMustBeEmptyOrAmountOffers" xml:space="preserve">
+    <value>يجب أن تكون خانة النسبة المئوية فارغة أو أن يكون المبلغ معروضًا</value>
+  </data>
+  <data name="PercentageIsRequiredForPercentageOffers" xml:space="preserve">
+    <value>النسبة المئوية مطلوبة لعروض النسبة المئوية</value>
+  </data>
+  <data name="PercentageMustBeGreaterThanZero" xml:space="preserve">
+    <value>يجب أن تكون النسبة المئوية أكبر من الصفر</value>
+  </data>
+  <data name="percentageMustBeLessThanOrEqualTo100" xml:space="preserve">
+    <value>يجب أن تكون النسبة المئوية أقل من أو تساوي 100</value>
+  </data>
+  <data name="AmountMustBeEmptyForPercentageOffers" xml:space="preserve">
+    <value>يجب أن يكون حقل المبلغ فارغًا للاستفادة من عروض النسبة المئوية</value>
+  </data>
+  <data name="GradeIdConditionValueMustBeAGuidOrGuidList" xml:space="preserve">
+    <value>يجب أن تكون قيمة شرط GradeId عبارة عن GUID أو قائمة GUID</value>
+  </data>
+  <data name="AmountValueMustBeDecimalOr'min|max'" xml:space="preserve">
+    <value>يجب أن تكون قيمة المبلغ عشرية أو 'min|max'</value>
+  </data>
+  <data name="PaymentMethodIdValueMustBeAGuid" xml:space="preserve">
+    <value>يجب أن تكون قيمة معرف طريقة الدفع فريدة (GUID)</value>
+  </data>
+  <data name="PaymentDateValueMustBeAValidDate(e.g., 2026-02-01)" xml:space="preserve">
+    <value>يجب أن تكون قيمة تاريخ الدفع تاريخًا صالحًا (على سبيل المثال، 2026-02-01)</value>
+  </data>
+  <data name="BooleanConditionValueMustBe(true/false)" xml:space="preserve">
+    <value>يجب أن تكون قيمة الشرط المنطقي صحيحة/خاطئة</value>
+  </data>
+  <data name="DuplicateConditionsAren'tAllowed" xml:space="preserve">
+    <value>لا يُسمح بتكرار الشروط</value>
+  </data>
+  <data name="BOOK_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الكتاب</value>
+  </data>
+  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
+    <value>لا يجب تقديم النسبة المئوية عندما يكون نوع التوزيع متساوياً</value>
+  </data>
+  <data name="REQUESTTEXT_REQUIRED" xml:space="preserve">
+    <value>نص الطلب مطلوب</value>
+  </data>
+  <data name="REJECTIONREASON_REQUIRED" xml:space="preserve">
+    <value>سبب الرفض مطلوب</value>
+  </data>
+  <data name="SchoolWithNameAlreadyExists" xml:space="preserve">
+    <value>اسم المدرسة موجودة بالفعل</value>
+  </data>
+  <data name="ApplicationFeaturesIdNOT_FOUND" xml:space="preserve">
+    <value>معرف مميزات التطبيق غير موجود</value>
+  </data>
+  <data name="FacilitiesNOT_FOUND" xml:space="preserve">
+    <value>المرافق غير موجودة</value>
+  </data>
+  <data name="FoundingDateCannotBeInTheFuture" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ التأسيس في المستقبل</value>
+  </data>
+  <data name="IBAN_REQUIRED" xml:space="preserve">
+    <value>رقم الحساب المصرفي الدولي (IBAN) مطلوب</value>
+  </data>
+  <data name="InvalidIBANFormatForTheProvidedCountries" xml:space="preserve">
+    <value>تنسيق IBAN غير صالح للدول المذكورة</value>
+  </data>
+  <data name="ThisIBANIsAlreadyUsedByAnotherSchool" xml:space="preserve">
+    <value>هذا الرقم المصرفي الدولي (IBAN) مستخدم بالفعل من قبل مدرسة أخرى</value>
+  </data>
+  <data name="ACCOUNT_NUMBER_REQUIRED" xml:space="preserve">
+    <value>رقم الحساب مطلوب</value>
+  </data>
+  <data name="AccountNumberMustContainOnlyDigits(6-20 length)" xml:space="preserve">
+    <value>يجب أن يحتوي رقم الحساب على أرقام فقط (طولها من 6 إلى 20 رقمًا)</value>
+  </data>
+  <data name="InvalidEmailFormat" xml:space="preserve">
+    <value>تنسيق البريد الإلكتروني غير صالح</value>
+  </data>
+  <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
+    <value>تنسيق رقم الهاتف غير صالح</value>
+  </data>
+  <data name="WebsiteMustStartWith(http:// or https://)" xml:space="preserve">
+    <value>يجب أن يبدأ اسم الموقع الإلكتروني بـ http:// أو https://</value>
   </data>
 </root>

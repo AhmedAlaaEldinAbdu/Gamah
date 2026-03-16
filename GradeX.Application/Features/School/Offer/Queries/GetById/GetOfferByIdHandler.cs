@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Offers.Queries.GetById
 {
-    public class GetOfferByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetOfferByIdQuery, ResponseResult<OfferDto>>
+    public class GetOfferByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetOfferByIdQuery, ResponseResult<OfferDto>>
     {
 
 
@@ -41,10 +41,10 @@ namespace GradeX.Application.Features.Offers.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<OfferDto>.Error("NOT_FOUND");
+                    return ResponseResult<OfferDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<OfferDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<OfferDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

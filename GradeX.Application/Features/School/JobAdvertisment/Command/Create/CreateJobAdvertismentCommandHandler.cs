@@ -1,19 +1,19 @@
 ﻿using GradeX.Application.Features.School.JobAdvertisment.Dto;
 using GradeX.Application.Features.School.JobAdvertisment.Queries.GetById;
-using GradeX.Domain.Entities.School;
 
 namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
 {
     public class CreateJobAdvertismentCommandHandler(
         IUnitOfWork _unitOfWork,
-        IMediator _mediator)
+        IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreateJobAdvertismentCommand, ResponseResult<JobAdvertismentDto>>
     {
         public async Task<ResponseResult<JobAdvertismentDto>> Handle(
             CreateJobAdvertismentCommand request,
             CancellationToken cancellationToken)
         {
-            try {
+            try
+            {
                 var dto = request.CreateJobAdvertismentDto;
 
                 var job = new Domain.Entities.School.JobAdvertisement
@@ -113,12 +113,12 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Create
                 await _unitOfWork.CommitAsync();
 
                 var result = await _mediator.Send(new GetJobAdvertismentByIdQuery { Id = job.Id });
-                return ResponseResult<JobAdvertismentDto>.Success(result.Data);
+                return ResponseResult<JobAdvertismentDto>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
             }
             catch (Exception)
             {
                 throw;
             }
-            }
+        }
     }
 }
