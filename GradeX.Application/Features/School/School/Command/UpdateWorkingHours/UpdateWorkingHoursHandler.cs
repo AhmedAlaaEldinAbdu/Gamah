@@ -1,11 +1,7 @@
-﻿
-
-
-using GradeX.Domain.Entities.School;
-
-namespace GradeX.Application.Features.School.School.Command.UpdateWorkingHours
+﻿namespace GradeX.Application.Features.School.School.Command.UpdateWorkingHours
 {
-    public class UpdateWorkingHoursHandler(IUnitOfWork _unitOfWork) : IRequestHandler<UpdateWorkingHoursCommand, ResponseResult<Guid>>
+    public class UpdateWorkingHoursHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateWorkingHoursCommand, ResponseResult<Guid>>
     {
         public async Task<ResponseResult<Guid>> Handle(UpdateWorkingHoursCommand request, CancellationToken cancellationToken)
         {
@@ -13,7 +9,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateWorkingHours
 
             if (branch == null)
             {
-                return  ResponseResult<Guid>.Error("NotFound");
+                return ResponseResult<Guid>.Error(_localizer["NOT_FOUND"]);
             }
 
             branch.WorkingHoursFrom = request.Request.WorkingHoursFrom;
@@ -25,7 +21,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateWorkingHours
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return ResponseResult<Guid>.Success(branch.Id, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<Guid>.Success(branch.Id, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

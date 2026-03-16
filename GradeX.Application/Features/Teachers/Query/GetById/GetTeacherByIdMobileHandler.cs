@@ -1,15 +1,12 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
-using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Query.GetById
 {
     public class GetTeacherByIdMobileHandler(
         IUnitOfWork unitOfWork,
         UrlHelperService _urlHelperService, ICurrentLanguage _currentLanguage,
-        ICurrentUser _currentUser , IStringLocalizer<SharedResource> _localizer)
+        ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetTeacherByIdMobileQuery, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(

@@ -7,7 +7,7 @@ namespace GradeX.Application.Features.School.Preparation.Command.Create
     public class CreatePreparationValidator : AbstractValidator<CreatePreparationCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
-        public CreatePreparationValidator(IUnitOfWork unitOfWork) 
+        public CreatePreparationValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer) 
         {
             _unitOfWork = unitOfWork;
             RuleFor(s => s)
@@ -17,14 +17,14 @@ namespace GradeX.Application.Features.School.Preparation.Command.Create
 
                 return entity != null;
 
-            }).WithMessage("SchoolNotFound")
+            }).WithMessage(_localizer["SCHOOL_NOT_FOUND"])
        .Must(s =>
        {
            var entity = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.GradeId).FirstOrDefault();
 
            return entity != null;
 
-       }).WithMessage("GradeNotFound")
+       }).WithMessage(_localizer["GRADE_NOT_FOUND"])
            .Must(s =>
            {
                if (s.Request.BookId == null)
@@ -35,14 +35,14 @@ namespace GradeX.Application.Features.School.Preparation.Command.Create
 
                return entity != null;
 
-           }).WithMessage("BookNotFound")
+           }).WithMessage(_localizer["BOOK_NOT_FOUND"])
            .Must(s =>
            {
                var entity = _unitOfWork.Repository<Domain.Entities.Education.Material>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.MaterialId).FirstOrDefault();
 
                return entity != null;
 
-           }).WithMessage("MaterialNotFound")
+           }).WithMessage(_localizer["MATERIAL_NOT_FOUND"])
            .Must(s =>
            {
                if (s.Request.ClassRoomIds == null || !s.Request.ClassRoomIds.Any())
@@ -56,7 +56,7 @@ namespace GradeX.Application.Features.School.Preparation.Command.Create
 
                return count == s.Request.ClassRoomIds.Count;
            })
-          .WithMessage("OneOrMoreClassRoomsNotFound");
+          .WithMessage(_localizer["CLASSROOM_NOT_FOUND"]);
         }
     }
 }

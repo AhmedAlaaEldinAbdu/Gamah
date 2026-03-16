@@ -1,6 +1,7 @@
 ﻿namespace GradeX.Application.Features.School.School.Queries.GetFilter
 {
-    public class GetFilterSchoolHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetFilterSchoolQuery, ResponseResult<List<GetFilterSchoolDto>>>
+    public class GetFilterSchoolHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetFilterSchoolQuery, ResponseResult<List<GetFilterSchoolDto>>>
     {
         public async Task<ResponseResult<List<GetFilterSchoolDto>>> Handle(GetFilterSchoolQuery request, CancellationToken cancellationToken)
         {
@@ -30,9 +31,9 @@
 
 
             if (!items.Any())
-                return ResponseResult<List<GetFilterSchoolDto>>.Error("NOT_FOUND");
+                return ResponseResult<List<GetFilterSchoolDto>>.Error(_localizer["NOT_FOUND"]);
 
-            return ResponseResult<List<GetFilterSchoolDto>>.Success(items, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<List<GetFilterSchoolDto>>.Success(items, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

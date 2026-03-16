@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Offers.Queries.GetAll
 {
-    public class GetAllOfferHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllOffersQuery, ResponseResult<GetAllOfferDto>>
+    public class GetAllOfferHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllOffersQuery, ResponseResult<GetAllOfferDto>>
     {
 
 
@@ -40,7 +40,7 @@ namespace GradeX.Application.Features.Offers.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllOfferDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllOfferDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllOfferDto
@@ -52,7 +52,7 @@ namespace GradeX.Application.Features.Offers.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllOfferDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllOfferDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

@@ -1,25 +1,22 @@
-﻿
-
-
-using GradeX.Application.Features.School.Preparation.Dto;
-using System.Collections.Generic;
+﻿using GradeX.Application.Features.School.Preparation.Dto;
 
 namespace GradeX.Application.Features.School.Preparation.Query.GetAll
 {
-    public class GetAllPreparationsHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllPreparationsQuery, ResponseResult<GetAllPreparationsResponse>>
+    public class GetAllPreparationsHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllPreparationsQuery, ResponseResult<GetAllPreparationsResponse>>
     {
         public async Task<ResponseResult<GetAllPreparationsResponse>> Handle(GetAllPreparationsQuery request, CancellationToken cancellationToken)
         {
 
             var pagination = new PaginationResultDto();
             var list = _unitOfWork.Repository<Domain.Entities.School.Preparation>()
-                .GetAllAsNoTracking(x => 
+                .GetAllAsNoTracking(x =>
                 x.SchoolBrancheId == request.SchoolBranchId
                 && (request.Request.GradeId == null || x.GradeId == request.Request.GradeId)
                 && (string.IsNullOrEmpty(request.Request.Search) || x.Topic.Contains(request.Request.Search))
-                && (request.Request.ClassRoomId == null || x.PreparationClassRooms.Select(x=> x.ClassRoomId).ToList().Contains(request.Request.ClassRoomId ?? Guid.Empty))
+                && (request.Request.ClassRoomId == null || x.PreparationClassRooms.Select(x => x.ClassRoomId).ToList().Contains(request.Request.ClassRoomId ?? Guid.Empty))
                 && (request.Request.Date == null || x.PreparationDate == request.Request.Date)
-                 , request.Request.PageIndex , request.Request.PageSize ,ref pagination)
+                 , request.Request.PageIndex, request.Request.PageSize, ref pagination)
                 .Select(x => new PreparationDto()
                 {
                     Id = x.Id,
@@ -61,7 +58,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetAll
             foreach (var item in list)
             {
                 item.CreatedName = user.Where(x => x.UserId == item.Createdby.ToString()).Select(x => x.User.FullName).FirstOrDefault();
-             }
+            }
             var response = new GetAllPreparationsResponse()
             {
                 Preparations = list,
@@ -71,7 +68,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetAll
                 TotalItems = pagination.TotalItems,
             };
 
-            return ResponseResult<GetAllPreparationsResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllPreparationsResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

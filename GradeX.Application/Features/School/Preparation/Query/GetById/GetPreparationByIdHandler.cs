@@ -1,9 +1,8 @@
 ﻿using GradeX.Application.Features.School.Preparation.Dto;
-using System.Collections.Generic;
 
 namespace GradeX.Application.Features.School.Preparation.Query.GetById
 {
-    public class GetPreparationByIdHandler(IUnitOfWork _unitOfWork) : 
+    public class GetPreparationByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetPreparationByIdQuery, ResponseResult<Preparation.Dto.PreparationDto>>
     {
         public async Task<ResponseResult<PreparationDto>> Handle(GetPreparationByIdQuery request, CancellationToken cancellationToken)
@@ -29,7 +28,7 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetById
                     ToPage = x.ToPage,
 
                     SchoolBrancheId = x.SchoolBrancheId ?? Guid.Empty,
-                    ClassRooms = x.PreparationClassRooms.Select(x=> new PreparationClassRoomDto()
+                    ClassRooms = x.PreparationClassRooms.Select(x => new PreparationClassRoomDto()
                     {
                         Id = x.Id,
                         ClassRoomId = x.ClassRoomId,
@@ -40,16 +39,16 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetById
                     {
                         Id = at.Id,
                         FileName = at.FileName,
-                        FilePath   = at.FilePath,
+                        FilePath = at.FilePath,
                     }).ToList(),
                     Createdby = x.CreatedById,
 
                 })
                 .FirstOrDefault();
 
-            
 
-            return ResponseResult<PreparationDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+
+            return ResponseResult<PreparationDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }
