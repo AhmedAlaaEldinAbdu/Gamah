@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
         public async Task<ResponseResult<TuitionFeesDto>> Handle(CreateTuitionFeeCommand request, CancellationToken cancellationToken)
         {
 
-            var validator = new CreateTuitionFeeValidator(_unitOfWork);
+            var validator = new CreateTuitionFeeValidator(_unitOfWork,_localizer);
             var validation = validator.Validate(request.Request);
             if (!validation.IsValid)
             {
