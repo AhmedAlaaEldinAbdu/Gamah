@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.Edit
     public class EditLessonCommandHandler(
         IUnitOfWork _unitOfWork,
         IUploadService _uploadService,
-        IMediator _mediator)
+        IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<EditLessonCommand, ResponseResult<List<LessonDto>>>
     {
         public async Task<ResponseResult<List<LessonDto>>> Handle(
@@ -129,7 +129,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.Edit
             }
 
             return ResponseResult<List<LessonDto>>
-                .Success(resultList, "UPDATED_SUCCESSFULLY");
+                .Success(resultList, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

@@ -4,7 +4,7 @@ using GradeX.Application.Features.School.Lessons.Queries.GetById;
 namespace GradeX.Application.Features.School.Lessons.Command.Insert
 {
     public class InsertLessonCommandHandler(
-        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator)
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<InsertLessonCommand, ResponseResult<LessonDto>>
     {
         public async Task<ResponseResult<LessonDto>> Handle(InsertLessonCommand request, CancellationToken cancellationToken)
@@ -83,7 +83,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
 
             var result = await _mediator.Send(new GetLessonByIdQuery { Id = entity.Id });
 
-            return Ardalis.Result.Result.Success(result, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(result, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

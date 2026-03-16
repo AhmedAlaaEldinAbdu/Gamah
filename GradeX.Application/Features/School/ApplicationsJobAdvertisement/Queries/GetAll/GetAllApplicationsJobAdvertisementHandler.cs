@@ -1,13 +1,9 @@
 ﻿using GradeX.Application.Common.Helpers;
 using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
-using GradeX.Application.Helpers;
-using GradeX.Domain.Entities.Teachers;
-using NPOI.SS.Formula.Functions;
-using Org.BouncyCastle.Asn1.Ocsp;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetAll
 {
-    public class GetAllApplicationsJobAdvertisementHandler(IUnitOfWork _unitOfWork)
+    public class GetAllApplicationsJobAdvertisementHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllApplicationsJobAdvertisementQuery, ResponseResult<GetAllApplicationsJobAdvertisementDto>>
     {
         public async Task<ResponseResult<GetAllApplicationsJobAdvertisementDto>> Handle(
@@ -89,7 +85,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                 .ToList();
 
             if (!list.Any())
-                return ResponseResult<GetAllApplicationsJobAdvertisementDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllApplicationsJobAdvertisementDto>.Error(_localizer["NOT_FOUND"]);
 
             // =========================
             // 2️⃣ حساب ExperienceYears بدون تكرار
@@ -115,7 +111,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                     .ToList();
 
                 pagination.TotalItems = list.Count;
-                pagination.TotalPages  = (int)Math.Ceiling(list.Count / (double)pagination.PageSize);
+                pagination.TotalPages = (int)Math.Ceiling(list.Count / (double)pagination.PageSize);
             }
 
             // =========================
@@ -131,7 +127,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
             };
 
             return ResponseResult<GetAllApplicationsJobAdvertisementDto>
-                .Success(response, "RETRIEVED_SUCCESSFULLY");
+                .Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

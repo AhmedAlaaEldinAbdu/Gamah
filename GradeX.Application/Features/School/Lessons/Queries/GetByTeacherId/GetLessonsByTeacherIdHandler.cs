@@ -1,11 +1,9 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.School.Lessons.Dto;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
 {
-    public class GetLessonsByTeacherIdHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage) :
+    public class GetLessonsByTeacherIdHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetLessonsByTeacherIdQuery, TeacherResponseResult<GetLessonsByTeacherIdResponse>>
     {
         public async Task<TeacherResponseResult<GetLessonsByTeacherIdResponse>> Handle(GetLessonsByTeacherIdQuery request, CancellationToken cancellationToken)
@@ -22,13 +20,13 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
 
             if (teacher == null)
             {
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
             }
 
             var lessonsQuery = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
               .GetAllAsTracking(x =>
                 x.TeacherId == request.TeacherId &&
-                  x.SchoolBranchesId == teacher.SchoolBrancheId  &&
+                  x.SchoolBranchesId == teacher.SchoolBrancheId &&
                   x.Date.HasValue &&
                   x.Date.Value.Date == date.Date
               );
@@ -46,9 +44,9 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                 {
                     LessonId = x.Id,
                     MaterialId = x.MaterialId,
-                    MaterialName = lang.Localize(
-                            x.Material.Name,
-                            x.Material.NameEn),
+                    MaterialName = lang.Localize(x.Material.Name, x.Material.NameEn),
+                    ClassroomId = x.ClassroomId ?? Guid.Empty,
+                    ClassroomName = lang.Localize(x.Classroom.Name ?? "", x.Classroom.NameEn ?? ""),
                     StartTime = x.StartTime,
                     EndTime = x.EndTime,
                     Date = x.Date,
@@ -67,7 +65,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                 .FirstOrDefault();
 
             if (calendar == null)
-                return TeacherResponseResult<GetLessonsByTeacherIdResponse>.Success(response , "RETRIEVED_SUCCESSFULLY");
+                return TeacherResponseResult<GetLessonsByTeacherIdResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
             #endregion
 
@@ -82,7 +80,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
             #endregion
 
 
-            return TeacherResponseResult<GetLessonsByTeacherIdResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetLessonsByTeacherIdResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
 
         }

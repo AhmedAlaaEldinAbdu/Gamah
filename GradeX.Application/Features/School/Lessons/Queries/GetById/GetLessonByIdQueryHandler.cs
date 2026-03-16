@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetById
 {
-    public class GetLessonByIdQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetLessonByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetLessonByIdQuery, ResponseResult<LessonDto>>
     {
         public Task<ResponseResult<LessonDto>> Handle(GetLessonByIdQuery request, CancellationToken cancellationToken)
@@ -50,9 +50,9 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetById
                 })
                 .FirstOrDefault();
             if (entity == null)
-                return Task.FromResult(ResponseResult<LessonDto>.Error("NOT_FOUND"));
+                return Task.FromResult(ResponseResult<LessonDto>.Error(_localizer["NOT_FOUND"]));
 
-            return Task.FromResult(ResponseResult<LessonDto>.Success(entity, "RETRIEVED_SUCCESSFULLY"));
+            return Task.FromResult(ResponseResult<LessonDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]));
         }
     }
 }

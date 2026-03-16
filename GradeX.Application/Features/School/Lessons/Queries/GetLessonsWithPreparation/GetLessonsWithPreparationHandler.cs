@@ -1,14 +1,10 @@
-﻿
-using GradeX.Application.Common.Response;
-using GradeX.Application.Common.Response.Exceptions;
+﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.School.Lessons.Dto;
-using GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPreparation
 {
-    public class GetLessonsWithPreparationHandler(IUnitOfWork _unitOfWork , ICurrentLanguage _currentLanguage) :
+    public class GetLessonsWithPreparationHandler(IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage
+        , IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetLessonsWithPreparationQuery, TeacherResponseResult<GetLessonsWithPreparationResponse>>
     {
         public async Task<TeacherResponseResult<GetLessonsWithPreparationResponse>> Handle(GetLessonsWithPreparationQuery request, CancellationToken cancellationToken)
@@ -18,7 +14,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
             var date = request.Request.Date?.Date ?? DateTime.Now.Date;
             var time = request.Request.Time;
             var dayOfWeek = (Days)date.DayOfWeek;
-            var response = new GetLessonsWithPreparationResponse(); 
+            var response = new GetLessonsWithPreparationResponse();
             var teacher = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
              .GetAllAsTracking(x => x.Id == request.TeacherId)
              .Include(x => x.TeacherAssignments)
@@ -26,7 +22,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
 
             if (teacher == null)
             {
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
             }
 
             var lessonsQuery = _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>()
@@ -36,7 +32,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                   x.Date.HasValue &&
                   x.Date.Value.Date == date.Date &&
                   (request.Request.GradeId == null || x.GradeId == request.Request.GradeId) &&
-                  (request.Request.ClassroomId == null || x.ClassroomId == request.Request.ClassroomId) 
+                  (request.Request.ClassroomId == null || x.ClassroomId == request.Request.ClassroomId)
               );
             if (time.HasValue)
             {
@@ -64,7 +60,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
             {
                 var preparation = _unitOfWork.Repository<Domain.Entities.School.Preparation>()
                     .GetAllAsNoTracking(x => x.SchoolBrancheId == teacher.SchoolBrancheId && x.MaterialId == lesson.MaterialId && x.PreparationDate.Date == date)
-                    .Select(p=> new LessonPreparationDto()
+                    .Select(p => new LessonPreparationDto()
                     {
                         BookId = p.BookId,
                         PreparationDate = p.PreparationDate,
@@ -72,9 +68,9 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                         ToPage = p.ToPage,
                         FromPage = p.FromPage,
                         Topic = p.Topic,
-                        BookName = p.Book.Name ??"",
+                        BookName = p.Book.Name ?? "",
                         PreparationNumber = p.PreparationNumber,
-                        Attachments = p.Attachments.Select(x=> new Preparation.Dto.PreparationAttachmentDto()
+                        Attachments = p.Attachments.Select(x => new Preparation.Dto.PreparationAttachmentDto()
                         {
                             FileName = x.FileName,
                             FilePath = x.FilePath,
@@ -82,8 +78,8 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                         }).ToList(),
                     })
                     .FirstOrDefault();
-                lesson.Preparation = preparation;   
-             }
+                lesson.Preparation = preparation;
+            }
 
             response.Lessons.AddRange(lessons);
             #region Academic Calendar
@@ -97,7 +93,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                 .FirstOrDefault();
 
             if (calendar == null)
-                return TeacherResponseResult<GetLessonsWithPreparationResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+                return TeacherResponseResult<GetLessonsWithPreparationResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
             #endregion
 
@@ -112,7 +108,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
             #endregion
 
 
-            return TeacherResponseResult<GetLessonsWithPreparationResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return TeacherResponseResult<GetLessonsWithPreparationResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

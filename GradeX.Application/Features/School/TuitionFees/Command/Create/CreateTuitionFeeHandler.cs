@@ -1,13 +1,11 @@
-﻿
-
-using GradeX.Application.Features.School.TuitionFees.Command.Create.Validation;
+﻿using GradeX.Application.Features.School.TuitionFees.Command.Create.Validation;
 using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetById;
-using GradeX.Domain.Entities.School;
 
 namespace GradeX.Application.Features.School.TuitionFees.Command.Create
 {
-    public class CreateTuitionFeeHandler(IUnitOfWork _unitOfWork , IMediator _mediator) : IRequestHandler<CreateTuitionFeeCommand, ResponseResult<TuitionFeesDto>>
+    public class CreateTuitionFeeHandler(IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateTuitionFeeCommand, ResponseResult<TuitionFeesDto>>
     {
         public async Task<ResponseResult<TuitionFeesDto>> Handle(CreateTuitionFeeCommand request, CancellationToken cancellationToken)
         {
@@ -20,26 +18,26 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
                 return ResponseResult<TuitionFeesDto>.Error(errorMessage);
             }
             var existingEntity = _unitOfWork.Repository<Domain.Entities.School.TuitionFees>().GetAllAsNoTracking(x => !x.IsDeleted && x.SchoolBrancheId == request.Request.SchoolBrancheId && x.GradeId == request.Request.GradeId).FirstOrDefault();
-            if(existingEntity != null)
+            if (existingEntity != null)
             {
-                return ResponseResult<TuitionFeesDto>.Error("FeesHaveBeenAddedForThisGrade");
+                return ResponseResult<TuitionFeesDto>.Error(_localizer["FeesHaveBeenAddedForThisGrade"]);
             }
-            
+
             var entity = new Domain.Entities.School.TuitionFees()
             {
-                TuitionAmount = request.Request.TuitionAmount , 
-                GradeId = request.Request.GradeId ,
-                SchoolBrancheId = request.Request.SchoolBrancheId ,
+                TuitionAmount = request.Request.TuitionAmount,
+                GradeId = request.Request.GradeId,
+                SchoolBrancheId = request.Request.SchoolBrancheId,
             };
-            if(request.Request.TuitionFeesServicesDto != null)
+            if (request.Request.TuitionFeesServicesDto != null)
             {
                 // اضافة الخدمات التابعه للرسوم الدراسيه
                 foreach (var service in request.Request.TuitionFeesServicesDto)
                 {
                     var ser = new Domain.Entities.School.TuitionFeesService()
                     {
-                        NameAr = service.NameAr ,
-                        NameEn = service.NameEn ,
+                        NameAr = service.NameAr,
+                        NameEn = service.NameEn,
 
                     };
                     entity.Services.Add(ser);
@@ -55,7 +53,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
                     {
                         NameAr = service.NameAr,
                         NameEn = service.NameEn,
-                        Amount = service.Amount ,
+                        Amount = service.Amount,
                     };
                     entity.PaidServices.Add(ser);
                 }
@@ -78,50 +76,50 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
             {
 
                 //خطط التقسيط
-                    foreach (var plan in request.Request.InstallmentPlansDto)
+                foreach (var plan in request.Request.InstallmentPlansDto)
+                {
+                    var installmentPlan = new InstallmentPlan()
                     {
-                        var installmentPlan = new InstallmentPlan()
-                        {
-                            InstallmentsCount = plan.InstallmentsCount,
-                            DistributionType = plan.DistributionType,
-                        };
+                        InstallmentsCount = plan.InstallmentsCount,
+                        DistributionType = plan.DistributionType,
+                    };
 
-                        // --------------------------
-                        // Percentage distribution
-                        // --------------------------
-                        if (plan.DistributionType == InstallmentDistributionType.Percentage)
+                    // --------------------------
+                    // Percentage distribution
+                    // --------------------------
+                    if (plan.DistributionType == InstallmentDistributionType.Percentage)
+                    {
+                        foreach (var installment in plan.InstallmentDto)
                         {
-                            foreach (var installment in plan.InstallmentDto)
+                            installmentPlan.Installments.Add(new Installment
                             {
-                                installmentPlan.Installments.Add(new Installment
-                                {
-                                    DueDate = installment.DueDate,
-                                    Percentage = installment.Percentage ?? 0
-                                });
-                            }
+                                DueDate = installment.DueDate,
+                                Percentage = installment.Percentage ?? 0
+                            });
                         }
+                    }
 
-                        // --------------------------
-                        // Equal distribution
-                        // --------------------------
-                        if (plan.DistributionType == InstallmentDistributionType.Equal)
+                    // --------------------------
+                    // Equal distribution
+                    // --------------------------
+                    if (plan.DistributionType == InstallmentDistributionType.Equal)
+                    {
+                        var count = plan.InstallmentsCount;
+                        var percentage = 100m / count;
+
+                        // Add installments using user dates + calculated percentage
+                        foreach (var installment in plan.InstallmentDto)
                         {
-                            var count = plan.InstallmentsCount;
-                            var percentage = 100m / count;
-
-                            // Add installments using user dates + calculated percentage
-                            foreach (var installment in plan.InstallmentDto)
+                            installmentPlan.Installments.Add(new Installment
                             {
-                                installmentPlan.Installments.Add(new Installment
-                                {
-                                    DueDate = installment.DueDate,
-                                    Percentage = percentage 
-                                });
-                            }
+                                DueDate = installment.DueDate,
+                                Percentage = percentage
+                            });
                         }
+                    }
 
-                        entity.InstallmentPlans.Add(installmentPlan);
-                    }              
+                    entity.InstallmentPlans.Add(installmentPlan);
+                }
 
             }
 
@@ -132,7 +130,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create
             await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(new GetTuitionFeesByIdQuery(entity.Id));
-            return ResponseResult<TuitionFeesDto>.Success(result.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<TuitionFeesDto>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
 
 

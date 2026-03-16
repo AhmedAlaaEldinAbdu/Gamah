@@ -559,7 +559,7 @@
     <value>Student Id required</value>
   </data>
   <data name="MessageIdRequired" xml:space="preserve">
-    <value>Message Id  required</value>
+    <value>Message Id required</value>
   </data>
   <data name="YOU_MUST_PTOVIDE_EITHER_SCHOOL_BRANCHS_ID_OR_TEACHER_IDs_BUT_NOT_BOTH" xml:space="preserve">
     <value>You must provide either School Branches Id or Teacher Ids, but not both</value>
@@ -709,7 +709,7 @@
     <value>Parent not found</value>
   </data>
   <data name="InvalidAppointmenSenderValue" xml:space="preserve">
-    <value>Invalid appointmen sender value</value>
+    <value>Invalid appointment sender value</value>
   </data>
   <data name="RequestAppointmentNotFound" xml:space="preserve">
     <value>Request appointment not found</value>
@@ -797,5 +797,74 @@
   </data>
   <data name="TASK_NOT_FOUND" xml:space="preserve">
     <value>Task not found</value>
+  </data>
+  <data name="IdentityNumberIsRequired" xml:space="preserve">
+    <value>Identity number is required</value>
+  </data>
+  <data name="TheIdentityNumberMustbe14Digits" xml:space="preserve">
+    <value>The identity number must be 14 digits</value>
+  </data>
+  <data name="StartDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>Start date is required for temporary delegation</value>
+  </data>
+  <data name="EndDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>End date is required for temporary delegation</value>
+  </data>
+  <data name="EndDateMustBeLaterThanStartDate" xml:space="preserve">
+    <value>End date must be later than start date</value>
+  </data>
+  <data name="StartDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>Start date shouldn't be provided for permanent delegation</value>
+  </data>
+  <data name="EndDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>End date shouldn't be provided for permanent delegation</value>
+  </data>
+  <data name="InterviewDateIsRequired" xml:space="preserve">
+    <value>Interview date is required</value>
+  </data>
+  <data name="InterviewDateIsn'tValid" xml:space="preserve">
+    <value>Interview date isn't valid</value>
+  </data>
+  <data name="StudentAlreadyHasAnInterviewOnTheSameDay" xml:space="preserve">
+    <value>Student already has an interview on the same day</value>
+  </data>
+  <data name="InstallmentDueDateIsRequired" xml:space="preserve">
+    <value>Installment due date required</value>
+  </data>
+  <data name="PercentageMustBeZeroOrGreater" xml:space="preserve">
+    <value>Percentage must be zero or greater</value>
+  </data>
+  <data name="FeesHaveBeenAddedForThisGrade" xml:space="preserve">
+    <value>Fees have been added for this grade </value>
+  </data>
+  <data name="TotalPercentageOfInstallmentsMustEqual100" xml:space="preserve">
+    <value>Total percentage of installments must equal 100%</value>
+  </data>
+  <data name="InstallmentDueDatesMustBeUnique" xml:space="preserve">
+    <value>Installment due dates must be unique</value>
+  </data>
+  <data name="InstallmentsCountMustMatchTheNumberOfInstallmentItems" xml:space="preserve">
+    <value>Installments count must match the number of installment items</value>
+  </data>
+  <data name="InstallmentItemsCannotBeEmpty" xml:space="preserve">
+    <value>Installment items cannot be empty</value>
+  </data>
+  <data name="InstallmentItemsListRequired" xml:space="preserve">
+    <value>Installment items list required</value>
+  </data>
+  <data name="InstallmentsCountMustBeGreaterThanZero" xml:space="preserve">
+    <value>Installments count must be greater than zero</value>
+  </data>
+  <data name="InstallmentsCountRequired" xml:space="preserve">
+    <value>Installments count required</value>
+  </data>
+  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
+    <value>Percentage mustn't be provided when distribution type is equal</value>
+  </data>
+  <data name="LESSON_REQUIRED" xml:space="preserve">
+    <value>Lesson required</value>
+  </data>
+  <data name="LKSchoolStageNotFound" xml:space="preserve">
+    <value>LK School stage not found</value>
   </data>
 </root>

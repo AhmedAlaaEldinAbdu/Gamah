@@ -2,7 +2,9 @@
 
 namespace GradeX.Application.Features.StudentInterviews.Commands.Update
 {
-    public class UpdateStudentInterviewHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator) : IRequestHandler<UpdateStudentInterviewCommand, ResponseResult<StudentInterviewDto>>
+    public class UpdateStudentInterviewHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
+        : IRequestHandler<UpdateStudentInterviewCommand, ResponseResult<StudentInterviewDto>>
     {
 
 

@@ -5,7 +5,7 @@ using GradeX.Application.Features.School.AcademicCalendar.Query.GetById;
 
 namespace GradeX.Application.Features.School.AcademicCalendar.Command.Update
 {
-    public class UpdateAcademicCalendarHandler(IUnitOfWork _unitOfWork, IMediator _mediator) :
+    public class UpdateAcademicCalendarHandler(IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<UpdateAcademicCalendarCommand, ResponseResult<AcademicCalendarDto>>
     {
         public async Task<ResponseResult<AcademicCalendarDto>> Handle(UpdateAcademicCalendarCommand request, CancellationToken cancellationToken)
@@ -13,13 +13,13 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Update
             var entity = await _unitOfWork.Repository<Domain.Entities.School.AcademicCalendar>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<AcademicCalendarDto>.Error("NOT_FOUND");
+                return ResponseResult<AcademicCalendarDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var branch = _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>().GetAllAsNoTracking(x => x.Id == request.Request.SchoolBrancheId).FirstOrDefault();
             if (branch == null)
             {
-                return ResponseResult<AcademicCalendarDto>.Error("SchoolBrancheNotFound");
+                return ResponseResult<AcademicCalendarDto>.Error(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
             }
             var grade = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => x.Id == request.Request.GradeId).FirstOrDefault();
             if (grade == null)
@@ -159,7 +159,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Update
             _unitOfWork.Commit();
 
             var result = await _mediator.Send(new GetAcademicCalendarByIdQuery(entity.Id));
-            return ResponseResult<AcademicCalendarDto>.Success(result.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<AcademicCalendarDto>.Success(result.Data, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

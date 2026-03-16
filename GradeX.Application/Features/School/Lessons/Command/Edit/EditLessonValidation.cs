@@ -4,43 +4,43 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public EditLessonValidation(IUnitOfWork unitOfWork)
+        public EditLessonValidation(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.Lessons)
                 .NotEmpty()
-                .WithMessage("LESSONS_REQUIRED");
+                .WithMessage(_localizer["LESSONS_REQUIRED"]);
 
             RuleForEach(x => x.Lessons).ChildRules(lesson =>
             {
                 lesson.RuleFor(x => x.Id)
                     .NotEmpty()
-                    .WithMessage("LessonId_REQUIRED");
+                    .WithMessage(_localizer["LESSON_REQUIRED"]);
 
                 lesson.RuleFor(x => x.GradeId)
                     .MustAsync(GradeExists)
-                    .WithMessage("GradeIdNOT_FOUND");
+                    .WithMessage(_localizer["GRADE_NOT_FOUND"]);
 
                 lesson.RuleFor(x => x.MaterialId)
                     .MustAsync(MaterialExists)
-                    .WithMessage("MaterialIdNOT_FOUND");
+                    .WithMessage(_localizer["MATERIAL_NOT_FOUND"]);
 
                 lesson.RuleFor(x => x.BookId)
                     .MustAsync(BookExists)
-                    .WithMessage("BookIdNOT_FOUND");
+                    .WithMessage(_localizer["BOOK_NOT_FOUND"]);
 
                 lesson.RuleFor(x => x.SchoolBranchesId)
                     .MustAsync(SchoolBranchExists)
-                    .WithMessage("SchoolBranchIdNOT_FOUND");
+                    .WithMessage(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
 
                 lesson.RuleFor(x => x.ClassroomId)
                     .MustAsync(ClassroomExists)
-                    .WithMessage("ClassroomIdNOT_FOUND");
+                    .WithMessage(_localizer["CLASSROOM_NOT_FOUND"]);
 
                 lesson.RuleFor(x => x.TeacherId)
                     .MustAsync(TeacherExists)
-                    .WithMessage("TeacherIdNOT_FOUND");
+                    .WithMessage(_localizer["TEACHER_NOT_FOUND"]);
             });
         }
 
