@@ -1,13 +1,10 @@
-﻿
-using FluentValidation;
-
-namespace GradeX.Application.Features.StudentDelegation.Command.Create
+﻿namespace GradeX.Application.Features.StudentDelegation.Command.Create
 {
     public class CreateStudentDelegationValidator : AbstractValidator<CreateStudentDelegationCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateStudentDelegationValidator(IUnitOfWork unitOfWork)
+        public CreateStudentDelegationValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
@@ -37,39 +34,39 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Create
                 return await _unitOfWork.Repository<Domain.Entities.Students.Student>()
                     .GetAllNoTracking()
                     .AnyAsync(g => g.Id == studentId, cancellationToken: cancellation);
-            }).WithMessage("Student not found.");
+            }).WithMessage(_localizer["StudentNotFound"]);
 
             RuleFor(x => x.Dto.IdentityNumber)
             .NotEmpty()
-            .WithMessage("IdentityNumberIsRequired")
+            .WithMessage(_localizer["IdentityNumberIsRequired"])
 
             .Matches(@"^\d{14}$")
-            .WithMessage("TheIdentityNumberMustbe14Digits.");
+            .WithMessage(_localizer["TheIdentityNumberMustbe14Digits"]);
 
             When(x => x.Dto.DurationType == DelegationDurationType.Temporary, () =>
             {
                 RuleFor(x => x.Dto.StartDate)
                     .NotNull()
-                    .WithMessage("Start date is required for temporary delegation.");
+                    .WithMessage(_localizer["StartDateIsRequiredForTemporaryDelegation"]);
 
                 RuleFor(x => x.Dto.EndDate)
                     .NotNull()
-                    .WithMessage("End date is required for temporary delegation.");
+                    .WithMessage(_localizer["EndDateIsRequiredForTemporaryDelegation"]);
 
                 RuleFor(x => x)
                     .Must(x => x.Dto.EndDate > x.Dto.StartDate)
-                    .WithMessage("End date must be later than start date.");
+                    .WithMessage(_localizer["EndDateMustBeLaterThanStartDate"]);
             });
 
             When(x => x.Dto.DurationType == DelegationDurationType.Permanent, () =>
             {
                 RuleFor(x => x.Dto.StartDate)
                     .Null()
-                    .WithMessage("Start date should not be provided for permanent delegation.");
+                    .WithMessage(_localizer["StartDateShouldn'tBeProvidedForPermanentDelegation"]);
 
                 RuleFor(x => x.Dto.EndDate)
                     .Null()
-                    .WithMessage("End date should not be provided for permanent delegation.");
+                    .WithMessage(_localizer["EndDateShouldn'tBeProvidedForPermanentDelegation"]);
             });
 
         }

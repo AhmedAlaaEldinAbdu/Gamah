@@ -1,22 +1,21 @@
-﻿
-
-using GradeX.Application.Features.School.TuitionFees.Dto;
+﻿using GradeX.Application.Features.School.TuitionFees.Dto;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAll
 {
-    public class GetAllTuitionFeesHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllTuitionFeesQuery, ResponseResult<GetAllTuitionFeesDto>>
+    public class GetAllTuitionFeesHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllTuitionFeesQuery, ResponseResult<GetAllTuitionFeesDto>>
     {
         public async Task<ResponseResult<GetAllTuitionFeesDto>> Handle(GetAllTuitionFeesQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
             var paymentMethod = request.Request.PaymentMethodId ?? Guid.Empty;
             var list = _unitOfWork.Repository<Domain.Entities.School.TuitionFees>()
-                                            .GetAll(x => !x.IsDeleted && x.SchoolBrancheId == request.Request.SchoolBrancheId 
-                                            &&(string.IsNullOrEmpty(request.Request.Search) 
+                                            .GetAll(x => !x.IsDeleted && x.SchoolBrancheId == request.Request.SchoolBrancheId
+                                            && (string.IsNullOrEmpty(request.Request.Search)
                                             || x.Grade.NameAr.Contains(request.Request.Search) || x.Grade.NameEn.Contains(request.Request.Search)
                                             )
-                                            &&(request.Request.PaymentMethodId == null || x.TuitionFeesPaymentMethods.Select(x=> x.PaymentMethodId).ToList().Contains(paymentMethod)),
-                                            request.Request.PageIndex, request.Request.PageSize,ref pagination ,orderBy: x=> x.Created ,descending: true)
+                                            && (request.Request.PaymentMethodId == null || x.TuitionFeesPaymentMethods.Select(x => x.PaymentMethodId).ToList().Contains(paymentMethod)),
+                                            request.Request.PageIndex, request.Request.PageSize, ref pagination, orderBy: x => x.Created, descending: true)
                                             .Select(x => new TuitionFeesDto()
                                             {
                                                 Id = x.Id,
@@ -27,9 +26,9 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAll
                                                 TuitionAmount = x.TuitionAmount,
                                                 InstallmentPlansDto = x.InstallmentPlans.Where(x => !x.IsDeleted).Select(pl => new InstallmentPlanDto()
                                                 {
-                                                    id= pl.Id,
+                                                    id = pl.Id,
                                                     DistributionType = pl.DistributionType,
-                                                    InstallmentsCount = pl.InstallmentsCount ??0,
+                                                    InstallmentsCount = pl.InstallmentsCount ?? 0,
                                                     InstallmentDto = pl.Installments.Select(ins => new InstallmentDto()
                                                     {
                                                         DueDate = ins.DueDate,
@@ -67,7 +66,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllTuitionFeesDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllTuitionFeesDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

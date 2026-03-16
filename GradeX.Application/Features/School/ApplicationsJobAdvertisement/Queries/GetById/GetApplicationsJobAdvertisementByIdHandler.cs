@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById
 {
-    public class GetApplicationsJobAdvertisementByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetApplicationsJobAdvertisementByIdQuery, ResponseResult<ApplicationsJobAdvertisementDto>>
+    public class GetApplicationsJobAdvertisementByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetApplicationsJobAdvertisementByIdQuery, ResponseResult<ApplicationsJobAdvertisementDto>>
     {
         public async Task<ResponseResult<ApplicationsJobAdvertisementDto>> Handle(GetApplicationsJobAdvertisementByIdQuery request, CancellationToken cancellationToken)
         {
@@ -49,7 +49,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                  }).FirstOrDefault();
 
             if (entity == null)
-                return ResponseResult<ApplicationsJobAdvertisementDto>.Error("NOT_FOUND");
+                return ResponseResult<ApplicationsJobAdvertisementDto>.Error(_localizer["NOT_FOUND"]);
 
                 var experiences = _unitOfWork
                     .Repository<Experaince>()
@@ -61,7 +61,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
             
 
 
-            return ResponseResult<ApplicationsJobAdvertisementDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<ApplicationsJobAdvertisementDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

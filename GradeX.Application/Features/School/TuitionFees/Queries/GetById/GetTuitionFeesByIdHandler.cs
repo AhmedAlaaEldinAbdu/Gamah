@@ -4,7 +4,8 @@ using GradeX.Application.Features.School.TuitionFees.Dto;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
 {
-    public class GetTuitionFeesByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetTuitionFeesByIdQuery, ResponseResult<TuitionFeesDto>>
+    public class GetTuitionFeesByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetTuitionFeesByIdQuery, ResponseResult<TuitionFeesDto>>
     {
         public async Task<ResponseResult<TuitionFeesDto>> Handle(GetTuitionFeesByIdQuery request, CancellationToken cancellationToken)
         {
@@ -49,9 +50,9 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetById
                                                 }).ToList()
                                             }).FirstOrDefault();
             if (entity == null)
-                return ResponseResult<TuitionFeesDto>.Error("NOT_FOUND");
+                return ResponseResult<TuitionFeesDto>.Error(_localizer["NOT_FOUND"]);
 
-            return ResponseResult<TuitionFeesDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<TuitionFeesDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetAll
 {
-    public class GetAllLessonQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetAllLessonQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAlLessonQuery, ResponseResult<GetAllLessonsDto>>
     {
         public async Task<ResponseResult<GetAllLessonsDto>> Handle(GetAlLessonQuery request, CancellationToken cancellationToken)
@@ -47,7 +47,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetAll
                 Lessons = Lessons
             };
 
-            return ResponseResult<GetAllLessonsDto>.Success(result);
+            return ResponseResult<GetAllLessonsDto>.Success(result, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

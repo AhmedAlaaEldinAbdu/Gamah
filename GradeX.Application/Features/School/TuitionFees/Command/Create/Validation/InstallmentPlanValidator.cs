@@ -4,36 +4,36 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create.Validati
 {
     public class InstallmentPlanValidator : AbstractValidator<InstallmentPlanDto>
     {
-        public InstallmentPlanValidator()
+        public InstallmentPlanValidator(IStringLocalizer<SharedResource> _localizer)
         {
            
 
             RuleFor(x => x.InstallmentsCount)
-            .NotNull().WithMessage("Installments count is required.")
-            .GreaterThan(0).WithMessage("Installments count must be greater than zero.");
+            .NotNull().WithMessage("InstallmentsCountRequired.")
+            .GreaterThan(0).WithMessage("InstallmentsCountMustBeGreaterThanZero");
 
             RuleFor(x => x.InstallmentDto)
-                .NotNull().WithMessage("Installment items list is required.")
-                .Must(x => x.Count > 0).WithMessage("Installment items cannot be empty.");
+                .NotNull().WithMessage("InstallmentItemsListRequired")
+                .Must(x => x.Count > 0).WithMessage("InstallmentItemsCannotBeEmpty");
 
             // Ensure number of items matches InstallmentsCount
             RuleFor(x => x)
                 .Must(x => x.InstallmentDto.Count == x.InstallmentsCount)
-                .WithMessage("Installments count must match the number of installment items.");
+                .WithMessage("InstallmentsCountMustMatchTheNumberOfInstallmentItems");
 
             // Ensure dates are unique
             RuleFor(x => x)
                 .Must(x => x.InstallmentDto
                     .Select(i => i.DueDate.Date)
                     .Distinct().Count() == x.InstallmentDto.Count)
-                .WithMessage("Installment due dates must be unique.");
+                .WithMessage("InstallmentDueDatesMustBeUnique");
 
             // Percentage mode → total = 100
             When(x => x.DistributionType == InstallmentDistributionType.Percentage, () =>
             {
                 RuleFor(x => x.InstallmentDto.Sum(i => i.Percentage))
                     .Equal(100)
-                    .WithMessage("Total percentage of installments must equal 100%.");
+                    .WithMessage("TotalPercentageOfInstallmentsMustEqual100%");
 
             });
 
@@ -42,12 +42,12 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create.Validati
             {
                 RuleForEach(x => x.InstallmentDto)
                     .Must(i => i.Percentage == null)
-                    .WithMessage("Percentage must not be provided when distribution type is Equal.");
+                    .WithMessage("PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual");
             });
 
             // Nested validator
             RuleForEach(x => x.InstallmentDto)
-                .SetValidator(new InstallmentDtoValidator());
+                .SetValidator(new InstallmentDtoValidator(_localizer));
         }
     }
 }

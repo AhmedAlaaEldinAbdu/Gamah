@@ -5,17 +5,17 @@ namespace GradeX.Application.Features.School.TuitionFees.Command.Create.Validati
 {
     public class TuitionFeesPaidServiceValidator : AbstractValidator<TuitionFeesPaidServiceDto>
     {
-        public TuitionFeesPaidServiceValidator()
+        public TuitionFeesPaidServiceValidator(IStringLocalizer<SharedResource> _localizer)
         {
             RuleFor(x => x.NameAr)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
                 .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage("NAME_MUST_BE_ARABIC");
+                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.NameEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
         }
     }
 }

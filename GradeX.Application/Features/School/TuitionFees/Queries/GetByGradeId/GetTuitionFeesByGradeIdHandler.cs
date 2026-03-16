@@ -1,11 +1,9 @@
 ﻿using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Offers;
-using GradeX.Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
 {
-    public class GetTuitionFeesByGradeIdHandler(IUnitOfWork _unitOfWork)
+    public class GetTuitionFeesByGradeIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetTuitionFeesByGradeIdQuery, ResponseResult<GetTuitionFeesByGradeIdDto>>
     {
         public async Task<ResponseResult<GetTuitionFeesByGradeIdDto>> Handle(GetTuitionFeesByGradeIdQuery request, CancellationToken cancellationToken)
@@ -72,10 +70,10 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (entity == null)
-                return ResponseResult<GetTuitionFeesByGradeIdDto>.Error("NOT_FOUND");
+                return ResponseResult<GetTuitionFeesByGradeIdDto>.Error(_localizer["NOT_FOUND"]);
 
             var books = _unitOfWork.Repository<Domain.Entities.Books.Book>
-                ().GetAllAsNoTracking(x => x.BookGrade.GradeId == request.GradeId && 
+                ().GetAllAsNoTracking(x => x.BookGrade.GradeId == request.GradeId &&
                  (x.TotalQuantity - x.SoldQuantity) > 0)
                 .Select(x => new TuitionFeesBookDto()
                 {
@@ -124,7 +122,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                 })
                 .ToList();
 
-            return ResponseResult<GetTuitionFeesByGradeIdDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetTuitionFeesByGradeIdDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

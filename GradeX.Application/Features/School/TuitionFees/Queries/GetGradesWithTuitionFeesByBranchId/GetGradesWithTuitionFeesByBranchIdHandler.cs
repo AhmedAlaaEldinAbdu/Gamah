@@ -1,12 +1,9 @@
-﻿
-
-
-using GradeX.Application.Features.School.TuitionFees.Dto;
+﻿using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Offers;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTuitionFeesByBranchId
 {
-    public class GetGradesWithTuitionFeesByBranchIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetGradesWithTuitionFeesByBranchIdQuery, ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>>
+    public class GetGradesWithTuitionFeesByBranchIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetGradesWithTuitionFeesByBranchIdQuery, ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>>
     {
         public async Task<ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>> Handle(GetGradesWithTuitionFeesByBranchIdQuery request, CancellationToken cancellationToken)
         {
@@ -154,10 +151,10 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
 
             if (!tuitionFeesList.Any())
                 return ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>
-                    .Error("NOT_FOUND");
+                    .Error(_localizer["NOT_FOUND"]);
 
             return ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>
-                .Success(new GetGradesWithTuitionFeesByBranchIdResponse() { GradesWithTuitionFees =  tuitionFeesList }, "RETRIEVED_SUCCESSFULLY");
+                .Success(new GetGradesWithTuitionFeesByBranchIdResponse() { GradesWithTuitionFees =  tuitionFeesList }, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
 
         }

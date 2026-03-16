@@ -4,34 +4,34 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public InsertLessonValidation(IUnitOfWork unitOfWork)
+        public InsertLessonValidation(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.LessonDto.GradeId)
                 .MustAsync(GradeExists)
-                .WithMessage(x => "GradeIdNOT_FOUND");
+                .WithMessage(x => "GRADE_NOT_FOUND");
 
             RuleFor(x => x.LessonDto.MaterialId)
                 .MustAsync(MaterialExists)
-                .WithMessage(x => "MaterialIdNOT_FOUND");
+                .WithMessage(x => _localizer["MATERIAL_NOT_FOUND"]);
 
             RuleFor(x => x.LessonDto.BookId)
                 .NotNull()
                 .MustAsync(BookExists)
-                .WithMessage(x => "BookIdNOT_FOUND");
+                .WithMessage(x => _localizer["BOOK_NOT_FOUND"]);
 
             RuleFor(x => x.LessonDto.SchoolBranchesId)
                 .MustAsync(SchoolBranchExists)
-                .WithMessage(x => "SchoolBranchIdNOT_FOUND");
+                .WithMessage(x => _localizer["SCHOOL_BRANCH_NOT_FOUND"]);
 
             RuleFor(x => x.LessonDto.ClassroomId)
                 .MustAsync(ClassroomExists)
-                .WithMessage(x => "ClassroomIdNOT_FOUND");
+                .WithMessage(x => _localizer["CLASSROOM_NOT_FOUND"]);
 
             RuleFor(x => x.LessonDto.TeacherId)
                 .MustAsync(TeacherExists)
-                .WithMessage(x => "TeacherIdNOT_FOUND");
+                .WithMessage(x => _localizer["TEACHER_NOT_FOUND"]);
 
         }
         private async Task<bool> GradeExists(Guid id, CancellationToken cancellationToken)

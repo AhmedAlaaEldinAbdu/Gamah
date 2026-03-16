@@ -1,12 +1,10 @@
-﻿
-
-using GradeX.Application.Features.School.AcademicCalendar.Dto.GetDto;
+﻿using GradeX.Application.Features.School.AcademicCalendar.Dto.GetDto;
 using GradeX.Application.Features.School.AcademicCalendar.Query.GetById;
-using GradeX.Application.Features.School.TuitionFees.Dto;
 
 namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
 {
-    public class CreateAcademicCalendarHandler(IUnitOfWork _unitOfWork , IMediator _mediator) : IRequestHandler<CreateAcademicCalendarCommand, ResponseResult<AcademicCalendarDto>>
+    public class CreateAcademicCalendarHandler(IUnitOfWork _unitOfWork, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateAcademicCalendarCommand, ResponseResult<AcademicCalendarDto>>
     {
         public async Task<ResponseResult<AcademicCalendarDto>> Handle(CreateAcademicCalendarCommand request, CancellationToken cancellationToken)
         {
@@ -14,12 +12,12 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
             var branch = _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>().GetAllAsNoTracking(x => x.Id == request.Request.SchoolBrancheId).FirstOrDefault();
             if (branch == null)
             {
-                return ResponseResult<AcademicCalendarDto>.Error("SchoolBrancheNotFound");
+                return ResponseResult<AcademicCalendarDto>.Error(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
             }
             var grade = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => x.Id == request.Request.GradeId).FirstOrDefault();
             if (grade == null)
             {
-                return ResponseResult<AcademicCalendarDto>.Error($"LKSchoolStageNotFound{request.Request.GradeId}");
+                return ResponseResult<AcademicCalendarDto>.Error(_localizer[$"LKSchoolStageNotFound{request.Request.GradeId}"]);
             }
 
 
@@ -57,33 +55,33 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
 
             // ااضافه مواعيد الراحه
             if (request.Request.Breaks != null)
+            {
+                foreach (var breaks in request.Request.Breaks)
                 {
-                    foreach (var breaks in request.Request.Breaks)
+                    var entity = new Domain.Entities.School.AcademicBreak()
                     {
-                        var entity = new Domain.Entities.School.AcademicBreak()
-                        {
-                            TimePeriodScope = breaks.TimePeriodScope,
-                            EndTime = breaks.EndTime,
-                            StartTime = breaks.StartTime,
+                        TimePeriodScope = breaks.TimePeriodScope,
+                        EndTime = breaks.EndTime,
+                        StartTime = breaks.StartTime,
 
-                        };
-                        if(entity.TimePeriodScope == TimePeriodScope.SpecificDays && breaks.Days != null)
+                    };
+                    if (entity.TimePeriodScope == TimePeriodScope.SpecificDays && breaks.Days != null)
+                    {
+                        foreach (var day in breaks.Days)
                         {
-                            foreach (var day in breaks.Days)
+                            var breakDay = new Domain.Entities.School.AcademicBreakDay()
                             {
-                                var breakDay = new Domain.Entities.School.AcademicBreakDay()
-                                {
-                                    Day = day,
+                                Day = day,
 
-                                };
-                                entity.Days.Add(breakDay);
-                            }
+                            };
+                            entity.Days.Add(breakDay);
                         }
-                        academicCalender.Breaks.Add(entity);
-
-                     }
+                    }
+                    academicCalender.Breaks.Add(entity);
 
                 }
+
+            }
 
             // الفطور
             if (request.Request.Assemblies != null)
@@ -149,7 +147,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
             _unitOfWork.Commit();
 
             var result = await _mediator.Send(new GetAcademicCalendarByIdQuery(academicCalender.Id));
-            return ResponseResult<AcademicCalendarDto>.Success(result.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<AcademicCalendarDto>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
 
         }
     }

@@ -798,4 +798,73 @@
   <data name="TASK_NOT_FOUND" xml:space="preserve">
     <value>المهمة غير موجودة</value>
   </data>
+  <data name="IdentityNumberIsRequired" xml:space="preserve">
+    <value>رقم الهوية مطلوب</value>
+  </data>
+  <data name="TheIdentityNumberMustbe14Digits" xml:space="preserve">
+    <value>يجب أن يتكون رقم الهوية من 14 رقمًا</value>
+  </data>
+  <data name="StartDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>يُشترط تحديد تاريخ البدء للتفويض المؤقت</value>
+  </data>
+  <data name="EndDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>يُشترط تحديد تاريخ انتهاء للتفويض المؤقت</value>
+  </data>
+  <data name="EndDateMustBeLaterThanStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء لاحقاً لتاريخ البدء</value>
+  </data>
+  <data name="StartDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>لا ينبغي تحديد تاريخ بدء للتفويض الدائم</value>
+  </data>
+  <data name="EndDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>لا ينبغي تحديد تاريخ انتهاء للتفويض الدائم</value>
+  </data>
+  <data name="InterviewDateIsRequired" xml:space="preserve">
+    <value>تاريخ المقابلة مطلوب</value>
+  </data>
+  <data name="InterviewDateIsn'tValid" xml:space="preserve">
+    <value>تاريخ المقابلة غير صالح</value>
+  </data>
+  <data name="StudentAlreadyHasAnInterviewOnTheSameDay" xml:space="preserve">
+    <value>الطالب لديه مقابلة بالفعل في نفس اليوم</value>
+  </data>
+  <data name="InstallmentDueDateIsRequired" xml:space="preserve">
+    <value>تاريخ استحقاق القسط مطلوب</value>
+  </data>
+  <data name="PercentageMustBeZeroOrGreater" xml:space="preserve">
+    <value>يجب أن تكون النسبة المئوية صفرًا أو أكبر</value>
+  </data>
+  <data name="FeesHaveBeenAddedForThisGrade" xml:space="preserve">
+    <value>تمت إضافة رسوم لهذه المرحلة التعليمية</value>
+  </data>
+  <data name="TotalPercentageOfInstallmentsMustEqual100" xml:space="preserve">
+    <value>يجب أن تساوي النسبة المئوية الإجمالية للأقساط 100%</value>
+  </data>
+  <data name="InstallmentDueDatesMustBeUnique" xml:space="preserve">
+    <value>يجب أن تكون تواريخ استحقاق الأقساط فريدة</value>
+  </data>
+  <data name="InstallmentsCountMustMatchTheNumberOfInstallmentItems" xml:space="preserve">
+    <value>يجب أن يتطابق عدد الأقساط مع عدد بنود الأقساط</value>
+  </data>
+  <data name="InstallmentItemsCannotBeEmpty" xml:space="preserve">
+    <value>لا يمكن أن تكون بنود التقسيط فارغة</value>
+  </data>
+  <data name="InstallmentItemsListRequired" xml:space="preserve">
+    <value>قائمة بنود القسط مطلوبة</value>
+  </data>
+  <data name="InstallmentsCountMustBeGreaterThanZero" xml:space="preserve">
+    <value>يجب أن يكون عدد الأقساط أكبر من الصفر</value>
+  </data>
+  <data name="InstallmentsCountRequired" xml:space="preserve">
+    <value>عدد الأقساط مطلوب</value>
+  </data>
+  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
+    <value>لا يجب تقديم النسبة المئوية عندما يكون نوع التوزيع متساوياً</value>
+  </data>
+  <data name="LESSON_REQUIRED" xml:space="preserve">
+    <value>الدرس مطلوب</value>
+  </data>
+  <data name="LKSchoolStageNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المرحلة التعليمية</value>
+  </data>
 </root>
