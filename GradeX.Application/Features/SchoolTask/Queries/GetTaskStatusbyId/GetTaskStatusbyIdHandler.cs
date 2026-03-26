@@ -1,10 +1,10 @@
 ﻿
 namespace GradeX.Application.Features.SchoolTasks.Queries.GetById
 {
-    public class GetTaskStatusbyIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetTaskStatusbyIdQuery, ResponseResult<GetTaskStatusbyIdDto>>
+    public class GetTaskStatusbyIdHandler
+        (IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetTaskStatusbyIdQuery, ResponseResult<GetTaskStatusbyIdDto>>
     {
-
-
         public async Task<ResponseResult<GetTaskStatusbyIdDto>> Handle(GetTaskStatusbyIdQuery request, CancellationToken cancellationToken)
         {
             try
@@ -39,7 +39,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetById
 
 
                 if (!items.Any())
-                    return ResponseResult<GetTaskStatusbyIdDto>.Error("NOT_FOUND");
+                    return ResponseResult<GetTaskStatusbyIdDto>.Error(_localizer["NOT_FOUND"]);
 
 
                 var response = new GetTaskStatusbyIdDto
@@ -54,7 +54,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetById
 
                 };
 
-                return ResponseResult<GetTaskStatusbyIdDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<GetTaskStatusbyIdDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

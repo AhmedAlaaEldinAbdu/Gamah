@@ -1,7 +1,7 @@
 ﻿using GradeX.Application.Features.School.School.Queries.GetByIdMobile;
 
 public class GetSchoolByIdMobileQueryHandler(
-    IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+    IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
     : IRequestHandler<GetSchoolByIdMobileQuery, ResponseResult<GetSchoolByIdMobileDto>>
 {
     public async Task<ResponseResult<GetSchoolByIdMobileDto>> Handle(
@@ -10,7 +10,7 @@ public class GetSchoolByIdMobileQueryHandler(
     {
         try
         {
-            var lang = request.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
 
             var schoolData = await _unitOfWork
             .Repository<GradeX.Domain.Entities.School.SchoolBranches>()
@@ -20,7 +20,7 @@ public class GetSchoolByIdMobileQueryHandler(
             .Select(b => new GetSchoolByIdMobileDto
             {
                 SchoolBranchId = b.Id,
-                NameBranch = lang == "en" ? b.School.NameEn : b.School.NameAr,
+                NameBranch = lang.Localize(b.School.NameAr ?? "", b.School.NameEn ?? ""),
                 City = b.City,
                 CodeSchoolCity = b.CodeSchoolCity,
                 Neighborhood = b.Neighborhood,
@@ -45,19 +45,19 @@ public class GetSchoolByIdMobileQueryHandler(
                      LKTeacherLevel = t.LKTeacherLevel == null ? null : new GetAllLkTeacherLevelMobileDto
                      {
                          Id = t.LKTeacherLevel.Id,
-                         Name = lang == "en" ? t.LKTeacherLevel.EnglishName : t.LKTeacherLevel.ArabicName
+                         Name = lang.Localize(t.LKTeacherLevel.ArabicName ?? "", t.LKTeacherLevel.EnglishName ?? "")
                      },
                      LKAdministrativePosition = t.LKAdministrativePosition == null ? null : new GetAllLKAdminstrativeMobileDto
                      {
                          Id = t.LKAdministrativePosition.Id,
-                         Name = lang == "en" ? t.LKAdministrativePosition.EnglishName : t.LKAdministrativePosition.ArabicName
+                         Name = lang.Localize(t.LKAdministrativePosition.ArabicName ?? "", t.LKAdministrativePosition.EnglishName ?? "")
                      }
                  }).ToList(),
                 Facilities = b.School.Facilities
                     .Select(f => new GetAllFacilitiesMobileDto
                     {
                         Id = f.Id,
-                        Name = lang == "en" ? f.EnglishName : f.ArabicName,
+                        Name = lang.Localize(f.ArabicName ?? "", f.EnglishName ?? ""),
                         Description = f.Description ?? "",
                         ImageUrl = f.ImageUrl ?? ""
                     }).ToList()

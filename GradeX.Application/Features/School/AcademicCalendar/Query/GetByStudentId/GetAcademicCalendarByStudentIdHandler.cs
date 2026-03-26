@@ -1,7 +1,4 @@
-﻿
-
-
-namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByStudentId
+﻿namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByStudentId
 {
     public class GetAcademicCalendarByStudentIdHandler(IUnitOfWork _unitOfWork)
         : IRequestHandler<GetAcademicCalendarByStudentIdQuery, ResponseResult<GetAcademicCalendarByStudentIdResponse>>

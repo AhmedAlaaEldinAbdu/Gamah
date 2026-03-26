@@ -2,6 +2,6 @@
 {
     public interface ITermsProvider
     {
-        string GetTermsHtml(string countryCode, string lang);
+        string GetTermsHtml(string countryCode, AppLanguage lang);
     }
 }

@@ -3,6 +3,5 @@
     public class GetSchoolByIdMobileQuery : IRequest<ResponseResult<GetSchoolByIdMobileDto>>
     {
         public Guid SchoolBranchId { get; set; }
-        public string Language { get; set; } = "ar";
     }
 }

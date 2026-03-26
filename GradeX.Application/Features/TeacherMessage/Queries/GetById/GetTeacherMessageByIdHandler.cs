@@ -1,14 +1,9 @@
-﻿
-using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
-
-namespace GradeX.Application.Features.TeacherMessages.Queries.GetById
+﻿namespace GradeX.Application.Features.TeacherMessages.Queries.GetById
 {
-    public class GetTeacherMessageByIdHandler(IUnitOfWork _unitOfWork ,ICurrentLanguage currentLanguage) : IRequestHandler<GetTeacherMessageByIdQuery, TeacherResponseResult<TeacherMessageDto>>
+    public class GetTeacherMessageByIdHandler(
+        IUnitOfWork _unitOfWork, ICurrentLanguage currentLanguage, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetTeacherMessageByIdQuery, TeacherResponseResult<TeacherMessageDto>>
     {
-
-
         public async Task<TeacherResponseResult<TeacherMessageDto>> Handle(GetTeacherMessageByIdQuery request, CancellationToken cancellationToken)
         {
             try
@@ -51,10 +46,10 @@ namespace GradeX.Application.Features.TeacherMessages.Queries.GetById
 
 
                 if (entity == null)
-                   throw new  NotFoundException ("NOT_FOUND");
+                    return TeacherResponseResult<TeacherMessageDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]);
 
 
-                return TeacherResponseResult<TeacherMessageDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return TeacherResponseResult<TeacherMessageDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

@@ -3,11 +3,13 @@ using GradeX.Application.Offers;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTuitionFeesByBranchId
 {
-    public class GetGradesWithTuitionFeesByBranchIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetGradesWithTuitionFeesByBranchIdQuery, ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>>
+    public class GetGradesWithTuitionFeesByBranchIdHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
+        : IRequestHandler<GetGradesWithTuitionFeesByBranchIdQuery, ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>>
     {
         public async Task<ResponseResult<GetGradesWithTuitionFeesByBranchIdResponse>> Handle(GetGradesWithTuitionFeesByBranchIdQuery request, CancellationToken cancellationToken)
         {
-            var lang = request.Dto.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
             var now = DateTime.Now;
             var search = request.Dto.Search?.Trim();
 
@@ -17,11 +19,11 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                 !x.IsDeleted &&
                 x.SchoolBrancheId == request.Dto.SchoolBrancheId &&
                 (string.IsNullOrEmpty(search) ||
-                    (lang == "en"
-                        ? (x.Grade.NameEn ?? "").Contains(search)
-                        : (x.Grade.NameAr ?? "").Contains(search)
-                    )
+                (lang == AppLanguage.Arabic
+                    ? (x.Grade.NameAr ?? "").Contains(search)
+                    : (x.Grade.NameEn ?? "").Contains(search)
                 )
+            )
             );
 
             var tuitionFeesList = await tuitionFeesQuery
@@ -30,9 +32,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                     Id = x.Id,
                     SchoolBrancheId = x.SchoolBrancheId,
                     GradeId = x.GradeId,
-                    GradeName = lang == "en"
-                        ? (x.Grade.NameEn ?? "")
-                        : (x.Grade.NameAr ?? ""),
+                    GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
 
                     TuitionAmount = x.TuitionAmount,
 
@@ -51,25 +51,19 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                     PaymentMethodIds = x.TuitionFeesPaymentMethods.Where(x => !x.IsDeleted).Select(pa => new PaymentMethodByGradeIdDto
                     {
                         PaymentMethodId = pa.PaymentMethodId,
-                        Name = lang == "en"
-                            ? (pa.PaymentMethod.EnglishName ?? "")
-                            : (pa.PaymentMethod.ArabicName ?? "")
+                        Name = lang.Localize(pa.PaymentMethod.ArabicName ?? "", pa.PaymentMethod.EnglishName ?? "")
                     }).ToList(),
 
                     TuitionFeesPaidServicesDto = x.PaidServices.Where(x => !x.IsDeleted).Select(ps => new TuitionFeesServiceByGradeIdDto
                     {
                         Id = ps.Id,
                         Amount = ps.Amount,
-                        Name = lang == "en"
-                            ? (ps.NameEn ?? "")
-                            : (ps.NameAr ?? "")
+                        Name = lang.Localize(ps.NameAr ?? "", ps.NameEn ?? "")
                     }).ToList(),
 
                     TuitionFeesServicesDto = x.Services.Where(x => !x.IsDeleted).Select(s => new TuitionFeesServiceByGradeIdDto
                     {
-                        Name = lang == "en"
-                            ? (s.NameEn ?? "")
-                            : (s.NameAr ?? "")
+                        Name = lang.Localize(s.NameAr ?? "", s.NameEn ?? "")
                     }).ToList(),
 
                     Books = new List<TuitionFeesBookDto>(),
@@ -134,7 +128,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                     .Select(o => new TuitionFeesOfferDto
                     {
                         Id = o.Id,
-                        Name = lang == "en" ? (o.NameEn ?? "") : (o.NameAr ?? ""),
+                        Name = lang.Localize(o.NameAr ?? "", o.NameEn ?? ""),
                         StartDate = o.StartDate,
                         EndDate = o.EndDate,
                         Amount = o.Amount,

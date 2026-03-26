@@ -38,3 +38,7 @@ global using Microsoft.OpenApi.Models;
 global using Serilog;
 global using System.Text;
 global using System.Text.Json;
+global using FirebaseAdmin;
+global using Google.Apis.Auth.OAuth2;
+global using Hangfire;
+global using Microsoft.Extensions.Options;
