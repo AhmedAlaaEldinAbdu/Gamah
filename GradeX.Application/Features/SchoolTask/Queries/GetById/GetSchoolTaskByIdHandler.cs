@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.SchoolTasks.Queries.GetById
 {
-    public class GetSchoolTaskByIdHandler(UserManager<ApplicationUser> userManager, IUnitOfWork _unitOfWork) : IRequestHandler<GetSchoolTaskByIdQuery, ResponseResult<SchoolTaskDto>>
+    public class GetSchoolTaskByIdHandler(
+        UserManager<ApplicationUser> userManager, IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage)
+        : IRequestHandler<GetSchoolTaskByIdQuery, ResponseResult<SchoolTaskDto>>
     {
 
 
@@ -12,26 +14,26 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetById
         {
             try
             {
-                var lang = request.Language?.ToLower() ?? "ar";
+                var lang = _currentLanguage.Language;
 
                 var entity = await _unitOfWork.Repository<Domain.Entities.Tasks.SchoolTask>()
                             .GetAllAsTracking(x => x.Id == request.Id)
                             .Select(x => new SchoolTaskDto
                             {
                                 Id = x.Id,
-                                Name = lang == "en" ? x.NameEn : x.NameAr,
+                                Name = lang.Localize(x.NameAr ?? "", x.NameEn ?? ""),
                                 AssignmentType = x.AssignmentType,
                                 StartPageNumber = x.StartPageNumber,
                                 GradeId = x.GradeId,
-                                GradeName = lang == "en" ? x.Grade.NameEn : x.Grade.NameAr,
+                                GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
                                 ClassroomId = x.ClassroomId,
-                                ClassroomName = lang == "en" ? x.Classroom.NameEn : x.Classroom.Name,
+                                ClassroomName = lang.Localize(x.Classroom.Name ?? "", x.Classroom.NameEn ?? ""),
                                 Date = x.Date,
                                 DeliveryDate = x.DeliveryDate,
-                                Description = lang == "en" ? x.DescriptionEn : x.DescriptionAr,
+                                Description = lang.Localize(x.DescriptionAr ?? "", x.DescriptionEn ?? ""),
                                 EndPageNumber = x.EndPageNumber,
                                 MaterialId = x.MaterialId,
-                                MaterialName = lang == "en" ? x.Material.NameEn : x.Material.Name,
+                                MaterialName = lang.Localize(x.Material.Name ?? "", x.Material.NameEn ?? ""),
                                 TaskType = x.TaskType,
                                 AttachmentUrls = x.Attachments.Select(a => a.FileUrl).ToList(),
                                 SchoolBranchesId = x.SchoolBranchesId,

@@ -1,33 +1,33 @@
 ﻿
 using GradeX.Application.Features.StudentApplication.Dtos;
-using RazorLight.Extensions;
 
 namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 {
-    public class GetMyStudentApplicationsHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetMyStudentApplicationsQuery, ResponseResult<GetMyStudentApplicationsDto>>
+    public class GetMyStudentApplicationsHandler(
+        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer,
+        ICurrentLanguage _currentLanguage)
+        : IRequestHandler<GetMyStudentApplicationsQuery, ResponseResult<GetMyStudentApplicationsDto>>
     {
-
-
         public async Task<ResponseResult<GetMyStudentApplicationsDto>> Handle(GetMyStudentApplicationsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
-            var UserId=_currentUser.Id;
-            var lang = request.Language?.ToLower() ?? "ar";
+            var UserId = _currentUser.Id;
+            var lang = _currentLanguage.Language;
 
             var items = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
-                       .GetAllAsTracking(x=>x.CreatedById==UserId, request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x => x.CreatedById == UserId, request.PageIndex, request.PageSize, ref pagination)
                        .Select(x => new StudentApplicationDto
                        {
                            Id = x.Id,
                            StudentId = x.StudentId,
                            SchoolBrancheId = x.SchoolBrancheId,
-                           SchoolName = lang == "en" ? x.SchoolBranche.School.NameEn : x.SchoolBranche.School.NameAr,
+                           SchoolName = lang.Localize(x.SchoolBranche.School.NameAr ?? "", x.SchoolBranche.School.NameEn ?? ""),
                            SecondName = x.Student.SecondName,
                            FirstName = x.Student.FirstName,
                            ThirdName = x.Student.ThirdName,
                            FourthName = x.Student.FourthName,
                            GradeId = x.GradeId,
-                           GradeName = lang == "en" ? x.Grade.NameEn : x.Grade.NameAr,
+                           GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
                            GuardianName = x.GuardianName,
                            Status = x.Status,
                            StudentPhotoPath = x.StudentPhotoPath,
@@ -39,17 +39,17 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
                            Total = x.Total,
                            TuitionFeesId = x.TuitionFeesId,
                            TuitionAmount = x.TuitionFees.TuitionAmount,
-                           PaymentMethod = lang == "en" ? x.lKPaymentMethod.EnglishName : x.lKPaymentMethod.ArabicName,
+                           PaymentMethod = lang.Localize(x.lKPaymentMethod.ArabicName ?? "", x.lKPaymentMethod.EnglishName ?? ""),
                            VaccinationCertificatePath = x.VaccinationCertificatePath,
                            RelationshipType = x.RelationshipType,
                            LastEducationCertificatePath = x.LastEducationCertificatePath,
-                           Services = x.TuitionFees.Services.Select(x => lang == "en" ? x.NameEn : x.NameAr).ToList(),
+                           Services = x.TuitionFees.Services.Select(x => lang.Localize(x.NameAr ?? "", x.NameEn ?? "")).ToList(),
                            Offers = x.StudentApplicationOffers.Select(o => new StudentOffer
                            {
                                Id = o.OfferId,
                                OfferType = o.Offer.OfferType,
                                Amount = o.Offer.Amount,
-                               Name = lang == "en" ? o.Offer.NameEn : o.Offer.NameAr,
+                               Name = lang.Localize(o.Offer.NameAr ?? "", o.Offer.NameEn ?? ""),
                                Percentage = o.Offer.Percentage,
 
 
@@ -57,7 +57,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
                            PaidServices = x.StudentAspplicationPaidService.Select(s => new StudentPaidService
                            {
                                Id = s.TuitionFeesPaidServiceId,
-                               Name = lang == "en" ? s.TuitionFeesPaidService.NameEn : s.TuitionFeesPaidService.NameAr,
+                               Name = lang.Localize(s.TuitionFeesPaidService.NameAr ?? "", s.TuitionFeesPaidService.NameEn ?? ""),
                                Amount = s.TuitionFeesPaidService.Amount,
 
                            }).ToList(),

@@ -2,7 +2,5 @@
 {
     public class GetFilterSchoolQuery : IRequest<ResponseResult<List<GetFilterSchoolDto>>>
     {
-        public string Language { get; set; } = "ar";
-
     }
 }

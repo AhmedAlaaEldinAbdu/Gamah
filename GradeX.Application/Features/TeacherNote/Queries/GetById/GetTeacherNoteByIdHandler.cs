@@ -1,21 +1,17 @@
 ﻿
 using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers;
-using GradeX.Infrastructure.Interfaces;
 
 namespace GradeX.Application.Features.TeacherNotes.Queries.GetById
 {
     public class GetTeacherNoteByIdHandler(
-        IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer) 
+        IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetTeacherNoteByIdQuery, TeacherResponseResult<TeacherNoteDto>>
     {
-
-
         public async Task<TeacherResponseResult<TeacherNoteDto>> Handle(GetTeacherNoteByIdQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var lang= _currentLanguage.Language;
+                var lang = _currentLanguage.Language;
                 var entity = await _unitOfWork.Repository<Note>()
                             .GetAllAsTracking(x => x.Id == request.Id)
                             .Select(x => new TeacherNoteDto

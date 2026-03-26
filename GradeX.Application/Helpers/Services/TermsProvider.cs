@@ -1,10 +1,8 @@
-﻿using Microsoft.AspNetCore.Hosting;
-
-namespace GradeX.Application.Features.TermsAndConditions.TermsProviderHelper
+﻿namespace GradeX.Application.Features.TermsAndConditions.TermsProviderHelper
 {
     public class TermsProvider(IWebHostEnvironment _env) : ITermsProvider
     {
-        public string GetTermsHtml(string countryCode, string lang)
+        public string GetTermsHtml(string countryCode, AppLanguage lang)
         {
             var fileName = GetFileName(countryCode, lang);
 
@@ -20,12 +18,13 @@ namespace GradeX.Application.Features.TermsAndConditions.TermsProviderHelper
             return File.ReadAllText(filePath);
         }
 
-        private static string GetFileName(string countryCode, string lang)
+        private static string GetFileName(string countryCode, AppLanguage lang)
         {
-            countryCode = countryCode?.ToUpper() ?? "DEFAULT";
-            lang = lang?.ToLower() ?? "en";
+            var langCode = lang.ToCode();
 
-            return (countryCode, lang) switch
+            countryCode = countryCode?.ToUpper() ?? "DEFAULT";
+
+            return (countryCode, langCode) switch
             {
                 ("EG", "ar") => "terms-EG-ar.html",
                 ("EG", "en") => "terms-EG.html",

@@ -16,8 +16,7 @@ namespace GradeX.Controllers.Parent
 
         [AllowAnonymous]
         [HttpGet]
-        public async Task<IActionResult> GetTerms(
-        [FromQuery] string lang = "ar")
+        public async Task<IActionResult> GetTerms()
         {
             var ipAddress =
                 HttpContext.Request.Headers["X-Forwarded-For"].FirstOrDefault()
@@ -25,7 +24,6 @@ namespace GradeX.Controllers.Parent
 
             var result = await _mediator.Send(new GetTermsQuery
             {
-                Lang = lang,
                 IpAddress = ipAddress
             });
             return Ok(result);

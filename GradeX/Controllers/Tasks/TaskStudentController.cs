@@ -28,9 +28,9 @@ public class TaskStudentController : BaseController
     /// ?? Get  by ID
     /// </summary>
     [HttpGet("student-material-tasks/{studentId:guid}")]
-    public async Task<IActionResult> Get(Guid studentId , [FromQuery] DateTime taskDate , [FromQuery] string lang = "ar")
+    public async Task<IActionResult> Get(Guid studentId , [FromQuery] DateTime taskDate)
     {
-        var result = await _mediator.Send(new GetMaterialTasksByStudentIdQuery (new GetMaterialTasksByStudentIdRequest { Language = lang , StudentId = studentId , TaskDate = taskDate }));
+        var result = await _mediator.Send(new GetMaterialTasksByStudentIdQuery (new GetMaterialTasksByStudentIdRequest { StudentId = studentId , TaskDate = taskDate }));
         return Ok(result);
     }
 

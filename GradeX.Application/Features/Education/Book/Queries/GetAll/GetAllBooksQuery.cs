@@ -1,7 +1,4 @@
-﻿
-using GradeX.Domain.Enums;
-
-namespace GradeX.Application.Features.Books.Queries.GetAll
+﻿namespace GradeX.Application.Features.Books.Queries.GetAll
 {
     public class GetAllBooksQuery : IRequest<ResponseResult<GetAllBookDto>>
     {

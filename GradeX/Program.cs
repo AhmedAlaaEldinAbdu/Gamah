@@ -1,9 +1,10 @@
 ﻿// =============================
 // ✅ Configure Serilog (top-level)
 // =============================
-using FirebaseAdmin;
-using Google.Apis.Auth.OAuth2;
-using Microsoft.Extensions.Options;
+
+
+using GradeX.Application.Helpers.Interface;
+using Hangfire.SqlServer;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
@@ -30,6 +31,29 @@ try
                .UseSqlServer(builder.Configuration.GetConnectionString("GradeXDb"));
         options.EnableSensitiveDataLogging(true);
     });
+
+
+    // =============================
+    // ✅ HangFire Configration
+    // =============================
+    builder.Services.AddHangfire(config =>
+    {
+        config.SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
+              .UseSimpleAssemblyNameTypeSerializer()
+              .UseRecommendedSerializerSettings()
+              .UseSqlServerStorage(
+                  builder.Configuration.GetConnectionString("GradeXDb"),
+                  new SqlServerStorageOptions
+                  {
+                      CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
+                      SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
+                      QueuePollInterval = TimeSpan.Zero,
+                      UseRecommendedIsolationLevel = true,
+                      DisableGlobalLocks = true
+                  });
+    });
+
+    builder.Services.AddHangfireServer();
 
     // =============================
     // ✅ Enable CORS
@@ -146,11 +170,14 @@ try
     // ✅ Middleware Pipeline
     // =============================
 
-    //if (app.Environment.IsDevelopment())
-    //{
     app.UseSwagger();
     app.UseSwaggerUI();
-    //}
+    app.UseHangfireDashboard("/hangfire");
+
+    // ------------------------
+    // Recurring Jobs
+    app.AddRecurringJobs(); 
+
 
     // Redirect root to swagger
     app.Use(async (context, next) =>
