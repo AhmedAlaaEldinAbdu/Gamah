@@ -72,12 +72,9 @@ namespace GradeX.Controllers.Parent
             return Ok(result);
         }
         [HttpGet("GetParentProfile")]
-        public async Task<IActionResult> GetParentProfile([FromQuery] string lang = "ar")
+        public async Task<IActionResult> GetParentProfile()
         {
-            var result = await _mediator.Send(new GetParentByIdQuery
-            {
-                Language = lang.ToLower()
-            });
+            var result = await _mediator.Send(new GetParentByIdQuery());
 
             return Ok(result);
         }

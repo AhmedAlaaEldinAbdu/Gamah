@@ -1,8 +1,5 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Education.AcademicSubSystem.Queries.GetAcadimicandstage;
+﻿using GradeX.Application.Features.Education.AcademicSubSystem.Queries.GetAcadimicandstage;
 using GradeX.Application.Features.LookUps.LKSchoolStage.Queries;
-using GradeX.Application.Features.Parent.Query.GetById;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.LookUps.LKSchoolStage
 {
@@ -15,12 +12,9 @@ namespace GradeX.Controllers.LookUps.LKSchoolStage
         }
 
         [HttpGet("GatAllAcadimicStage")]
-        public async Task<IActionResult> GatAllAcadimicStage([FromQuery] string lang = "ar")
+        public async Task<IActionResult> GatAllAcadimicStage()
         {
-            var result = await _mediator.Send(new GetAcadimicandstageQuery
-            {
-                Language = lang.ToLower()
-            });
+            var result = await _mediator.Send(new GetAcadimicandstageQuery());
 
             return Ok(result);
         }

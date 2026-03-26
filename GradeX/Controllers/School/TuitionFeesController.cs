@@ -48,9 +48,9 @@ namespace GradeX.Controllers.School
         /// ?? Get  by GradeId
         /// </summary>
         [HttpGet("{gradId:guid}/{schoolBrancheId:guid}")]
-        public async Task<IActionResult> GetTuitionFeesByGradeId(Guid gradId , Guid schoolBrancheId , [FromQuery] string lang = "ar" , [FromQuery] string? search = "")
+        public async Task<IActionResult> GetTuitionFeesByGradeId(Guid gradId , Guid schoolBrancheId, [FromQuery] string? search = "")
         {
-            var result = await _mediator.Send(new GetTuitionFeesByGradeIdQuery() {GradeId = gradId , SchoolBrancheId = schoolBrancheId , Language = lang  , search = search});
+            var result = await _mediator.Send(new GetTuitionFeesByGradeIdQuery() {GradeId = gradId , SchoolBrancheId = schoolBrancheId, search = search});
             return Ok(result);
         }
 
@@ -58,9 +58,9 @@ namespace GradeX.Controllers.School
         /// ?? Get  by School branch Id (Grades with Fees)
         /// </summary>
         [HttpGet("{schoolBrancheId:guid}/grades-fees")]
-        public async Task<IActionResult> GetGradesWithFess(Guid schoolBrancheId, [FromQuery] string lang = "ar", [FromQuery] string? search = "")
+        public async Task<IActionResult> GetGradesWithFess(Guid schoolBrancheId, [FromQuery] string? search = "")
         {
-            var result = await _mediator.Send(new GetGradesWithTuitionFeesByBranchIdQuery(new GetGradesWithTuitionFeesByBranchIdRequest() { Language = lang , SchoolBrancheId = schoolBrancheId , Search = search}));
+            var result = await _mediator.Send(new GetGradesWithTuitionFeesByBranchIdQuery(new GetGradesWithTuitionFeesByBranchIdRequest() {SchoolBrancheId = schoolBrancheId , Search = search}));
 
             return Ok(result);
         }
