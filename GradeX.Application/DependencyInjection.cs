@@ -1,10 +1,8 @@
 ﻿using GradeX.Application.Common.Behaviours;
 using GradeX.Application.Features.TermsAndConditions.TermsProviderHelper;
-using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Interface;
 using GradeX.Application.Helpers.Notifications;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Infrastructure.Interfaces;
+using GradeX.Application.Helpers.Services;
 using GradeX.Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -28,7 +26,7 @@ namespace GradeX.Application
             {
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(UnhandledExceptionBehaviour<,>));
-               cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationMBehavior<,>));
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationTeacherBehavior<,>));
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehaviour<,>));
@@ -39,16 +37,22 @@ namespace GradeX.Application
             builder.Services.AddScoped<IOTPService, OTPService>();
             builder.Services.AddScoped<IUserRegistration, UserRegistration>();
             builder.Services.AddScoped<ILoginService, LoginService>();
-            builder.Services.AddScoped<IUploadService, UploadService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IPasswordService, PasswordService>();
+
+            builder.Services.AddScoped<IUploadService, UploadService>();
             builder.Services.AddScoped<UrlHelperService>();
+
             builder.Services.AddScoped<ITermsProvider, TermsProvider>();
             builder.Services.AddSingleton<IClientLocationService, ClientLocationService>();
             builder.Services.AddScoped<ICurrentLanguage, CurrentLanguage>();
+
             builder.Services.AddScoped<IFCMNotificationService, FCMNotificationService>();
             builder.Services.AddScoped<IDeviceTokenService, DeviceTokenService>();
 
+            builder.Services.AddScoped<IEmailService, EmailService>();
+
+            builder.Services.AddScoped<IHangfireJobService, HangfireJobService>();
         }
     }
 }

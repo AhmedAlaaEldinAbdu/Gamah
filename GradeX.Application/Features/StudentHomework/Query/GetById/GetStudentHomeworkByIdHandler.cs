@@ -2,11 +2,13 @@
 
 namespace GradeX.Application.Features.StudentHomework.Query.GetById
 {
-    public class GetStudentHomeworkByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetStudentHomeworkByIdQuery, ResponseResult<StudentHomeworkDto>>
+    public class GetStudentHomeworkByIdHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
+        : IRequestHandler<GetStudentHomeworkByIdQuery, ResponseResult<StudentHomeworkDto>>
     {
         public async Task<ResponseResult<StudentHomeworkDto>> Handle(GetStudentHomeworkByIdQuery request, CancellationToken cancellationToken)
         {
-            var lang = request.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
             var entity = _unitOfWork.Repository<Domain.Entities.Students.StudentHomework.StudentHomework>()
                      .GetAllAsTracking(x => x.Id == request.Id)
                      .Select(x => new StudentHomeworkDto()
@@ -14,7 +16,7 @@ namespace GradeX.Application.Features.StudentHomework.Query.GetById
                          Id = x.Id,
                          CreatedOn = x.Created,
                          MaterialId = x.MaterialId,
-                         MaterialName = lang == "en" ? x.Material.NameEn ?? "" : x.Material.Name ?? "",
+                         MaterialName = lang.Localize(x.Material.Name ?? "", x.Material.NameEn ?? ""),
                          StudentId = x.StudentId,
                          SchoolBrancheId = x.SchoolBrancheId,
 

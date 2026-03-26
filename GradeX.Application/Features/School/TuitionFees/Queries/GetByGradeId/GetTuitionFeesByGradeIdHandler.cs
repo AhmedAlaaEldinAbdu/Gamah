@@ -3,12 +3,13 @@ using GradeX.Application.Offers;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
 {
-    public class GetTuitionFeesByGradeIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+    public class GetTuitionFeesByGradeIdHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
         : IRequestHandler<GetTuitionFeesByGradeIdQuery, ResponseResult<GetTuitionFeesByGradeIdDto>>
     {
         public async Task<ResponseResult<GetTuitionFeesByGradeIdDto>> Handle(GetTuitionFeesByGradeIdQuery request, CancellationToken cancellationToken)
         {
-            var lang = request.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
             var now = DateTime.Now;
             var search = request.search?.Trim();
 
@@ -19,11 +20,11 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                     x.SchoolBrancheId == request.SchoolBrancheId &&
                     x.GradeId == request.GradeId &&
                     (string.IsNullOrEmpty(search) ||
-                        (lang == "en"
-                            ? (x.Grade.NameEn ?? "").Contains(search)
-                            : (x.Grade.NameAr ?? "").Contains(search)
-                        )
+                    (lang == AppLanguage.Arabic
+                        ? (x.Grade.NameAr ?? "").Contains(search)
+                        : (x.Grade.NameEn ?? "").Contains(search)
                     )
+                )
                 );
 
             var entity = await query
@@ -32,7 +33,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                     Id = x.Id,
                     SchoolBrancheId = x.SchoolBrancheId,
                     GradeId = x.GradeId,
-                    GradeName = lang == "en" ? (x.Grade.NameEn ?? "") : (x.Grade.NameAr ?? ""),
+                    GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
                     TuitionAmount = x.TuitionAmount,
 
                     InstallmentPlansDto = x.InstallmentPlans.Where(x => !x.IsDeleted).Select(pl => new InstallmentPlanDto
@@ -49,7 +50,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
 
                     PaymentMethodIds = x.TuitionFeesPaymentMethods.Where(x => !x.IsDeleted).Select(pa => new PaymentMethodByGradeIdDto
                     {
-                        Name = lang == "en" ? (pa.PaymentMethod.EnglishName ?? "") : (pa.PaymentMethod.ArabicName ?? ""),
+                        Name = lang.Localize(pa.PaymentMethod.ArabicName ?? "", pa.PaymentMethod.EnglishName ?? ""),
                         PaymentMethodId = pa.PaymentMethodId
                     }).ToList(),
 
@@ -57,12 +58,12 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                     {
                         Id = ps.Id,
                         Amount = ps.Amount,
-                        Name = lang == "en" ? (ps.NameEn ?? "") : (ps.NameAr ?? ""),
+                        Name = lang.Localize(ps.NameAr ?? "", ps.NameEn ?? ""),
                     }).ToList(),
 
                     TuitionFeesServicesDto = x.Services.Where(x => !x.IsDeleted).Select(s => new TuitionFeesServiceByGradeIdDto
                     {
-                        Name = lang == "en" ? (s.NameEn ?? "") : (s.NameAr ?? ""),
+                        Name = lang.Localize(s.NameAr ?? "", s.NameEn ?? ""),
                     }).ToList(),
 
                     Offers = new List<TuitionFeesOfferDto>() // هنعبيها بعدين
@@ -112,7 +113,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                 .Select(o => new TuitionFeesOfferDto
                 {
                     Id = o.Id,
-                    Name = lang == "en" ? (o.NameEn ?? "") : (o.NameAr ?? ""),
+                    Name = lang.Localize(o.NameAr ?? "", o.NameEn ?? ""),
                     StartDate = o.StartDate,
                     EndDate = o.EndDate,
                     Amount = o.Amount,

@@ -6,6 +6,5 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
     {
         public Guid SchoolBrancheId { get; set; }
         public string? Search { get; set; }
-        public string Language { get; set; } = "ar";
     }
 }

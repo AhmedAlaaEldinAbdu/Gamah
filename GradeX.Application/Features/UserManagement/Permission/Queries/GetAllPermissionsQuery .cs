@@ -1,6 +1,5 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Features.UserManagement.Permission.Dtos;
-using GradeX.Infrastructure.Repostories;
 
 namespace GradeX.Application.Features.UserManagement.Permission.Queries;
 
@@ -13,7 +12,8 @@ public class GetAllPermissionsQuery : IRequest<Result<GetAllPermissionDto>>
 
 }
 
-public class GetAllPermissionsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<GetAllPermissionsQuery, Result<GetAllPermissionDto>>
+public class GetAllPermissionsQueryHandler(IUnitOfWork unitOfWork)
+    : IRequestHandler<GetAllPermissionsQuery, Result<GetAllPermissionDto>>
 {
 
     public async Task<Result<GetAllPermissionDto>> Handle(GetAllPermissionsQuery request, CancellationToken cancellationToken)
@@ -22,13 +22,13 @@ public class GetAllPermissionsQueryHandler(IUnitOfWork unitOfWork, IMapper mappe
 
         var permission = unitOfWork.Repository<Domain.Entities.UserManagement.Permission>()
             .GetAllAsTracking(
-                        x=> string.IsNullOrEmpty(request.SearchName) || x.ArabicName.Contains(request.SearchName) || x.EnglishName.Contains(request.SearchName),
+                        x => string.IsNullOrEmpty(request.SearchName) || x.ArabicName.Contains(request.SearchName) || x.EnglishName.Contains(request.SearchName),
             request.PageIndex, request.PageSize, ref pagination)
             .GroupBy(x => x.Category)
             .Select(g => new PermissionGroupDto
             {
                 Module = g.Key.ToString(),
-                Permissions = g.Select(p => new PermissionDto { Code = p.code, Id = p.Id, Category = p.Category.ToString(),ArabicName=p.ArabicName ,EnglishName=p.EnglishName }).ToList()
+                Permissions = g.Select(p => new PermissionDto { Code = p.code, Id = p.Id, Category = p.Category.ToString(), ArabicName = p.ArabicName, EnglishName = p.EnglishName }).ToList()
             })
             .ToList();
 

@@ -1,6 +1,4 @@
-﻿
-
-using GradeX.Application.Features.School.TuitionFees.Dto;
+﻿using GradeX.Application.Features.School.TuitionFees.Dto;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
 {
@@ -9,6 +7,5 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
         public Guid SchoolBrancheId { get; set; }
         public string? search {  get; set; }
         public Guid GradeId { get; set; }
-        public string Language { get; set; } = "ar";
     }
 }
