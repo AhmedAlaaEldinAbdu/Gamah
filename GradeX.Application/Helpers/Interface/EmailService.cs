@@ -49,7 +49,7 @@ namespace GradeX.Application.Helpers.Interface
 
                 using var message = new MailMessage
                 {
-                    From = new MailAddress(fromMail),
+                    From = new MailAddress(fromMail, "Gradex Team"),
                     Subject = subject,
                     Body = body,
                     IsBodyHtml = true,
