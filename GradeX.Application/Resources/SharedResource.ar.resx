@@ -1029,4 +1029,7 @@
   <data name="WebsiteMustStartWith(http:// or https://)" xml:space="preserve">
     <value>يجب أن يبدأ اسم الموقع الإلكتروني بـ http:// أو https://</value>
   </data>
+  <data name="COUNTRY_NOT_SUPPORTED" xml:space="preserve">
+    <value>الدولة غير مدعمة</value>
+  </data>
 </root>
