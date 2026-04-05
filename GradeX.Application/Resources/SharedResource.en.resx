@@ -1029,4 +1029,7 @@
   <data name="WebsiteMustStartWith(http:// or https://)" xml:space="preserve">
     <value>Website must start with (http:// or https://)</value>
   </data>
+  <data name="COUNTRY_NOT_SUPPORTED" xml:space="preserve">
+    <value>Country not supported</value>
+  </data>
 </root>
