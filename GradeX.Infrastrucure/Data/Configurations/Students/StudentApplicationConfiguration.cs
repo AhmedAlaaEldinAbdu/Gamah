@@ -31,7 +31,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
             builder.HasOne(x => x.Student)
                    .WithMany(x=>x.StudentApplications)
                    .HasForeignKey(x => x.StudentId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
 
             // Grade
             builder.HasOne(x => x.Grade)
