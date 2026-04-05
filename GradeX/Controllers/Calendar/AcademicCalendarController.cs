@@ -47,9 +47,9 @@ namespace GradeX.Controllers.Calendar
         /// ?? GetbyTeacherId 
         /// </summary>
         [HttpGet("TeacherCalendar/{teacherId:guid}")]
-        public async Task<IActionResult> GetByTeacherId(Guid teacherId)
+        public async Task<IActionResult> GetByTeacherId(Guid teacherId,[FromQuery] GetAcademicCalendarByTeacherIdRequest dto)
         {
-            var result = await _mediator.Send(new GetAcademicCalendarByTeacherIdQuery(teacherId));
+            var result = await _mediator.Send(new GetAcademicCalendarByTeacherIdQuery(teacherId, dto));
             return Ok(result);
         }
 
