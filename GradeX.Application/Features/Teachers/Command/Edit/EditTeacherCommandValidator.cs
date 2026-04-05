@@ -1,7 +1,5 @@
 ﻿using GradeX.Application.Features.Teachers.Command.Edit;
-using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Validators
 {
@@ -31,9 +29,24 @@ namespace GradeX.Application.Features.Teachers.Validators
             .MustAsync(BeUniquePhone)
             .WithMessage(_localizer["PHONE_NUMBER_ALREADY_EXISTS"]);
 
+            #region Country validation
             RuleFor(x => x.LKCountryId)
             .NotEmpty().WithMessage(_localizer["COUNTRY_ID_REQUIRED"])
             .MustAsync(IsValidCountry).WithMessage(_localizer["COUNTRY_NOT_FOUND"]);
+
+            RuleFor(x => x.LKCountryId)
+           .MustAsync(IsSupportedCountry)
+           .WithMessage(_localizer["COUNTRY_NOT_SUPPORTED"]);
+
+            RuleFor(x => x.CountryCode)
+               .NotEmpty().WithMessage(_localizer["COUNTRY_CODE_REQUIRED"])
+               .Matches(@"^\+\d{1,4}$").WithMessage(_localizer["COUNTRY_CODE_INVALID_FORMAT"])
+               .MaximumLength(5).WithMessage(_localizer["COUNTRY_CODE_MAX_LENGTH_5"]);
+
+            RuleFor(x => x)
+                .MustAsync(IsCountryCodeMatchCountry)
+                .WithMessage(_localizer["COUNTRY_CODE_NOT_MATCH_COUNTRY"]);
+            #endregion
 
             RuleFor(x => x.BirthDate)
                 .LessThan(DateTime.Now).WithMessage(_localizer["INVALID_BIRTH_DATE_FUTURE"]);
@@ -42,20 +55,30 @@ namespace GradeX.Application.Features.Teachers.Validators
                  .NotEmpty().WithMessage(_localizer["NATIONALITY_REQUIRED"])
                  .MustAsync(IsValidNationality).WithMessage(_localizer["NATIONALITY_NOT_FOUND"]);
 
-            RuleFor(x => x.CountryCode)
-                .NotEmpty().WithMessage(_localizer["COUNTRY_CODE_REQUIRED"])
-                .Matches(@"^\+\d{1,4}$").WithMessage(_localizer["COUNTRY_CODE_INVALID_FORMAT"])
-                .MaximumLength(5).WithMessage(_localizer["COUNTRY_CODE_MAX_LENGTH_5"]);
-
-            RuleFor(x => x)
-                .MustAsync(IsCountryCodeMatchCountry)
-                .WithMessage(_localizer["COUNTRY_CODE_NOT_MATCH_COUNTRY"]);
 
             RuleForEach(x => x.Qualifications).SetValidator(new QualificationValidator());
             RuleForEach(x => x.Experience).SetValidator(new ExperienceValidator());
             RuleForEach(x => x.Courses).SetValidator(new CourseValidator());
         }
+        private async Task<bool> IsValidCountry(Guid id, CancellationToken ct)
+        {
+            var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
+            return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync(ct);
+        }
+        private async Task<bool> IsSupportedCountry(Guid countryId, CancellationToken ct)
+        {
+            var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
 
+            var country = await repo
+                .GetAllAsNoTracking(c => c.Id == countryId)
+                .Select(c => c.CountryCode)
+                .FirstOrDefaultAsync(ct);
+
+            if (country == null)
+                return false;
+
+            return country == "EGY" || country == "KSA";
+        }
         private async Task<bool> IsCountryCodeMatchCountry(EditTeacherCommand command, CancellationToken ct)
         {
             var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
@@ -86,11 +109,6 @@ namespace GradeX.Application.Features.Teachers.Validators
                     ct);
 
             return !exists;
-        }
-        private async Task<bool> IsValidCountry(Guid id, CancellationToken ct)
-        {
-            var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
-            return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync(ct);
         }
         private async Task<bool> IsValidNationality(Guid id, CancellationToken ct)
         {
