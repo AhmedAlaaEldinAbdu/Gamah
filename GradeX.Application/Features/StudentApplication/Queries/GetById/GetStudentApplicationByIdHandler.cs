@@ -40,6 +40,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
                               lKPaymentMethodId = x.lKPaymentMethodId,
                               EducationalCustodyPath = x.EducationalCustodyPath,
                               Total = x.Total,
+                              EditRequest= x.EditRequest,
                               TuitionFeesId = x.TuitionFeesId,
                               TuitionAmount = x.TuitionFees.TuitionAmount,
                               PaymentMethod = lang.Localize(x.lKPaymentMethod.ArabicName ?? "", x.lKPaymentMethod.EnglishName ?? ""),
