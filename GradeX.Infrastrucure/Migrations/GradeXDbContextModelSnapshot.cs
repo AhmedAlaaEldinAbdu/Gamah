@@ -753,6 +753,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("NameEn")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Guid?>("RegistrationAnouncementId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("age")
                         .HasColumnType("int");
 
@@ -761,6 +764,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("AcademicSubSystemId");
 
                     b.HasIndex("LKSchoolStageId");
+
+                    b.HasIndex("RegistrationAnouncementId");
 
                     b.ToTable("Grades");
                 });
@@ -3396,6 +3401,41 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("PreparationId");
 
                     b.ToTable("PreparationClassRooms", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.RegistrationAnouncement.RegistrationAnouncement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("RegistrationAnouncementStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RegistrationAnouncements", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.School", b =>
@@ -6150,9 +6190,16 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("LKSchoolStageId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("GradeX.Domain.Entities.School.RegistrationAnouncement.RegistrationAnouncement", "RegistrationAnouncement")
+                        .WithMany("Grades")
+                        .HasForeignKey("RegistrationAnouncementId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("AcademicSubSystem");
 
                     b.Navigation("LKSchoolStage");
+
+                    b.Navigation("RegistrationAnouncement");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.MaterialGrade", b =>
@@ -8292,6 +8339,11 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Attachments");
 
                     b.Navigation("PreparationClassRooms");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.RegistrationAnouncement.RegistrationAnouncement", b =>
+                {
+                    b.Navigation("Grades");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.School", b =>
