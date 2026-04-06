@@ -33,7 +33,7 @@ public class StudentApplicationDto
     public string? GuardianIdentityPath { get; set; }
     public string? VaccinationCertificatePath { get; set; }
     public string? LastEducationCertificatePath { get; set; }
-
+    public string? EditRequest {  get; set; }
     public StudentParentDto ParentInfo { get; set; }
 
 

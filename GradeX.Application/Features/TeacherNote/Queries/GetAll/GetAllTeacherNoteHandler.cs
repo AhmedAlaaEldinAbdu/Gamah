@@ -47,8 +47,6 @@ namespace GradeX.Application.Features.TeacherNotes.Queries.GetAll
 
 
 
-            if (!items.Any())
-                throw new NotFoundException(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllTeacherNoteDto

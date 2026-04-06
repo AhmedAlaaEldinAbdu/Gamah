@@ -7280,7 +7280,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
                         .WithMany("StudentApplications")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.TuitionFees", "TuitionFees")
