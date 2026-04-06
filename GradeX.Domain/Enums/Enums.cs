@@ -484,7 +484,7 @@ public enum EvaluationLevel
 }
 public enum RegistrationAnouncementStatus
 {
-    Valid = 1,
-    Finished = 2,
-    Canceled = 3
+    Valid = 1, //ساري 
+    Finished = 2, // منتهي
+    Canceled = 3 // ملغي
 }
