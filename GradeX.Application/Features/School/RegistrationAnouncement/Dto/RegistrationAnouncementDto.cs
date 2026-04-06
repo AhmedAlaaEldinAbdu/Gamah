@@ -1,0 +1,10 @@
+﻿namespace GradeX.Application.Features.School.RegistrationAnouncement.Dto
+{
+    public class RegistrationAnouncementDto
+    {
+        public Guid Id { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public List<Guid> GradeIds { get; set; } = new List<Guid>();
+    }
+}
