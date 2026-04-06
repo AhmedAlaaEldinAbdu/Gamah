@@ -482,3 +482,9 @@ public enum EvaluationLevel
     Weak = 1,           // ضعيف
     Unsatisfactory = 0  // غير مرضي
 }
+public enum RegistrationAnouncementStatus
+{
+    Valid = 1,
+    Finished = 2,
+    Canceled = 3
+}

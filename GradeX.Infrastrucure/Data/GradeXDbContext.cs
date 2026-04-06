@@ -9,6 +9,7 @@ using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School;
 using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.School.RegistrationAnouncement;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
@@ -77,6 +78,9 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<LessonsAttachment> LessonsAttachment { get; set; }
     public DbSet<AcademicSystemSchool> AcademicSystemSchools { get; set; }
     public DbSet<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; }
+
+
+    public DbSet<RegistrationAnouncement> RegistrationAnnouncements { get; set; }
 
 
 
