@@ -5,6 +5,7 @@
         public Guid Id { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+        public RegistrationAnouncementStatus RegistrationAnouncementStatus { get; set; }
         public List<Guid> GradeIds { get; set; } = new List<Guid>();
     }
 }

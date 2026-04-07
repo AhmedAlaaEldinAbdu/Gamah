@@ -1,8 +1,8 @@
-﻿using GradeX.Domain.Entities.School.RegistrationAnouncement;
+﻿using GradeX.Domain.Entities.School.RegistrationAnouncements;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace GradeX.Infrastructure.Persistence.Configurations
+namespace GradeX.Infrastructure.Data.Configurations.Schools.RegistrationAnouncementConfig
 {
     public class RegistrationAnouncementConfiguration : IEntityTypeConfiguration<RegistrationAnouncement>
     {
@@ -23,11 +23,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations
             builder.Property(x => x.RegistrationAnouncementStatus)
                    .IsRequired()
                    .HasConversion<int>();
-
-            builder.HasMany(x => x.Grades)
-                   .WithOne(x => x.RegistrationAnouncement)
-                   .HasForeignKey(x => x.RegistrationAnouncementId)
-                   .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

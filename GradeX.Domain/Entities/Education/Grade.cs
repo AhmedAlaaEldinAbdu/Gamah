@@ -1,13 +1,6 @@
 ﻿using GradeX.Domain.Entities.Books;
-using GradeX.Domain.Entities.Calendar;
 using GradeX.Domain.Entities.DailyReports;
-using GradeX.Domain.Entities.Messages;
-using GradeX.Domain.Entities.Notes;
-using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.School.RegistrationAnouncement;
-using GradeX.Domain.Entities.Students;
-using GradeX.Domain.Entities.Tasks;
-using GradeX.Domain.Entities.Teachers;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Domain.Entities.Education
 {
@@ -24,8 +17,7 @@ namespace GradeX.Domain.Entities.Education
         public virtual LKSchoolStage? LKSchoolStage { get; set; }
         public virtual ICollection<DailyReport> DailyReports { get; set; } = new HashSet<DailyReport>(); //التقارير اليومية
 
-        public virtual RegistrationAnouncement? RegistrationAnouncement { get; set; } //اعلان التسجيل
-        public Guid? RegistrationAnouncementId { get; set; }
+        public virtual ICollection<RegistrationAnouncementGrade> RegistrationAnouncementGrade { get; set; } = new HashSet<RegistrationAnouncementGrade>(); //اعلان التسجيل
 
         public virtual ICollection<Classroom> Classrooms { get; set; } = new List<Classroom>();
         public virtual ICollection<BookGrade> BookGrades { get; set; } = new HashSet<BookGrade>();
