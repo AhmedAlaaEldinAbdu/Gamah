@@ -9,7 +9,7 @@ using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School;
 using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.School.RegistrationAnouncement;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
@@ -69,7 +69,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
-    
+
     public DbSet<Domain.Entities.School.Offer> Offers { get; set; }
     public DbSet<Domain.Entities.School.OfferCondition> OfferConditions { get; set; }
 
@@ -81,6 +81,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
 
     public DbSet<RegistrationAnouncement> RegistrationAnnouncements { get; set; }
+    public DbSet<RegistrationAnouncementGrade> RegistrationAnnouncementsGrade { get; set; }
 
 
 

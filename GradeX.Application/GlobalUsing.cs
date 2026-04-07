@@ -35,3 +35,4 @@ global using GradeX.Application.Contracts.Services;
 global using Microsoft.AspNetCore.Http;
 global using GradeX.Application.Helpers.Interface;
 global using GradeX.Domain.Entities.UserManagement;
+global using GradeX.Application.Features.School.RegistrationAnouncement.Dto;

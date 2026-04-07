@@ -1032,4 +1032,13 @@
   <data name="COUNTRY_NOT_SUPPORTED" xml:space="preserve">
     <value>الدولة غير مدعمة</value>
   </data>
+  <data name="EndDateMustBeInFuture" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء في المستقبل</value>
+  </data>
+  <data name="ID_REQUIRED" xml:space="preserve">
+    <value>المعرف مطلوب</value>
+  </data>
+  <data name="DUPLICATED_GRADES" xml:space="preserve">
+    <value>المراحل التعليمية مكررة</value>
+  </data>
 </root>

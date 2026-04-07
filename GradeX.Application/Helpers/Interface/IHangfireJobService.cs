@@ -3,5 +3,6 @@
     public interface IHangfireJobService
     {
         Task DeleteExpiredOtpsAsync();
+        Task UpdateExpiredAnnouncementsAsync();
     }
 }
