@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.TaskStudents.Queries.GetById
 {
-    public class GetTaskStudentByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetTaskStudentByIdQuery, ResponseResult<TaskStudentDto>>
+    public class GetTaskStudentByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetTaskStudentByIdQuery, ResponseResult<TaskStudentDto>>
     {
 
 
@@ -25,10 +26,10 @@ namespace GradeX.Application.Features.TaskStudents.Queries.GetById
 
 
                 if (entity == null)
-                    return ResponseResult<TaskStudentDto>.Error("NOT_FOUND");
+                    return ResponseResult<TaskStudentDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<TaskStudentDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<TaskStudentDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

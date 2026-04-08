@@ -13,12 +13,13 @@
                     Id = r.Id,
                     StartDate = r.StartDate,
                     EndDate = r.EndDate,
-                  //  GradeIds = r.Grades.Select(g => g.Id).ToList(),
+                    SchoolBranchId = r.schoolBranchId,
+                    GradeIds = r.RegistrationAnouncementGrade.Select(g => g.Id).ToList(),
                     RegistrationAnouncementStatus = r.RegistrationAnouncementStatus
                 }).FirstOrDefaultAsync(cancellationToken);
 
             if (entity == null)
-                return ResponseResult<RegistrationAnouncementDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]);
+                return ResponseResult<RegistrationAnouncementDto>.Error(_localizer["NOT_FOUND"]);
 
             return ResponseResult<RegistrationAnouncementDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }

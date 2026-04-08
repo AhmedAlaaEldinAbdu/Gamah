@@ -1,13 +1,14 @@
 ﻿
 namespace GradeX.Application.Features.Students.Queries.GetAll
 {
-    public class GetAllStudentHandler(IUnitOfWork _unitOfWork)
+    public class GetAllStudentHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer,
+        ICurrentLanguage _currentLanguage)
         : IRequestHandler<GetAllStudentsQuery, ResponseResult<GetAllStudentDto>>
     {
         public async Task<ResponseResult<GetAllStudentDto>> Handle(GetAllStudentsQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
-            var lang = request.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
 
             var items = _unitOfWork.Repository<Domain.Entities.Students.Student>()
                        .GetAllAsTracking(x =>
@@ -38,17 +39,17 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
                           SecondName=x.SecondName,
                           ThirdName= x.ThirdName,
                           FourthName= x.FourthName,
-                          ClassName= lang == "en" ? x.Classroom.NameEn : x.Classroom.Name,
+                          ClassName= lang.Localize(x.Classroom.Name ?? "", x.Classroom.NameEn ?? ""),
                           LKCountryId = x.LKCountryId,
-                          lKCountries=lang=="en"?x.lKCountries.EnglishName:x.lKCountries.ArabicName,
+                          lKCountries=lang.Localize(x.lKCountries.ArabicName ?? "", x.lKCountries.EnglishName ?? ""),
                           DateOfBirth= x.DateOfBirth,
                           HasDisability= x.HasDisability,
                           DisabilityType=x.DisabilityType,
                           SchoolBrancheId= x.SchoolBrancheId,
-                          SchoolBranches = $"{(lang == "en" ? x.SchoolBranches.School.NameEn : x.SchoolBranches.School.NameAr)} - {x.SchoolBranches.City}",
+                          SchoolBranches = $"{lang.Localize(x.SchoolBranches.School.NameAr ?? "", x.SchoolBranches.School.NameEn ?? "")} - {x.SchoolBranches.City}",
                           EmergencyCountryCode =x.EmergencyCountryCode,
                           EmergencyNumber=x.EmergencyNumber,
-                          Grade=lang=="en"?x.Grade.NameEn: x.Grade.NameAr,
+                          Grade=lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
                           GradeId=x.GradeId,
                           MotherCountryCode=x.MotherCountryCode,
                           MotherNumber=x.MotherNumber,
@@ -58,12 +59,12 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
                           HasAnotherNationality= x.HasAnotherNationality,
                           NationalityId=x.NationalityId,
                           StudentNationalId=x.StudentNationalId,
-                          Nationality=lang=="en" ?x.Nationality.EnglishName:x.Nationality.ArabicName
+                          Nationality=lang.Localize(x.Nationality.ArabicName ?? "", x.Nationality.EnglishName ?? "")
                       })
                         .ToList();
 
             if (!items.Any())
-                return ResponseResult<GetAllStudentDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllStudentDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllStudentDto
@@ -75,7 +76,7 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllStudentDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllStudentDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 
