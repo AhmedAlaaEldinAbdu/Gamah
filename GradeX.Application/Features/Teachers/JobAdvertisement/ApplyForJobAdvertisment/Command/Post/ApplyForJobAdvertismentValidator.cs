@@ -2,11 +2,11 @@
 {
     public class ApplyForJobAdvertismentValidator : AbstractValidator<ApplyForJobAdvertismentCommand>
     {
-        public ApplyForJobAdvertismentValidator(IUnitOfWork unitOfWork, ICurrentUser _currentUser)
+        public ApplyForJobAdvertismentValidator(IUnitOfWork unitOfWork, ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer)
         {
             RuleFor(x => x.Dto.JobAdvertismentId)
                 .NotEmpty()
-                .WithMessage("JOB_ADVERTISMENT_ID_IS_REQUIRED")
+                .WithMessage(_localizer[_localizer["JOB_ADVERTISMENT_ID_IS_REQUIRED"]])
                 .MustAsync(async (id, cancellation) =>
                 {
                     var exists = await unitOfWork
@@ -16,7 +16,7 @@
 
                     return exists;
                 })
-                .WithMessage("JOB_ADVERTISMENT_NOT_FOUND");
+                .WithMessage(_localizer[_localizer["JOB_ADVERTISMENT_NOT_FOUND"]]);
 
             RuleFor(x => x.Dto.JobAdvertismentId)
                 .MustAsync(async (jobId, cancellation) =>
@@ -24,14 +24,14 @@
                     var teacherId = _currentUser.Id;
 
                     var alreadyApplied = await unitOfWork
-                        .Repository<TeacherApplicationJob>()
-                        .GetAllAsNoTracking(a => a.JobAdvertismentId == jobId
+                        .Repository<ApplicationsJobAdvertisement>()
+                        .GetAllAsNoTracking(a => a.JobAdvertisementId == jobId
                                                   && a.Teacher.UserId == teacherId.ToString())
                         .AnyAsync(cancellation);
 
                     return !alreadyApplied;
                 })
-                .WithMessage("YOU_HAVE_ALREADY_APPLIED_FOR_THIS_JOB");
+                .WithMessage(_localizer["YOU_HAVE_ALREADY_APPLIED_FOR_THIS_JOB"]);
 
 
             RuleFor(x => x)
@@ -41,17 +41,17 @@
                     {
                         if (!x.Dto.NoticePeriodDate.HasValue)
                         {
-                            context.AddFailure("NOTICE_PERIOD_DATE_IS_REQUIRED");
+                            context.AddFailure(_localizer["NOTICE_PERIOD_DATE_IS_REQUIRED"]);
                         }
                         else if (x.Dto.NoticePeriodDate.Value.Date < DateTime.UtcNow.Date)
                         {
-                            context.AddFailure("NOTICE_PERIOD_DATE_CANNOT_BE_IN_THE_PAST");
+                            context.AddFailure(_localizer["NOTICE_PERIOD_DATE_CANNOT_BE_IN_THE_PAST"]);
                         }
                     }
 
                     if (!x.Dto.UseProfileResume && x.Dto.ResumeFile == null)
                     {
-                        context.AddFailure("RESUME_FILE_IS_REQUIRED");
+                        context.AddFailure(_localizer["RESUME_FILE_IS_REQUIRED"]);
                     }
                 });
         }

@@ -1,12 +1,4 @@
-﻿using GradeX.Domain.Entities.Calendar;
-using GradeX.Domain.Entities.Messages;
-using GradeX.Domain.Entities.Notes;
-using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.Students;
-using GradeX.Domain.Entities.Students.StudentHomework;
-using GradeX.Domain.Entities.Students.StudentReminder;
-using GradeX.Domain.Entities.Tasks;
-using GradeX.Domain.Entities.Teachers;
+﻿using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Domain.Entities.School
 {
@@ -35,7 +27,7 @@ namespace GradeX.Domain.Entities.School
         public virtual School School { get; set; }
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
         public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
-
+        public virtual ICollection<ApplicationUser> Users { get; set; } = new List<ApplicationUser>();
         public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();
         public virtual ICollection<MonthlyCalendar> MonthlyCalendar { get; set; } = new HashSet<MonthlyCalendar>();
         public virtual ICollection<JobAdvertisement> JobAdvertisement { get; set; } = new HashSet<JobAdvertisement>();
@@ -62,5 +54,11 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<StudentReminder> StudentReminders { get; set; } = new HashSet<StudentReminder>(); // تذكير الطالب
         public virtual ICollection<StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework>(); // واجب الطالب
 
+        public virtual ICollection<Attendance.RequestEarlyLeave> RequestEarlyLeaves { get; set; } = new HashSet<Attendance.RequestEarlyLeave>();
+        public virtual ICollection<SchoolAttacment> SchoolAttacments { get; set; } = new HashSet<SchoolAttacment>();
+        public virtual ICollection<Invoice.Invoice> Invoices { get; set; } = new List<Invoice.Invoice>();  // الفاوتير
+
+
+        public virtual ICollection<RegistrationAnouncement> RegistrationAnouncement { get; set; } = new HashSet<RegistrationAnouncement>();
     }
 }

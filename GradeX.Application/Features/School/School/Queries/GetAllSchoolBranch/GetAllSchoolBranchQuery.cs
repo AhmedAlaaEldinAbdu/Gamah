@@ -2,7 +2,7 @@
 {
     public class GetAllSchoolBranchQuery : IRequest<ResponseResult<List<SchoolBranchDto>>>
     { }
-    public class GetAllSchoolBranchQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetAllSchoolBranchQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
  : IRequestHandler<GetAllSchoolBranchQuery, ResponseResult<List<SchoolBranchDto>>>
     {
         public async Task<ResponseResult<List<SchoolBranchDto>>> Handle(
@@ -22,11 +22,11 @@
 
             if (!schoolBranches.Any())
             {
-                return ResponseResult<List<SchoolBranchDto>>.Error("NotFound");
+                return ResponseResult<List<SchoolBranchDto>>.Error(_localizer["NOT_FOUND"]);
             }
 
             return ResponseResult<List<SchoolBranchDto>>
-                .Success(schoolBranches, "RETRIEVED_SUCCESSFULLY");
+                .Success(schoolBranches, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

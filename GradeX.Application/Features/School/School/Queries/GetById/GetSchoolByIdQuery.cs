@@ -5,7 +5,7 @@
         public Guid Id { get; set; }
     }
 
-    public class GetSchoolByIdQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetSchoolByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetSchoolByIdQuery, Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(GetSchoolByIdQuery request, CancellationToken cancellationToken)
@@ -15,7 +15,7 @@
                 .FirstOrDefaultAsync(s => s.Id == request.Id, cancellationToken);
 
             if (school == null)
-                return Ardalis.Result.Result.NotFound("SCHOOL_NOT_FOUND");
+                return Ardalis.Result.Result.NotFound(_localizer["SCHOOL_NOT_FOUND"]);
 
             var dto = new GetAllSchoolDto
             {
@@ -40,16 +40,14 @@
                 {
                     Id = la.Id,
                     FileName = la.AttachmentName ?? la.FileName,
-                    FilePath = la.FileUrl,
-                    SchoolId = la.SchoolId
+                    FilePath = la.FileUrl
                 }).ToList(),
                 ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesDto
                 {
                     Id = af.Id,
                     NameAr = af.LKApplicationFeature.ArabicName ?? "",
                     NameEn = af.LKApplicationFeature.EnglishName ?? "",
-                    LKApplicationFeatureId = af.LKApplicationFeatureId,
-                    SchoolId = af.SchoolId
+                    LKApplicationFeatureId = af.LKApplicationFeatureId
                 }).ToList(),
                 FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
                 {
@@ -57,7 +55,6 @@
                     BankName = school.FinancialData.BankName,
                     IBAN = school.FinancialData.IBAN,
                     AccountNumber = school.FinancialData.AccountNumber,
-                    SchoolId = school.FinancialData.SchoolId
                 } : null,
                 Email = school.Email,
                 WebSite = school.WebSite,
@@ -83,7 +80,11 @@
                     buildingNumber = sb.buildingNumber,
                     ClassCount = sb.ClassCount,
                     SchoolSpace = sb.SchoolSpace,
-                    SchoolId = sb.SchoolId
+                    SchoolImageAttachments = sb.SchoolAttacments.Select(laf => new Dtos.GetAllSchoolImageAttachmentDto
+                    {
+                        Id = laf.Id,
+                        AttachmentFile = laf.FileUrl
+                    }).ToList()
                 }).ToList(),
                 Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
                 {
@@ -92,7 +93,6 @@
                     EnglishName = f.EnglishName ?? "",
                     Description = f.Description ?? "",
                     ImageUrl = f.ImageUrl ?? "",
-                    SchoolId = f.SchoolId.Value,
                     LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesDto
                     {
                         Id = laf.Id,
@@ -103,7 +103,7 @@
                 }).ToList()
             };
 
-            return Ardalis.Result.Result.Success(dto, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(dto, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

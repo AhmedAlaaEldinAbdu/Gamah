@@ -1,13 +1,5 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.Delete;
-using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.Post;
-using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Dto;
-using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Query.GetMyApplicationJob.GetAll;
-using GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Command.Delete;
-using GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Command.Post;
-using GradeX.Application.Features.Teachers.JobAdvertisement.FavoriteJobAdvertisement.Dto;
-using GradeX.Application.Features.Teachers.JobAdvertisement.Query.GetAllJobAdvertismentByDistance;
-using Microsoft.AspNetCore.Mvc;
+﻿using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.CancelMyApplyJob;
+using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.ConfirmApproval;
 
 namespace GradeX.Controllers.Teachers
 {
@@ -42,21 +34,44 @@ namespace GradeX.Controllers.Teachers
             return Ok(result);
         }
 
-        [HttpDelete("MyApplicationJob/{applicationJobId}")]
-        public async Task<IActionResult> MyApplicationJob(Guid applicationJobId)
+        [HttpPut("CancelMyApplicationJob/{applicationJobId}")]
+        public async Task<IActionResult> CancelMyApplicationJob(Guid applicationJobId)
         {
             var result = await _mediator.Send(
-                new DeleteApplyForJobAdvertismentCommand(applicationJobId)
+                new CancelApplyForJobAdvertismentCommand(applicationJobId)
             );
 
             return Ok(result);
         }
 
+        [HttpPut("ConfirmAppointment")]
+        public async Task<IActionResult> ConfirmAppointment(ConfirmAppointmentCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
 
-        [HttpGet("GetMyApplicationJob")]
-        public async Task<IActionResult> ApplyForJob([FromQuery] GetMyApplicationJobQuery dto)
+        [HttpPut("ConfirmApproval")]
+        public async Task<IActionResult> ConfirmApproval(ConfirmApprovalCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpGet("GetAllMyApplicationJob")]
+        public async Task<IActionResult> GetAllMyApplicationJob([FromQuery] GetMyApplicationJobQuery dto)
         {
             var result = await _mediator.Send(dto);
+            return Ok(result);
+        }
+
+        [HttpGet("GetMyApplicationJobById/{applicationJobId}")]
+        public async Task<IActionResult> GetMyApplicationJobById(Guid applicationJobId)
+        {
+            var result = await _mediator.Send(
+                new GetMyApplicationJobByIdQuery(applicationJobId)
+            );
+
             return Ok(result);
         }
     }

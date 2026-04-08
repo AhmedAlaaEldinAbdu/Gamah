@@ -3,6 +3,7 @@ using GradeX.Domain.Entities.Books;
 
 namespace GradeX.Domain.Entities.School
 {
+    // التحضير
     public class Preparation : BaseAuditableEntity
     {
         public int? PreparationNumber { get; set; }
@@ -24,12 +25,10 @@ namespace GradeX.Domain.Entities.School
         public virtual Material? Material { get; set; }
 
         // الموضوع
-        public string TopicAr { get; set; }
-        public string TopicEn { get; set; }
+        public string Topic { get; set; }
 
         // المحتوى
-        public string ContentAr { get; set; }
-        public string ContentEn { get; set; }
+        public string Content { get; set; }
 
         // الكتاب (اختياري)
         public Guid? BookId { get; set; }

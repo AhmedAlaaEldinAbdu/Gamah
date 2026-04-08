@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.Leaves.Queries.GetAll
 {
-    public class GetAllLeaveHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllLeavesQuery, Ardalis.Result.Result<GetAllLeaveDto>>
+    public class GetAllLeaveHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllLeavesQuery, Ardalis.Result.Result<GetAllLeaveDto>>
     {
 
 
@@ -33,7 +34,7 @@ namespace GradeX.Application.Features.Leaves.Queries.GetAll
 
 
             if (!items.Any())
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllLeaveDto
@@ -45,7 +46,7 @@ namespace GradeX.Application.Features.Leaves.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

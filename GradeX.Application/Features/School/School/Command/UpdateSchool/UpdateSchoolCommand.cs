@@ -1,11 +1,4 @@
-﻿using GradeX.Application.Features.School.School.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.LookUps;
-using GradeX.Domain.Entities.School;
-using Microsoft.AspNetCore.Hosting;
-using System.Net.Mail;
-
-namespace GradeX.Application.Features.School.School.Command.UpdateSchool
+﻿namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 {
     public class UpdateSchoolCommand : IRequest<Ardalis.Result.Result<GetAllSchoolDto>>
     {
@@ -13,7 +6,8 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
         public SchoolDto SchoolDto { get; set; } = new();
     }
 
-    public class UpdateSchoolCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting, IMediator _mediator)
+    public class UpdateSchoolCommandHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdateSchoolCommand, Ardalis.Result.Result<GetAllSchoolDto>>
     {
         public async Task<Ardalis.Result.Result<GetAllSchoolDto>> Handle(UpdateSchoolCommand request, CancellationToken cancellationToken)
@@ -80,12 +74,12 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             }
 
             await _unitOfWork.Repository<AcademicSubSystemSchool>().DeleteRangeAsync(school.AcademicSubSystemSchools);
-            if (request.SchoolDto.subSystemIds.Any()) 
-            { 
-                school.AcademicSubSystemSchools=request.SchoolDto.subSystemIds.Select(a=> new AcademicSubSystemSchool
+            if (request.SchoolDto.subSystemIds.Any())
+            {
+                school.AcademicSubSystemSchools = request.SchoolDto.subSystemIds.Select(a => new AcademicSubSystemSchool
                 {
-                    AcademicSubSystemId=a,
-                    SchoolId=school.Id
+                    AcademicSubSystemId = a,
+                    SchoolId = school.Id
                 }).ToList();
             }
             await _unitOfWork.Repository<AcademicSystemSchool>().DeleteRangeAsync(school.AcademicSystemSchools);
@@ -121,36 +115,17 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             }
 
             // School Branches
-            // School Branches
             if (request.SchoolDto.SchoolBranches != null && request.SchoolDto.SchoolBranches.Any())
             {
-                var existingBranches = school.SchoolBranches.ToList();
-
-                // امسح الفروع اللي مش موجودة في DTO
-                var branchesToRemove = existingBranches
-                    .Where(b => !request.SchoolDto.SchoolBranches.Any(dto => dto.City == b.City && dto.LKCountryId == b.LKCountryId))
-                    .ToList();
-
-                foreach (var branch in branchesToRemove)
-                {
-                    await _unitOfWork.Repository<SchoolBranches>().DeleteAsync(branch);
-                }
-
                 foreach (var branchDto in request.SchoolDto.SchoolBranches)
                 {
-                    // لو الفرع موجود بالفعل نخليه كما هو
-                    var existingBranch = existingBranches
-                    .FirstOrDefault(b =>
-                        b.City == branchDto.City &&
-                        b.LKCountryId == branchDto.LKCountryId &&
-                        b.Neighborhood == branchDto.Neighborhood &&
-                        b.Street == branchDto.Street        // لو عايزة تحديد أدق
-                    );
-
+                    // ابحث عن الفرع الحالي لو موجود بالفعل
+                    var existingBranch = school.SchoolBranches
+                        .FirstOrDefault(b => b.City == branchDto.City && b.LKCountryId == branchDto.LKCountryId);
 
                     if (existingBranch != null)
                     {
-                        // حدث باقي البيانات بدون تغيير CodeSchoolCity
+                        // تحديث بيانات الفرع
                         existingBranch.Neighborhood = branchDto.Neighborhood;
                         existingBranch.Region = branchDto.Region;
                         existingBranch.Street = branchDto.Street;
@@ -161,19 +136,66 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                         existingBranch.SchoolSpace = branchDto.SchoolSpace;
                         existingBranch.Latitude = branchDto.Latitude;
                         existingBranch.Longitude = branchDto.Longitude;
+
+                        var oldAttachments = existingBranch.SchoolAttacments.ToList();
+                        var dtoIds = branchDto.SchoolImageAttachmentsDto
+                            .Where(a => a.Id.HasValue)
+                            .Select(a => a.Id.Value)
+                            .ToList();
+
+                        var attachmentsToDelete = oldAttachments
+                            .Where(a => !dtoIds.Contains(a.Id))
+                            .ToList();
+
+                        foreach (var att in attachmentsToDelete)
+                        {
+                            await _unitOfWork.Repository<SchoolAttacment>().DeleteAsync(att);
+                        }
+
+                        // رفع أو تحديث الصور
+                        foreach (var imageDto in branchDto.SchoolImageAttachmentsDto)
+                        {
+                            var existingAttachment = oldAttachments
+                                .FirstOrDefault(a => a.Id == imageDto.Id);
+
+                            if (existingAttachment != null)
+                            {
+                                if (imageDto.AttachmentFile != null)
+                                {
+                                    var path = await _uploadService.UploadFileSmartAsync(
+                                        imageDto.AttachmentFile,
+                                        $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
+                                    );
+
+                                    existingAttachment.FileUrl = path;
+                                    existingAttachment.FileName = imageDto.AttachmentFile.FileName;
+                                }
+                            }
+                            else
+                            {
+                                var path = await _uploadService.UploadFileSmartAsync(
+                                    imageDto.AttachmentFile,
+                                    $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
+                                );
+
+                                existingBranch.SchoolAttacments.Add(new SchoolAttacment
+                                {
+                                    FileName = imageDto.AttachmentFile.FileName,
+                                    FileUrl = path
+                                });
+                            }
+                        }
                     }
                     else
                     {
-                        // الفرع جديد → نولّد CodeSchoolCity كما في الإضافة
                         var country = await _unitOfWork.LKRepository<LKCountries>().GetByIdAsync(branchDto.LKCountryId);
                         var countryCode = country?.CountryCode ?? "XX";
                         var cityCode = branchDto.City.Length >= 2 ? branchDto.City.Substring(0, 2).ToUpper() : branchDto.City.ToUpper();
                         var year = school.FoundingDate.Year.ToString();
-                        var random = new Random();
-                        var randomNumber = random.Next(10, 99);
+                        var randomNumber = new Random().Next(10, 99);
                         var codeSchoolCity = $"{countryCode}{cityCode}{year}{randomNumber}";
 
-                        school.SchoolBranches.Add(new SchoolBranches
+                        var newBranch = new SchoolBranches
                         {
                             LKCountryId = branchDto.LKCountryId,
                             City = branchDto.City,
@@ -189,7 +211,24 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                             Latitude = branchDto.Latitude,
                             Longitude = branchDto.Longitude,
                             SchoolId = school.Id
-                        });
+                        };
+
+                        // رفع كل الصور الجديدة
+                        foreach (var imageDto in branchDto.SchoolImageAttachmentsDto)
+                        {
+                            var path = await _uploadService.UploadFileSmartAsync(
+                                imageDto.AttachmentFile,
+                                $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
+                            );
+
+                            newBranch.SchoolAttacments.Add(new SchoolAttacment
+                            {
+                                FileName = imageDto.AttachmentFile.FileName,
+                                FileUrl = path
+                            });
+                        }
+
+                        school.SchoolBranches.Add(newBranch);
                     }
                 }
             }
@@ -230,7 +269,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                 {
                     // رفع الصورة الأساسية لو موجودة
                     var imagePath = facilityDto.ImageUrl != null
-                        ? await Upload.UploadImage(facilityDto.ImageUrl, _hosting, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
+                        ? await _uploadService.UploadImageAsync(facilityDto.ImageUrl, $"Facilities/{facilityDto.ImageUrl.FileName}/Images")
                         : null;
 
                     // تهيئة المرفق الجديد
@@ -263,9 +302,8 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                     {
                         foreach (var attachment in facilityDto.LicensesAttachmentFacilitiesDto)
                         {
-                            var path = await Upload.UploadFileSmartAsync(
+                            var path = await _uploadService.UploadFileSmartAsync(
                                 attachment.AttachmentFile,
-                                _hosting,
                                 "Schools/" + Guid.NewGuid() + "/LicensesAttachments");
 
                             if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
@@ -286,7 +324,6 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
                     school.Facilities.Add(facilityToAdd);
                 }
             }
-
 
             // Licenses Attachments
             if (request.SchoolDto.OldFilePath == null || !request.SchoolDto.OldFilePath.Any())
@@ -314,15 +351,10 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
             {
                 foreach (var attachment in request.SchoolDto.LicensesAttachments)
                 {
-                    var path = await Upload.UploadFileSmartAsync(
+                    var path = await _uploadService.UploadFileSmartAsync(
                         attachment.AttachmentFile,
-                        _hosting,
                         "Schools/" + Guid.NewGuid() + "/LicensesAttachments"
                     );
-
-                    if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                        return Ardalis.Result.Result.Error(path);
-
                     school.LicensesAttachments.Add(new LicensesAttachment
                     {
                         AttachmentName = attachment.AttachmentName,
@@ -339,7 +371,7 @@ namespace GradeX.Application.Features.School.School.Command.UpdateSchool
 
             var result = await _mediator.Send(new GetSchoolByIdQuery { Id = school.Id });
 
-            return Ardalis.Result.Result.Success(result, "UPDATED_SUCCESSFUL");
+            return Ardalis.Result.Result.Success(result, _localizer["UPDATED_SUCCESSFUL"]);
         }
     }
 }

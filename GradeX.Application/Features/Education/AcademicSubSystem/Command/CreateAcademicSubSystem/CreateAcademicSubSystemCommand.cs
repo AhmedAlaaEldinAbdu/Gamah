@@ -8,19 +8,12 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Creat
         public string NameEn { get; set; }
     }
 
-    public class CreateAcademicSubSystemCommandHandler : IRequestHandler<CreateAcademicSubSystemCommand, Ardalis.Result.Result<AcademicSubSystemDto>>
+    public class CreateAcademicSubSystemCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateAcademicSubSystemCommand, Ardalis.Result.Result<AcademicSubSystemDto>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public CreateAcademicSubSystemCommandHandler(IUnitOfWork unitOfWork)
-        {
-            _unitOfWork = unitOfWork;
-        }
 
         public async Task<Ardalis.Result.Result<AcademicSubSystemDto>> Handle(CreateAcademicSubSystemCommand request, CancellationToken cancellationToken)
         {
-
-
             var entity = new Domain.Entities.Education.AcademicSubSystem
             {
                 NameAr = request.NameAr,
@@ -38,7 +31,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Commands.Creat
                 NameEn = entity.NameEn
             };
 
-            return Ardalis.Result.Result.Success(dto, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(dto, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

@@ -1,12 +1,11 @@
 ﻿using GradeX.Application.Features.School.JobAdvertisment.Dto;
 using GradeX.Application.Features.School.JobAdvertisment.Queries.GetById;
-using GradeX.Domain.Entities.School;
 
 namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
 {
     public class UpdateJobAdvertismentCommandHandler(
         IUnitOfWork _unitOfWork,
-        IMediator _mediator)
+        IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdateJobAdvertismentCommand, ResponseResult<JobAdvertismentDto>>
     {
         public async Task<ResponseResult<JobAdvertismentDto>> Handle(UpdateJobAdvertismentCommand request, CancellationToken cancellationToken)
@@ -18,7 +17,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
                 .FirstOrDefaultAsync();
 
             if (job == null)
-                return ResponseResult<JobAdvertismentDto>.Error("JobAdvertisementNotFound");
+                return ResponseResult<JobAdvertismentDto>.Error(_localizer["NOT_FOUND"]);
 
             job.Name = dto.Name;
             job.NameEn = dto.NameEn;
@@ -98,7 +97,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Command.Update
             await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(new GetJobAdvertismentByIdQuery { Id = job.Id });
-            return ResponseResult<JobAdvertismentDto>.Success(result.Data);
+            return ResponseResult<JobAdvertismentDto>.Success(result.Data, _localizer["UPDATED_SUCCESSFULLY"]);
         }
     }
 }

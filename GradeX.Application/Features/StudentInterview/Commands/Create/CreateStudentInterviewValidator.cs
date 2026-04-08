@@ -1,20 +1,8 @@
-﻿using GradeX.Infrastructure.Migrations;
-using static GradeX.Domain.Constants.PermissionConstants;
-
-namespace GradeX.Application.Features.StudentInterviews.Commands.Create
+﻿namespace GradeX.Application.Features.StudentInterviews.Commands.Create
 {
     public class CreateStudentInterviewValidator : AbstractValidator<CreateStudentInterviewCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
-
-        public CreateStudentInterviewValidator(IUnitOfWork unitOfWork)
-        {
-            _unitOfWork = unitOfWork;
-
-            RuleFor(x => x.Dto)
-                .NotNull().WithMessage("Dto is required.")
-                .SetValidator(new CreateStudentInterviewDtoValidator(_unitOfWork));
-        }
     }
 
     // 👇 Validator للـ Dto نفسه
@@ -22,28 +10,25 @@ namespace GradeX.Application.Features.StudentInterviews.Commands.Create
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateStudentInterviewDtoValidator(IUnitOfWork unitOfWork)
+        public CreateStudentInterviewDtoValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.StudentId)
-                .NotEmpty().WithMessage("StudentId is required.")
-                .MustAsync(StudentExists).WithMessage("Student not found.");
+                .NotEmpty().WithMessage(_localizer["StudentIdRequired"])
+                .MustAsync(StudentExists).WithMessage(_localizer["StudentNotFound"]);
 
 
             RuleFor(x => x.InterviewDate)
-                .NotEmpty().WithMessage("InterviewDate is required.")
+                .NotEmpty().WithMessage(_localizer["InterviewDateIsRequired"])
                 .LessThanOrEqualTo(DateTime.UtcNow.AddDays(7))
-                .WithMessage("InterviewDate is not valid.");
+                .WithMessage("InterviewDateIsn'tValid");
 
 
-            RuleFor(x => x.SupervisorId)
-                .NotEmpty().WithMessage("InterviewerId is required.")
-                .MustAsync(UserExists).WithMessage("Interviewer not found.");
             // مثال: منع تكرار مقابلة بنفس اليوم لنفس الطالب
             RuleFor(x => x)
                 .MustAsync(NoDuplicateInterviewSameDay)
-                .WithMessage("Student already has an interview on the same day.");
+                .WithMessage(_localizer["StudentAlreadyHasAnInterviewOnTheSameDay"]);
         }
 
         private async Task<bool> StudentExists(Guid studentId, CancellationToken ct)

@@ -1,13 +1,10 @@
-﻿
-using GradeX.Domain.Entities.LookUps;
-
-namespace GradeX.Application.Features.Regions.Commands.Update
+﻿namespace GradeX.Application.Features.Regions.Commands.Update
 {
     public class UpdateRegionValidator : AbstractValidator<UpdateRegionCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateRegionValidator(IUnitOfWork unitOfWork)
+        public UpdateRegionValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
@@ -16,39 +13,39 @@ namespace GradeX.Application.Features.Regions.Commands.Update
 
             // ✅ الاسم العربي
             RuleFor(x => x.Dto.ArabicName)
-                .NotEmpty().WithMessage("ARABIC_NAME_REQUIRED")
-                .MaximumLength(100).WithMessage("ARABIC_NAME_MAX_LENGTH_100")
-                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("ARABIC_NAME_MUST_BE_IN_ARABIC")
+                .NotEmpty().WithMessage(_localizer["ARABIC_NAME_REQUIRED"])
+                .MaximumLength(100).WithMessage(_localizer["ARABIC_NAME_MAX_LENGTH_100"])
+                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage(_localizer["ARABIC_NAME_MUST_BE_IN_ARABIC"])
                 .MustAsync(async (command, name, cancellation) =>
                 {
                     // التحقق من عدم تكرار الاسم العربي
                     var exists = await _unitOfWork.LKRepository<Region>().ExistsAsync(c => c.ArabicName == name && c.Id != command.Id);
                     return !exists;
                 })
-                .WithMessage("ARABIC_NAME_ALREADY_EXISTS");
+                .WithMessage(_localizer["ARABIC_NAME_ALREADY_EXISTS"]);
 
             // ✅ الاسم الإنجليزي
             RuleFor(x => x.Dto.EnglishName)
-                .NotEmpty().WithMessage("ENGLISH_NAME_REQUIRED")
-                .MaximumLength(100).WithMessage("ENGLISH_NAME_MAX_LENGTH_100")
-                .Matches(@"^[a-zA-Z\s]+$").WithMessage("ENGLISH_NAME_MUST_BE_IN_ENGLISH")
-                .MustAsync(async (Command,name, cancellation) =>
+                .NotEmpty().WithMessage(_localizer["ENGLISH_NAME_REQUIRED"])
+                .MaximumLength(100).WithMessage(_localizer["ENGLISH_NAME_MAX_LENGTH_100"])
+                .Matches(@"^[a-zA-Z\s]+$").WithMessage(_localizer["ENGLISH_NAME_MUST_BE_IN_ENGLISH"])
+                .MustAsync(async (Command, name, cancellation) =>
                 {
                     // التحقق من عدم تكرار الاسم الإنجليزي
-                    var exists = await _unitOfWork.LKRepository<Region>().ExistsAsync(c => c.EnglishName == name&&c.Id!= Command.Id);
+                    var exists = await _unitOfWork.LKRepository<Region>().ExistsAsync(c => c.EnglishName == name && c.Id != Command.Id);
                     return !exists;
                 })
-                .WithMessage("ENGLISH_NAME_ALREADY_EXISTS");
+                .WithMessage(_localizer["ENGLISH_NAME_ALREADY_EXISTS"]);
 
             // ✅ التحقق من المنطقة
             RuleFor(x => x.Dto.LKCountryId)
-                .NotEmpty().WithMessage("COUNTRY_ID_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["COUNTRY_ID_REQUIRED"])
                 .MustAsync(async (CountryId, cancellation) =>
                 {
                     var CountryExists = await _unitOfWork.LKRepository<LKCountries>().ExistsAsync(CountryId);
                     return CountryExists;
                 })
-                .WithMessage("COUNTRY_NOT_FOUND");
+                .WithMessage(_localizer["COUNTRY_NOT_FOUND"]);
         }
     }
 }

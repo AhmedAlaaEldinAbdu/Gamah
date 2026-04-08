@@ -1,0 +1,53 @@
+﻿using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
+
+namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetAll
+{
+    public class GetAllRequestEarlyLeaveHandler(
+        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, ICurrentLanguage _currentLanguage,
+        IStringLocalizer<SharedResource> _localizer) :
+        IRequestHandler<GetAllRequestEarlyLeaveQuery, TeacherResponseResult<GetAllRequestEarlyLeaveDto>>
+    {
+        public async Task<TeacherResponseResult<GetAllRequestEarlyLeaveDto>> Handle(GetAllRequestEarlyLeaveQuery request, CancellationToken cancellationToken)
+        {
+            var pagination = new PaginationResultDto();
+            var lang = _currentLanguage.Language;
+
+            var entity = _unitOfWork.Repository<Domain.Entities.Attendance.RequestEarlyLeave>()
+                .GetAllAsNoTracking(
+                x => x.Teacher.UserId == _currentUser.Id.ToString(),
+                request.PageNumber, request.PageSize, ref pagination)
+                .Select(r => new RequestEarlyLeaveDto
+                {
+                    Id = r.Id,
+                    TeacherId = r.TeacherId,
+                    SchoolBranchId = r.SchoolBranchId,
+                    AttendanceId = r.AttendanceId,
+                    schoolName = lang.Localize(r.SchoolBranch.School.NameAr ?? "", r.SchoolBranch.School.NameEn ?? ""),
+                    Reason = r.Reason ?? "",
+                    Date = r.Date,
+                    FromTime = r.FromTime,
+                    ToTime = r.ToTime,
+                    RequestStatus = r.Status,
+                    Attachments = r.Attachments.Select(a => new RequestEarlyLeaveAttachmentDto
+                    {
+                        Id = a.Id,
+                        FilePath = a.FilePath,
+                        FileName = a.FileName
+                    }).ToList()
+                })
+                .ToList();
+
+            var response = new GetAllRequestEarlyLeaveDto
+            {
+                RequestEarlyLeaves = entity,
+                TotalItems = pagination.TotalItems,
+                TotalPages = pagination.TotalPages,
+                PageIndex = pagination.PageIndex,
+                PageSize = pagination.PageSize
+            };
+
+            return TeacherResponseResult<GetAllRequestEarlyLeaveDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
+        }
+    }
+}
+

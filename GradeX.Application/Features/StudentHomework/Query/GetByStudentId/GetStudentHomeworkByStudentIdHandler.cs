@@ -3,12 +3,13 @@ using GradeX.Application.Features.StudentHomework.Dto;
 
 namespace GradeX.Application.Features.StudentHomework.Query.GetByStudentId
 {
-    public class GetStudentHomeworkByStudentIdHandler(IUnitOfWork _unitOfWork) :
+    public class GetStudentHomeworkByStudentIdHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage) :
         IRequestHandler<GetStudentHomeworkByStudentIdQuery, ResponseResult<GetStudentHomeworkByStudentIdResponse>>
     {
         public async Task<ResponseResult<GetStudentHomeworkByStudentIdResponse>> Handle(GetStudentHomeworkByStudentIdQuery request, CancellationToken cancellationToken)
         {
-            var lang = request.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
             var list = _unitOfWork.Repository<Domain.Entities.Students.StudentHomework.StudentHomework>()
                      .GetAllAsTracking(x => x.StudentId == request.StudentId)
                      .Select(x => new StudentHomeworkDto()
@@ -16,7 +17,7 @@ namespace GradeX.Application.Features.StudentHomework.Query.GetByStudentId
                          Id = x.Id,
                          CreatedOn = x.Created,
                          MaterialId = x.MaterialId,
-                         MaterialName = lang == "en" ? x.Material.NameEn ?? "" : x.Material.Name ?? "",
+                         MaterialName = lang.Localize(x.Material.Name ?? "", x.Material.NameEn ?? ""),
                          StudentId = request.StudentId,
                          SchoolBrancheId = x.SchoolBrancheId,
                          
@@ -28,7 +29,7 @@ namespace GradeX.Application.Features.StudentHomework.Query.GetByStudentId
                      })
                      .ToList();
 
-            return ResponseResult<GetStudentHomeworkByStudentIdResponse>.Success(new GetStudentHomeworkByStudentIdResponse() { StudentHomeworks = list }, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetStudentHomeworkByStudentIdResponse>.Success(new GetStudentHomeworkByStudentIdResponse() { StudentHomeworks = list }, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

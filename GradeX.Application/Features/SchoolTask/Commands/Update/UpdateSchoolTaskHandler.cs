@@ -1,12 +1,10 @@
 ﻿using GradeX.Application.Features.SchoolTasks.Commands.Update;
 using GradeX.Application.Features.SchoolTasks.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 public class UpdateSchoolTaskHandler(
-    IWebHostEnvironment _hosting,
+    IUploadService _uploadService,
     IUnitOfWork _unitOfWork,
-    IMapper _mapper,
+    IStringLocalizer<SharedResource> _localizer,
     IMediator _mediator)
     : IRequestHandler<UpdateSchoolTaskCommand, ResponseResult<SchoolTaskDto>>
 {
@@ -18,7 +16,7 @@ public class UpdateSchoolTaskHandler(
             .GetByIdAsync(request.Id);
 
         if (entity == null)
-            return ResponseResult<SchoolTaskDto>.Error("NOT_FOUND");
+            return ResponseResult<SchoolTaskDto>.Error(_localizer["NOT_FOUND"]);
 
         // ===============================
         // 1️⃣ Update Basic Data
@@ -59,7 +57,7 @@ public class UpdateSchoolTaskHandler(
         {
             foreach (var file in request.Attachment)
             {
-                var fileUrl = await Upload.UploadImage(file, _hosting, "ShcoolTask");
+                var fileUrl = await _uploadService.UploadImageAsync(file, "ShcoolTask");
 
                 entity.Attachments.Add(new SchoolTaskAttachment
                 {
@@ -111,6 +109,6 @@ public class UpdateSchoolTaskHandler(
             cancellationToken);
 
         return ResponseResult<SchoolTaskDto>
-            .Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            .Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
     }
 }

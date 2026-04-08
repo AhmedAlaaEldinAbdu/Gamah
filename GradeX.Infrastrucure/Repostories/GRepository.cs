@@ -1,6 +1,7 @@
 ﻿using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query;
 using System.Linq.Expressions;
 
 namespace GradeX.Infrastructure.Repostories
@@ -27,11 +28,62 @@ namespace GradeX.Infrastructure.Repostories
         {
             return await _dbContext.Set<T>().FindAsync(id);
         }
+        public async Task<List<TValue>> GetListOfValuesAsync<TValue>(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<T, TValue>> selector,
+    bool isDistinct = false)
+        {
+            var query = _dbContext.Set<T>()
+                .Where(predicate)
+                .Select(selector);
+
+            if (isDistinct)
+                query = query.Distinct();
+
+            return await query.ToListAsync();
+        }
+        public async Task<TId?> GetSelrctorAsync<TId>(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<T, TId>> selector)
+        {
+            return await _dbContext.Set<T>()
+                .Where(predicate)
+                .Select(selector)
+                .FirstOrDefaultAsync();
+        }
         public async Task<int> CountAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken = default)
         {
             return await _dbContext
                 .Set<T>()
                 .CountAsync(predicate, cancellationToken);
+        }
+        public async Task<int> UpdateAsync(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls)
+        {
+            return await _dbContext.Set<T>()
+                .Where(predicate)
+                .ExecuteUpdateAsync(setPropertyCalls);
+        }
+        public async Task<int> UpdateRangeAsync(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls)
+        {
+            return await _dbContext.Set<T>()
+                .Where(predicate)
+                .ExecuteUpdateAsync(setPropertyCalls);
+        }
+        public async Task<int> DeleteAsync(Expression<Func<T, bool>> predicate)
+        {
+            return await _dbContext.Set<T>()
+                .Where(predicate)
+                .ExecuteDeleteAsync();
+        }
+        public async Task<int> DeleteRangeAsync(Expression<Func<T, bool>> predicate)
+        {
+            return await _dbContext.Set<T>()
+                .Where(predicate)
+                .ExecuteDeleteAsync();
         }
         public virtual async Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate)
         {

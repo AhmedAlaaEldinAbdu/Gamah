@@ -1,7 +1,4 @@
-﻿using GradeX.Domain.Enums;
-using Microsoft.AspNetCore.Http;
-
-namespace GradeX.Application.Features.School.School.Dtos
+﻿namespace GradeX.Application.Features.School.School.Dtos
 {
     public class GetAllSchoolDto
     {
@@ -21,7 +18,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string PhoneNumber { get; set; }
         public string LandlineNumber { get; set; }
         public string CommunicationOfficer { get; set; }
-        public SchoolStatus SchoolStatus { get; set; } 
+        public SchoolStatus SchoolStatus { get; set; }
         public SchoolGender SchoolGender { get; set; }
         public bool OtherBranches { get; set; }
         public List<GetAllSchoolStageDto> SchoolStagesDto { get; set; } = new List<GetAllSchoolStageDto>();
@@ -36,7 +33,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string NameAr { get; set; }
         public string NameEn { get; set; }
         public Guid LKApplicationFeatureId { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class GetAllSchoolStageDto
     {
@@ -49,7 +45,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public Guid Id { get; set; }
         public string FileName { get; set; }
         public string FilePath { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class GetAllFinancialDataDto
     {
@@ -57,7 +52,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string BankName { get; set; }
         public string IBAN { get; set; }
         public string AccountNumber { get; set; }
-        public Guid SchoolId { get; set; }
     }
     public class GetAllLicensesAttachmentFacilitiesDto
     {
@@ -73,7 +67,6 @@ namespace GradeX.Application.Features.School.School.Dtos
         public string EnglishName { get; set; }
         public string? Description { get; set; }
         public string? ImageUrl { get; set; }
-        public Guid SchoolId { get; set; }
         public virtual ICollection<GetAllLicensesAttachmentFacilitiesDto> LicensesAttachmentsFacilities { get; set; } = new List<GetAllLicensesAttachmentFacilitiesDto>();
     }
     public class GetAllSchoolBranchesDto
@@ -92,7 +85,12 @@ namespace GradeX.Application.Features.School.School.Dtos
         public double SchoolSpace { get; set; }
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
-        public string? Address { get; set; } //Full address
-        public Guid SchoolId { get; set; }
+        public string? Address { get; set; } 
+        public virtual ICollection<GetAllSchoolImageAttachmentDto> SchoolImageAttachments { get; set; } = new List<GetAllSchoolImageAttachmentDto>();
+    }
+    public class GetAllSchoolImageAttachmentDto
+    {
+        public Guid Id { get; set; }
+        public string AttachmentFile { get; set; }
     }
 }

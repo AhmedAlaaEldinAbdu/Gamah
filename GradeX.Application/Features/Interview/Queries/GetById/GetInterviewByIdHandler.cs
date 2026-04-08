@@ -1,6 +1,7 @@
 ﻿namespace GradeX.Application.Features.Interviews.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetInterviewByIdQuery, ResponseResult<InterviewDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetInterviewByIdQuery, ResponseResult<InterviewDto>>
     {
         public async Task<ResponseResult<InterviewDto>> Handle(GetInterviewByIdQuery request, CancellationToken cancellationToken)
         {
@@ -23,15 +24,17 @@
                                 InterviewDate=x.InterviewDate,
                                 StartTime=x.StartTime,
                                 EndTime=x.EndTime,
-                                InterViewType=x.InterViewType
+                                InterViewType=x.InterViewType,
+                                IsConfirmed = x.IsConfirmed,
+
                             })
                             .FirstOrDefaultAsync(cancellationToken);
 
                 if (entity == null)
-                    return ResponseResult<InterviewDto>.Error("NOT_FOUND");
+                    return ResponseResult<InterviewDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<InterviewDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<InterviewDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

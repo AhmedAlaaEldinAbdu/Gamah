@@ -1,23 +1,11 @@
-﻿using GradeX.Api.Extensions;
-using GradeX.Application;
-using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Infrastructure;
-using GradeX.Infrastructure.Data;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Http.Json;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.Net.Http.Headers;
-using Microsoft.OpenApi.Models;
-using Serilog;
-using System.Text;
-using System.Text.Json;
-
-// =============================
+﻿// =============================
 // ✅ Configure Serilog (top-level)
 // =============================
+
+
+using GradeX.Application.Helpers.Interface;
+using Hangfire.SqlServer;
+
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
     .WriteTo.File(
@@ -44,6 +32,29 @@ try
         options.EnableSensitiveDataLogging(true);
     });
 
+
+    // =============================
+    // ✅ HangFire Configration
+    // =============================
+    builder.Services.AddHangfire(config =>
+    {
+        config.SetDataCompatibilityLevel(CompatibilityLevel.Version_170)
+              .UseSimpleAssemblyNameTypeSerializer()
+              .UseRecommendedSerializerSettings()
+              .UseSqlServerStorage(
+                  builder.Configuration.GetConnectionString("GradeXDb"),
+                  new SqlServerStorageOptions
+                  {
+                      CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
+                      SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
+                      QueuePollInterval = TimeSpan.Zero,
+                      UseRecommendedIsolationLevel = true,
+                      DisableGlobalLocks = true
+                  });
+    });
+
+    builder.Services.AddHangfireServer();
+
     // =============================
     // ✅ Enable CORS
     // =============================
@@ -63,7 +74,7 @@ try
     {
         options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
-    builder.Services.Configure<JsonOptions>(options =>
+    builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =>
     {
         options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
     });
@@ -114,6 +125,7 @@ try
     // ✅ JWT Authentication
     // =============================
     var jwtSettingsSection = builder.Configuration.GetSection("JwtSettings");
+
     builder.Services.Configure<JwtSettings>(jwtSettingsSection);
     var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
     var key = Encoding.UTF8.GetBytes(jwtSettings.Key);
@@ -137,12 +149,20 @@ try
         };
     });
 
+    var path = builder.Configuration["Firebase:CredentialsPath"];
+
+    FirebaseApp.Create(new AppOptions()
+    {
+        Credential = GoogleCredential.FromFile("Firebase/gradex-8ee7d-firebase-adminsdk-fbsvc-98d2048a98.json")
+    });
+
     // =============================
     // ✅ Custom Builder Extensions
     // =============================
     builder.UseCustomBuilderHandler();
     builder.AddApplicationServices();
     builder.AddInfrastructureServices();
+    builder.Services.AddLocalizationOptions();
 
     var app = builder.Build();
 
@@ -150,11 +170,14 @@ try
     // ✅ Middleware Pipeline
     // =============================
 
-    //if (app.Environment.IsDevelopment())
-    //{
     app.UseSwagger();
     app.UseSwaggerUI();
-    //}
+    app.UseHangfireDashboard("/hangfire");
+
+    // ------------------------
+    // Recurring Jobs
+    app.AddRecurringJobs(); 
+
 
     // Redirect root to swagger
     app.Use(async (context, next) =>
@@ -166,6 +189,11 @@ try
         }
         await next();
     });
+
+    #region Localization Middleware
+    var localization = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
+    app.UseRequestLocalization(localization.Value);
+    #endregion
 
     app.UseHttpsRedirection();
     app.UseStaticFiles();

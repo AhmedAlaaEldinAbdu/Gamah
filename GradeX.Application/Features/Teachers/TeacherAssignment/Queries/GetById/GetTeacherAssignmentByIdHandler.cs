@@ -1,10 +1,8 @@
-﻿
-namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
+﻿namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetTeacherAssignmentByIdQuery, ResponseResult<TeacherAssignmentDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetTeacherAssignmentByIdQuery, ResponseResult<TeacherAssignmentDto>>
     {
-
-
         public async Task<ResponseResult<TeacherAssignmentDto>> Handle(GetTeacherAssignmentByIdQuery request, CancellationToken cancellationToken)
         {
             try
@@ -13,7 +11,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
           .GetAllAsTracking(x => x.Id == request.Id)
           .Select(x => new TeacherAssignmentDto
           {
-              SchoolBranchesId=x.SchoolBranchesId,
+              SchoolBranchesId = x.SchoolBranchesId,
               Id = x.Id,
               TeacherId = x.TeacherId,
               TeacherName = x.Teacher.User.FullName,
@@ -32,8 +30,8 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
                   {
                       Id = c.Classroom.Id,
                       NameAR = c.Classroom.Name,
-                      NameEN =c.Classroom.NameEn,
-                      
+                      NameEN = c.Classroom.NameEn,
+
                   }).ToList(),
 
               Books = x.Books
@@ -45,17 +43,11 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
           })
           .FirstOrDefaultAsync(cancellationToken);
 
-
-
-
-
-
-
                 if (entity == null)
-                    return ResponseResult<TeacherAssignmentDto>.Error("NOT_FOUND");
+                    return ResponseResult<TeacherAssignmentDto>.Error(_localizer["NOT_FOUND"]);
 
 
-                return ResponseResult<TeacherAssignmentDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<TeacherAssignmentDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {
@@ -63,5 +55,4 @@ namespace GradeX.Application.Features.TeacherAssignments.Queries.GetById
             }
         }
     }
-
 }

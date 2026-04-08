@@ -1,8 +1,10 @@
 ﻿using GradeX.Application.Features.Teachers.Dto;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Query.GetAll
 {
-    public class GetAllTeacherHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllTeacherQuery, ResponseResult<GetAllTeacherDto>>
+    public class GetAllTeacherHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllTeacherQuery, ResponseResult<GetAllTeacherDto>>
     {
         public async Task<ResponseResult<GetAllTeacherDto>> Handle(GetAllTeacherQuery request, CancellationToken cancellationToken)
         {
@@ -44,11 +46,6 @@ namespace GradeX.Application.Features.Teachers.Query.GetAll
                         .ToList();
 
 
-
-            if (!items.Any())
-                return ResponseResult<GetAllTeacherDto>.Error("NOT_FOUND");
-
-
             var response = new GetAllTeacherDto
             {
                 Teachers = items,
@@ -58,7 +55,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllTeacherDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllTeacherDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

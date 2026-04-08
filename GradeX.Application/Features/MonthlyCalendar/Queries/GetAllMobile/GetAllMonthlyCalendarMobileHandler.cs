@@ -3,14 +3,16 @@ using GradeX.Application.Features.MonthlyCalendars.Dtos;
 
 namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
 {
-    public class GetAllMonthlyCalendarMobileHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllMonthlyCalendarsMoblieQuery, ResponseResult<GetAllMonthlyCalendarMobileDto>>
+    public class GetAllMonthlyCalendarMobileHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
+        : IRequestHandler<GetAllMonthlyCalendarsMoblieQuery, ResponseResult<GetAllMonthlyCalendarMobileDto>>
     {
 
 
         public async Task<ResponseResult<GetAllMonthlyCalendarMobileDto>> Handle(GetAllMonthlyCalendarsMoblieQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
-            var lang = request.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
 
             var items = _unitOfWork.Repository<MonthlyCalendar>()
                 .GetAllAsTracking(x =>
@@ -36,7 +38,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
                       .Select(x => new MonthlyCalendarMobileDto
                       {
                           Id = x.Id,
-                          Name = lang=="en"?x.NameEn: x.NameAr,
+                          Name = lang.Localize(x.NameAr ?? "", x.NameEn ?? ""),
                           SchoolBranchesId = x.SchoolBranchesId,
                           StartTime = x.StartTime,
                           EndTime = x.EndTime,
@@ -45,12 +47,12 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
                           Class = x.MonthlyCalendarClass.Select(c => new ClassCalendarMobileDto
                           {
                               Id = c.ClassroomId,
-                              Name =lang=="en"?c.Classroom.NameEn: c.Classroom.Name,
+                              Name =lang.Localize(c.Classroom.Name ?? "", c.Classroom.NameEn ?? ""),
                           }).ToList(),
                           Grade = x.MonthlyCalendarGrade.Select(g => new GradeCalendarMobileDto
                           {
                               Id = g.GradeId,
-                              Name =lang=="en"?g.Grade.NameEn: g.Grade.NameAr,
+                              Name =lang.Localize(g.Grade.NameAr ?? "", g.Grade.NameEn ?? ""),
                           }).ToList()
                       })
                         .ToList();
@@ -58,7 +60,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllMonthlyCalendarMobileDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllMonthlyCalendarMobileDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllMonthlyCalendarMobileDto
@@ -70,7 +72,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllMonthlyCalendarMobileDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllMonthlyCalendarMobileDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

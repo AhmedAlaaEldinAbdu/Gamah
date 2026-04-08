@@ -1,9 +1,11 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword;
 using GradeX.Application.Helpers;
+using Microsoft.Extensions.Localization;
 
 public class RequestForgetPasswordHandler(
-    IOTPService _oTPService) :
+    IOTPService _oTPService,
+    IStringLocalizer<SharedResource> _localizer) :
     IRequestHandler<RequestForgetPasswordCommand, TeacherResponseResult<bool>>
 {
     public async Task<TeacherResponseResult<bool>> Handle(
@@ -20,16 +22,17 @@ public class RequestForgetPasswordHandler(
                 var errorDetails = user.Errors.Select(e => new details
                 {
                     parameter = "ResendOtp",
-                    message = e
+                    message = _localizer[e]
                 }).ToList();
 
                 throw new UnauthenticatedException(
                     "RESEND_OTP_FAILED",
+                    _localizer,
                     errorDetails
                 );
             }
 
-            return TeacherResponseResult<bool>.Success(true, "OTP_SENT");
+            return TeacherResponseResult<bool>.Success(true, _localizer["OTP_SENT"]);
         }
         //Phone OTP
         if (!string.IsNullOrWhiteSpace(request.DTO.PhoneNumber) &&
@@ -44,15 +47,16 @@ public class RequestForgetPasswordHandler(
                 var errorDetails = user.Errors.Select(e => new details
                 {
                     parameter = "ResendOtp",
-                    message = e
+                    message = _localizer[e]
                 }).ToList();
 
                 throw new UnauthenticatedException(
                     "RESEND_OTP_FAILED",
+                    _localizer,
                     errorDetails
                 );
             }
         }
-        return TeacherResponseResult<bool>.Success(true, "OTP_SENT");
+        return TeacherResponseResult<bool>.Success(true, _localizer["OTP_SENT"]);
     }
 }

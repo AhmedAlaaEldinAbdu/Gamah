@@ -1,12 +1,11 @@
-﻿
-using GradeX.Application.Features.StudentReminder.Dto;
+﻿using GradeX.Application.Features.StudentReminder.Dto;
 using GradeX.Application.Features.StudentReminder.Query.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.StudentReminder.Command.Create
 {
-    public class CreateStudentReminderHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting , IMediator _mediator) : IRequestHandler<CreateStudentReminderCommand, 
+    public class CreateStudentReminderHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateStudentReminderCommand,
         ResponseResult<StudentReminderDto>>
     {
         public async Task<ResponseResult<StudentReminderDto>> Handle(CreateStudentReminderCommand request, CancellationToken cancellationToken)
@@ -23,13 +22,9 @@ namespace GradeX.Application.Features.StudentReminder.Command.Create
             {
                 foreach (var attachment in request.Dto.Attachments)
                 {
-                    var path = await Upload.UploadFileSmartAsync(
-                    attachment, _hosting, "StudentReminder/" + Guid.NewGuid() + "Attachments");
+                    var path = await _uploadService.UploadFileSmartAsync(
+                    attachment, "StudentReminder/" + Guid.NewGuid() + "Attachments");
 
-                    if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                    {
-                        return ResponseResult<StudentReminderDto>.Error(path);
-                    }
                     entity.Attachments.Add(new Domain.Entities.Students.StudentReminder.StudentReminderAttachment()
                     {
                         FileName = attachment.FileName,
@@ -44,7 +39,7 @@ namespace GradeX.Application.Features.StudentReminder.Command.Create
 
             var dto = await _mediator.Send(new GetStudentReminderByIdQuery(entity.Id));
 
-            return ResponseResult<StudentReminderDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<StudentReminderDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

@@ -29,7 +29,7 @@ namespace GradeX.Controllers
             if (!result.Success)
                 return BadRequest(new { message = result.Message });
 
-            return Ok(new { message = result.Message, token = result.Token });
+            return Ok(result);
         }
         [HttpPost("Logout")]
         public async Task<IActionResult> Logout()

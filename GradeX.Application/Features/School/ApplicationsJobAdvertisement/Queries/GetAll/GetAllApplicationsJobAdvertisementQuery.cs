@@ -1,6 +1,4 @@
-﻿
-using GradeX.Application.Common.Response;
-using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
+﻿using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetAll
 {

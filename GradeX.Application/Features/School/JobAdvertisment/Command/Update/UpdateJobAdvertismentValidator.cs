@@ -4,55 +4,55 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateJobAdvertismentValidator(IUnitOfWork unitOfWork)
+        public UpdateJobAdvertismentValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.requestDto.Name)
-               .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+               .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
                .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage("NAME_MUST_BE_ARABIC");
+               .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.requestDto.NameEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x.requestDto.JobDescription)
-               .NotEmpty().WithMessage("JobDescription_IS_REQUIRED")
+               .NotEmpty().WithMessage(_localizer["JobDescription_REQUIRED"])
                .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage("JobDescription_MUST_BE_ARABIC");
+               .WithMessage(_localizer["JobDescription_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.requestDto.JobDescriptionEn)
-                .NotEmpty().WithMessage("JobDescriptionEn_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["JobDescriptionEn_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("JobDescriptionEn_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["JobDescriptionEn_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x.requestDto.JobResponsibilities)
-               .NotEmpty().WithMessage("JobResponsibilities_IS_REQUIRED")
+               .NotEmpty().WithMessage(_localizer["JobResponsibilities_REQUIRED"])
                .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage("JobResponsibilities_MUST_BE_ARABIC");
+               .WithMessage(_localizer["JobResponsibilities_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.requestDto.JobResponsibilitiesEn)
-                .NotEmpty().WithMessage("JobResponsibilitiesEn_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["JobResponsibilitiesEn_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("JobResponsibilitiesEn_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["JobResponsibilitiesEn_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x.requestDto)
-                .NotNull().WithMessage("UpdateJobAdvertismentDtoIsRequired")
+                .NotNull().WithMessage(_localizer["UpdateJobAdvertismentDtoRequired"])
                 .DependentRules(() =>
                 {
                     // اسم الإعلان
                     RuleFor(x => x.requestDto.Name)
-                        .NotEmpty().WithMessage("JobNameIsRequired");
+                        .NotEmpty().WithMessage(_localizer["JobNameRequired"]);
 
                     // الفرع
                     RuleFor(x => x.requestDto.SchoolBranchId)
-                        .NotEmpty().WithMessage("SchoolBranchIsRequired")
+                        .NotEmpty().WithMessage(_localizer["SCHOOL_BRANCH_REQUIRED"])
                         .MustAsync(async (id, _) =>
                             await _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>()
                                 .ExistsAsync(id))
-                        .WithMessage("InvalidSchoolBranchId");
+                        .WithMessage(_localizer["InvalidSchoolBranch"]);
 
                     // المادة الأساسية
                     //RuleFor(x => x.requestDto.MaterialId)
@@ -67,18 +67,17 @@
                         .ChildRules(mat =>
                         {
                             mat.RuleFor(m => m.MaterialId)
-                                .NotEmpty().WithMessage("MaterialIsRequired")
+                                .NotEmpty().WithMessage(_localizer["MaterialRequired"])
                                 .MustAsync(async (id, _) =>
                                     await _unitOfWork.Repository<Domain.Entities.Education.Material>()
                                         .ExistsAsync(id))
-                                .WithMessage("InvalidMaterialId");
+                                .WithMessage(_localizer["InvalidMaterial"]);
                         })
-                        .When(x => x.requestDto.JobAdvertismentMaterialDto != null)
-                        .OverridePropertyName("JobAdvertismentMaterialDto");
+                        .When(x => x.requestDto.JobAdvertismentMaterialDto != null);
 
                     // النوع الإداري
                     RuleFor(x => x.requestDto.LKAdministrativePositionId)
-                        .NotEmpty().WithMessage("AdministrativePositionIsRequired")
+                        .NotEmpty().WithMessage(_localizer["AdministrativePositionRequired"])
                         .When(x => x.requestDto.QualificationType == QualificationType.Administrative);
 
                     RuleFor(x => x.requestDto.LKAdministrativePositionId)
@@ -90,11 +89,11 @@
                         .When(x =>
                             x.requestDto.QualificationType == QualificationType.Administrative &&
                             x.requestDto.LKAdministrativePositionId.HasValue)
-                        .WithMessage("InvalidAdministrativePositionId");
+                        .WithMessage(_localizer["InvalidAdministrativePosition"]);
 
                     // النوع التعليمي
                     RuleFor(x => x.requestDto.LKTeacherLevelId)
-                        .NotEmpty().WithMessage("TeacherLevelIsRequired")
+                        .NotEmpty().WithMessage(_localizer["TeacherLevelRequired"])
                         .When(x => x.requestDto.QualificationType == QualificationType.Teaching);
 
                     RuleFor(x => x.requestDto.LKTeacherLevelId)
@@ -106,63 +105,61 @@
                         .When(x =>
                             x.requestDto.QualificationType == QualificationType.Teaching &&
                             x.requestDto.LKTeacherLevelId.HasValue)
-                        .WithMessage("InvalidTeacherLevelId");
+                        .WithMessage(_localizer["InvalidTeacherLevel"]);
 
                     // المهارات التقنية
                     RuleForEach(x => x.requestDto.JobAdvertismentTechnicalSkillsDto)
                         .ChildRules(ts =>
                         {
                             ts.RuleFor(t => t.TechnicalAppName)
-                                .NotEmpty().WithMessage("TechnicalSkillNameIsRequired");
+                                .NotEmpty().WithMessage(_localizer["TechnicalSkillNameRequired"]);
                         })
-                        .When(x => x.requestDto.JobAdvertismentTechnicalSkillsDto != null)
-                        .OverridePropertyName("JobAdvertismentTechnicalSkillsDto");
+                        .When(x => x.requestDto.JobAdvertismentTechnicalSkillsDto != null);
 
                     // المهارات الشخصية
                     RuleForEach(x => x.requestDto.JobAdvertismentPersonalSkillsDto)
                         .ChildRules(ps =>
                         {
                             ps.RuleFor(p => p.PersonalSkillName)
-                                .NotEmpty().WithMessage("PersonalSkillNameIsRequired");
+                                .NotEmpty().WithMessage(_localizer["PersonalSkillNameRequired"]);
                         })
-                        .When(x => x.requestDto.JobAdvertismentPersonalSkillsDto != null)
-                        .OverridePropertyName("JobAdvertismentPersonalSkillsDto");
+                        .When(x => x.requestDto.JobAdvertismentPersonalSkillsDto != null);
 
                     // الجنسيات
                     RuleFor(x => x.requestDto.JobAdvertisementCountryDto)
                         .NotEmpty()
                         .When(x => x.requestDto.Nationality == Nationality.DeterminNationality)
-                        .WithMessage("YouMustSelectCountriesWhenNationalityIsDeterminNationality");
+                        .WithMessage(_localizer["YouMustSelectCountriesWhenNationalityIsDeterminNationality"]);
 
                     // الحد الأدنى للراتب
                     RuleFor(x => x.requestDto.MinimumSalary)
-                        .NotNull().WithMessage("MinimumSalaryIsRequiredWhenSalaryIsApproximate")
+                        .NotNull().WithMessage(_localizer["MinimumSalaryIsRequiredWhenSalaryIsApproximate"])
                         .GreaterThan(0)
                         .When(x => x.requestDto.Salary == Salary.Approximate);
 
                     // الحد الأقصى للراتب
                     RuleFor(x => x.requestDto.MaximumSalary)
-                        .NotNull().WithMessage("MaximumSalaryIsRequiredWhenSalaryIsApproximate")
+                        .NotNull().WithMessage(_localizer["MaximumSalaryIsRequiredWhenSalaryIsApproximate"])
                         .GreaterThan(dto => dto.requestDto.MinimumSalary)
                         .When(x => x.requestDto.Salary == Salary.Approximate)
-                        .WithMessage("MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate");
+                        .WithMessage(_localizer["MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate"]);
 
                     // فترة الإشعار
                     RuleFor(x => x.requestDto.NoticePeriodDate)
-                        .NotNull().WithMessage("NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate")
+                        .NotNull().WithMessage(_localizer["NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate"])
                         .Must(date => date == null || date >= DateTime.Today)
                         .When(x => x.requestDto.NoticePeriod == NoticePeriod.DeterminDate)
-                        .WithMessage("NoticePeriodDateCannotBeInThePast");
+                        .WithMessage(_localizer["NoticePeriodDateCannotBeInThePast"]);
 
                     // تاريخ نهاية الإعلان
                     RuleFor(x => x.requestDto.AdvertisementEndDate)
                         .GreaterThan(dto => dto.requestDto.AdvertisementStartDate)
-                        .WithMessage("AdvertisementEndDateMustBeAfterAdvertisementStartDate");
+                        .WithMessage(_localizer["AdvertisementEndDateMustBeAfterAdvertisementStartDate"]);
 
                     // وقت انتهاء العمل
                     RuleFor(x => x.requestDto.WorkEndTime)
                         .GreaterThan(dto => dto.requestDto.WorkStartTime)
-                        .WithMessage("WorkEndTimeMustBeAfterWorkStartTime");
+                        .WithMessage(_localizer["WorkEndTimeMustBeAfterWorkStartTime"]);
                 });
         }
     }

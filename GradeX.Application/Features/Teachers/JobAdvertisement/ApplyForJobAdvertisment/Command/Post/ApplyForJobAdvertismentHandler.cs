@@ -1,11 +1,9 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.Post
 {
     public class ApplyForJobAdvertismentHandler(IUnitOfWork _unitOfWork, ICurrentUser _currentUser,
-        IWebHostEnvironment _hosting) : 
+        IUploadService _uploadService, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<ApplyForJobAdvertismentCommand, TeacherResponseResult<bool>>
     {
         public async Task<TeacherResponseResult<bool>> Handle(ApplyForJobAdvertismentCommand request, CancellationToken cancellationToken)
@@ -16,7 +14,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             .FirstOrDefaultAsync(cancellationToken);
 
             if (teacher == null)
-                throw new NotFoundException("TeacherNotFound");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             string? resumeFilePath = null;
 
@@ -28,32 +26,31 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             }
             else if (dto.ResumeFile != null)
             {
-                resumeFilePath = await Upload.UploadFileSmartAsync(
+                resumeFilePath = await _uploadService.UploadFileSmartAsync(
                     dto.ResumeFile,
-                    _hosting,
                     "Teachers/Resumes");
             }
 
-            var repo = _unitOfWork.Repository<TeacherApplicationJob>();
+            var repo = _unitOfWork.Repository<ApplicationsJobAdvertisement>();
 
-            var application = new TeacherApplicationJob
+            var application = new ApplicationsJobAdvertisement
             {
                 TeacherId = teacher.Id,
-                JobAdvertismentId = dto.JobAdvertismentId,
+                JobAdvertisementId = dto.JobAdvertismentId,
                 NoticePeriod = dto.NoticePeriod,
                 NoticePeriodDate = dto.NoticePeriodDate,
                 UseProfileResume = dto.UseProfileResume,
                 ResumeFile = resumeFilePath,
-                Note = dto.Note,
-                Status = ApplicationStatus.Pending
+                Note = dto.Note ?? "",
+                ApplicationStatus = ApplicationStatus.Pending
             };
 
-            await _unitOfWork.Repository<TeacherApplicationJob>().AddAsync(application);
+            await _unitOfWork.Repository<ApplicationsJobAdvertisement>().AddAsync(application);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return TeacherResponseResult<bool>.Success(true, "ADDED_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

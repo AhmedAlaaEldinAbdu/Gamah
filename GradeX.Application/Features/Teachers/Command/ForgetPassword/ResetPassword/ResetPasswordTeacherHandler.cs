@@ -1,28 +1,23 @@
-﻿using Ardalis.Result;
-using GradeX.Application.Common.Response.Exceptions;
+﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers.Interface;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword
 {
-    public class ResetPasswordTeacherHandler(IPasswordService passwordService, UserManager<ApplicationUser> _userManager) : IRequestHandler<ResetPasswordTeacherCommand, TeacherResponseResult<bool>>
+    public class ResetPasswordTeacherHandler(
+        IPasswordService passwordService, UserManager<ApplicationUser> _userManager,
+        IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<ResetPasswordTeacherCommand, TeacherResponseResult<bool>>
     {
-        
-
-    
-
         public async Task<TeacherResponseResult<bool>> Handle(ResetPasswordTeacherCommand request, CancellationToken cancellationToken)
         {
-  
-
-            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.Id==request.dTO.UserId);
+            var user = await _userManager.Users.FirstOrDefaultAsync(x => x.Id == request.dTO.UserId);
             if (user == null)
-                    throw new NotFoundException("USER_NOT_FOUND");
+                throw new NotFoundException("USER_NOT_FOUND");
 
-                var hasPassword = await _userManager.HasPasswordAsync(user);
+            var hasPassword = await _userManager.HasPasswordAsync(user);
 
             IdentityResult result;
 
@@ -41,20 +36,21 @@ namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassw
 
             if (!result.Succeeded)
             {
-             
+
                 var errorDetails = result.Errors.Select(e => new details
                 {
                     parameter = "RestPassword",
-                    message = e.Description
+                    message = _localizer[e.Description]
                 }).ToList();
 
                 throw new UnauthenticatedException(
                     "RESET_PASSWORD_FAILED",
+                    _localizer,
                     errorDetails
                 );
 
             }
-            return TeacherResponseResult<bool>.Success(true, "RESET_PASSWORD_SUCCESSFULY");
+            return TeacherResponseResult<bool>.Success(true, _localizer["RESET_PASSWORD_SUCCESSFULY"]);
         }
     }
 }

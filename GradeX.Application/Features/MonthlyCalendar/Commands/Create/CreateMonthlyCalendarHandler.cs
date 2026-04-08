@@ -3,7 +3,9 @@
 namespace GradeX.Application.Features.MonthlyCalendars.Commands.Create
 
 {
-    public class CreateMonthlyCalendarHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateMonthlyCalendarCommand, ResponseResult<MonthlyCalendarDto>>
+    public class CreateMonthlyCalendarHandler(
+        IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateMonthlyCalendarCommand, ResponseResult<MonthlyCalendarDto>>
     {
 
 
@@ -36,7 +38,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Commands.Create
 
             var dto = await _mediator.Send(new GetMonthlyCalendarByIdQuery { Id = entity.Id });
 
-            return ResponseResult<MonthlyCalendarDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<MonthlyCalendarDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

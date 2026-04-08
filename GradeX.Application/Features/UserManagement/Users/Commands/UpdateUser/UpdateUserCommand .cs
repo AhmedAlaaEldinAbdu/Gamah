@@ -16,6 +16,10 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.UpdateUser
         public string RoleId { get; set; }
         public string PhoneNumber { get; set; }
         public Guid LKCountryId { get; set; }
+        public string CountryCode { get; set; }
+        public Guid? SchoolBrancheId { get; set; }
+
+
     }
 
     public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Result<ApplicationUserDto>>
@@ -46,6 +50,8 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.UpdateUser
             user.UserName = request.Email;
             user.PhoneNumber = request.PhoneNumber;
             user.LKCountryId = request.LKCountryId;
+            user.CountryCode = request.CountryCode;
+            user.SchoolBrancheId=request.SchoolBrancheId;
 
             var updateResult = await _userManager.UpdateAsync(user);
             if (!updateResult.Succeeded)

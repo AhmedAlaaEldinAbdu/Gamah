@@ -1,0 +1,1056 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LOGGED_IN_SECCUSSEFULY" xml:space="preserve">
+    <value>تم تسجيل الدخول بنجاح</value>
+  </data>
+  <data name="LOGIN_FAILED" xml:space="preserve">
+    <value>فشل في تسجيل الدخول</value>
+  </data>
+  <data name="LOGIN_SUCCESSFULY" xml:space="preserve">
+    <value>تم تسجيل الدخول بنجاح</value>
+  </data>
+  <data name="PASSWORD_INCORRECT" xml:space="preserve">
+    <value>كلمة المرور غير صحيحة</value>
+  </data>
+  <data name="PHONE_NUMBER_NOT_REGISTER" xml:space="preserve">
+    <value>رقم الهاتف غير مسجل</value>
+  </data>
+  <data name="OTP_INVALID_OR_EXPIRED" xml:space="preserve">
+    <value>رمز التحقق غير صالح أو منتهي الصلاحية</value>
+  </data>
+  <data name="USER_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على المستخدم</value>
+  </data>
+  <data name="RESET_PASSWORD_FAILED" xml:space="preserve">
+    <value>فشلت إعادة تعيين كلمة المرور</value>
+  </data>
+  <data name="RESEND_OTP_FAILED" xml:space="preserve">
+    <value>فشلت إعادة إرسال رمز التحقق</value>
+  </data>
+  <data name="OTP_SENT" xml:space="preserve">
+    <value>تم إرسال رمز التحقق</value>
+  </data>
+  <data name="RESET_PASSWORD_SUCCESSFULY" xml:space="preserve">
+    <value>تمت إعادة تعيين كلمة المرور بنجاح</value>
+  </data>
+  <data name="INVALID_OTP" xml:space="preserve">
+    <value>رمز التحقق غير صالح</value>
+  </data>
+  <data name="OTP_VERIFIED_SUCCESSFULLY" xml:space="preserve">
+    <value>تم التحقق من رمز التحقق بنجاح</value>
+  </data>
+  <data name="CHANGE_PASSWORD_FAILED" xml:space="preserve">
+    <value>فشل تغيير كلمة المرور</value>
+  </data>
+  <data name="CHANGE_PASSWORD_SUCCESSFULY" xml:space="preserve">
+    <value>تم تغيير كلمة المرور بنجاح</value>
+  </data>
+  <data name="OTP_FAILED" xml:space="preserve">
+    <value>فشل التحقق من رمز التحقق</value>
+  </data>
+  <data name="OTP_CONFIRMED" xml:space="preserve">
+    <value>تم تأكيد رمز التحقق</value>
+  </data>
+  <data name="PHONE_NUMBER_REQUIRED" xml:space="preserve">
+    <value>رقم الهاتف مطلوب</value>
+  </data>
+  <data name="EMAIL_ALREADY_EXISTS" xml:space="preserve">
+    <value>البريد الإلكتروني موجود بالفعل</value>
+  </data>
+  <data name="EMAIL_REQUIRED" xml:space="preserve">
+    <value>البريد الإلكتروني مطلوب</value>
+  </data>
+  <data name="FULLNAME_MUST_BE_LESS_THAN_150_CHARACTERS" xml:space="preserve">
+    <value>يجب ألا يتجاوز الاسم الكامل 150 حرفًا</value>
+  </data>
+  <data name="FULLNAME_REQUIRED" xml:space="preserve">
+    <value>الاسم الكامل مطلوب</value>
+  </data>
+  <data name="INVALID_BIRTH_DATE_FUTURE" xml:space="preserve">
+    <value>تاريخ ميلاد مستقبلي غير صالح</value>
+  </data>
+  <data name="COUNTRY_NOT_FOUND" xml:space="preserve">
+    <value>البلد غير موجود</value>
+  </data>
+  <data name="COUNTRY_ID_REQUIRED" xml:space="preserve">
+    <value>معرف الدولة مطلوب</value>
+  </data>
+  <data name="INVALID_GRADUATION_YEAR" xml:space="preserve">
+    <value>سنة تخرج غير صالحة</value>
+  </data>
+  <data name="COUNTRY_CODE_NOT_MATCH_COUNTRY" xml:space="preserve">
+    <value>رمز الدولة لا يطابق الدولة</value>
+  </data>
+  <data name="COUNTRY_CODE_MAX_LENGTH_5" xml:space="preserve">
+    <value> 5 أقصى طول لرمز الدولة</value>
+  </data>
+  <data name="COUNTRY_CODE_INVALID_FORMAT" xml:space="preserve">
+    <value>تنسيق رمز الدولة غير صالح</value>
+  </data>
+  <data name="COUNTRY_CODE_REQUIRED" xml:space="preserve">
+    <value>رمز الدولة مطلوب</value>
+  </data>
+  <data name="NATIONALITY_REQUIRED" xml:space="preserve">
+    <value>الجنسية مطلوبة</value>
+  </data>
+  <data name="NATIONALITY_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الجنسية</value>
+  </data>
+  <data name="END_DATE_MUST_BE_AFTER_DATE" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء بعد التاريخ المحدد</value>
+  </data>
+  <data name="END_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ الانتهاء في المستقبل</value>
+  </data>
+  <data name="END_DATE_CANNOT_BE_BEFORE_START_DATE" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء</value>
+  </data>
+  <data name="END_DATE_IS_REQUIRED_IF_EXPERIENCE_IS_NOT_CURRENT" xml:space="preserve">
+    <value>تاريخ الانتهاء مطلوب إذا لم تكن الخبرة حالية</value>
+  </data>
+  <data name="START_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ البدء في المستقبل</value>
+  </data>
+  <data name="TEACHER_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على المعلم</value>
+  </data>
+  <data name="UPDATED_SUCCESSFULY" xml:space="preserve">
+    <value>تم التحديث بنجاح</value>
+  </data>
+  <data name="BIRTH_DATE_REQUIRED" xml:space="preserve">
+    <value>تاريخ الميلاد مطلوب</value>
+  </data>
+  <data name="INVALID_JOB_TYPE" xml:space="preserve">
+    <value>نوع الوظيفة غير صالح</value>
+  </data>
+  <data name="JOB_TYPE_REQUIRED" xml:space="preserve">
+    <value>نوع الوظيفة مطلوبة</value>
+  </data>
+  <data name="INVALID_USER_TYPE" xml:space="preserve">
+    <value>نوع المستخدم غير صالح</value>
+  </data>
+  <data name="USER_TYPE_REQUIRED" xml:space="preserve">
+    <value>نوع المستخدم مطلوب</value>
+  </data>
+  <data name="INVALID_LANGUAGE" xml:space="preserve">
+    <value>اللغة غير صالحة</value>
+  </data>
+  <data name="APP_LANGUAGE_REQUIRED" xml:space="preserve">
+    <value>لغة التطبيق مطلوبة</value>
+  </data>
+  <data name="PASSWORD_CONFIRMATION_MISMATCH" xml:space="preserve">
+    <value>عدم تطابق تأكيد كلمة المرور</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على أحرف خاصة</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_NUMBER" xml:space="preserve">
+    <value>كلمة المرور يجب أن تحتوي على رقم</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_LOWERCASE" xml:space="preserve">
+    <value>كلمة المرور يجب أن تحتوي على أحرف صغيرة</value>
+  </data>
+  <data name="INVALID_MATERIAL" xml:space="preserve">
+    <value>المادة غير صالحة</value>
+  </data>
+  <data name="MATERIAL_REQUIRED" xml:space="preserve">
+    <value>المواد مطلوبة</value>
+  </data>
+  <data name="PASSWORD_REQUIRED" xml:space="preserve">
+    <value>كلمة المرور مطلوبة</value>
+  </data>
+  <data name="PASSWORD_MIN_LENGTH_6" xml:space="preserve">
+    <value>الحد الأدنى لطول كلمة المرور 6</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_UPPERCASE" xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على أحرف كبيرة</value>
+  </data>
+  <data name="ADDED_SUCCESSFULY" xml:space="preserve">
+    <value>تمت الإضافة بنجاح</value>
+  </data>
+  <data name="REGISTRATION_FAILED" xml:space="preserve">
+    <value>فشل التسجيل</value>
+  </data>
+  <data name="RETRIEVED_SUCCESSFULLY" xml:space="preserve">
+    <value>تم الاسترجاع بنجاح</value>
+  </data>
+  <data name="NOT_FOUND" xml:space="preserve">
+    <value>لا يوجد</value>
+  </data>
+  <data name="BASIC_INFO" xml:space="preserve">
+    <value>معلومات أساسية</value>
+  </data>
+  <data name="EXPERIENCE" xml:space="preserve">
+    <value>الخبرة الوظيفية</value>
+  </data>
+  <data name="QUALIFICATIONS" xml:space="preserve">
+    <value>المؤهل الدراسي</value>
+  </data>
+  <data name="COURSES" xml:space="preserve">
+    <value>الدورات</value>
+  </data>
+  <data name="LANGUAGES" xml:space="preserve">
+    <value>اللغات</value>
+  </data>
+  <data name="MATERIALS" xml:space="preserve">
+    <value>المواد</value>
+  </data>
+  <data name="LOCATION" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="DELETED_SUCCESSFULY" xml:space="preserve">
+    <value>تم الحذف بنجاح</value>
+  </data>
+  <data name="ONLY_PENDING_REQUEST_CAN_BE_DELETED" xml:space="preserve">
+    <value>لا يمكن حذف سوى الطلبات المعلقة</value>
+  </data>
+  <data name="ATTENDANCE_NOT_FOUND_FOR_TODAY" xml:space="preserve">
+    <value>لم يتم العثور على حضور لهذا اليوم</value>
+  </data>
+  <data name="FromTimeMustBeEarlierThanToTime" xml:space="preserve">
+    <value>يجب أن يكون وقت البدء أبكر من وقت الانتهاء</value>
+  </data>
+  <data name="YouAlreadySubmittedALeaveRequestForToday" xml:space="preserve">
+    <value>لقد قدمت بالفعل طلب إجازة لهذا اليوم</value>
+  </data>
+  <data name="SCHOOL_NOT_FOUND" xml:space="preserve">
+    <value>المدرسة غير موجودة</value>
+  </data>
+  <data name="CheckOutTimeMustBeGreaterThanCheckInTime" xml:space="preserve">
+    <value>يجب أن يكون وقت المغادرة أكبر من وقت الوصول</value>
+  </data>
+  <data name="ADDED_BEFORE" xml:space="preserve">
+    <value>تمت الإضافة قبل</value>
+  </data>
+  <data name="INVALID_ATTENDANCE_STATUS_VALUE" xml:space="preserve">
+    <value>قيمة حالة الحضور غير صالحة</value>
+  </data>
+  <data name="CANCELLED_SUCCESSFULY" xml:space="preserve">
+    <value>تم الإلغاء بنجاح</value>
+  </data>
+  <data name="CONFIRMED_SUCCESSFULLY" xml:space="preserve">
+    <value>تم التأكيد بنجاح</value>
+  </data>
+  <data name="APPLICATION_JOB_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على طلب الوظيفة</value>
+  </data>
+  <data name="APPLICATION_JOB_NOT_ACCEPTED" xml:space="preserve">
+    <value>لم يتم قبول طلب التوظيف</value>
+  </data>
+  <data name="RESUME_FILE_IS_REQUIRED" xml:space="preserve">
+    <value>ملف السيرة الذاتية مطلوب</value>
+  </data>
+  <data name="NOTICE_PERIOD_DATE_CANNOT_BE_IN_THE_PAST" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ فترة الإشعار في الماضي</value>
+  </data>
+  <data name="NOTICE_PERIOD_DATE_IS_REQUIRED" xml:space="preserve">
+    <value>تاريخ فترة الإشعار مطلوب</value>
+  </data>
+  <data name="YOU_HAVE_ALREADY_APPLIED_FOR_THIS_JOB" xml:space="preserve">
+    <value>لقد تقدمت بطلبك بالفعل لهذه الوظيفة</value>
+  </data>
+  <data name="JOB_ADVERTISMENT_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على إعلان الوظيفة</value>
+  </data>
+  <data name="JOB_ADVERTISMENT_ID_IS_REQUIRED" xml:space="preserve">
+    <value>مطلوب معرف إعلان الوظيفة</value>
+  </data>
+  <data name="USER_LOCATION_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على موقع المستخدم</value>
+  </data>
+  <data name="BOOK_NOT_FOUND_IN_MATERIAL" xml:space="preserve">
+    <value>الكتاب غير موجود في المادة</value>
+  </data>
+  <data name="TEACHER_ALREADY_ASSIGNED_FOR_THIS_GRADE_AND_MATERIAL" xml:space="preserve">
+    <value>تم تعيين المعلم مسبقاً لهذا الصف وهذه المادة</value>
+  </data>
+  <data name="CLASSROOM_NOT_FOUND_IN_GRADE" xml:space="preserve">
+    <value>لم يتم العثور على الصف في المرحلة التعليمية</value>
+  </data>
+  <data name="GRADE_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على المرحلة التعليمية</value>
+  </data>
+  <data name="TeacherAssignmentIdRequired" xml:space="preserve">
+    <value>معرف مهمة المعلم مطلوب</value>
+  </data>
+  <data name="UPDATED_SUCCESSFULLY" xml:space="preserve">
+    <value>تم التحديث بنجاح</value>
+  </data>
+  <data name="TEACHER_ASSIGNMENT_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على مهمة المعلم</value>
+  </data>
+  <data name="NAME_AR_REQUIRED" xml:space="preserve">
+    <value>الاسم عربي مطلوب</value>
+  </data>
+  <data name="NAME_AR_INVALID_FORMAT" xml:space="preserve">
+    <value>تنسيق الاسم عربي غير صالح</value>
+  </data>
+  <data name="NAME_AR_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم عربي موجود بالفعل</value>
+  </data>
+  <data name="NAME_EN_REQUIRED" xml:space="preserve">
+    <value>الاسم الإنجليزية مطلوب</value>
+  </data>
+  <data name="NAME_EN_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم الإنجليزية موجود بالفعل</value>
+  </data>
+  <data name="NAME_EN_INVALID_FORMAT" xml:space="preserve">
+    <value>تنسيق الاسم الإنجليزية غير صالح</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>حدث خطأ</value>
+  </data>
+  <data name="ONE_OR_MORE_COUNTRIES_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على دولة واحدة أو أكثر</value>
+  </data>
+  <data name="ONE_OR_MORE_SUBSYSTEMS_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على نظام فرعي واحد أو أكثر</value>
+  </data>
+  <data name="NAME_IS_REQUIRED" xml:space="preserve">
+    <value>الاسم مطلوب</value>
+  </data>
+  <data name="NAME_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>يجب أن يكون الاسم باللغة الإنجليزية</value>
+  </data>
+  <data name="NAME_MUST_BE_ARABIC" xml:space="preserve">
+    <value>يجب أن يكون الاسم عربيًا</value>
+  </data>
+  <data name="SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>النظام الفرعي غير موجود</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NAME_IS_REQUIRED" xml:space="preserve">
+    <value>اسم النظام الأكاديمي مطلوب</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>النظام الأكاديمي غير موجود</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_ID_IS_REQUIRED" xml:space="preserve">
+    <value>معرف النظام الأكاديمي مطلوب</value>
+  </data>
+  <data name="GRADE_DOESNT_EXSIT" xml:space="preserve">
+    <value>المرحلة التعليمية غير موجودة</value>
+  </data>
+  <data name="GRADE_REQUIRED" xml:space="preserve">
+    <value>المرحلة التعليمية مطلوبة</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_REQUIRED" xml:space="preserve">
+    <value>النظام الأكاديمي مطلوب</value>
+  </data>
+  <data name="NOTE_CANNOT_EXCEED_500_CHARACTERS" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز الملاحظة عدد الأحرف 500 حرفًا</value>
+  </data>
+  <data name="AT_LEAST_ONE_CLASSROOM_REQUIRED" xml:space="preserve">
+    <value>مطلوب فصل دراسي واحد على الأقل</value>
+  </data>
+  <data name="CLASSROOM_NAME_REQUIRED" xml:space="preserve">
+    <value>اسم الفصل الدراسي مطلوب</value>
+  </data>
+  <data name="CLASSROOM_NAME_CANNOT_EXCEED_200_CHARACTERS" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز اسم الفصل الدراسي 200 حرفًا</value>
+  </data>
+  <data name="ALIAS_CANNOT_EXCEED_100_CHARACTERS" xml:space="preserve">
+    <value>لا يمكن أن يتجاوز الاسم المستعار 100 حرف</value>
+  </data>
+  <data name="STUDENT_NUMBER_MUST_BE_GREATER_THAN_ZERO" xml:space="preserve">
+    <value>يجب أن يكون رقم الطالب أكبر من صفر</value>
+  </data>
+  <data name="ONLY_IMAGE_FILES_ARE_ALLOWED_WHEN_UPLOAD_FILE_IMAGE" xml:space="preserve">
+    <value>يُسمح فقط بملفات الصور عند تحميل ملف صورة</value>
+  </data>
+  <data name="FILE_TYPE_IS_NOT_ALLOWED" xml:space="preserve">
+    <value>نوع الملف غير مسموح به</value>
+  </data>
+  <data name="VEDIO_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_100MB" xml:space="preserve">
+    <value>حجم الفيديو يتجاوز الحد المسموح به وهو 100 ميجابايت</value>
+  </data>
+  <data name="DOCUMENT_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>حجم المستند يتجاوز الحد المسموح به وهو 10 ميجابايت</value>
+  </data>
+  <data name="IMAGE_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>حجم الصورة يتجاوز الحد المسموح به وهو 10 ميجابايت</value>
+  </data>
+  <data name="THE_FILE_IS_EMPTY" xml:space="preserve">
+    <value>الملف فارغ</value>
+  </data>
+  <data name="CLASSROOM_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الفصل الدراسي</value>
+  </data>
+  <data name="CLASSROOM_DATA_REQUIRED" xml:space="preserve">
+    <value>بيانات الفصل الدراسي مطلوبة</value>
+  </data>
+  <data name="CLASSROOM_ID_REQUIRED" xml:space="preserve">
+    <value>رقم تعريف الفصل الدراسي مطلوب</value>
+  </data>
+  <data name="SCHOOL_BRANCH_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على فرع المدرسة</value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>النظام الفرعي الأكاديمي غير موجود</value>
+  </data>
+  <data name="AGE_REQUIRED" xml:space="preserve">
+    <value>العمر المطلوب</value>
+  </data>
+  <data name="GRADES_LIST_REQUIRED" xml:space="preserve">
+    <value>قائمة المراحل التعليمية المطلوبة</value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_ID_REQUIRED" xml:space="preserve">
+    <value>معرف النظام الفرعي الأكاديمي مطلوب</value>
+  </data>
+  <data name="GRADE_ID_REQUIRED" xml:space="preserve">
+    <value>معرف المرحلة التعليمية مطلوبة</value>
+  </data>
+  <data name="THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE" xml:space="preserve">
+    <value>يجب أن يكون الاسم العربي و الاسم الإنجليزي فريدًا</value>
+  </data>
+  <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
+    <value>هذه المادة مرتبطة بكتاب واحد أو أكثر. هل أنت متأكد من رغبتك في حذفها؟</value>
+  </data>
+  <data name="ARABIC_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم العربي مطلوب</value>
+  </data>
+  <data name="ARABIC_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>الاسم العربي، الحد الأقصى للطول 100</value>
+  </data>
+  <data name="ARABIC_NAME_MUST_BE_IN_ARABIC" xml:space="preserve">
+    <value>يجب أن يكون الاسم العربي باللغة العربية</value>
+  </data>
+  <data name="ARABIC_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم العربي موجود بالفعل</value>
+  </data>
+  <data name="ENGLISH_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم باللغة الإنجليزية مطلوب</value>
+  </data>
+  <data name="ENGLISH_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>الاسم الإنجليزي، الحد الأقصى للطول 100</value>
+  </data>
+  <data name="ENGLISH_NAME_MUST_BE_IN_ENGLISH" xml:space="preserve">
+    <value>يجب أن يكون الاسم باللغة الإنجليزية</value>
+  </data>
+  <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>الاسم الإنجليزي موجود بالفعل</value>
+  </data>
+  <data name="MessageRequired" xml:space="preserve">
+    <value>مطلوب رسالة</value>
+  </data>
+  <data name="StudentNotFound" xml:space="preserve">
+    <value>لم يتم العثور على الطالب</value>
+  </data>
+  <data name="StudentIdRequired" xml:space="preserve">
+    <value>معرف الطالب مطلوب</value>
+  </data>
+  <data name="MessageIdRequired" xml:space="preserve">
+    <value>معرف الرسالة مطلوب</value>
+  </data>
+  <data name="YOU_MUST_PTOVIDE_EITHER_SCHOOL_BRANCHS_ID_OR_TEACHER_IDs_BUT_NOT_BOTH" xml:space="preserve">
+    <value>يجب عليك تقديم إما معرفات فروع المدارس أو معرفات المعلمين، وليس كليهما.</value>
+  </data>
+  <data name="AttachmentsRequired" xml:space="preserve">
+    <value>المرفقات مطلوبة</value>
+  </data>
+  <data name="AtLeastOneAttachmentRequired" xml:space="preserve">
+    <value>يلزم وجود مرفق واحد على الأقل</value>
+  </data>
+  <data name="Max5AttachmentsAreAllowed" xml:space="preserve">
+    <value>يُسمح بحد أقصى 5 مرفقات</value>
+  </data>
+  <data name="MessageIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value>الرسالة طويلة جدًا (الحد الأقصى 2000 حرف)</value>
+  </data>
+  <data name="TeacherIdsContainsDuplicates" xml:space="preserve">
+    <value>يحتوي رقم تعريف المعلم على نسخ مكررة</value>
+  </data>
+  <data name="OneOrMoreClassroomsDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value>لا ينتمي صف دراسي واحد أو أكثر إلى الفرع المدرسي المحدد</value>
+  </data>
+  <data name="OneOrMoreGradesDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value>لا تنتمي مرحلة تعليمية أو أكثر إلى الفرع المدرسي المحدد</value>
+  </data>
+  <data name="DAY_REQUIRED" xml:space="preserve">
+    <value>اليوم المطلوب</value>
+  </data>
+  <data name="AtLeastOneGradeOrClassroomMustBeSelected" xml:space="preserve">
+    <value>يجب اختيار صف دراسي أو مرحلة تعليمية واحد على الأقل</value>
+  </data>
+  <data name="SCHOOL_BRANCH_REQUIRED" xml:space="preserve">
+    <value>الفرع المدرسي مطلوب</value>
+  </data>
+  <data name="SCHOOL_BRANCH_DOESN'T_EXSIT" xml:space="preserve">
+    <value>فرع المدرسة غير موجود</value>
+  </data>
+  <data name="INVALID_DURATION_AND_TIME_VALUES" xml:space="preserve">
+    <value>قيم غير صالحة للمدة والوقت</value>
+  </data>
+  <data name="InvalidNoteTypeValue" xml:space="preserve">
+    <value>قيمة نوع الملاحظة غير صالحة</value>
+  </data>
+  <data name="NoteTypeRequired" xml:space="preserve">
+    <value>نوع الملاحظة مطلوب</value>
+  </data>
+  <data name="NoteIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value>الملاحظة طويلة جدًا (الحد الأقصى 2000 حرف)</value>
+  </data>
+  <data name="NOTE_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على ملاحظة</value>
+  </data>
+  <data name="NOTE_ID_REQUIRED" xml:space="preserve">
+    <value>رقم الملاحظة مطلوب</value>
+  </data>
+  <data name="CONFIRM_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>تأكيد كلمة المرور مطلوب</value>
+  </data>
+  <data name="PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
+    <value>كلمات المرور غير متطابقة</value>
+  </data>
+  <data name="PHONE_REQUIRED" xml:space="preserve">
+    <value>رقم الهاتف مطلوب</value>
+  </data>
+  <data name="INVALID_LATITUDE_RANGE" xml:space="preserve">
+    <value>نطاق خط العرض غير صالح</value>
+  </data>
+  <data name="INVALID_LONGITUDE_RANGE" xml:space="preserve">
+    <value>نطاق خط الطول غير صالح</value>
+  </data>
+  <data name="PHONE_NUMBER_ALREADY_EXISTS" xml:space="preserve">
+    <value>رقم الهاتف موجود بالفعل</value>
+  </data>
+  <data name="FULL_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value>الاسم الكامل الحد الأقصى للطول 150</value>
+  </data>
+  <data name="FULL_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم الكامل مطلوب</value>
+  </data>
+  <data name="USER_DATA_REQUIRED" xml:space="preserve">
+    <value>بيانات المستخدم مطلوبة</value>
+  </data>
+  <data name="STREET_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value>اسم الشارع أقصى_طول 150</value>
+  </data>
+  <data name="DISTRICT_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>اسم المنطقة الحد الأقصى للطول 100</value>
+  </data>
+  <data name="BUILDING_NUMBER_MAX_LENGTH_50" xml:space="preserve">
+    <value>رقم المبنى الأقصى للطول 50</value>
+  </data>
+  <data name="LOCATION_URL_MAX_LENGTH_500" xml:space="preserve">
+    <value>عنوان للموقع، الحد الأقصى للطول 500</value>
+  </data>
+  <data name="ThereIsAlreadyAnAdvertisementForThisStageThatOverlapsWithTheSelectedDateRange" xml:space="preserve">
+    <value>يوجد بالفعل إعلان لهذه المرحلة يتداخل مع نطاق التاريخ المحدد</value>
+  </data>
+  <data name="StartDateCannotBeInThePast" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ البدء في الماضي</value>
+  </data>
+  <data name="EndDateMustBeGreaterThanStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء أكبر من تاريخ البدء</value>
+  </data>
+  <data name="EndDateRequired" xml:space="preserve">
+    <value>تاريخ الانتهاء مطلوب</value>
+  </data>
+  <data name="StartDateRequired" xml:space="preserve">
+    <value>تاريخ البدء مطلوب</value>
+  </data>
+  <data name="SCHOOL_STAGE_REQUIRED" xml:space="preserve">
+    <value>المرحلة الدراسية مطلوبة</value>
+  </data>
+  <data name="SCHOOL_REQUIRED" xml:space="preserve">
+    <value>المدرسة مطلوبة</value>
+  </data>
+  <data name="RegistrationAdvertisementNotFound" xml:space="preserve">
+    <value>لم يتم العثور على إعلان التسجيل</value>
+  </data>
+  <data name="ReasonRequired" xml:space="preserve">
+    <value>السبب مطلوب</value>
+  </data>
+  <data name="ReasonIsTooLong(Max500Characters)" xml:space="preserve">
+    <value>السبب طويل جدًا (بحد أقصى 500 حرف)</value>
+  </data>
+  <data name="AppointmentSenderAndAppointmentReciverCannotBeTheSame" xml:space="preserve">
+    <value>لا يمكن أن يكون مُرسِل الموعد ومُستقبِله هما نفس الشخص</value>
+  </data>
+  <data name="DateMustBeInTheFuture" xml:space="preserve">
+    <value>يجب أن يكون التاريخ في المستقبل</value>
+  </data>
+  <data name="DateRequired" xml:space="preserve">
+    <value>التاريخ مطلوب</value>
+  </data>
+  <data name="InvalidAppointmentReciverValue" xml:space="preserve">
+    <value>قيمة مستلم الموعد غير صالحة</value>
+  </data>
+  <data name="AppointmentReciverRequired" xml:space="preserve">
+    <value>مطلوب مستقبل الموعد</value>
+  </data>
+  <data name="AppointmentSenderRequired" xml:space="preserve">
+    <value>مطلوب مُرسِل المواعيد</value>
+  </data>
+  <data name="ParentIdRequired" xml:space="preserve">
+    <value>مطلوب هوية الوالدين</value>
+  </data>
+  <data name="PARENT_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الوالدين</value>
+  </data>
+  <data name="InvalidAppointmenSenderValue" xml:space="preserve">
+    <value>قيمة مرسل الموعد غير صالحة</value>
+  </data>
+  <data name="RequestAppointmentNotFound" xml:space="preserve">
+    <value>لم يتم العثور على طلب الموعد</value>
+  </data>
+  <data name="RequestAppointmentIdRequired" xml:space="preserve">
+    <value>رقم طلب الموعد مطلوب</value>
+  </data>
+  <data name="TUITION_FEES_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على رسوم الدراسة</value>
+  </data>
+  <data name="PAYMENT_METHOD_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على طريقة الدفع</value>
+  </data>
+  <data name="PREVIOUS_SCHOOL_NAME_REQUIRED" xml:space="preserve">
+    <value>اسم المدرسة السابقة مطلوب</value>
+  </data>
+  <data name="PAID_SERVICE_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الخدمة المدفوعة</value>
+  </data>
+  <data name="MATERIAL_NOT_FOUND" xml:space="preserve">
+    <value>المادة غير موجودة</value>
+  </data>
+  <data name="EndDateMustBeGreaterThanOrEqualStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء أكبر من أو يساوي تاريخ البدء</value>
+  </data>
+  <data name="STUDENTS_NOT_ALLOWED" xml:space="preserve">
+    <value>الطلاب غير مسموحين</value>
+  </data>
+  <data name="GRADE_NOT_ALLOWED" xml:space="preserve">
+    <value>المرحلة التعليمية غير مسموحة</value>
+  </data>
+  <data name="CLASSROOM_NOT_ALLOWED" xml:space="preserve">
+    <value>الصف الدراسي غير مسموح</value>
+  </data>
+  <data name="CLASSROOM_REQUIRED" xml:space="preserve">
+    <value>الصف الدراسي مطلوب</value>
+  </data>
+  <data name="STUDENTS_REQUIRED" xml:space="preserve">
+    <value>الطلاب مطلوبة</value>
+  </data>
+  <data name="INVALID_MESSAGE_TYPE" xml:space="preserve">
+    <value>نوع الرسالة غير صالح</value>
+  </data>
+  <data name="MESSAGE_TOO_LONG" xml:space="preserve">
+    <value>رسالة طويلة جدًا</value>
+  </data>
+  <data name="MESSAGE_REQUIRED" xml:space="preserve">
+    <value>الرسالة مطلوبة</value>
+  </data>
+  <data name="SCHOOL_DISTANCE_TOO_LARGE" xml:space="preserve">
+    <value>مسافة المدرسة طويلة جدًا</value>
+  </data>
+  <data name="SCHOOL_DISTANCE_MUST_BE_GREATER_THAN_ZERO" xml:space="preserve">
+    <value>يجب أن تكون مسافة المدرسة أكبر من الصفر</value>
+  </data>
+  <data name="OTP_DURATION_CANNOT_EXCEED_30_MINUTES" xml:space="preserve">
+    <value>لا يمكن أن تتجاوز مدة رمز التحقق لمرة واحدة 30 دقيقة</value>
+  </data>
+  <data name="SYSTEM_SETTINGS_REQUIRED" xml:space="preserve">
+    <value>إعدادات النظام مطلوبة</value>
+  </data>
+  <data name="DELIVERY_DATE_REQUIRED" xml:space="preserve">
+    <value>تاريخ التسليم مطلوب</value>
+  </data>
+  <data name="DELIVERY_DATE_INVALID" xml:space="preserve">
+    <value>تاريخ التسليم غير صالح</value>
+  </data>
+  <data name="INVALID_ASSIGNMENT_TYPE" xml:space="preserve">
+    <value>نوع التعيين غير صالح</value>
+  </data>
+  <data name="START_PAGE_REQUIRED" xml:space="preserve">
+    <value>صفحة البداية مطلوبة</value>
+  </data>
+  <data name="END_PAGE_REQUIRED" xml:space="preserve">
+    <value>نهاية الصفحة مطلوبة</value>
+  </data>
+  <data name="END_PAGE_INVALID" xml:space="preserve">
+    <value>نهاية الصفحة غير صالحة</value>
+  </data>
+  <data name="ATTACHMENT_REQUIRED" xml:space="preserve">
+    <value>المرفق مطلوب</value>
+  </data>
+  <data name="TASK_ID_REQUIRED" xml:space="preserve">
+    <value>مطلوب معرفة المهمة</value>
+  </data>
+  <data name="TASK_NOT_FOUND" xml:space="preserve">
+    <value>المهمة غير موجودة</value>
+  </data>
+  <data name="IdentityNumberIsRequired" xml:space="preserve">
+    <value>رقم الهوية مطلوب</value>
+  </data>
+  <data name="TheIdentityNumberMustbe14Digits" xml:space="preserve">
+    <value>يجب أن يتكون رقم الهوية من 14 رقمًا</value>
+  </data>
+  <data name="StartDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>يُشترط تحديد تاريخ البدء للتفويض المؤقت</value>
+  </data>
+  <data name="EndDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>يُشترط تحديد تاريخ انتهاء للتفويض المؤقت</value>
+  </data>
+  <data name="EndDateMustBeLaterThanStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء لاحقاً لتاريخ البدء</value>
+  </data>
+  <data name="StartDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>لا ينبغي تحديد تاريخ بدء للتفويض الدائم</value>
+  </data>
+  <data name="EndDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>لا ينبغي تحديد تاريخ انتهاء للتفويض الدائم</value>
+  </data>
+  <data name="InterviewDateIsRequired" xml:space="preserve">
+    <value>تاريخ المقابلة مطلوب</value>
+  </data>
+  <data name="InterviewDateIsn'tValid" xml:space="preserve">
+    <value>تاريخ المقابلة غير صالح</value>
+  </data>
+  <data name="StudentAlreadyHasAnInterviewOnTheSameDay" xml:space="preserve">
+    <value>الطالب لديه مقابلة بالفعل في نفس اليوم</value>
+  </data>
+  <data name="InstallmentDueDateIsRequired" xml:space="preserve">
+    <value>تاريخ استحقاق القسط مطلوب</value>
+  </data>
+  <data name="PercentageMustBeZeroOrGreater" xml:space="preserve">
+    <value>يجب أن تكون النسبة المئوية صفرًا أو أكبر</value>
+  </data>
+  <data name="FeesHaveBeenAddedForThisGrade" xml:space="preserve">
+    <value>تمت إضافة رسوم لهذه المرحلة التعليمية</value>
+  </data>
+  <data name="TotalPercentageOfInstallmentsMustEqual100" xml:space="preserve">
+    <value>يجب أن تساوي النسبة المئوية الإجمالية للأقساط 100%</value>
+  </data>
+  <data name="InstallmentDueDatesMustBeUnique" xml:space="preserve">
+    <value>يجب أن تكون تواريخ استحقاق الأقساط فريدة</value>
+  </data>
+  <data name="InstallmentsCountMustMatchTheNumberOfInstallmentItems" xml:space="preserve">
+    <value>يجب أن يتطابق عدد الأقساط مع عدد بنود الأقساط</value>
+  </data>
+  <data name="InstallmentItemsCannotBeEmpty" xml:space="preserve">
+    <value>لا يمكن أن تكون بنود التقسيط فارغة</value>
+  </data>
+  <data name="InstallmentItemsListRequired" xml:space="preserve">
+    <value>قائمة بنود القسط مطلوبة</value>
+  </data>
+  <data name="InstallmentsCountMustBeGreaterThanZero" xml:space="preserve">
+    <value>يجب أن يكون عدد الأقساط أكبر من الصفر</value>
+  </data>
+  <data name="InstallmentsCountRequired" xml:space="preserve">
+    <value>عدد الأقساط مطلوب</value>
+  </data>
+  <data name="LESSON_REQUIRED" xml:space="preserve">
+    <value>الدرس مطلوب</value>
+  </data>
+  <data name="LKSchoolStageNotFound" xml:space="preserve">
+    <value>لم يتم العثور على المرحلة التعليمية</value>
+  </data>
+  <data name="WorkEndTimeMustBeAfterWorkStartTime" xml:space="preserve">
+    <value>يجب أن يكون وقت انتهاء العمل بعد وقت بدء العمل</value>
+  </data>
+  <data name="AdvertisementEndDateMustBeAfterAdvertisementStartDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ انتهاء الإعلان بعد تاريخ بدء الإعلان</value>
+  </data>
+  <data name="NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate" xml:space="preserve">
+    <value>يُشترط تحديد تاريخ فترة الإشعار عند تحديد تاريخ فترة الإشعار</value>
+  </data>
+  <data name="MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate" xml:space="preserve">
+    <value>يجب أن يكون الحد الأقصى للراتب أكبر من الحد الأدنى للراتب عندما يكون الراتب تقريبيًا</value>
+  </data>
+  <data name="MinimumSalaryIsRequiredWhenSalaryIsApproximate" xml:space="preserve">
+    <value>يُشترط الحد الأدنى للأجور عندما يكون الراتب تقريبيًا</value>
+  </data>
+  <data name="YouMustSelectCountriesWhenNationalityIsDeterminNationality" xml:space="preserve">
+    <value>يجب عليك اختيار البلدان عند تحديد الجنسية</value>
+  </data>
+  <data name="PersonalSkillNameRequired" xml:space="preserve">
+    <value>اسم المهارة الشخصية مطلوب</value>
+  </data>
+  <data name="TechnicalSkillNameRequired" xml:space="preserve">
+    <value>اسم المهارة التقنية مطلوب</value>
+  </data>
+  <data name="InvalidTeacherLevel" xml:space="preserve">
+    <value>منصب المعلم غير صالح</value>
+  </data>
+  <data name="TeacherLevelRequired" xml:space="preserve">
+    <value>منصب المعلم مطلوب</value>
+  </data>
+  <data name="InvalidAdministrativePosition" xml:space="preserve">
+    <value>منصب إداري غير صالح</value>
+  </data>
+  <data name="InvalidMaterial" xml:space="preserve">
+    <value>المادة غير صالحة</value>
+  </data>
+  <data name="MaterialRequired" xml:space="preserve">
+    <value>المادة مطلوبة</value>
+  </data>
+  <data name="InvalidSchoolBranch" xml:space="preserve">
+    <value>فرع المدرسة غير صالح</value>
+  </data>
+  <data name="JobNameRequired" xml:space="preserve">
+    <value>اسم الوظيفة مطلوب</value>
+  </data>
+  <data name="CreateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>إنشاء إعلان وظيفة مطلوب</value>
+  </data>
+  <data name="JobResponsibilitiesEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>يجب أن تكون مسؤوليات الوظيفية باللغة الإنجليزية</value>
+  </data>
+  <data name="JobResponsibilitiesEn_REQUIRED" xml:space="preserve">
+    <value>المسؤوليات الوظيفية باللغة الإنجليزية مطلوبة</value>
+  </data>
+  <data name="JobResponsibilities_MUST_BE_ARABIC" xml:space="preserve">
+    <value>مسؤوليات الوظيفة يجب أن تكون باللغة العربية</value>
+  </data>
+  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
+    <value>المسؤوليات الوظيفية باللغة العربية مطلوبة</value>
+  </data>
+  <data name="JobDescriptionEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>وصف الوظيفة باللغة الإنجليزية يجب أن تكون باللغة الإنجليزية</value>
+  </data>
+  <data name="JobDescriptionEn_REQUIRED" xml:space="preserve">
+    <value>وصف الوظيفة باللغة الإنجليزية مطلوب</value>
+  </data>
+  <data name="JobDescription_MUST_BE_ARABIC" xml:space="preserve">
+    <value>يجب أن يكون وصف الوظيفة باللغة العربية</value>
+  </data>
+  <data name="JobDescription_REQUIRED" xml:space="preserve">
+    <value>وصف الوظيفة باللغة العربية مطلوب</value>
+  </data>
+  <data name="NoticePeriodDateCannotBeInThePast" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ فترة الإشعار في الماضي</value>
+  </data>
+  <data name="UpdateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>تحديث إعلان الوظيفة مطلوب</value>
+  </data>
+  <data name="StartDateMustBeBeforeEndDate" xml:space="preserve">
+    <value>يجب أن يكون تاريخ البدء قبل تاريخ الانتهاء</value>
+  </data>
+  <data name="AmountIsRequiredForAmountOffers" xml:space="preserve">
+    <value>المبلغ مطلوب لعروض المبلغ</value>
+  </data>
+  <data name="AmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>يجب أن يكون المبلغ أكبر من صفر</value>
+  </data>
+  <data name="PercentageMustBeEmptyOrAmountOffers" xml:space="preserve">
+    <value>يجب أن تكون خانة النسبة المئوية فارغة أو أن يكون المبلغ معروضًا</value>
+  </data>
+  <data name="PercentageIsRequiredForPercentageOffers" xml:space="preserve">
+    <value>النسبة المئوية مطلوبة لعروض النسبة المئوية</value>
+  </data>
+  <data name="PercentageMustBeGreaterThanZero" xml:space="preserve">
+    <value>يجب أن تكون النسبة المئوية أكبر من الصفر</value>
+  </data>
+  <data name="percentageMustBeLessThanOrEqualTo100" xml:space="preserve">
+    <value>يجب أن تكون النسبة المئوية أقل من أو تساوي 100</value>
+  </data>
+  <data name="AmountMustBeEmptyForPercentageOffers" xml:space="preserve">
+    <value>يجب أن يكون حقل المبلغ فارغًا للاستفادة من عروض النسبة المئوية</value>
+  </data>
+  <data name="GradeIdConditionValueMustBeAGuidOrGuidList" xml:space="preserve">
+    <value>يجب أن تكون قيمة شرط GradeId عبارة عن GUID أو قائمة GUID</value>
+  </data>
+  <data name="AmountValueMustBeDecimalOr'min|max'" xml:space="preserve">
+    <value>يجب أن تكون قيمة المبلغ عشرية أو 'min|max'</value>
+  </data>
+  <data name="PaymentMethodIdValueMustBeAGuid" xml:space="preserve">
+    <value>يجب أن تكون قيمة معرف طريقة الدفع فريدة (GUID)</value>
+  </data>
+  <data name="PaymentDateValueMustBeAValidDate(e.g., 2026-02-01)" xml:space="preserve">
+    <value>يجب أن تكون قيمة تاريخ الدفع تاريخًا صالحًا (على سبيل المثال، 2026-02-01)</value>
+  </data>
+  <data name="BooleanConditionValueMustBe(true/false)" xml:space="preserve">
+    <value>يجب أن تكون قيمة الشرط المنطقي صحيحة/خاطئة</value>
+  </data>
+  <data name="DuplicateConditionsAren'tAllowed" xml:space="preserve">
+    <value>لا يُسمح بتكرار الشروط</value>
+  </data>
+  <data name="BOOK_NOT_FOUND" xml:space="preserve">
+    <value>لم يتم العثور على الكتاب</value>
+  </data>
+  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
+    <value>لا يجب تقديم النسبة المئوية عندما يكون نوع التوزيع متساوياً</value>
+  </data>
+  <data name="REQUESTTEXT_REQUIRED" xml:space="preserve">
+    <value>نص الطلب مطلوب</value>
+  </data>
+  <data name="REJECTIONREASON_REQUIRED" xml:space="preserve">
+    <value>سبب الرفض مطلوب</value>
+  </data>
+  <data name="SchoolWithNameAlreadyExists" xml:space="preserve">
+    <value>اسم المدرسة موجودة بالفعل</value>
+  </data>
+  <data name="ApplicationFeaturesIdNOT_FOUND" xml:space="preserve">
+    <value>معرف مميزات التطبيق غير موجود</value>
+  </data>
+  <data name="FacilitiesNOT_FOUND" xml:space="preserve">
+    <value>المرافق غير موجودة</value>
+  </data>
+  <data name="FoundingDateCannotBeInTheFuture" xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ التأسيس في المستقبل</value>
+  </data>
+  <data name="IBAN_REQUIRED" xml:space="preserve">
+    <value>رقم الحساب المصرفي الدولي (IBAN) مطلوب</value>
+  </data>
+  <data name="InvalidIBANFormatForTheProvidedCountries" xml:space="preserve">
+    <value>تنسيق IBAN غير صالح للدول المذكورة</value>
+  </data>
+  <data name="ThisIBANIsAlreadyUsedByAnotherSchool" xml:space="preserve">
+    <value>هذا الرقم المصرفي الدولي (IBAN) مستخدم بالفعل من قبل مدرسة أخرى</value>
+  </data>
+  <data name="ACCOUNT_NUMBER_REQUIRED" xml:space="preserve">
+    <value>رقم الحساب مطلوب</value>
+  </data>
+  <data name="AccountNumberMustContainOnlyDigits(6-20 length)" xml:space="preserve">
+    <value>يجب أن يحتوي رقم الحساب على أرقام فقط (طولها من 6 إلى 20 رقمًا)</value>
+  </data>
+  <data name="InvalidEmailFormat" xml:space="preserve">
+    <value>تنسيق البريد الإلكتروني غير صالح</value>
+  </data>
+  <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
+    <value>تنسيق رقم الهاتف غير صالح</value>
+  </data>
+  <data name="WebsiteMustStartWith(http:// or https://)" xml:space="preserve">
+    <value>يجب أن يبدأ اسم الموقع الإلكتروني بـ http:// أو https://</value>
+  </data>
+  <data name="COUNTRY_NOT_SUPPORTED" xml:space="preserve">
+    <value>الدولة غير مدعمة</value>
+  </data>
+  <data name="INSTALLMENT_PLAN_NOT_FOUND" xml:space="preserve">
+    <value>خطة التقسيط غير موجودة</value>
+  </data>
+  <data name="INSTALLMENT_NOT_FOUND" xml:space="preserve">
+    <value>القسط غير موجود</value>
+  </data>
+  <data name="STUDENT_NOT_FOUND" xml:space="preserve">
+    <value>الطالب غير موجود</value>
+  </data>
+  <data name="INVOICE_STATUS_NOT_DRAFT" xml:space="preserve">
+    <value>حالة الفاتورة ليست مسودة</value>
+  </data>
+  <data name="EndDateMustBeInFuture" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء في المستقبل</value>
+  </data>
+  <data name="ID_REQUIRED" xml:space="preserve">
+    <value>المعرف مطلوب</value>
+  </data>
+  <data name="DUPLICATED_GRADES" xml:space="preserve">
+    <value>المراحل التعليمية مكررة</value>
+  </data>
+</root>

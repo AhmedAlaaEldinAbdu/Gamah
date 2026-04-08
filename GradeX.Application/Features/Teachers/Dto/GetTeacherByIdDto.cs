@@ -5,6 +5,8 @@
         public Guid TeacherId { get; set; }
         public string UserId { get; set; }
         public string FullName { get; set; }
+        public Guid? SchoolBranchId { get; set; }
+        public string? SchoolBranchName { get; set; }
         public Guid LKCountryId { get; set; }
         public string CountryName { get; set; }
         public AppLanguage appLanguage { get; set; }
@@ -22,7 +24,6 @@
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? LocationUrl { get; set; }
-        public string? Token { get; set; }
         public bool PhoneNumberConfirmed { get; set; }
         public string? PictureProfilePath { get; set; }
         public QualificationType Job { get; set; }

@@ -12,9 +12,9 @@ namespace GradeX.Controllers.Students
     public class HomeworkController : BaseController
     {
         [HttpGet("StudentHomeworks/{studentId:guid}")]
-        public async Task<IActionResult> GetAll(Guid studentId, [FromQuery] string lang = "ar")
+        public async Task<IActionResult> GetAll(Guid studentId)
         {
-            var result = await _mediator.Send(new GetStudentHomeworkByStudentIdQuery { Language = lang, StudentId = studentId });
+            var result = await _mediator.Send(new GetStudentHomeworkByStudentIdQuery { StudentId = studentId });
 
             return Ok(result);
         }
@@ -23,9 +23,9 @@ namespace GradeX.Controllers.Students
         /// ?? Get  by ID
         /// </summary>
         [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetById(Guid id , [FromQuery] string lang = "ar")
+        public async Task<IActionResult> GetById(Guid id)
         {
-            var result = await _mediator.Send(new GetStudentHomeworkByIdQuery { Id = id , Language = lang });
+            var result = await _mediator.Send(new GetStudentHomeworkByIdQuery { Id = id });
             return Ok(result);
         }
 

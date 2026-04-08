@@ -4,7 +4,7 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateOfferValidator(IUnitOfWork unitOfWork)
+        public CreateOfferValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
@@ -12,11 +12,11 @@
 
             // School Branch
             RuleFor(x => x.Dto.SchoolBranchId)
-                .NotEmpty().WithMessage("SchoolBranchesId is required.")
-                .MustAsync(SchoolBranchExists).WithMessage("School branch not found.");
+                .NotEmpty().WithMessage(_localizer["SCHOOL_BRANCH_REQUIRED"])
+                .MustAsync(SchoolBranchExists).WithMessage(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
 
             RuleFor(x => x.Dto.NameAr)
-                .NotEmpty().WithMessage("NameAr is required.")
+                .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
                 .MaximumLength(200);
 
             RuleFor(x => x.Dto.NameEn)
@@ -25,28 +25,28 @@
 
             RuleFor(x => x.Dto.StartDate)
                 .LessThan(x => x.Dto.EndDate)
-                .WithMessage("StartDate must be before EndDate.");
+                .WithMessage(_localizer["StartDateMustBeBeforeEndDate"]);
 
             // ✅ Amount/Percentage حسب OfferType (نفس الـ CheckConstraint)
             When(x => x.Dto.OfferType == OfferType.Amount, () =>
             {
                 RuleFor(x => x.Dto.Amount)
-                    .NotNull().WithMessage("Amount is required for Amount offers.")
-                    .GreaterThan(0).WithMessage("Amount must be > 0.");
+                    .NotNull().WithMessage(_localizer["AmountIsRequiredForAmountOffers"])
+                    .GreaterThan(0).WithMessage(_localizer["AmountMustBeGreaterThanZero"]);
 
                 RuleFor(x => x.Dto.Percentage)
-                    .Null().WithMessage("Percentage must be null for Amount offers.");
+                    .Null().WithMessage(_localizer["PercentageMustBeEmptyOrAmountOffers"]);
             });
 
             When(x => x.Dto.OfferType == OfferType.Percentage, () =>
             {
                 RuleFor(x => x.Dto.Percentage)
-                    .NotNull().WithMessage("Percentage is required for Percentage offers.")
-                    .GreaterThan(0).WithMessage("Percentage must be > 0.")
-                    .LessThanOrEqualTo(100).WithMessage("Percentage must be <= 100.");
+                    .NotNull().WithMessage(_localizer["PercentageIsRequiredForPercentageOffers"])
+                    .GreaterThan(0).WithMessage(_localizer["PercentageMustBeGreaterThanZero"])
+                    .LessThanOrEqualTo(100).WithMessage(_localizer["PercentageMustBeLessThanOrEqualTo100"]);
 
                 RuleFor(x => x.Dto.Amount)
-                    .Null().WithMessage("Amount must be null for Percentage offers.");
+                    .Null().WithMessage(_localizer["AmountMustBeEmptyForPercentageOffers"]);
             });
 
             // ✅ ApplyOn لازم يكون قيمة صحيحة (لو enum)
@@ -77,7 +77,7 @@
                              _ => Guid.TryParse(value, out _)
                          };
                      })
-                     .WithMessage("GradeId condition value must be a Guid or Guid list.");
+                     .WithMessage(_localizer["GradeIdConditionValueMustBeAGuidOrGuidList"]);
                 });
 
 
@@ -92,7 +92,7 @@
                  ? IsBetweenDecimal(value)
                  : decimal.TryParse(value, out _);
          })
-              .WithMessage("Amount value must be decimal or 'min|max'.");
+              .WithMessage(_localizer["AmountValueMustBeDecimalOr'min|max'"]);
              });
 
 
@@ -101,7 +101,7 @@
                 {
                     c.RuleFor(z => z.Value)
                         .Must(v => Guid.TryParse(v, out _))
-                        .WithMessage("PaymentMethodId value must be a Guid.");
+                        .WithMessage(_localizer["PaymentMethodIdValueMustBeAGuid"]);
                 });
 
                 // PaymentDate: تاريخ
@@ -109,7 +109,7 @@
                 {
                     c.RuleFor(z => z.Value)
                         .Must(v => DateTime.TryParse(v, out _))
-                        .WithMessage("PaymentDate value must be a valid date (e.g., 2026-02-01).");
+                        .WithMessage(_localizer["PaymentDateValueMustBeAValidDate(e.g., 2026-02-01)"]);
                 });
 
                 // Booleans
@@ -117,7 +117,7 @@
                 {
                     c.RuleFor(z => z.Value)
                         .Must(v => bool.TryParse(v, out _))
-                        .WithMessage("Boolean condition value must be true/false.");
+                        .WithMessage(_localizer["BooleanConditionValueMustBe(true/false)"]);
                 });
             });
 
@@ -129,7 +129,7 @@
                     var keys = list.Select(c => $"{(int)c.Field}|{(int)c.Operator}|{c.Value?.Trim()}").ToList();
                     return keys.Distinct().Count() == keys.Count;
                 })
-                .WithMessage("Duplicate conditions are not allowed.");
+                .WithMessage(_localizer["DuplicateConditionsAren'tAllowed"]);
 
        
         }

@@ -13,8 +13,8 @@ namespace GradeX.Domain.Entities.Students
         public Guid StudentId { get; set; }
         public virtual Student Student { get; set; }
         // المشرف (Teacher آخر)
-        public Guid SupervisorId { get; set; }
-        public virtual Teacher Supervisor { get; set; }
+        public Guid? SupervisorId { get; set; }
+        public virtual Teacher? Supervisor { get; set; }
         // التاريخ
         public DateTime InterviewDate { get; set; }
         // الوقت

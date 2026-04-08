@@ -24,10 +24,6 @@ public class ApplicationsJobAdvertisementConfiguration : IEntityTypeConfiguratio
                .HasForeignKey(x => x.TeacherId)
                .OnDelete(DeleteBehavior.SetNull);
 
-        builder.HasOne(x => x.LKSchoolStage)
-              .WithMany(j => j.ApplicationsJobAdvertisements)
-              .HasForeignKey(x => x.LKSchoolStageId)
-              .OnDelete(DeleteBehavior.SetNull);
         // لأن TeacherId nullable
 
         // Optional Guid

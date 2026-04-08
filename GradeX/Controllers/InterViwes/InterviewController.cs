@@ -1,11 +1,8 @@
-
-using GradeX.Api.Controllers;
 using GradeX.Application.Features.Interviews.Commands.Create;
 using GradeX.Application.Features.Interviews.Commands.Delete;
 using GradeX.Application.Features.Interviews.Commands.Update;
 using GradeX.Application.Features.Interviews.Queries.GetAll;
 using GradeX.Application.Features.Interviews.Queries.GetById;
-using Microsoft.AspNetCore.Mvc;
 
 
 public class InterviewController : BaseController

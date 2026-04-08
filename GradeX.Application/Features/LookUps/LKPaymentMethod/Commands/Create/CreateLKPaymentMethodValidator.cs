@@ -1,30 +1,25 @@
-﻿
-
-using FluentValidation;
-using GradeX.Application.Features.LKLevels.Commands.Create;
-
-namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
+﻿namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
 {
     public class CreateLKPaymentMethodValidator : AbstractValidator<CreateLKPaymentMethodCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateLKPaymentMethodValidator(IUnitOfWork unitOfWork)
+        public CreateLKPaymentMethodValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
             RuleFor(x => x.Dto.ArabicName)
-    .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+    .NotEmpty().WithMessage(_localizer[_localizer["NAME_IS_REQUIRED"]])
     .Matches(@"^[\u0600-\u06FF\s]+$")
-    .WithMessage("NAME_MUST_BE_ARABIC");
+    .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.Dto.EnglishName)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
-                .WithMessage("The combination of NameAr and NameEn must be unique.");
+                .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
 
         }
         private bool IsUniqueNameCombination(CreateLKPaymentMethodCommand command)
@@ -33,7 +28,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
 
             var entities = repository.GetAllNoTracking()
                 .Where(x => !x.IsDeleted)
-                .AsEnumerable(); 
+                .AsEnumerable();
 
             var duplicate = entities.FirstOrDefault(x =>
                 command.Dto.ArabicName == x.ArabicName || command.Dto.EnglishName == x.EnglishName);

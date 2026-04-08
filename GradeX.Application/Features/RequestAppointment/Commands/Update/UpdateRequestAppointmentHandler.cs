@@ -2,7 +2,9 @@
 
 namespace GradeX.Application.Features.RequestAppointments.Commands.Update
 {
-    public class UpdateRequestAppointmentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateRequestAppointmentCommand, ResponseResult<RequestAppointmentDto>>
+    public class UpdateRequestAppointmentHandler(
+        IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateRequestAppointmentCommand, ResponseResult<RequestAppointmentDto>>
     {
 
 
@@ -11,7 +13,7 @@ namespace GradeX.Application.Features.RequestAppointments.Commands.Update
             var entity = await _unitOfWork.Repository<RequestAppointment>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<RequestAppointmentDto>.Error("NOT_FOUND");
+                return ResponseResult<RequestAppointmentDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -22,7 +24,7 @@ namespace GradeX.Application.Features.RequestAppointments.Commands.Update
 
             var dto = await _mediator.Send(new GetRequestAppointmentByIdQuery { Id = entity.Id });
 
-            return ResponseResult<RequestAppointmentDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<RequestAppointmentDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

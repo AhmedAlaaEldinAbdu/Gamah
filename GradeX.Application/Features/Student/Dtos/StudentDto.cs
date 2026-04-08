@@ -22,6 +22,11 @@ public class StudentDto
     public string? Grade { get; set; }
     public string? ClassName { get; set; }
     public Guid ParentId { get; set; }
+    public string? ParentNationalId { get; set; }   // رقم هوية الأب
+    public string? StudentNationalId { get; set; }  // رقم هوية الطالب
+    public Guid? NationalityId { get; set; }
+    public string? Nationality { get; set; }
+    public bool? HasAnotherNationality { get; set; } // هل يمتلك جنسية أخرى
 
 }
 

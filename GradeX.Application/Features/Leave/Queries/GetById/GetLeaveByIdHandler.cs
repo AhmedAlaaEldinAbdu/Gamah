@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.Leaves.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetLeaveByIdQuery, Ardalis.Result.Result<LeaveDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetLeaveByIdQuery, Ardalis.Result.Result<LeaveDto>>
     {
 
 
@@ -35,10 +36,10 @@ namespace GradeX.Application.Features.Leaves.Queries.GetById
 
 
                 if (entity == null)
-                    return Ardalis.Result.Result.Error("NOT_FOUND");
+                    return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
 
-                return Ardalis.Result.Result.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return Ardalis.Result.Result.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

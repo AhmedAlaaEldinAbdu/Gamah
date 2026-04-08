@@ -1,9 +1,25 @@
-﻿using System.Linq.Expressions;
+﻿using Microsoft.EntityFrameworkCore.Query;
+using System.Linq.Expressions;
 
 namespace GradeX.Infrastructure.Repostories
 {
     public interface IGRepository<T> where T : class
     {
+        Task<List<TValue>> GetListOfValuesAsync<TValue>(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<T, TValue>> selector,
+    bool isDistinct = false);
+        Task<TId?> GetSelrctorAsync<TId>(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<T, TId>> selector);
+        Task<int> UpdateAsync(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls);
+        Task<int> UpdateRangeAsync(
+    Expression<Func<T, bool>> predicate,
+    Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls);
+        Task<int> DeleteRangeAsync(Expression<Func<T, bool>> predicate);
+        Task<int> DeleteAsync(Expression<Func<T, bool>> predicate);
         Task DeleteRangeAsync(ICollection<T> entities);
         Task<T> GetByIdAsync<TKey>(TKey id);
         Task<bool> ExistsAsync(Expression<Func<T, bool>> predicate);

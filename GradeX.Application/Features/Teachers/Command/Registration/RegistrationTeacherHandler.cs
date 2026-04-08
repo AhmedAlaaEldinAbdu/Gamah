@@ -3,13 +3,16 @@ using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers;
 using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Localization;
 using SystemException = GradeX.Application.Common.Response.Exceptions.SystemException;
 using ValidationException = GradeX.Application.Common.Response.Exceptions.ValidationException;
 
 namespace GradeX.Application.Features.Teachers.Command.Registration
 {
-    public class RegistrationTeacherHandler(UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork,
-        IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService)
+    public class RegistrationTeacherHandler(
+        UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork,
+        IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, 
+        IOTPService _oTPService, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<RegistrationTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(RegistrationTeacherCommand request, CancellationToken cancellationToken)
@@ -46,12 +49,12 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                     var errorDetails = user.Errors.Select(e => new details
                     {
                         parameter = "Registeration",
-                        message = e
+                        message = _localizer[e]
                     }).ToList();
 
                     throw new ValidationException(
                         new GradeX.Application.Common.Response.Error(
-                            message: "REGISTRATION_FAILED",
+                            message: _localizer["REGISTRATION_FAILED"],
                             code: "VALIDATION_ERROR",
                             type: "ValidationError",
                             details: errorDetails
@@ -66,16 +69,16 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 
                 await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
 
-                var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = Teacher.UserId });
+                var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
 
-                return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "ADDED_SUCCESSFULY");
+                return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, _localizer["ADDED_SUCCESSFULY"]);
             }
             catch (Exception ex)
             {
             
                 await _unitOfWork.BeginTransactionAsync();
 
-                throw new SystemException("AnErrorOccurred", ex);
+                throw new SystemException(_localizer["AnErrorOccurred"], ex);
             }
         }
     }

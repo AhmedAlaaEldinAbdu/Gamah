@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.LookUps.LKApplicationFeatures.Queries
     {
     }
 
-    public class GetAllApplicationFeaturesQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetAllApplicationFeaturesQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllApplicationFeaturesQuery, Ardalis.Result.Result<List<LKApplicationFeaturesDto>>>
     {
 
@@ -25,9 +25,9 @@ namespace GradeX.Application.Features.LookUps.LKApplicationFeatures.Queries
                 .ToListAsync(cancellationToken);
 
             if (items == null || !items.Any())
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
-            return Ardalis.Result.Result.Success(items, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(items, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

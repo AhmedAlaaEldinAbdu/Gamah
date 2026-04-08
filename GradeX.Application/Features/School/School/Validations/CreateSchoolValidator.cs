@@ -7,7 +7,7 @@ namespace GradeX.Application.Features.School.School.Validations
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateSchoolValidator(IUnitOfWork unitOfWork)
+        public CreateSchoolValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork=unitOfWork;
 
@@ -21,33 +21,32 @@ namespace GradeX.Application.Features.School.School.Validations
                     (s.NameAr == dto.NameAr || s.NameEn == dto.NameEn), cancellation);
                     return !exists;
                 })
-                .WithMessage(x =>
-                $"A school with Name '{x.createSchoolDto.NameAr ?? x.createSchoolDto.NameEn}' already exists");
+                .WithMessage(x => _localizer["SchoolWithNameAlreadyExists"]);
 
             RuleFor(x => x.createSchoolDto.NameAr)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
                 .Matches(@"^[\u0600-\u06FF\s]+$") 
-                .WithMessage("NAME_MUST_BE_ARABIC");
+                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.createSchoolDto.NameEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$") 
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             //التحقق من وجود AcademicSystemId
             RuleFor(x => x.createSchoolDto.AcademicSystemIds)
-        .NotNull()
-        .WithMessage("ACADEMIC_SYSTEM_IDS_REQUIRED")
-        .Must(ids => ids != null && ids.Any())
-        .WithMessage("ACADEMIC_SYSTEM_IDS_REQUIRED")
-        .MustAsync(AcademicSystemsExist)
-        .WithMessage(x => $"ACADEMIC_SYSTEM_IDS_NOT_FOUND: {string.Join(",", x.createSchoolDto.AcademicSystemIds ?? new List<Guid>())}");
+            .NotNull()
+            .WithMessage(_localizer["ACADEMIC_SYSTEM_REQUIRED"])
+            .Must(ids => ids != null && ids.Any())
+            .WithMessage(_localizer["ACADEMIC_SYSTEM_REQUIRED"])
+            .MustAsync(AcademicSystemsExist)
+            .WithMessage(x => _localizer[$"ACADEMIC_SYSTEM_NOT_FOUND"]);
 
 
             //التحقق من وجود ApplicationFeaturesId
             RuleFor(x => x.createSchoolDto.ApplicationFeaturesId)
                 .MustAsync(ApplicationFeaturesExist)
-                .WithMessage(x => $"ApplicationFeaturesId '{x.createSchoolDto.ApplicationFeaturesId}' NOT_FOUND");
+                .WithMessage(x => _localizer["ApplicationFeaturesIdNOT_FOUND"]);
 
             //التحقق من وجود LKFacilitiesId في كل مرفق من مرافق المدرسة
             RuleForEach(x => x.createSchoolDto.Facilities)
@@ -56,31 +55,31 @@ namespace GradeX.Application.Features.School.School.Validations
                   // Seed facility must exist
                   facility.RuleFor(f => f.Id)
                       .MustAsync(async (id, cancellation) => id == null || await LkFacalitiesExists(id.Value, cancellation))
-                      .WithMessage(f => $"LKFacilitiesId '{f.Id}' NOT_FOUND");
+                      .WithMessage(f => _localizer["FacilitiesNOT_FOUND"]);
 
                   // Arabic Name
                   facility.RuleFor(f => f.ArabicName)
-                      .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("Name in Arabic must be written in Arabic.");
+                      .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
                   // English Name
                   facility.RuleFor(f => f.EnglishName)
-                      .Matches(@"^[A-Za-z\s]+$").WithMessage("Name in English must be written in English.");
+                      .Matches(@"^[A-Za-z\s]+$").WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
               });
 
             //التحقق من وجود LKCountryId في كل فرع من فروع المدرسة
             RuleForEach(x => x.createSchoolDto.SchoolBranches)
                 .MustAsync(async (branch, cancellation) =>
                 await CountryExists(branch.LKCountryId, cancellation))
-                .WithMessage(b => $"LKCountryId '{b.createSchoolDto.SchoolBranches.Select(b => b.LKCountryId)}' NOT_FOUND");
+                .WithMessage(b => _localizer["COUNTRY_NOT_FOUND"]);
 
             RuleFor(x => x.createSchoolDto.FoundingDate)
                .LessThanOrEqualTo(DateTime.UtcNow)
-               .WithMessage("FoundingDate cannot be in the future.");
+               .WithMessage(_localizer["FoundingDateCannotBeInTheFuture"]);
             //IBAN حسب كل دولة
             RuleFor(x => x.createSchoolDto.FinancialData.IBAN)
-             .NotEmpty().WithMessage("IBAN is required.")
+             .NotEmpty().WithMessage(_localizer["IBAN_REQUIRED"])
              .MustAsync(ValidateIbanByCountries)
-             .WithMessage("Invalid IBAN format for the provided countries.")
+             .WithMessage(_localizer["InvalidIBANFormatForTheProvidedCountries"])
              .MustAsync(async (command, iban, cancellation) =>
              {
                  var repo = _unitOfWork.Repository<Domain.Entities.School.School>();
@@ -91,29 +90,29 @@ namespace GradeX.Application.Features.School.School.Validations
 
                  return !exists;
              })
-             .WithMessage("This IBAN is already used by another school.");
+             .WithMessage(_localizer["ThisIBANIsAlreadyUsedByAnotherSchool"]);
 
 
             //AccountNumber
             RuleFor(x => x.createSchoolDto.FinancialData.AccountNumber)
-                .NotEmpty().WithMessage("AccountNumber is required.")
-                .Matches(@"^\d{6,20}$").WithMessage("AccountNumber must contain only digits (6-20 length).");
+                .NotEmpty().WithMessage(_localizer["ACCOUNT_NUMBER_REQUIRED"])
+                .Matches(@"^\d{6,20}$").WithMessage(_localizer["AccountNumberMustContainOnlyDigits(6-20 length)"]);
             //Email
             RuleFor(x => x.createSchoolDto.Email)
-                .NotEmpty().WithMessage("Email is required.")
-                .EmailAddress().WithMessage("Invalid Email format.");
+                .NotEmpty().WithMessage(_localizer["EMAIL_REQUIRED"])
+                .EmailAddress().WithMessage(_localizer["InvalidEmailFormat"]);
             //Website
             RuleFor(x => x.createSchoolDto.WebSite)
-                .Matches(@"^(http|https)://").WithMessage("Website must start with http:// or https://");
+                .Matches(@"^(http|https)://").WithMessage(_localizer["WebsiteMustStartWith(http:// or https://)"]);
             //الرقم حسب كل دولة
             RuleFor(x => x.createSchoolDto.PhoneNumber)
-                .NotEmpty().WithMessage("Phone number is required.")
+                .NotEmpty().WithMessage(_localizer["PHONE_REQUIRED"])
                 .MustAsync(ValidatePhoneByCountry)
-                .WithMessage("Invalid phone number format");
+                .WithMessage(_localizer["PHONE_NUMBER_INVALID_FORMAT"]);
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
-                .WithMessage("The combination of NameAr and NameEn must be unique.");
+                .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
 
         }
 

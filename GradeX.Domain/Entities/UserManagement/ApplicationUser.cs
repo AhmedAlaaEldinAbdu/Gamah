@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities.LookUps.City;
+using GradeX.Domain.Entities.Notifications;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Domain.Entities.UserManagement;
@@ -10,6 +11,8 @@ public class ApplicationUser : IdentityUser
     public string? CountryCode { get; set; }
     public Guid LKCountryId { get; set; }
     public virtual LKCountries lKCountries { get; set; }
+    public Guid? SchoolBrancheId { get; set; }
+    public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
     public AppLanguage appLanguage { get; set; }
     public UserType userType { get; set; }
     public Guid? RegionId { get; set; }
@@ -31,4 +34,7 @@ public class ApplicationUser : IdentityUser
     public Guid? LastModifiedById { get; set; }
     public bool IsDeleted { get; set; } = false;
     public virtual ICollection<ApplicationUserRole> UserRoles { get; set; } = new List<ApplicationUserRole>();
+    public virtual ICollection<DeviceToken> DeviceTokens { get; set; } = new List<DeviceToken>();
+    public virtual ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+
 }

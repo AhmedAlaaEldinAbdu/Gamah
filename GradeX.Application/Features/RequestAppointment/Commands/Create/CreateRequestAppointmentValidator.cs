@@ -1,62 +1,55 @@
-﻿using FluentValidation;
-using GradeX.Domain.Entities.School;
-
-namespace GradeX.Application.Features.RequestAppointments.Commands.Create
+﻿namespace GradeX.Application.Features.RequestAppointments.Commands.Create
 {
     public class CreateRequestAppointmentValidator : AbstractValidator<CreateRequestAppointmentCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateRequestAppointmentValidator(IUnitOfWork unitOfWork)
+        public CreateRequestAppointmentValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
-
-            // Dto required
-            RuleFor(x => x.Dto)
-                .NotNull().WithMessage("Dto is required.");
 
             When(x => x.Dto != null, () =>
             {
                 // StudentId
                 RuleFor(x => x.Dto.StudentId)
-                    .NotEmpty().WithMessage("StudentId is required.")
-                    .MustAsync(StudentExists).WithMessage("Student not found.");
+                    .NotEmpty().WithMessage(_localizer["StudentIdRequired"])
+                    .MustAsync(StudentExists).WithMessage(_localizer["StudentNotFound"]);
 
                 // SchoolBranchesId (optional but if provided must exist)
                 RuleFor(x => x.Dto.SchoolBranchesId)
-                    .NotEmpty().WithMessage("School is required.")
+                    .NotEmpty().WithMessage(_localizer["SCHOOL_REQUIRED"])
                     .MustAsync(SchoolBranchExistsWhenProvided)
-                    .WithMessage("School branch not found.");
+                    .WithMessage(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
 
                 // ParentId (optional but if provided must exist)
                 RuleFor(x => x.Dto.ParentId)
-                    .NotEmpty().WithMessage("ParentId is required.")
+                    .NotEmpty().WithMessage(_localizer["ParentIdRequired"])
                     .MustAsync(ParentExistsWhenProvided)
-                    .WithMessage("Parent not found.");
+                    .WithMessage(_localizer["PARENT_NOT_FOUND"]);
 
                 // Enums: required + valid
                 RuleFor(x => x.Dto.AppointmentSender)
-                    .NotEqual(default(AppointmentSender)).WithMessage("AppointmentSender is required.")
-                    .IsInEnum().WithMessage("Invalid AppointmentSender value.");
+                    .NotEqual(default(AppointmentSender)).WithMessage(_localizer["AppointmentSenderRequired"])
+                    .IsInEnum().WithMessage(_localizer["InvalidAppointmenSenderValue"]);
 
                 RuleFor(x => x.Dto.AppointmentReciver)
-                    .NotEqual(default(AppointmentReciver)).WithMessage("AppointmentReciver is required.")
-                    .IsInEnum().WithMessage("Invalid AppointmentReciver value.");
+                    .NotEqual(default(AppointmentReciver)).WithMessage(_localizer["AppointmentReciverRequired."])
+                    .IsInEnum().WithMessage(_localizer["InvalidAppointmentReciverValue"]);
 
                 // Date must be in the future
                 RuleFor(x => x.Dto.Date)
-                    .NotEmpty().WithMessage("Date is required.")
-                    .Must(d => d >= DateTime.UtcNow).WithMessage("Date must be in the future.");
+                    .NotEmpty().WithMessage(_localizer["DateRequired"])
+                    .Must(d => d >= DateTime.UtcNow).WithMessage(_localizer["DateMustBeInTheFuture"]);
 
                 // Reason
                 RuleFor(x => x.Dto.Reason)
-                    .NotEmpty().WithMessage("Reason is required.")
-                    .MaximumLength(500).WithMessage("Reason is too long (max 500 characters).");
+                    .NotEmpty().WithMessage(_localizer["ReasonRequired"])
+                    .MaximumLength(500).WithMessage(_localizer["ReasonIsTooLong(Max500Characters)"]);
 
                 // Optional: prevent sender == receiver (adjust if your enums differ)
                 RuleFor(x => x.Dto)
                     .Must(dto => dto.AppointmentSender.ToString() != dto.AppointmentReciver.ToString())
-                    .WithMessage("AppointmentSender and AppointmentReciver cannot be the same.");
+                    .WithMessage(_localizer["AppointmentSenderAndAppointmentReciverCannotBeTheSame"]);
             });
         }
 

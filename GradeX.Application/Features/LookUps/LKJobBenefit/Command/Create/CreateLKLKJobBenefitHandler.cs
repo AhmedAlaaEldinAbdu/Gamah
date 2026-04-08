@@ -4,7 +4,8 @@ using GradeX.Application.Features.LKJobBenefit.Queries.GetById;
 namespace GradeX.Application.Features.LKLevels.Commands.Create
 
 {
-    public class CreateLKLKJobBenefitHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator)
+    public class CreateLKLKJobBenefitHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreateLKJobBenefitCommand, ResponseResult<LKJobBenefitDto>>
     {
         public async Task<ResponseResult<LKJobBenefitDto>> Handle(CreateLKJobBenefitCommand request, CancellationToken cancellationToken)
@@ -19,7 +20,7 @@ namespace GradeX.Application.Features.LKLevels.Commands.Create
 
             var dto = await _mediator.Send(new GetLKJobBenefitByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKJobBenefitDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<LKJobBenefitDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

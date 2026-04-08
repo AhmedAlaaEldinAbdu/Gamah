@@ -3,7 +3,7 @@ using GradeX.Application.Features.School.JobAdvertisment.Dto;
 
 namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
 {
-    public class GetAllJobAdvertismentBySchoolIdQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetAllJobAdvertismentBySchoolIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllJobAdvertismentBySchoolIdQuery ,ResponseResult<GetAllJobAdvertismentDto>>
     {
         public async Task<ResponseResult<GetAllJobAdvertismentDto>> Handle(GetAllJobAdvertismentBySchoolIdQuery request, CancellationToken cancellationToken)
@@ -159,7 +159,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                 }
 
                 if (entity == null)
-                    return ResponseResult<GetAllJobAdvertismentDto>.Error("NOT_FOUND");
+                    return ResponseResult<GetAllJobAdvertismentDto>.Error(_localizer["NOT_FOUND"]);
 
                 var response = new GetAllJobAdvertismentDto
                 {
@@ -170,7 +170,7 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                     PageSize = pagination.PageSize
                 };
 
-                return ResponseResult<GetAllJobAdvertismentDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<GetAllJobAdvertismentDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

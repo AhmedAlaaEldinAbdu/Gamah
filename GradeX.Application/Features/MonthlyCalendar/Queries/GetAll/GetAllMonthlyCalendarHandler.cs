@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
 {
-    public class GetAllMonthlyCalendarHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllMonthlyCalendarsQuery, ResponseResult<GetAllMonthlyCalendarDto>>
+    public class GetAllMonthlyCalendarHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllMonthlyCalendarsQuery, ResponseResult<GetAllMonthlyCalendarDto>>
     {
 
 
@@ -49,7 +50,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllMonthlyCalendarDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllMonthlyCalendarDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllMonthlyCalendarDto
@@ -61,7 +62,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllMonthlyCalendarDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllMonthlyCalendarDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

@@ -2,7 +2,9 @@
 
 namespace GradeX.Application.Features.StudentInterviews.Commands.Update
 {
-    public class UpdateStudentInterviewHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateStudentInterviewCommand, ResponseResult<StudentInterviewDto>>
+    public class UpdateStudentInterviewHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
+        : IRequestHandler<UpdateStudentInterviewCommand, ResponseResult<StudentInterviewDto>>
     {
 
 
@@ -11,7 +13,7 @@ namespace GradeX.Application.Features.StudentInterviews.Commands.Update
             var entity = await _unitOfWork.Repository<StudentInterview>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<StudentInterviewDto>.Error("NOT_FOUND");
+                return ResponseResult<StudentInterviewDto>.Error(_localizer["NOT_FOUND"]);
 
             entity.NameAr=request.Dto.NameAr;
             entity.NameEn=request.Dto.NameEn;
@@ -28,7 +30,7 @@ namespace GradeX.Application.Features.StudentInterviews.Commands.Update
 
             var dto = await _mediator.Send(new GetStudentInterviewByIdQuery { Id = entity.Id });
 
-            return ResponseResult<StudentInterviewDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<StudentInterviewDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

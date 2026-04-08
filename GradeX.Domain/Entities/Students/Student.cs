@@ -1,6 +1,6 @@
-﻿using GradeX.Domain.Entities.Messages;
-using GradeX.Domain.Entities.Notes;
+﻿using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.Tasks;
 
@@ -22,6 +22,11 @@ namespace GradeX.Domain.Entities.Students
         public string? EmergencyNumber { get; set; }
         public string? EmergencyCountryCode { get; set; }
         public string? ProfilePicture { get; set; }
+        public string? ParentNationalId { get; set; }   // رقم هوية الأب
+        public string? StudentNationalId { get; set; }  // رقم هوية الطالب
+        public Guid? NationalityId { get; set; }
+        public virtual LKCountries? Nationality { get; set; }
+        public bool? HasAnotherNationality { get; set; } // هل يمتلك جنسية أخرى
         public Guid? SchoolBrancheId { get; set; }
         public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
         public Guid? GradeId { get; set; }
@@ -44,6 +49,12 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<StudentHomework.StudentHomework> StudentHomeworks { get; set; } = new HashSet<StudentHomework.StudentHomework>(); // واجب الطالب
         public virtual ICollection<StudentDelegation> StudentDelegations { get; set; } = new HashSet<StudentDelegation>(); // التفويض 
 
-        public virtual ICollection<Attendance> Attendances { get; set; } = new HashSet<Attendance>();
+        public virtual ICollection<Attendance.Attendance> Attendances { get; set; } = new HashSet<Attendance.Attendance>();
+        public virtual ICollection<MessageStudents> MessageStudents { get; set; } = new HashSet<MessageStudents>();
+        public virtual ICollection<NoteStudents> NoteStudents { get; set; } = new HashSet<NoteStudents>();
+        public virtual ICollection<DailyReportStudent> DailyReportStudents { get; set; } = new List<DailyReportStudent>();
+        public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();  // الفاوتير
+
+
     }
 }

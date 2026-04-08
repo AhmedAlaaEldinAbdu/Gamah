@@ -12,15 +12,9 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
         public Guid? LKSchoolStageId { get; set; }
     }
 
-    public class UpdateGradeCommandHandler : IRequestHandler<UpdateGradeCommand, Ardalis.Result.Result<GradeDto>>
+    public class UpdateGradeCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateGradeCommand, Ardalis.Result.Result<GradeDto>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public UpdateGradeCommandHandler(IUnitOfWork unitOfWork)
-        {
-            _unitOfWork = unitOfWork;
-        }
-
         public async Task<Ardalis.Result.Result<GradeDto>> Handle(UpdateGradeCommand request, CancellationToken cancellationToken)
         {
             var gradeRepo = _unitOfWork.Repository<Domain.Entities.Education.Grade>();
@@ -44,7 +38,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.UpdateGrade
                 age = grade.age,
                 AcademicSubSystemId = grade.AcademicSubSystemId
             };
-            return Ardalis.Result.Result.Success(response, "UPDATED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(response, _localizer["UPDATED_SUCCESSFULY"]);
 
         }
 

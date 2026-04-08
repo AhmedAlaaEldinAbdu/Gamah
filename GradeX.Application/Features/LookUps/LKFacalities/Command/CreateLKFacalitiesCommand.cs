@@ -1,7 +1,5 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Features.LookUps.Dtos;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.LookUps.LKFacilities.Command
 {
@@ -10,17 +8,17 @@ namespace GradeX.Application.Features.LookUps.LKFacilities.Command
         public CreateLKFacilitiesDto Dto { get; set; }
     }
 
-    public class CreateLKFacilitiesCommandHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting) : IRequestHandler<CreateLKFacilitiesCommand, Result<Guid>>
+    public class CreateLKFacilitiesCommandHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateLKFacilitiesCommand, Result<Guid>>
     {
-
         public async Task<Result<Guid>> Handle(CreateLKFacilitiesCommand request, CancellationToken cancellationToken)
         {
             string? imagePath = null;
             if (request.Dto.ImageUrl != null)
             {
-                imagePath = await Upload.UploadImage(
+                imagePath = await _uploadService.UploadImageAsync(
                     request.Dto.ImageUrl,
-                    _hosting,
                     "Facilities/Images"
                 );
             }
@@ -38,7 +36,7 @@ namespace GradeX.Application.Features.LookUps.LKFacilities.Command
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return Result.Success(entity.Id, "ADDED_SUCCESSFULLY");
+            return Result.Success(entity.Id, _localizer["ADDED_SUCCESSFULLY"]);
         }
     }
 }

@@ -1,12 +1,11 @@
-﻿using Ardalis.Result;
-using GradeX.Application.Common.Response;
-using GradeX.Application.Features.Parent.Dto;
+﻿using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Features.Parent.Query.GetById;
-using GradeX.Application.Helpers;
 
 namespace GradeX.Application.Features.Parent.Command.Registration
 {
-    public class RegistrationParentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService) : IRequestHandler<RegistrationParentCommand, ResponseResult<GetParentByIdDto>>
+    public class RegistrationParentHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer,
+        IMediator _mediator, IUserRegistration _userRegistration, IOTPService _oTPService)
+        : IRequestHandler<RegistrationParentCommand, ResponseResult<GetParentByIdDto>>
     {
         public async Task<ResponseResult<GetParentByIdDto>> Handle(RegistrationParentCommand request, CancellationToken cancellationToken)
         {
@@ -24,14 +23,14 @@ namespace GradeX.Application.Features.Parent.Command.Registration
             };
             await _unitOfWork.Repository<Domain.Entities.Parents.Parent>().AddAsync(parent);
 
-            await _oTPService.ResendOtpAsync(user.Value.PhoneNumber,user.Value.CountryCode);
+            await _oTPService.ResendOtpAsync(user.Value.PhoneNumber, user.Value.CountryCode);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var response =await _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
+            var response = await _mediator.Send(new GetParentByIdQuery { Id = user.Value.Id });
 
-            return ResponseResult<GetParentByIdDto>.Success(response.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

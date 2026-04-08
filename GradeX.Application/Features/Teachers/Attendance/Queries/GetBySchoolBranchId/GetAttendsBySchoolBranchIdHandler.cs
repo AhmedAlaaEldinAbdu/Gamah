@@ -1,10 +1,9 @@
-﻿
-
-using GradeX.Application.Features.Teachers.Attendance.Dto;
+﻿using GradeX.Application.Features.Teachers.Attendance.Dto;
 
 namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBranchId
 {
-    public class GetAttendsBySchoolBranchIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAttendsBySchoolBranchIdQuery, ResponseResult<GetAttendsBySchoolBranchIdDto>>
+    public class GetAttendsBySchoolBranchIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAttendsBySchoolBranchIdQuery, ResponseResult<GetAttendsBySchoolBranchIdDto>>
     {
         public async Task<ResponseResult<GetAttendsBySchoolBranchIdDto>> Handle(GetAttendsBySchoolBranchIdQuery request, CancellationToken cancellationToken)
         {
@@ -16,7 +15,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                         && x.SchoolBrancheId == request.Request.SchoolBrancheId
                         && (request.Request.Status == null || x.Attendances.Where(x=> x.Date.Date == today.Date).FirstOrDefault().Status == request.Request.Status)
                          && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any() )
-                        && (request.Request.LKSchoolStageId == null ||  x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStageId).Contains(request.Request.LKSchoolStageId))
+                        && (request.Request.GradeId == null ||  x.TeacherAssignments.Where(x=> x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x=> x.GradeId).ToList().Contains(request.Request.GradeId ?? Guid.Empty))
                         && (request.Request.ClassroomId == null || x.TeacherAssignments.SelectMany(x => x.Classrooms).Select(x => x.ClassroomId).Contains(classRoomId))
                         && (string.IsNullOrEmpty(request.Request.Search) || x.User.FullName.Contains(request.Request.Search))
                        , request.Request.PageIndex, request.Request.PageSize, ref pagination, orderBy: x => x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault().Date, descending: false)
@@ -35,9 +34,12 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                                     ClassroomNameAr = x.Classroom.Name ?? "",
                                     ClassroomNameEn = x.Classroom.NameEn ?? ""
                                 }).ToList(),
-                                LKSchoolStageId = x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStageId).FirstOrDefault(),
-                                LKSchoolStageNameAr = x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStage.ArabicName ?? "").FirstOrDefault(),
-                                LKSchoolStageNameEn = x.ApplicationsJobAdvertisements.Where(x => x.ApplicationStatus == ApplicationStatus.Accept && x.JobAdvertisement.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x => x.LKSchoolStage.EnglishName ?? "").FirstOrDefault(),
+                               Grades = x.TeacherAssignments.Select(x => x.Grade).Select(x => new TeacherGradesDto()
+                               {
+                                   GradeId = x.Id,
+                                   GradeNameAr = x.NameAr ?? "",
+                                   GradeNameEn = x.NameEn ?? ""
+                               }).ToList(),
                                 Status = x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault() != null ?(int) x.Attendances.Where(x => x.Date.Date == today.Date).FirstOrDefault().Status : -1 ,
                                 CreatedBy = new CreatedBy()
                                 {
@@ -48,7 +50,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
 
 
             if (!list.Any())
-                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(null, "RETRIEVED_SUCCESSFULLY"); 
+                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]); 
 
             var user = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().GetAllAsNoTracking(x => !x.IsDeleted && list.Select(c => c.CreatedBy.CreatedById.ToString()).ToList().Contains(x.UserId)).ToList();
 
@@ -69,7 +71,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                 PageSize = pagination.PageSize,
             };
 
-            return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

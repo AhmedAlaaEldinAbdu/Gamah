@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
 {
-    public class GetAllStudentInterviewHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllStudentInterviewsQuery, ResponseResult<GetAllStudentInterviewDto>>
+    public class GetAllStudentInterviewHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllStudentInterviewsQuery, ResponseResult<GetAllStudentInterviewDto>>
     {
 
 
@@ -10,7 +10,21 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<StudentInterview>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>
+                        (!request.GradeId.HasValue || x.Student.GradeId == request.GradeId)
+
+     
+        && (!request.Date.HasValue || x.InterviewDate.Date == request.Date.Value.Date)
+
+        // ✅ فلتر الاسم
+        && (string.IsNullOrWhiteSpace(request.StudentName)
+            || x.Student.FirstName.Contains(request.StudentName)
+            || x.Student.SecondName.Contains(request.StudentName)
+            || x.Student.ThirdName.Contains(request.StudentName)
+            || x.Student.FourthName.Contains(request.StudentName)
+        )
+
+                , request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new StudentInterviewDto
                       {
                           Id = x.Id,
@@ -31,7 +45,7 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllStudentInterviewDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllStudentInterviewDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllStudentInterviewDto
@@ -43,7 +57,7 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllStudentInterviewDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllStudentInterviewDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

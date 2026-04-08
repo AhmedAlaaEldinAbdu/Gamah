@@ -1,11 +1,16 @@
 ﻿using GradeX.Domain.Entities;
+using GradeX.Domain.Entities.Attendance;
+using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps;
 using GradeX.Domain.Entities.LookUps.City;
+using GradeX.Domain.Entities.Notifications;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School;
+using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
@@ -42,9 +47,16 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     #endregion
 
+    #region Attendance 
+    public DbSet<Attendance> Attendances { get; set; }
+    public DbSet<EarlyLeaveAttachment> EarlyLeaveAttachments { get; set; }
+    public DbSet<RequestEarlyLeave> RequestEarlyLeaves { get; set; }
+    #endregion
+
     #region School
     public DbSet<GradeX.Domain.Entities.School.School> Schools { get; set; }
     public DbSet<GradeX.Domain.Entities.School.LicensesAttachment> LicensesAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.School.SchoolAttacment> SchoolAttacments { get; set; }
     public DbSet<GradeX.Domain.Entities.School.LicensesAttachmentsFacilities> LicensesAttachmentsFacilities { get; set; }
     public DbSet<GradeX.Domain.Entities.School.SchoolApplicationFeature> SchoolApplicationsFeatures { get; set; }
     public DbSet<GradeX.Domain.Entities.School.SchoolBranches> SchoolBranches { get; set; }
@@ -58,7 +70,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<Domain.Entities.School.JobAdvertisementJobBenefit> JobAdvertisementBenefits { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertisementSchoolStage> JobAdvertisementSchoolStages { get; set; }
     public DbSet<Domain.Entities.School.JobAdvertismentMaterial> JobAdvertismentMaterials { get; set; }
-    public DbSet<Domain.Entities.School.Attendance> Attendances { get; set; }
+
     public DbSet<Domain.Entities.School.Offer> Offers { get; set; }
     public DbSet<Domain.Entities.School.OfferCondition> OfferConditions { get; set; }
 
@@ -67,6 +79,16 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<LessonsAttachment> LessonsAttachment { get; set; }
     public DbSet<AcademicSystemSchool> AcademicSystemSchools { get; set; }
     public DbSet<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; }
+
+
+    public DbSet<RegistrationAnouncement> RegistrationAnnouncements { get; set; }
+    public DbSet<RegistrationAnouncementGrade> RegistrationAnnouncementsGrade { get; set; }
+
+    #region Invoice 
+    public DbSet<Invoice> Invoices { get; set; }
+    public DbSet<InvoiceItem> InvoiceItems { get; set; }
+    public DbSet<InvoicePayment> InvoicePayments { get; set; }
+    #endregion
 
 
 
@@ -148,7 +170,6 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherAssignment> TeacherAssignments { get; set; }
 
     public DbSet<GradeX.Domain.Entities.Teachers.TeacherFavoriteJobAdvertisement> TeacherFavoriteJobAdvertisements { get; set; }
-    public DbSet<GradeX.Domain.Entities.Teachers.TeacherApplicationJob> TeacherApplicationJobs { get; set; }
 
     #endregion
     #region Student
@@ -186,12 +207,22 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public DbSet<GradeX.Domain.Entities.Notes.Note> Notes { get; set; }
     public DbSet<GradeX.Domain.Entities.Notes.NoteAttachment> NoteAttachments { get; set; }
+    public DbSet<GradeX.Domain.Entities.Notes.NoteStudents> NoteStudents { get; set; }
+    public DbSet<GradeX.Domain.Entities.Messages.MessageStudents> MessageStudents { get; set; }
+
 
     #endregion
 
     public DbSet<SystemSetting> SystemSettings { get; set; }
     public DbSet<RegistrationAdvertisement> RegistrationAdvertisements { get; set; }
     public DbSet<StudentInterview> StudentInterviews { get; set; }
+    public DbSet<DailyReport> DailyReports { get; set; }
+
+    public DbSet<DailyReportStudent> DailyReportStudents { get; set; }
+    public DbSet<Notification> Notifications { get; set; }
+    public DbSet<DeviceToken> DeviceTokens { get; set; }
+
+
 
 
 

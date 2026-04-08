@@ -5,22 +5,22 @@ using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.TaskStudents.Commands.Update
 {
-    public class UpdateTaskStudentHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<UpdateTaskStudentCommand, ResponseResult<TaskStudentDto>>
+    public class UpdateTaskStudentHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
+        : IRequestHandler<UpdateTaskStudentCommand, ResponseResult<TaskStudentDto>>
     {
-
-
         public async Task<ResponseResult<TaskStudentDto>> Handle(UpdateTaskStudentCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<TaskStudent>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<TaskStudentDto>.Error("NOT_FOUND");
+                return ResponseResult<TaskStudentDto>.Error(_localizer["NOT_FOUND"]);
             entity.Attachments.Clear();
             if (request.Attachment.Any())
             {
                 foreach (var file in request.Attachment)
                 {
-                    var fileUrl = await Upload.UploadImage(file, _hosting, "ShcoolTask");
+                    var fileUrl = await _uploadService.UploadImageAsync(file, "ShcoolTask");
 
                     entity.Attachments.Add(new TaskSubmissionAttachment
                     {
@@ -37,9 +37,8 @@ namespace GradeX.Application.Features.TaskStudents.Commands.Update
 
             var dto = await _mediator.Send(new GetTaskStudentByIdQuery { Id = entity.Id });
 
-            return ResponseResult<TaskStudentDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<TaskStudentDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }
-
 }

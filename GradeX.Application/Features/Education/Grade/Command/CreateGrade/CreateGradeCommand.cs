@@ -8,15 +8,9 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
         public List<CreateGradeDto> createGradeDtos { get; set; } = new();
     }
 
-    public class CreateGradeCommandHandler : IRequestHandler<CreateGradeCommand, Ardalis.Result.Result<List<GradeDto>>>
+    public class CreateGradeCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateGradeCommand, Ardalis.Result.Result<List<GradeDto>>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public CreateGradeCommandHandler(IUnitOfWork unitOfWork)
-        {
-            _unitOfWork = unitOfWork;
-        }
-
         public async Task<Ardalis.Result.Result<List<GradeDto>>> Handle(CreateGradeCommand request, CancellationToken cancellationToken)
         {
 
@@ -40,7 +34,7 @@ namespace GradeX.Application.Features.Education.Grade.Command.CreateGrade
                 AcademicSubSystemId = g.AcademicSubSystemId
             }).ToList();
 
-            return Ardalis.Result.Result.Success(resultDtos, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(resultDtos, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

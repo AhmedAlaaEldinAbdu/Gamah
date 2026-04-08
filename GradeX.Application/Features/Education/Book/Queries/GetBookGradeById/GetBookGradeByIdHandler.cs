@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.Books.Queries.GetBookGradeById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetBookGradeByIdQuery, ResponseResult<BookGradeDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetBookGradeByIdQuery, ResponseResult<BookGradeDto>>
     {
         public async Task<ResponseResult<BookGradeDto>> Handle(GetBookGradeByIdQuery request, CancellationToken cancellationToken)
         {
@@ -39,9 +40,9 @@ namespace GradeX.Application.Features.Books.Queries.GetBookGradeById
                             .FirstOrDefaultAsync(cancellationToken);
 
                 if (entity == null)
-                    return ResponseResult<BookGradeDto>.Error("NOT_FOUND");
+                    return ResponseResult<BookGradeDto>.Error(_localizer["NOT_FOUND"]);
 
-                return ResponseResult<BookGradeDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<BookGradeDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

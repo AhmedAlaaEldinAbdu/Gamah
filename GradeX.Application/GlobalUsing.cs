@@ -23,8 +23,16 @@ global using GradeX.Domain.Entities.Messages;
 global using GradeX.Domain.Entities.Notes;
 global using GradeX.Domain.Entities.School;
 global using GradeX.Domain.Entities.RegistrationAdvertisements;
-
-
-
-
-
+global using GradeX.Application.Features.School.School.Queries.GetById;
+global using GradeX.Application.Helpers.UploadHelper;
+global using Microsoft.AspNetCore.Hosting;
+global using GradeX.Domain.Entities.DailyReports;
+global using GradeX.Application.Resources;
+global using Microsoft.Extensions.Localization;
+global using GradeX.Application.Helpers;
+global using GradeX.Infrastructure.Interfaces;
+global using GradeX.Application.Contracts.Services;
+global using Microsoft.AspNetCore.Http;
+global using GradeX.Application.Helpers.Interface;
+global using GradeX.Domain.Entities.UserManagement;
+global using GradeX.Application.Features.School.RegistrationAnouncement.Dto;

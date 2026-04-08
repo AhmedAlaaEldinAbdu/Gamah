@@ -1,9 +1,6 @@
-﻿
-
-
-namespace GradeX.Application.Features.StudentDelegation.Command.Delete
+﻿namespace GradeX.Application.Features.StudentDelegation.Command.Delete
 {
-    public class DeleteStudentDelegationHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteStudentDelegationCommand, ResponseResult<Guid>>
+    public class DeleteStudentDelegationHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<DeleteStudentDelegationCommand, ResponseResult<Guid>>
     {
         public async Task<ResponseResult<Guid>> Handle(DeleteStudentDelegationCommand request, CancellationToken cancellationToken)
         {
@@ -15,7 +12,7 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Delete
             await _unitOfWork.CommitAsync();
 
 
-            return ResponseResult<Guid>.Success(request.Id, "ADDED_SUCCESSFULY");
+            return ResponseResult<Guid>.Success(request.Id, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

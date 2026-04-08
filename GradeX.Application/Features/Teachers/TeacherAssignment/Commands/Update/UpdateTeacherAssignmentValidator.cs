@@ -1,13 +1,9 @@
-﻿using FluentValidation;
-using GradeX.Domain.Entities.Teachers;
-using GradeX.Domain.Entities.Education;
-using GradeX.Domain.Entities.Books;
-
-namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
+﻿namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
 {
     public class UpdateTeacherAssignmentValidator : AbstractValidator<UpdateTeacherAssignmentCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IStringLocalizer _localizer;
 
         public UpdateTeacherAssignmentValidator(IUnitOfWork unitOfWork)
         {
@@ -19,7 +15,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
                     await _unitOfWork.Repository<TeacherAssignment>()
                         .GetAllAsNoTracking(t => t.Id == id)
                         .AnyAsync(cancellationToken))
-                .WithMessage("TEACHER_ASSIGNMENT_NOT_FOUND");
+                .WithMessage(_localizer[_localizer["TEACHER_ASSIGNMENT_NOT_FOUND"]]);
 
             // 2️⃣ تحقق من وجود الجريد
             RuleFor(x => x.Dto.GradeId)
@@ -27,7 +23,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
                     await _unitOfWork.Repository<Grade>()
                         .GetAllAsNoTracking(g => g.Id == gradeId)
                         .AnyAsync(cancellationToken))
-                .WithMessage("GRADE_NOT_FOUND");
+                .WithMessage(_localizer["GRADE_NOT_FOUND"]);
 
             // 3️⃣ تحقق من وجود الصفوف ضمن الجريد
             RuleForEach(x => x.Dto.ClassroomIds)
@@ -35,7 +31,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
                     await _unitOfWork.Repository<Classroom>()
                         .GetAllAsNoTracking(c => c.Id == classroomId && c.GradeId == command.Dto.GradeId)
                         .AnyAsync(cancellationToken))
-                .WithMessage("CLASSROOM_NOT_FOUND_IN_GRADE");
+                .WithMessage(_localizer["CLASSROOM_NOT_FOUND_IN_GRADE"]);
 
             // 4️⃣ تحقق من وجود المادة ضمن الجريد
             RuleFor(x => x.Dto.MaterialId)
@@ -43,7 +39,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
                     await _unitOfWork.Repository<BookGrade>()
                         .GetAllAsNoTracking(bg => bg.Id == materialId && bg.GradeId == command.Dto.GradeId)
                         .AnyAsync(cancellationToken))
-                .WithMessage("MATERIAL_NOT_FOUND_IN_GRADE");
+                .WithMessage(_localizer["MATERIAL_NOT_FOUND_IN_GRADE"]);
 
             // 5️⃣ تحقق من عدم تكرار المدرس لنفس الجريد والمادة (مع استثناء التعيين الحالي)
             RuleFor(x => x.Dto)
@@ -55,7 +51,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
                             t.GradeId == dto.GradeId &&
                             t.MaterialId == dto.MaterialId)
                         .AnyAsync(cancellationToken))
-                .WithMessage("TEACHER_ALREADY_ASSIGNED_FOR_THIS_GRADE_AND_MATERIAL");
+                .WithMessage(_localizer["TEACHER_ALREADY_ASSIGNED_FOR_THIS_GRADE_AND_MATERIAL"]);
 
             // 6️⃣ تحقق أن كل الكتب موجودة ضمن المادة
             RuleForEach(x => x.Dto.BookIds)
@@ -63,7 +59,7 @@ namespace GradeX.Application.Features.TeacherAssignments.Commands.Update
                     await _unitOfWork.Repository<Book>()
                         .GetAllAsNoTracking(b => b.Id == bookId && b.BookGrade.MaterialId == command.Dto.MaterialId)
                         .AnyAsync(cancellationToken))
-                .WithMessage("BOOK_NOT_FOUND_IN_MATERIAL");
+                .WithMessage(_localizer["BOOK_NOT_FOUND_IN_MATERIAL"]);
         }
     }
 }

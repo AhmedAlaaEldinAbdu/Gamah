@@ -33,10 +33,20 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
                 .EmailAddress().WithMessage("Invalid email format.")
                 .MustAsync(BeUniqueEmail).WithMessage("Email is already in use.");
 
+            RuleFor(x => x.SchoolBrancheId)
+                .MustAsync(SchoolBranchExists)
+                .When(x => x.SchoolBrancheId.HasValue)
+                .WithMessage("The specified School branch does not exist.");
+
+            RuleFor(x => x.CountryCode)
+                .NotEmpty().WithMessage("Country code is required.")
+                .MaximumLength(5).WithMessage("Country code cannot exceed 5 characters.");
+
+
             // ✅ رقم الهاتف
             RuleFor(x => x.PhoneNumber)
                 .NotEmpty().WithMessage("Phone number is required.")
-                .Matches(@"^\+?[0-9]{10,15}$").WithMessage("Invalid phone number format.")
+                //.Matches(@"^\+?[0-9]{10,15}$").WithMessage("Invalid phone number format.")
                 .MustAsync(BeUniquePhoneNumber).WithMessage("Phone number is already in use.");
 
             // ✅ الدور (RoleId)
@@ -62,6 +72,18 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
             var existingUser = await _userManager.Users
                 .FirstOrDefaultAsync(u => u.PhoneNumber == phone, cancellationToken);
             return existingUser == null;
+        }
+        private async Task<bool> SchoolBranchExists(
+    Guid? schoolBranchId,
+    CancellationToken cancellationToken)
+        {
+            if (!schoolBranchId.HasValue)
+                return false;
+
+            return await _unitOfWork
+                .Repository<Domain.Entities.School.SchoolBranches>()
+                .GetAllNoTracking()
+                .AnyAsync(x => x.Id == schoolBranchId.Value, cancellationToken);
         }
 
         // 🔹 تحقق من أن الـ RoleId موجود

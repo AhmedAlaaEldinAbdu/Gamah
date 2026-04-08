@@ -16,16 +16,9 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
 
     }
 
-    public class GetAllAcademicSystemsQueryHandler : IRequestHandler<GetAllAcademicSystemsQuery, Ardalis.Result.Result<GetallAcademicSubSystemResponse>>
+    public class GetAllAcademicSystemsQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllAcademicSystemsQuery, Ardalis.Result.Result<GetallAcademicSubSystemResponse>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-
-        public GetAllAcademicSystemsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
-        {
-            _unitOfWork = unitOfWork;
-            _mapper = mapper;
-        }
 
         public async Task<Ardalis.Result.Result<GetallAcademicSubSystemResponse>> Handle(GetAllAcademicSystemsQuery request, CancellationToken cancellationToken)
         {
@@ -85,7 +78,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
 
 
             if (!items.Any())
-                return Ardalis.Result.Result.Error("NOT_FOUND");
+                return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetallAcademicSubSystemResponse
@@ -97,8 +90,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
                 PageSize = pagination.PageSize
             };
 
-            return Ardalis.Result.Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
-
 }

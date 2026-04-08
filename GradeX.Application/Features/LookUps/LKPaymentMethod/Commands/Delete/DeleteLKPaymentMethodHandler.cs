@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.LKPaymentMethods.Commands.Delete
 {
-    public class DeleteLKPaymentMethodHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteLKPaymentMethodCommand, ResponseResult<Guid>>
+    public class DeleteLKPaymentMethodHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<DeleteLKPaymentMethodCommand, ResponseResult<Guid>>
     {
 
 
@@ -16,7 +17,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Commands.Delete
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return ResponseResult<Guid>.Success(request.Id, "DELETED_SUCCESSFULLY");
+            return ResponseResult<Guid>.Success(request.Id, _localizer["DELETED_SUCCESSFULLY"]);
         }
     }
 

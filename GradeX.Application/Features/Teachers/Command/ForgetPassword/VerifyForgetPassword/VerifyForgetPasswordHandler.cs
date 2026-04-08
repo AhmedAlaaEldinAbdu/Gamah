@@ -1,11 +1,12 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers.Dto;
 using GradeX.Application.Helpers.Interface;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.VerifyForgetPassword
 {
     public class VerifyForgetPasswordHandler(
-   IPasswordService _passwordService) :
+   IPasswordService _passwordService, IStringLocalizer<SharedResource> _localizer) :
     IRequestHandler<VerifyForgetPasswordCommand, TeacherResponseResult<VerifyForgetPasswordResponseDto>>
     {
         public async Task<TeacherResponseResult<VerifyForgetPasswordResponseDto>> Handle(
@@ -24,19 +25,20 @@ namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.VerifyForg
             {
                 throw new UnauthenticatedException(
                     "UNAUTHENTICATED",
+                    _localizer,
                     new List<details>
                     {
                     new details
                     {
                         parameter = "VerifyForgetPassword",
-                        message = "INVALID_OTP"
+                        message = _localizer["INVALID_OTP"]
                     }
                     });
             }
 
             return TeacherResponseResult<VerifyForgetPasswordResponseDto>.Success(
                 result.Value,
-                "OTP_VERIFIED_SUCCESSFULLY"
+                _localizer["OTP_VERIFIED_SUCCESSFULLY"]
             );
         }
     }

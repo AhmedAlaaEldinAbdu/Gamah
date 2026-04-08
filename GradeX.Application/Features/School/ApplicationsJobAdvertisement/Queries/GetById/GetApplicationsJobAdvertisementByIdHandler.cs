@@ -1,8 +1,10 @@
-﻿using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
+﻿using GradeX.Application.Common.Helpers;
+using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
+using System.Collections.Generic;
 
 namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Queries.GetById
 {
-    public class GetApplicationsJobAdvertisementByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetApplicationsJobAdvertisementByIdQuery, ResponseResult<ApplicationsJobAdvertisementDto>>
+    public class GetApplicationsJobAdvertisementByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetApplicationsJobAdvertisementByIdQuery, ResponseResult<ApplicationsJobAdvertisementDto>>
     {
         public async Task<ResponseResult<ApplicationsJobAdvertisementDto>> Handle(GetApplicationsJobAdvertisementByIdQuery request, CancellationToken cancellationToken)
         {
@@ -16,20 +18,15 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                      PhoneNumber = x.Teacher.User.PhoneNumber ?? "",
                      Email = x.Teacher.User.Email ?? "",
                      ApplicationStatus = x.ApplicationStatus,
-                     ExperienceYears = x.ExperienceYears,
+                    // ExperienceYears = x.ExperienceYears,
                      JobAdvertisementId = x.JobAdvertisementId,
                      ResumeFile = x.UseProfileResume ? x.Teacher.ResumeFile : x.ResumeFile,
-                     WorkShedule = x.WorkShedule,
-                     WorksInAnotherSchool = x.WorksInAnotherSchool,
-                     TransferDuration = x.TransferDuration,
+                    WorkShedule = x.JobAdvertisement.WorkShedule,
                      TeacherId = x.TeacherId,
                      UseProfileResume = x.UseProfileResume,
                      LKCountryId = x.Teacher.User.LKCountryId,
                      lKCountryNameAr = x.Teacher.User.lKCountries.ArabicName ?? "",
                      lKCountryNameEn = x.Teacher.User.lKCountries.EnglishName ?? "",
-                     LKSchoolStageId = x.LKSchoolStageId,
-                     LKSchoolStageNameAr = x.LKSchoolStage.ArabicName ?? "",
-                     LKSchoolStageNameEn = x.LKSchoolStage.EnglishName ?? "",
                      NationalityId = x.Teacher.NationalityId,
                      NationalityNameAr = x.Teacher.Nationality.ArabicName ?? "",
                      NationalityNameEn = x.Teacher.Nationality.EnglishName ?? "",
@@ -42,7 +39,6 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                      StreetName = x.Teacher.User.StreetName ?? "",
                      BuildingNumber = x.Teacher.User.BuildingNumber ?? "",
                      DistrictName = x.Teacher.User.DistrictName ?? "",
-                     MeetingLink = x.MeetingLink ?? "",
                      lKQualificationDtos = x.Teacher.Qualifications.Where(x => !x.IsDeleted)
                      .Select(x => new Dto.QualificationDto()
                      {
@@ -53,10 +49,19 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                  }).FirstOrDefault();
 
             if (entity == null)
-                return ResponseResult<ApplicationsJobAdvertisementDto>.Error("NOT_FOUND");
+                return ResponseResult<ApplicationsJobAdvertisementDto>.Error(_localizer["NOT_FOUND"]);
+
+                var experiences = _unitOfWork
+                    .Repository<Experaince>()
+                    .GetAllAsTracking(e => e.TeacherId == entity.TeacherId && !e.IsDeleted)
+                    .ToList();
+
+                entity.ExperienceYears =
+                    ExperienceHelper.CalculateExperienceYears(experiences);
+            
 
 
-            return ResponseResult<ApplicationsJobAdvertisementDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<ApplicationsJobAdvertisementDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

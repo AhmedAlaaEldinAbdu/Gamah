@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Messages.Commands.Delete
 {
-    public class DeleteMessageHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteMessageCommand, ResponseResult<Guid>>
+    public class DeleteMessageHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<DeleteMessageCommand, ResponseResult<Guid>>
     {
 
 
@@ -10,13 +10,13 @@ namespace GradeX.Application.Features.Messages.Commands.Delete
             var entity = await _unitOfWork.Repository<Message>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<Guid>.Error("NOT_FOUND");
+                return ResponseResult<Guid>.Error(_localizer["NOT_FOUND"]);
 
             await _unitOfWork.Repository<Message>().DeleteAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return ResponseResult<Guid>.Success(request.Id, "DELETED_SUCCESSFULLY");
+            return ResponseResult<Guid>.Success(request.Id, _localizer["DELETED_SUCCESSFULLY"]);
         }
     }
 

@@ -1,22 +1,14 @@
-﻿using GradeX.Application.Features.Education.AcademicSystem.Dtos;
-using GradeX.Domain.Entities.Education;
-using Ardalis.Result;
-using MediatR;
+﻿using Ardalis.Result;
+using GradeX.Application.Features.Education.AcademicSystem.Dtos;
 
 public class CreateAcademicSystemCommand : IRequest<Result<List<AcademicSystemDto>>>
 {
-    public List<CreateAcademicsubsystemDto> Dtos { get; set; } = new List<CreateAcademicsubsystemDto> ();
+    public List<CreateAcademicsubsystemDto> Dtos { get; set; } = new List<CreateAcademicsubsystemDto>();
 }
+public class CreateAcademicSystemCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+    : IRequestHandler<CreateAcademicSystemCommand, Result<List<AcademicSystemDto>>>
 
-public class CreateAcademicSystemCommandHandler : IRequestHandler<CreateAcademicSystemCommand, Result<List<AcademicSystemDto>>>
 {
-    private readonly IUnitOfWork _unitOfWork;
-
-    public CreateAcademicSystemCommandHandler(IUnitOfWork unitOfWork)
-    {
-        _unitOfWork = unitOfWork;
-    }
-
     public async Task<Result<List<AcademicSystemDto>>> Handle(CreateAcademicSystemCommand request, CancellationToken cancellationToken)
     {
         var resultList = new List<AcademicSystemDto>();
@@ -69,11 +61,11 @@ public class CreateAcademicSystemCommandHandler : IRequestHandler<CreateAcademic
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return Result.Success(resultList, "ADDED_SUCCESSFULLY");
+            return Result.Success(resultList, _localizer["ADDED_SUCCESSFULLY"]);
         }
         catch (Exception ex)
         {
-            return Result.Error($"Error creating Academic System: {ex.Message}");
+            return Result.Error(_localizer[$"AnErrorOccurred {ex.Message}"]);
         }
     }
 }

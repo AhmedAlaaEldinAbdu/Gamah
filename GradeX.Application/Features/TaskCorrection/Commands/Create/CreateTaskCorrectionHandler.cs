@@ -1,36 +1,29 @@
 ﻿using GradeX.Application.Features.TaskCorrections.Queries.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using GradeX.Domain.Entities.Tasks;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.TaskCorrections.Commands.Create
 
 {
-    public class CreateTaskCorrectionHandler(IWebHostEnvironment _hosting, IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateTaskCorrectionCommand, ResponseResult<TaskCorrectionDto>>
+    public class CreateTaskCorrectionHandler(
+        IUploadService _uploadService, IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
+        : IRequestHandler<CreateTaskCorrectionCommand, ResponseResult<TaskCorrectionDto>>
     {
-
-
         public async Task<ResponseResult<TaskCorrectionDto>> Handle(CreateTaskCorrectionCommand request, CancellationToken cancellationToken)
         {
-
-        
-
             var entity = new TaskCorrection
             {
-                TaskStudentId=request.TaskStudentId,
-                StudentScore=request.StudentScore,
-                MaxScore=request.MaxScore,
-                CorrectionType=request.CorrectionType,
-                Feedback=request.Feedback,
-                EvaluationGrade=request.EvaluationGrade,
-                               
+                TaskStudentId = request.TaskStudentId,
+                StudentScore = request.StudentScore,
+                MaxScore = request.MaxScore,
+                CorrectionType = request.CorrectionType,
+                Feedback = request.Feedback,
+                EvaluationGrade = request.EvaluationGrade
             };
 
             if (request.Attachment.Any())
             {
                 foreach (var file in request.Attachment)
                 {
-                    var fileUrl = await Upload.UploadImage(file, _hosting, "CorrectionTask");
+                    var fileUrl = await _uploadService.UploadImageAsync(file, "CorrectionTask");
 
                     entity.Attachments.Add(new TaskCorrectionAttachment
                     {
@@ -51,7 +44,7 @@ namespace GradeX.Application.Features.TaskCorrections.Commands.Create
 
             var dto = await _mediator.Send(new GetTaskCorrectionByIdQuery { TaskStudentId = entity.TaskStudentId });
 
-            return ResponseResult<TaskCorrectionDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<TaskCorrectionDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

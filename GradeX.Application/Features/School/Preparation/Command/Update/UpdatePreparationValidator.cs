@@ -4,27 +4,9 @@ namespace GradeX.Application.Features.School.Preparation.Command.Update
     public class UpdatePreparationValidator : AbstractValidator<UpdatePreparationCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
-        public UpdatePreparationValidator(IUnitOfWork unitOfWork)
+        public UpdatePreparationValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
-
-            RuleFor(x => x.Request.ContentAr)
-               .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage("CONTENTAR_MUST_BE_ARABIC");
-
-            RuleFor(x => x.Request.TopicAr)
-                .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage("TOPICAR_MUST_BE_ARABIC");
-
-            RuleFor(x => x.Request.ContentEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("CONTENTEN_MUST_BE_ENGLISH");
-
-            RuleFor(x => x.Request.TopicEn)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("TOPICEN_MUST_BE_ENGLISH");
 
             RuleFor(s => s)
              .Must(s =>
@@ -33,21 +15,21 @@ namespace GradeX.Application.Features.School.Preparation.Command.Update
 
                  return entity != null;
 
-             }).WithMessage("NotFound")
+             }).WithMessage(_localizer["NOT_FOUND"])
             .Must(s =>
             {
                 var entity = _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.SchoolBrancheId).FirstOrDefault();
 
                 return entity != null;
 
-            }).WithMessage("SchoolNotFound")
+            }).WithMessage(_localizer["SCHOOL_NOT_FOUND"])
            .Must(s =>
            {
                var entity = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.GradeId).FirstOrDefault();
 
                return entity != null;
 
-           }).WithMessage("GradeNotFound")
+           }).WithMessage(_localizer["GRADE_NOT_FOUND"])
            .Must(s =>
            {
                if (s.Request.BookId == null)
@@ -58,14 +40,14 @@ namespace GradeX.Application.Features.School.Preparation.Command.Update
 
                return entity != null;
 
-           }).WithMessage("BookNotFound")
+           }).WithMessage(_localizer["BOOK_NOT_FOUND"])
            .Must(s =>
            {
                var entity = _unitOfWork.Repository<Domain.Entities.Education.Material>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.MaterialId).FirstOrDefault();
 
                return entity != null;
 
-           }).WithMessage("MaterialNotFound")
+           }).WithMessage(_localizer["MATERIAL_NOT_FOUND"])
            .Must(s =>
            {
                if (s.Request.ClassRoomIds == null || !s.Request.ClassRoomIds.Any())
@@ -79,7 +61,7 @@ namespace GradeX.Application.Features.School.Preparation.Command.Update
 
                return count == s.Request.ClassRoomIds.Count;
            })
-          .WithMessage("OneOrMoreClassRoomsNotFound");
+          .WithMessage(_localizer["CLASSROOM_NOT_FOUND"]);
         }
     }
 }

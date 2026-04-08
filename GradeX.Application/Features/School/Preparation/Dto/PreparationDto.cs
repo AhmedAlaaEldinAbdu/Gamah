@@ -20,8 +20,10 @@ namespace GradeX.Application.Features.School.Preparation.Dto
         public string? MaterialNameAr { get; set; }
         public string? MaterialNameEn { get; set; }
 
-        public string TopicAr { get; set; }
-        public string TopicEn { get; set; }
+        public string Topic { get; set; }
+
+        // المحتوى
+        public string Content { get; set; }
 
 
         public Guid? BookId { get; set; }
@@ -30,8 +32,6 @@ namespace GradeX.Application.Features.School.Preparation.Dto
         public int? FromPage { get; set; }
         public int? ToPage { get; set; }
 
-        public string ContentAr { get; set; }
-        public string ContentEn { get; set; }
 
         public List<PreparationAttachmentDto>? Attachments { get; set; } = new List<PreparationAttachmentDto>();
         public Guid Createdby { get; set; } 

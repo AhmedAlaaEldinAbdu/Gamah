@@ -1,27 +1,19 @@
-﻿using GradeX.Application.Common.Response;
-using GradeX.Application.Features.Parent.Command.Registration;
-using GradeX.Application.Features.Parent.Dto;
+﻿using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Features.Parent.Query.GetById;
-using GradeX.Application.Helpers;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GradeX.Application.Features.Parent.Command.Update
 {
-    public class UpdateParentHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IWebHostEnvironment _hosting) : IRequestHandler<UpdateParentCommand, ResponseResult<GetParentByIdDto>>
+    public class UpdateParentHandler(
+        IUnitOfWork _unitOfWork, IMediator _mediator, IUploadService _uploadService, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<UpdateParentCommand, ResponseResult<GetParentByIdDto>>
     {
         public async Task<ResponseResult<GetParentByIdDto>> Handle(UpdateParentCommand request, CancellationToken cancellationToken)
         {
-                var parent = _unitOfWork.Repository<Domain.Entities.Parents.Parent>().GetAllAsTracking(x=>x.UserId==request.Id).FirstOrDefault();
+            var parent = _unitOfWork.Repository<Domain.Entities.Parents.Parent>().GetAllAsTracking(x => x.UserId == request.Id).FirstOrDefault();
 
-            if (parent == null) 
+            if (parent == null)
             {
-                return ResponseResult<GetParentByIdDto>.Error("NOT_FOUND");
+                return ResponseResult<GetParentByIdDto>.Error(_localizer["NOT_FOUND"]);
             }
             parent.User.FullName = request.FullName;
             parent.User.LKCountryId = request.LKCountryId;
@@ -38,17 +30,15 @@ namespace GradeX.Application.Features.Parent.Command.Update
             parent.RelationshipType = request.RelationshipType;
             if (request.PictureProfile != null)
             {
-                parent.PictureProfilePath = await Upload.UploadImage(
+                parent.PictureProfilePath = await _uploadService.UploadImageAsync(
                     request.PictureProfile,
-                    _hosting,
                     $"Parent/{request.PictureProfile.Name}/Files"
                );
             }
             if (request.EducationalCustody != null)
             {
-                parent.EducationalCustodyPath = await Upload.UploadImage(
+                parent.EducationalCustodyPath = await _uploadService.UploadImageAsync(
                     request.EducationalCustody,
-                    _hosting,
                     $"Parent/{request.EducationalCustody.Name}/Files"
                );
             }
@@ -58,9 +48,9 @@ namespace GradeX.Application.Features.Parent.Command.Update
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var response =await _mediator.Send(new GetParentByIdQuery { Id = parent.UserId });
+            var response = await _mediator.Send(new GetParentByIdQuery { Id = parent.UserId });
 
-            return ResponseResult<GetParentByIdDto>.Success(response.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<GetParentByIdDto>.Success(response.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

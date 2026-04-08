@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Regions.Queries.GetById
 {
-    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetRegionByIdQuery, Ardalis.Result.Result<RegionDto>>
+    public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetRegionByIdQuery, Ardalis.Result.Result<RegionDto>>
     {
 
 
@@ -31,10 +31,10 @@ namespace GradeX.Application.Features.Regions.Queries.GetById
 
 
                 if (entity == null)
-                    return Ardalis.Result.Result.Error("NOT_FOUND");
+                    return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
 
-                return Ardalis.Result.Result.Success(entity, "RETRIEVED_SUCCESSFULLY");
+                return Ardalis.Result.Result.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
             {

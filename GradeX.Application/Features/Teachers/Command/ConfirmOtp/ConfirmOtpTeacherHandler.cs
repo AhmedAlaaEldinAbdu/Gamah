@@ -3,16 +3,17 @@ using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
 using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Interface;
+using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
 {
     public class ConfirmOtpTeacherHandler(
         ITokenService tokenService,
         IMediator mediator,
-        IOTPService otpService)
-        : IRequestHandler<ConfirmOtpTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
+        IOTPService otpService, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<ConfirmOtpTeacherCommand, TeacherResponseResult<TokenDto>>
     {
-        public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
+        public async Task<TeacherResponseResult<TokenDto>> Handle(
             ConfirmOtpTeacherCommand request,
             CancellationToken cancellationToken)
         {
@@ -30,26 +31,26 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
                     new()
                     {
                         parameter = "otp",
-                        message = error
+                        message = _localizer[error]
                     }
                 };
                 throw new UnauthenticatedException(
                     "OTP_FAILED",
+                    _localizer,
                     details
                 );
             }
 
             var token = await tokenService.GenerateJwtTokenAsync(user);
 
-            var response = await mediator.Send(
-                new GetTeacherByIdMobileQuery { UserId = user.Value.Id },
-                cancellationToken);
+            var teacher = await mediator.Send(new GetTeacherByIdMobileQuery());
 
-            response.Data.Token =
-                response.Data.PhoneNumberConfirmed ? token : string.Empty;
+            var tokenDto = new TokenDto
+            {
+                Token = teacher.Data.PhoneNumberConfirmed ? token : string.Empty
+            };
 
-            return TeacherResponseResult<GetTeacherByIdDto>
-                .Success(response.Data, "OTP_CONFIRMED");
+            return TeacherResponseResult<TokenDto>.Success(tokenDto, _localizer["OTP_CONFIRMED"]);
         }
     }
 }

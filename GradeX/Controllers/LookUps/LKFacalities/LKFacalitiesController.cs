@@ -22,9 +22,9 @@ namespace GradeX.Controllers.LookUps.LKFacalities
         }
 
         [HttpGet("{Id:guid}")]
-        public async Task<IActionResult> GetByIdMobile(Guid Id , [FromQuery] string lang = "ar")
+        public async Task<IActionResult> GetByIdMobile(Guid Id )
         {
-            return Ok(await _mediator.Send(new GetLKFacilityByIdMobileQuery() { Id  =Id , Language = lang}));
+            return Ok(await _mediator.Send(new GetLKFacilityByIdMobileQuery() { Id = Id}));
         }
     }
 }

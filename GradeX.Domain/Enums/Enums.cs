@@ -12,6 +12,44 @@ public enum NotificationTypes
     Unread = 2,
     All = 3
 }
+public enum NotificationSources
+{
+    // System & Security
+    System = 1,
+
+    Security = 2,
+
+    // Academic
+    Course = 3,
+
+    Assessment = 4,
+    Feedback = 5,
+
+    // Financial
+    Payment = 6,
+
+    Subscription = 7,
+
+    // Others
+    Family = 8,
+
+    ContactUs = 9,
+    SessionReminder = 10,
+    AssessmentReminder = 11,
+    PlanScheduleRequest = 12,
+}
+public enum Platform
+{
+    Android = 1,
+    iOS = 2,
+    Web = 3
+}
+public enum NotificationTypes
+{
+    Read = 1,
+    Unread = 2,
+    All = 3
+}
 public enum CustomerType
 {
     Company = 1,
@@ -238,7 +276,7 @@ public enum ApplicationStatus
     Accept = 1, //مقبول
     Reject = 2, //مرفوض
     Pending = 3, //قيد المراجعة
-    Deleted = 4, //محذوف
+    Cancelled = 4, //تم الالغاء
     Archived = 5, //مؤرشف
     InterviewScheduled = 6 // تم تحديد مقابلة
 }
@@ -289,6 +327,13 @@ public enum AssignmentType
 {
     AllStudents = 1,     // لكل الطلاب
     SelectedStudents = 2 // طلاب محددين
+}
+public enum   SendType
+{
+    SelectedStudents = 1,
+    AllClassroomStudents = 2,
+    School = 3
+
 }
 public enum SubmissionStatus
 {
@@ -463,4 +508,38 @@ public enum UniversityType
     Public = 1,   // حكومي
     Private = 2,  // خاص
     National = 3 // اهلية
+}
+
+public enum RequestStatus
+{
+    Pending = 1,
+    Approved = 2,
+    Rejected = 3
+}
+
+public enum EvaluationLevel
+{
+    Excellent = 5,      // ممتاز
+    VeryGood = 4,       // جيد جدا
+    Good = 3,           // جيد
+    Acceptable = 2,     // مقبول
+    Weak = 1,           // ضعيف
+    Unsatisfactory = 0  // غير مرضي
+}
+public enum RegistrationAnouncementStatus
+{
+    Valid = 1, //ساري 
+    Finished = 2, // منتهي
+    Canceled = 3 // ملغي
+}
+public enum InvoicePaymentType
+{
+    Cash = 1,
+    Installment = 2
+}
+public enum InvoiceStatus
+{
+    Draft = 1 ,
+    Paid =2,
+    Cancelled=3
 }

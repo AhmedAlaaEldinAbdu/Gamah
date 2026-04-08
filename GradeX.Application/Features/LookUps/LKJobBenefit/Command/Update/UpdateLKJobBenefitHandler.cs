@@ -2,7 +2,8 @@
 
 namespace GradeX.Application.Features.LKJobBenefit.Commands.Update
 {
-    public class UpdateLKJobBenefitHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator)
+    public class UpdateLKJobBenefitHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator
+        , IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<UpdateLKJobBenefitCommand, ResponseResult<LKJobBenefitDto>>
     {
         public async Task<ResponseResult<LKJobBenefitDto>> Handle(UpdateLKJobBenefitCommand request, CancellationToken cancellationToken)
@@ -10,7 +11,7 @@ namespace GradeX.Application.Features.LKJobBenefit.Commands.Update
             var entity = await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKJobBenefit>().GetByIdAsync(request.Id);
 
             if (entity == null)
-                return ResponseResult<LKJobBenefitDto>.Error("NOT_FOUND");
+                return ResponseResult<LKJobBenefitDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
 
@@ -21,7 +22,7 @@ namespace GradeX.Application.Features.LKJobBenefit.Commands.Update
 
             var dto = await _mediator.Send(new GetLKJobBenefitByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKJobBenefitDto>.Success(dto.Data, "UPDATED_SUCCESSFULLY");
+            return ResponseResult<LKJobBenefitDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
 
         }
     }

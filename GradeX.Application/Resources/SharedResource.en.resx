@@ -1,0 +1,1056 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LOGGED_IN_SECCUSSEFULY" xml:space="preserve">
+    <value>Logged in successfully</value>
+  </data>
+  <data name="LOGIN_FAILED" xml:space="preserve">
+    <value>Login failed</value>
+  </data>
+  <data name="LOGIN_SUCCESSFULY" xml:space="preserve">
+    <value>Login successfully</value>
+  </data>
+  <data name="PASSWORD_INCORRECT" xml:space="preserve">
+    <value>Password incorrect</value>
+  </data>
+  <data name="PHONE_NUMBER_NOT_REGISTER" xml:space="preserve">
+    <value>Phone number not register</value>
+  </data>
+  <data name="OTP_INVALID_OR_EXPIRED" xml:space="preserve">
+    <value>OTP invalid or expired</value>
+  </data>
+  <data name="USER_NOT_FOUND" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="RESET_PASSWORD_FAILED" xml:space="preserve">
+    <value>Reset password failed</value>
+  </data>
+  <data name="RESEND_OTP_FAILED" xml:space="preserve">
+    <value>Resend OTP failed</value>
+  </data>
+  <data name="OTP_SENT" xml:space="preserve">
+    <value>OTP sent</value>
+  </data>
+  <data name="RESET_PASSWORD_SUCCESSFULY" xml:space="preserve">
+    <value>Reset password successfully</value>
+  </data>
+  <data name="INVALID_OTP" xml:space="preserve">
+    <value>Invalid OTP</value>
+  </data>
+  <data name="OTP_VERIFIED_SUCCESSFULLY" xml:space="preserve">
+    <value>OTP verified successfully</value>
+  </data>
+  <data name="CHANGE_PASSWORD_FAILED" xml:space="preserve">
+    <value>Change password failed</value>
+  </data>
+  <data name="CHANGE_PASSWORD_SUCCESSFULY" xml:space="preserve">
+    <value>Change password successfully</value>
+  </data>
+  <data name="OTP_FAILED" xml:space="preserve">
+    <value>OTP failed</value>
+  </data>
+  <data name="OTP_CONFIRMED" xml:space="preserve">
+    <value>OTP confirmed</value>
+  </data>
+  <data name="PHONE_NUMBER_REQUIRED" xml:space="preserve">
+    <value>Phone number is required</value>
+  </data>
+  <data name="EMAIL_ALREADY_EXISTS" xml:space="preserve">
+    <value>Email already exist</value>
+  </data>
+  <data name="EMAIL_REQUIRED" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="FULLNAME_MUST_BE_LESS_THAN_150_CHARACTERS" xml:space="preserve">
+    <value>Full Name must be les than 150 characters</value>
+  </data>
+  <data name="FULLNAME_REQUIRED" xml:space="preserve">
+    <value>Full Name is required</value>
+  </data>
+  <data name="INVALID_BIRTH_DATE_FUTURE" xml:space="preserve">
+    <value>Invalid birthdate future</value>
+  </data>
+  <data name="COUNTRY_NOT_FOUND" xml:space="preserve">
+    <value>Country not found</value>
+  </data>
+  <data name="COUNTRY_ID_REQUIRED" xml:space="preserve">
+    <value>Country Id required</value>
+  </data>
+  <data name="INVALID_GRADUATION_YEAR" xml:space="preserve">
+    <value>Invalid graduation year</value>
+  </data>
+  <data name="COUNTRY_CODE_NOT_MATCH_COUNTRY" xml:space="preserve">
+    <value>Country code not match country</value>
+  </data>
+  <data name="COUNTRY_CODE_MAX_LENGTH_5" xml:space="preserve">
+    <value>Country code max length 5</value>
+  </data>
+  <data name="COUNTRY_CODE_INVALID_FORMAT" xml:space="preserve">
+    <value>Country code invalid format</value>
+  </data>
+  <data name="COUNTRY_CODE_REQUIRED" xml:space="preserve">
+    <value>Country code required</value>
+  </data>
+  <data name="NATIONALITY_REQUIRED" xml:space="preserve">
+    <value>Nationality required</value>
+  </data>
+  <data name="NATIONALITY_NOT_FOUND" xml:space="preserve">
+    <value>Nationality not found</value>
+  </data>
+  <data name="END_DATE_MUST_BE_AFTER_DATE" xml:space="preserve">
+    <value>End date must be after start date</value>
+  </data>
+  <data name="END_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
+    <value>End date cannot be in the future</value>
+  </data>
+  <data name="END_DATE_CANNOT_BE_BEFORE_START_DATE" xml:space="preserve">
+    <value>End date cannot be before start date</value>
+  </data>
+  <data name="END_DATE_IS_REQUIRED_IF_EXPERIENCE_IS_NOT_CURRENT" xml:space="preserve">
+    <value>End date is required if experience is not current</value>
+  </data>
+  <data name="START_DATE_CANNOT_BE_IN_THE_FUTURE" xml:space="preserve">
+    <value>Start date cannot be in the future</value>
+  </data>
+  <data name="TEACHER_NOT_FOUND" xml:space="preserve">
+    <value>Teacher not found</value>
+  </data>
+  <data name="UPDATED_SUCCESSFULY" xml:space="preserve">
+    <value>Updated successfully</value>
+  </data>
+  <data name="BIRTH_DATE_REQUIRED" xml:space="preserve">
+    <value>Birthdate required</value>
+  </data>
+  <data name="INVALID_JOB_TYPE" xml:space="preserve">
+    <value>Invalid job type</value>
+  </data>
+  <data name="JOB_TYPE_REQUIRED" xml:space="preserve">
+    <value>Job type required</value>
+  </data>
+  <data name="INVALID_USER_TYPE" xml:space="preserve">
+    <value>Invalid user type</value>
+  </data>
+  <data name="USER_TYPE_REQUIRED" xml:space="preserve">
+    <value>User type required</value>
+  </data>
+  <data name="INVALID_LANGUAGE" xml:space="preserve">
+    <value>Invalid language</value>
+  </data>
+  <data name="APP_LANGUAGE_REQUIRED" xml:space="preserve">
+    <value>App language required</value>
+  </data>
+  <data name="PASSWORD_CONFIRMATION_MISMATCH" xml:space="preserve">
+    <value>Password confirmation mismatch</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_SPECIAL_CHARACTER" xml:space="preserve">
+    <value>Password must contain special character</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_NUMBER" xml:space="preserve">
+    <value>Password must contain number</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_LOWERCASE" xml:space="preserve">
+    <value>Password must contain lower case</value>
+  </data>
+  <data name="INVALID_MATERIAL" xml:space="preserve">
+    <value>Invalid material </value>
+  </data>
+  <data name="MATERIAL_REQUIRED" xml:space="preserve">
+    <value>Material required</value>
+  </data>
+  <data name="PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Password required</value>
+  </data>
+  <data name="PASSWORD_MIN_LENGTH_6" xml:space="preserve">
+    <value>Password min length 6</value>
+  </data>
+  <data name="PASSWORD_MUST_CONTAIN_UPPERCASE" xml:space="preserve">
+    <value>Password must contain upper case</value>
+  </data>
+  <data name="ADDED_SUCCESSFULY" xml:space="preserve">
+    <value>Added successfully</value>
+  </data>
+  <data name="REGISTRATION_FAILED" xml:space="preserve">
+    <value>Registration failed</value>
+  </data>
+  <data name="RETRIEVED_SUCCESSFULLY" xml:space="preserve">
+    <value>Retrieved successfully</value>
+  </data>
+  <data name="NOT_FOUND" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="BASIC_INFO" xml:space="preserve">
+    <value>Basic Info</value>
+  </data>
+  <data name="EXPERIENCE" xml:space="preserve">
+    <value>Experience</value>
+  </data>
+  <data name="QUALIFICATIONS" xml:space="preserve">
+    <value>Qualifications</value>
+  </data>
+  <data name="COURSES" xml:space="preserve">
+    <value>Courses</value>
+  </data>
+  <data name="LANGUAGES" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="MATERIALS" xml:space="preserve">
+    <value>Materials</value>
+  </data>
+  <data name="LOCATION" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="DELETED_SUCCESSFULY" xml:space="preserve">
+    <value>Deleted successfully</value>
+  </data>
+  <data name="ONLY_PENDING_REQUEST_CAN_BE_DELETED" xml:space="preserve">
+    <value>Only pending requests can be deleted</value>
+  </data>
+  <data name="ATTENDANCE_NOT_FOUND_FOR_TODAY" xml:space="preserve">
+    <value>Attendance not found for today</value>
+  </data>
+  <data name="FromTimeMustBeEarlierThanToTime" xml:space="preserve">
+    <value>From time must be earlier than to time</value>
+  </data>
+  <data name="YouAlreadySubmittedALeaveRequestForToday" xml:space="preserve">
+    <value>You already submitted a leave request for today</value>
+  </data>
+  <data name="SCHOOL_NOT_FOUND" xml:space="preserve">
+    <value>School not found</value>
+  </data>
+  <data name="CheckOutTimeMustBeGreaterThanCheckInTime" xml:space="preserve">
+    <value>Check-Out time must be greater than check-In time</value>
+  </data>
+  <data name="ADDED_BEFORE" xml:space="preserve">
+    <value>Added before</value>
+  </data>
+  <data name="INVALID_ATTENDANCE_STATUS_VALUE" xml:space="preserve">
+    <value>Invalid attendance status value</value>
+  </data>
+  <data name="CANCELLED_SUCCESSFULY" xml:space="preserve">
+    <value>Cancelled successfully</value>
+  </data>
+  <data name="CONFIRMED_SUCCESSFULLY" xml:space="preserve">
+    <value>Confirmed successfully</value>
+  </data>
+  <data name="APPLICATION_JOB_NOT_FOUND" xml:space="preserve">
+    <value>Application job not found</value>
+  </data>
+  <data name="APPLICATION_JOB_NOT_ACCEPTED" xml:space="preserve">
+    <value>Application job not accepted</value>
+  </data>
+  <data name="RESUME_FILE_IS_REQUIRED" xml:space="preserve">
+    <value>Resume file required</value>
+  </data>
+  <data name="NOTICE_PERIOD_DATE_CANNOT_BE_IN_THE_PAST" xml:space="preserve">
+    <value>Notice period date cannot be in the past</value>
+  </data>
+  <data name="NOTICE_PERIOD_DATE_IS_REQUIRED" xml:space="preserve">
+    <value>Notice period date required</value>
+  </data>
+  <data name="YOU_HAVE_ALREADY_APPLIED_FOR_THIS_JOB" xml:space="preserve">
+    <value>You have already applied for this job</value>
+  </data>
+  <data name="JOB_ADVERTISMENT_NOT_FOUND" xml:space="preserve">
+    <value>Job advertisement not found</value>
+  </data>
+  <data name="JOB_ADVERTISMENT_ID_IS_REQUIRED" xml:space="preserve">
+    <value>Job Advertisement Id required</value>
+  </data>
+  <data name="USER_LOCATION_NOT_FOUND" xml:space="preserve">
+    <value>User location not found</value>
+  </data>
+  <data name="BOOK_NOT_FOUND_IN_MATERIAL" xml:space="preserve">
+    <value>Book not found in material</value>
+  </data>
+  <data name="TEACHER_ALREADY_ASSIGNED_FOR_THIS_GRADE_AND_MATERIAL" xml:space="preserve">
+    <value>Teacher already assigned for this grade and material</value>
+  </data>
+  <data name="CLASSROOM_NOT_FOUND_IN_GRADE" xml:space="preserve">
+    <value>Classroom not found in grade</value>
+  </data>
+  <data name="GRADE_NOT_FOUND" xml:space="preserve">
+    <value>Grade not found</value>
+  </data>
+  <data name="TeacherAssignmentIdRequired" xml:space="preserve">
+    <value>Teacher assignment Id required</value>
+  </data>
+  <data name="UPDATED_SUCCESSFULLY" xml:space="preserve">
+    <value>Updated successfully</value>
+  </data>
+  <data name="TEACHER_ASSIGNMENT_NOT_FOUND" xml:space="preserve">
+    <value>Teacher assignment not found</value>
+  </data>
+  <data name="NAME_AR_REQUIRED" xml:space="preserve">
+    <value>Name-AR required</value>
+  </data>
+  <data name="NAME_AR_INVALID_FORMAT" xml:space="preserve">
+    <value>Name-AR invalid format</value>
+  </data>
+  <data name="NAME_AR_ALREADY_EXISTS" xml:space="preserve">
+    <value>Name-AR already exists</value>
+  </data>
+  <data name="NAME_EN_REQUIRED" xml:space="preserve">
+    <value>Name-EN required</value>
+  </data>
+  <data name="NAME_EN_ALREADY_EXISTS" xml:space="preserve">
+    <value>Name-EN already exists</value>
+  </data>
+  <data name="NAME_EN_INVALID_FORMAT" xml:space="preserve">
+    <value>Name-EN invalid format</value>
+  </data>
+  <data name="AnErrorOccurred" xml:space="preserve">
+    <value>An error occurred</value>
+  </data>
+  <data name="ONE_OR_MORE_COUNTRIES_NOT_FOUND" xml:space="preserve">
+    <value>One or more countries not found</value>
+  </data>
+  <data name="ONE_OR_MORE_SUBSYSTEMS_NOT_FOUND" xml:space="preserve">
+    <value>One or more subsystem not found</value>
+  </data>
+  <data name="NAME_IS_REQUIRED" xml:space="preserve">
+    <value>Name is required</value>
+  </data>
+  <data name="NAME_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>Name must be English</value>
+  </data>
+  <data name="NAME_MUST_BE_ARABIC" xml:space="preserve">
+    <value>Name must be Arabic</value>
+  </data>
+  <data name="SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>Subsystem not found</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NAME_IS_REQUIRED" xml:space="preserve">
+    <value>Academic system name is required</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>Academic system not found</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_ID_IS_REQUIRED" xml:space="preserve">
+    <value>Academic system Id is required </value>
+  </data>
+  <data name="GRADE_DOESNT_EXSIT" xml:space="preserve">
+    <value>Grade doesn't exist </value>
+  </data>
+  <data name="GRADE_REQUIRED" xml:space="preserve">
+    <value>Grade required</value>
+  </data>
+  <data name="ACADEMIC_SYSTEM_REQUIRED" xml:space="preserve">
+    <value>Academic system required </value>
+  </data>
+  <data name="NOTE_CANNOT_EXCEED_500_CHARACTERS" xml:space="preserve">
+    <value>Note cannot exceed 500 characters</value>
+  </data>
+  <data name="AT_LEAST_ONE_CLASSROOM_REQUIRED" xml:space="preserve">
+    <value>At least one classroom required</value>
+  </data>
+  <data name="CLASSROOM_NAME_REQUIRED" xml:space="preserve">
+    <value>Classroom name required</value>
+  </data>
+  <data name="CLASSROOM_NAME_CANNOT_EXCEED_200_CHARACTERS" xml:space="preserve">
+    <value>Classroom name cannot exceed 200 characters </value>
+  </data>
+  <data name="ALIAS_CANNOT_EXCEED_100_CHARACTERS" xml:space="preserve">
+    <value>Alias cannot exceed 100 characters</value>
+  </data>
+  <data name="STUDENT_NUMBER_MUST_BE_GREATER_THAN_ZERO" xml:space="preserve">
+    <value>Student number must be greater than zero</value>
+  </data>
+  <data name="ONLY_IMAGE_FILES_ARE_ALLOWED_WHEN_UPLOAD_FILE_IMAGE" xml:space="preserve">
+    <value>Only images file are allowed when upload file image</value>
+  </data>
+  <data name="FILE_TYPE_IS_NOT_ALLOWED" xml:space="preserve">
+    <value>File type isn't allowed</value>
+  </data>
+  <data name="VEDIO_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_100MB" xml:space="preserve">
+    <value>Video size exceeds the allowed limit of 100MB</value>
+  </data>
+  <data name="DOCUMENT_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>Document size exceeds the allowed limit of 10MB</value>
+  </data>
+  <data name="IMAGE_SIZE_EXCEEDS_THE_ALLOWED_LIMIT_OF_10MB" xml:space="preserve">
+    <value>Image size exceeds the allowed limit of 10MB</value>
+  </data>
+  <data name="THE_FILE_IS_EMPTY" xml:space="preserve">
+    <value>The file is empty</value>
+  </data>
+  <data name="CLASSROOM_NOT_FOUND" xml:space="preserve">
+    <value>Classroom not found</value>
+  </data>
+  <data name="CLASSROOM_DATA_REQUIRED" xml:space="preserve">
+    <value>Classroom data required</value>
+  </data>
+  <data name="CLASSROOM_ID_REQUIRED" xml:space="preserve">
+    <value>Classroom Id required</value>
+  </data>
+  <data name="SCHOOL_BRANCH_NOT_FOUND" xml:space="preserve">
+    <value>School branch not found</value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_NOT_FOUND" xml:space="preserve">
+    <value>Academic subsystem not found</value>
+  </data>
+  <data name="AGE_REQUIRED" xml:space="preserve">
+    <value>Age required</value>
+  </data>
+  <data name="GRADES_LIST_REQUIRED" xml:space="preserve">
+    <value>Grads list required </value>
+  </data>
+  <data name="ACADEMIC_SUBSYSTEM_ID_REQUIRED" xml:space="preserve">
+    <value>Academic subsystem Id required</value>
+  </data>
+  <data name="GRADE_ID_REQUIRED" xml:space="preserve">
+    <value>Grade Id required</value>
+  </data>
+  <data name="THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE" xml:space="preserve">
+    <value>The combination of NameAr and NameEn must be unique</value>
+  </data>
+  <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
+    <value>This material is linked to one or more books. Are you sure you want to delete it?</value>
+  </data>
+  <data name="ARABIC_NAME_REQUIRED" xml:space="preserve">
+    <value>Arabic name required</value>
+  </data>
+  <data name="ARABIC_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>Arabic name max length 100</value>
+  </data>
+  <data name="ARABIC_NAME_MUST_BE_IN_ARABIC" xml:space="preserve">
+    <value>Arabic name must be in Arabic</value>
+  </data>
+  <data name="ARABIC_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>Arabic name already exist </value>
+  </data>
+  <data name="ENGLISH_NAME_REQUIRED" xml:space="preserve">
+    <value>English name required</value>
+  </data>
+  <data name="ENGLISH_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>English name max length 100</value>
+  </data>
+  <data name="ENGLISH_NAME_MUST_BE_IN_ENGLISH" xml:space="preserve">
+    <value>English name must be in English</value>
+  </data>
+  <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>English name already exist  </value>
+  </data>
+  <data name="MessageRequired" xml:space="preserve">
+    <value>Message required</value>
+  </data>
+  <data name="StudentNotFound" xml:space="preserve">
+    <value>Student not found</value>
+  </data>
+  <data name="StudentIdRequired" xml:space="preserve">
+    <value>Student Id required</value>
+  </data>
+  <data name="MessageIdRequired" xml:space="preserve">
+    <value>Message Id required</value>
+  </data>
+  <data name="YOU_MUST_PTOVIDE_EITHER_SCHOOL_BRANCHS_ID_OR_TEACHER_IDs_BUT_NOT_BOTH" xml:space="preserve">
+    <value>You must provide either School Branches Id or Teacher Ids, but not both</value>
+  </data>
+  <data name="AttachmentsRequired" xml:space="preserve">
+    <value>Attachments required</value>
+  </data>
+  <data name="AtLeastOneAttachmentRequired" xml:space="preserve">
+    <value>At least one attachment required</value>
+  </data>
+  <data name="Max5AttachmentsAreAllowed" xml:space="preserve">
+    <value>Max 5 attachments are allowed</value>
+  </data>
+  <data name="MessageIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value>Message is too long (max 2000 characters)</value>
+  </data>
+  <data name="TeacherIdsContainsDuplicates" xml:space="preserve">
+    <value>Teacher Ids contains duplicates</value>
+  </data>
+  <data name="OneOrMoreClassroomsDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value>One or more Classrooms don't belong to the selected school Branch</value>
+  </data>
+  <data name="OneOrMoreGradesDon'tBelongToTheSelectedSchoolBranch" xml:space="preserve">
+    <value>One or more grades don't belong to the selected school branch</value>
+  </data>
+  <data name="DAY_REQUIRED" xml:space="preserve">
+    <value>Day required</value>
+  </data>
+  <data name="AtLeastOneGradeOrClassroomMustBeSelected" xml:space="preserve">
+    <value>At least one grade or classroom must be selected</value>
+  </data>
+  <data name="SCHOOL_BRANCH_REQUIRED" xml:space="preserve">
+    <value>School branch required</value>
+  </data>
+  <data name="SCHOOL_BRANCH_DOESN'T_EXSIT" xml:space="preserve">
+    <value>School branch doesn't exist</value>
+  </data>
+  <data name="INVALID_DURATION_AND_TIME_VALUES" xml:space="preserve">
+    <value>Invalid duration and time values</value>
+  </data>
+  <data name="InvalidNoteTypeValue" xml:space="preserve">
+    <value>Invalid note type value</value>
+  </data>
+  <data name="NoteTypeRequired" xml:space="preserve">
+    <value>Note type required</value>
+  </data>
+  <data name="NoteIsTooLong(Max2000Characters)" xml:space="preserve">
+    <value>Note is too long (max 2000 characters)</value>
+  </data>
+  <data name="NOTE_NOT_FOUND" xml:space="preserve">
+    <value>Note not found</value>
+  </data>
+  <data name="NOTE_ID_REQUIRED" xml:space="preserve">
+    <value>Note Id required</value>
+  </data>
+  <data name="CONFIRM_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Confirm password required</value>
+  </data>
+  <data name="PASSWORDS_DO_NOT_MATCH" xml:space="preserve">
+    <value>Password don't match</value>
+  </data>
+  <data name="PHONE_REQUIRED" xml:space="preserve">
+    <value>Phone required</value>
+  </data>
+  <data name="INVALID_LATITUDE_RANGE" xml:space="preserve">
+    <value>Invalid latitude range</value>
+  </data>
+  <data name="INVALID_LONGITUDE_RANGE" xml:space="preserve">
+    <value>Invalid longitude range </value>
+  </data>
+  <data name="PHONE_NUMBER_ALREADY_EXISTS" xml:space="preserve">
+    <value>Phone number already exist </value>
+  </data>
+  <data name="FULL_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value>Fill name max length 150</value>
+  </data>
+  <data name="FULL_NAME_REQUIRED" xml:space="preserve">
+    <value>Full name required</value>
+  </data>
+  <data name="USER_DATA_REQUIRED" xml:space="preserve">
+    <value>User date required</value>
+  </data>
+  <data name="STREET_NAME_MAX_LENGTH_150" xml:space="preserve">
+    <value>Street name max length 150</value>
+  </data>
+  <data name="DISTRICT_NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>District name max length 100</value>
+  </data>
+  <data name="BUILDING_NUMBER_MAX_LENGTH_50" xml:space="preserve">
+    <value>Building number max length 50 </value>
+  </data>
+  <data name="LOCATION_URL_MAX_LENGTH_500" xml:space="preserve">
+    <value>Location URL max length 500</value>
+  </data>
+  <data name="ThereIsAlreadyAnAdvertisementForThisStageThatOverlapsWithTheSelectedDateRange" xml:space="preserve">
+    <value>There is already an advertisement for this stage that overlaps with the selected date range</value>
+  </data>
+  <data name="StartDateCannotBeInThePast" xml:space="preserve">
+    <value>Start date cannot be in the past</value>
+  </data>
+  <data name="EndDateMustBeGreaterThanStartDate" xml:space="preserve">
+    <value>End date must be greater than start date</value>
+  </data>
+  <data name="EndDateRequired" xml:space="preserve">
+    <value>End date required</value>
+  </data>
+  <data name="StartDateRequired" xml:space="preserve">
+    <value>Start date required</value>
+  </data>
+  <data name="SCHOOL_STAGE_REQUIRED" xml:space="preserve">
+    <value>School stage required</value>
+  </data>
+  <data name="SCHOOL_REQUIRED" xml:space="preserve">
+    <value>School required</value>
+  </data>
+  <data name="RegistrationAdvertisementNotFound" xml:space="preserve">
+    <value>Registration advertisement not found</value>
+  </data>
+  <data name="ReasonRequired" xml:space="preserve">
+    <value>Reason required</value>
+  </data>
+  <data name="ReasonIsTooLong(Max500Characters)" xml:space="preserve">
+    <value>Reason is too long (Max 500 characters)</value>
+  </data>
+  <data name="AppointmentSenderAndAppointmentReciverCannotBeTheSame" xml:space="preserve">
+    <value>Appointment sender and appointment receiver cannot be the same</value>
+  </data>
+  <data name="DateMustBeInTheFuture" xml:space="preserve">
+    <value>Date must be in the future</value>
+  </data>
+  <data name="DateRequired" xml:space="preserve">
+    <value>Date required</value>
+  </data>
+  <data name="InvalidAppointmentReciverValue" xml:space="preserve">
+    <value>Invalid appointment receiver value</value>
+  </data>
+  <data name="AppointmentReciverRequired" xml:space="preserve">
+    <value>Appointment receiver required</value>
+  </data>
+  <data name="AppointmentSenderRequired" xml:space="preserve">
+    <value>Appointment sender required</value>
+  </data>
+  <data name="ParentIdRequired" xml:space="preserve">
+    <value>Parent Id required</value>
+  </data>
+  <data name="PARENT_NOT_FOUND" xml:space="preserve">
+    <value>Parent not found</value>
+  </data>
+  <data name="InvalidAppointmenSenderValue" xml:space="preserve">
+    <value>Invalid appointment sender value</value>
+  </data>
+  <data name="RequestAppointmentNotFound" xml:space="preserve">
+    <value>Request appointment not found</value>
+  </data>
+  <data name="RequestAppointmentIdRequired" xml:space="preserve">
+    <value>Request appointment Id required</value>
+  </data>
+  <data name="TUITION_FEES_NOT_FOUND" xml:space="preserve">
+    <value>Tuition fees not found</value>
+  </data>
+  <data name="PAYMENT_METHOD_NOT_FOUND" xml:space="preserve">
+    <value>Payment method not found</value>
+  </data>
+  <data name="PREVIOUS_SCHOOL_NAME_REQUIRED" xml:space="preserve">
+    <value>Previous school name is required</value>
+  </data>
+  <data name="PAID_SERVICE_NOT_FOUND" xml:space="preserve">
+    <value>Paid service not found</value>
+  </data>
+  <data name="MATERIAL_NOT_FOUND" xml:space="preserve">
+    <value>Material not found</value>
+  </data>
+  <data name="EndDateMustBeGreaterThanOrEqualStartDate" xml:space="preserve">
+    <value>End date must be greater than or equal start date</value>
+  </data>
+  <data name="STUDENTS_NOT_ALLOWED" xml:space="preserve">
+    <value>Students not allowed</value>
+  </data>
+  <data name="GRADE_NOT_ALLOWED" xml:space="preserve">
+    <value>Grade not allowed</value>
+  </data>
+  <data name="CLASSROOM_NOT_ALLOWED" xml:space="preserve">
+    <value>Classroom not allowed</value>
+  </data>
+  <data name="CLASSROOM_REQUIRED" xml:space="preserve">
+    <value>Classroom required</value>
+  </data>
+  <data name="STUDENTS_REQUIRED" xml:space="preserve">
+    <value>Students required</value>
+  </data>
+  <data name="INVALID_MESSAGE_TYPE" xml:space="preserve">
+    <value>Invalid message type</value>
+  </data>
+  <data name="MESSAGE_TOO_LONG" xml:space="preserve">
+    <value>Message too long</value>
+  </data>
+  <data name="MESSAGE_REQUIRED" xml:space="preserve">
+    <value>Message required</value>
+  </data>
+  <data name="SCHOOL_DISTANCE_TOO_LARGE" xml:space="preserve">
+    <value>School distance too long</value>
+  </data>
+  <data name="SCHOOL_DISTANCE_MUST_BE_GREATER_THAN_ZERO" xml:space="preserve">
+    <value>School distance must be greater than zero</value>
+  </data>
+  <data name="OTP_DURATION_CANNOT_EXCEED_30_MINUTES" xml:space="preserve">
+    <value>OTP duration cannot exceed 30 minutes </value>
+  </data>
+  <data name="SYSTEM_SETTINGS_REQUIRED" xml:space="preserve">
+    <value>System settings required</value>
+  </data>
+  <data name="DELIVERY_DATE_REQUIRED" xml:space="preserve">
+    <value>Delivery date required</value>
+  </data>
+  <data name="DELIVERY_DATE_INVALID" xml:space="preserve">
+    <value>Delivery date invalid</value>
+  </data>
+  <data name="INVALID_ASSIGNMENT_TYPE" xml:space="preserve">
+    <value>Invalid assignment type</value>
+  </data>
+  <data name="START_PAGE_REQUIRED" xml:space="preserve">
+    <value>Start page required</value>
+  </data>
+  <data name="END_PAGE_REQUIRED" xml:space="preserve">
+    <value>End page required</value>
+  </data>
+  <data name="END_PAGE_INVALID" xml:space="preserve">
+    <value>End page invalid</value>
+  </data>
+  <data name="ATTACHMENT_REQUIRED" xml:space="preserve">
+    <value>Attachment required</value>
+  </data>
+  <data name="TASK_ID_REQUIRED" xml:space="preserve">
+    <value>Task Id required</value>
+  </data>
+  <data name="TASK_NOT_FOUND" xml:space="preserve">
+    <value>Task not found</value>
+  </data>
+  <data name="IdentityNumberIsRequired" xml:space="preserve">
+    <value>Identity number is required</value>
+  </data>
+  <data name="TheIdentityNumberMustbe14Digits" xml:space="preserve">
+    <value>The identity number must be 14 digits</value>
+  </data>
+  <data name="StartDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>Start date is required for temporary delegation</value>
+  </data>
+  <data name="EndDateIsRequiredForTemporaryDelegation" xml:space="preserve">
+    <value>End date is required for temporary delegation</value>
+  </data>
+  <data name="EndDateMustBeLaterThanStartDate" xml:space="preserve">
+    <value>End date must be later than start date</value>
+  </data>
+  <data name="StartDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>Start date shouldn't be provided for permanent delegation</value>
+  </data>
+  <data name="EndDateShouldn'tBeProvidedForPermanentDelegation" xml:space="preserve">
+    <value>End date shouldn't be provided for permanent delegation</value>
+  </data>
+  <data name="InterviewDateIsRequired" xml:space="preserve">
+    <value>Interview date is required</value>
+  </data>
+  <data name="InterviewDateIsn'tValid" xml:space="preserve">
+    <value>Interview date isn't valid</value>
+  </data>
+  <data name="StudentAlreadyHasAnInterviewOnTheSameDay" xml:space="preserve">
+    <value>Student already has an interview on the same day</value>
+  </data>
+  <data name="InstallmentDueDateIsRequired" xml:space="preserve">
+    <value>Installment due date required</value>
+  </data>
+  <data name="PercentageMustBeZeroOrGreater" xml:space="preserve">
+    <value>Percentage must be zero or greater</value>
+  </data>
+  <data name="FeesHaveBeenAddedForThisGrade" xml:space="preserve">
+    <value>Fees have been added for this grade </value>
+  </data>
+  <data name="TotalPercentageOfInstallmentsMustEqual100" xml:space="preserve">
+    <value>Total percentage of installments must equal 100%</value>
+  </data>
+  <data name="InstallmentDueDatesMustBeUnique" xml:space="preserve">
+    <value>Installment due dates must be unique</value>
+  </data>
+  <data name="InstallmentsCountMustMatchTheNumberOfInstallmentItems" xml:space="preserve">
+    <value>Installments count must match the number of installment items</value>
+  </data>
+  <data name="InstallmentItemsCannotBeEmpty" xml:space="preserve">
+    <value>Installment items cannot be empty</value>
+  </data>
+  <data name="InstallmentItemsListRequired" xml:space="preserve">
+    <value>Installment items list required</value>
+  </data>
+  <data name="InstallmentsCountMustBeGreaterThanZero" xml:space="preserve">
+    <value>Installments count must be greater than zero</value>
+  </data>
+  <data name="InstallmentsCountRequired" xml:space="preserve">
+    <value>Installments count required</value>
+  </data>
+  <data name="LESSON_REQUIRED" xml:space="preserve">
+    <value>Lesson required</value>
+  </data>
+  <data name="LKSchoolStageNotFound" xml:space="preserve">
+    <value>LK School stage not found</value>
+  </data>
+  <data name="WorkEndTimeMustBeAfterWorkStartTime" xml:space="preserve">
+    <value>Work end time must be after work start time</value>
+  </data>
+  <data name="AdvertisementEndDateMustBeAfterAdvertisementStartDate" xml:space="preserve">
+    <value>Advertisement end date must be after advertisement start date</value>
+  </data>
+  <data name="NoticePeriodDateIsRequiredWhenNoticePeriodIsDeterminDate" xml:space="preserve">
+    <value>Notice period date is required when notice period is determine date</value>
+  </data>
+  <data name="MaximumSalaryMustBeGreaterThanMinimumSalaryWhenSalaryIsApproximate" xml:space="preserve">
+    <value>Maximum salary must be greater than minimum salary when salary is approximate</value>
+  </data>
+  <data name="MinimumSalaryIsRequiredWhenSalaryIsApproximate" xml:space="preserve">
+    <value>Minimum salary is required when salary is approximate</value>
+  </data>
+  <data name="YouMustSelectCountriesWhenNationalityIsDeterminNationality" xml:space="preserve">
+    <value>You must select countries when nationality is determine nationality</value>
+  </data>
+  <data name="PersonalSkillNameRequired" xml:space="preserve">
+    <value>Personal skill name required</value>
+  </data>
+  <data name="TechnicalSkillNameRequired" xml:space="preserve">
+    <value>Technical skill name required</value>
+  </data>
+  <data name="InvalidTeacherLevel" xml:space="preserve">
+    <value>Invalid teacher level</value>
+  </data>
+  <data name="TeacherLevelRequired" xml:space="preserve">
+    <value>Teacher lever required </value>
+  </data>
+  <data name="InvalidAdministrativePosition" xml:space="preserve">
+    <value>Invalid administrative position</value>
+  </data>
+  <data name="InvalidMaterial" xml:space="preserve">
+    <value>Invalid material</value>
+  </data>
+  <data name="MaterialRequired" xml:space="preserve">
+    <value>Material required</value>
+  </data>
+  <data name="InvalidSchoolBranch" xml:space="preserve">
+    <value>Invalid school branch</value>
+  </data>
+  <data name="JobNameRequired" xml:space="preserve">
+    <value>Job name required</value>
+  </data>
+  <data name="CreateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>Create job advertisement dto required</value>
+  </data>
+  <data name="JobResponsibilitiesEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>Job responsibilities EN must be English</value>
+  </data>
+  <data name="JobResponsibilitiesEn_REQUIRED" xml:space="preserve">
+    <value>Job responsibilities EN required </value>
+  </data>
+  <data name="JobResponsibilities_MUST_BE_ARABIC" xml:space="preserve">
+    <value>Job responsibilities must be Arabic</value>
+  </data>
+  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
+    <value>Job responsibilities AR required</value>
+  </data>
+  <data name="JobDescriptionEn_MUST_BE_ENGLISH" xml:space="preserve">
+    <value>Job description EN must be English</value>
+  </data>
+  <data name="JobDescriptionEn_REQUIRED" xml:space="preserve">
+    <value>Job description EN required</value>
+  </data>
+  <data name="JobDescription_MUST_BE_ARABIC" xml:space="preserve">
+    <value>Job description must be Arabic</value>
+  </data>
+  <data name="JobDescription_REQUIRED" xml:space="preserve">
+    <value>Job description required</value>
+  </data>
+  <data name="NoticePeriodDateCannotBeInThePast" xml:space="preserve">
+    <value>Notice period date cannot be in the past</value>
+  </data>
+  <data name="UpdateJobAdvertismentDtoRequired" xml:space="preserve">
+    <value>Update job advertisement dto required</value>
+  </data>
+  <data name="StartDateMustBeBeforeEndDate" xml:space="preserve">
+    <value>Start date must be before end date</value>
+  </data>
+  <data name="AmountIsRequiredForAmountOffers" xml:space="preserve">
+    <value>Amount is required for Amount offers</value>
+  </data>
+  <data name="AmountMustBeGreaterThanZero" xml:space="preserve">
+    <value>The amount must be greater than zero</value>
+  </data>
+  <data name="PercentageMustBeEmptyOrAmountOffers" xml:space="preserve">
+    <value>Percentage must be empty or amount offers</value>
+  </data>
+  <data name="PercentageIsRequiredForPercentageOffers" xml:space="preserve">
+    <value>Percentage is required for Percentage offers</value>
+  </data>
+  <data name="PercentageMustBeGreaterThanZero" xml:space="preserve">
+    <value>Percentage must be greater than zero</value>
+  </data>
+  <data name="percentageMustBeLessThanOrEqualTo100" xml:space="preserve">
+    <value>The percentage must be less than or equal to 100</value>
+  </data>
+  <data name="AmountMustBeEmptyForPercentageOffers" xml:space="preserve">
+    <value>Amount must be empty for percentage offers</value>
+  </data>
+  <data name="GradeIdConditionValueMustBeAGuidOrGuidList" xml:space="preserve">
+    <value>Grade Id condition value must be a GUID or GUID list</value>
+  </data>
+  <data name="AmountValueMustBeDecimalOr'min|max'" xml:space="preserve">
+    <value>Amount value must be decimal or 'min|max'</value>
+  </data>
+  <data name="PaymentMethodIdValueMustBeAGuid" xml:space="preserve">
+    <value>Payment method Id value must be a GUID </value>
+  </data>
+  <data name="PaymentDateValueMustBeAValidDate(e.g., 2026-02-01)" xml:space="preserve">
+    <value>Payment date value must be a valid date (e.g., 2026-02-01)</value>
+  </data>
+  <data name="BooleanConditionValueMustBe(true/false)" xml:space="preserve">
+    <value>Boolean condition value must be true/false</value>
+  </data>
+  <data name="DuplicateConditionsAren'tAllowed" xml:space="preserve">
+    <value>Duplicate conditions aren't allowed</value>
+  </data>
+  <data name="BOOK_NOT_FOUND" xml:space="preserve">
+    <value>Book not found</value>
+  </data>
+  <data name="PercentageMustn'tBeProvidedWhenDistributionTypeIsEqual" xml:space="preserve">
+    <value>Percentage mustn't be provided when distribution type is equal</value>
+  </data>
+  <data name="REQUESTTEXT_REQUIRED" xml:space="preserve">
+    <value>Request text required</value>
+  </data>
+  <data name="REJECTIONREASON_REQUIRED" xml:space="preserve">
+    <value>Rejection reason required</value>
+  </data>
+  <data name="SchoolWithNameAlreadyExists" xml:space="preserve">
+    <value>A school with Name already exists</value>
+  </data>
+  <data name="ApplicationFeaturesIdNOT_FOUND" xml:space="preserve">
+    <value>Application features Id not found</value>
+  </data>
+  <data name="FacilitiesNOT_FOUND" xml:space="preserve">
+    <value>Facilities not found</value>
+  </data>
+  <data name="FoundingDateCannotBeInTheFuture" xml:space="preserve">
+    <value>Founding date cannot be in the future</value>
+  </data>
+  <data name="IBAN_REQUIRED" xml:space="preserve">
+    <value>IBAN required</value>
+  </data>
+  <data name="InvalidIBANFormatForTheProvidedCountries" xml:space="preserve">
+    <value>Invalid IBAN format for the provided countries</value>
+  </data>
+  <data name="ThisIBANIsAlreadyUsedByAnotherSchool" xml:space="preserve">
+    <value>This IBAN is already used by another school</value>
+  </data>
+  <data name="ACCOUNT_NUMBER_REQUIRED" xml:space="preserve">
+    <value>Account number required</value>
+  </data>
+  <data name="AccountNumberMustContainOnlyDigits(6-20 length)" xml:space="preserve">
+    <value>Account number must contain only digits (6-20 length)</value>
+  </data>
+  <data name="InvalidEmailFormat" xml:space="preserve">
+    <value>Invalid email format</value>
+  </data>
+  <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
+    <value>Phone number invalid format</value>
+  </data>
+  <data name="WebsiteMustStartWith(http:// or https://)" xml:space="preserve">
+    <value>Website must start with (http:// or https://)</value>
+  </data>
+  <data name="COUNTRY_NOT_SUPPORTED" xml:space="preserve">
+    <value>Country not supported</value>
+  </data>
+  <data name="INSTALLMENT_PLAN_NOT_FOUND" xml:space="preserve">
+    <value>Installment Plan Not Found</value>
+  </data>
+  <data name="INSTALLMENT_NOT_FOUND" xml:space="preserve">
+    <value>Installment Plan Not Found</value>
+  </data>
+  <data name="STUDENT_NOT_FOUND" xml:space="preserve">
+    <value>Student Not Found</value>
+  </data>
+  <data name="INVOICE_STATUS_NOT_DRAFT" xml:space="preserve">
+    <value>Invoice Status Not Draft</value>
+  </data>
+  <data name="EndDateMustBeInFuture" xml:space="preserve">
+    <value>End date must be in future</value>
+  </data>
+  <data name="ID_REQUIRED" xml:space="preserve">
+    <value>Id required</value>
+  </data>
+  <data name="DUPLICATED_GRADES" xml:space="preserve">
+    <value>Duplicate grades</value>
+  </data>
+</root>

@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
 {
-    public class ConfirmOtpTeacherCommand : IRequest<TeacherResponseResult<GetTeacherByIdDto>>
+    public class ConfirmOtpTeacherCommand : IRequest<TeacherResponseResult<TokenDto>>
     {
         public string CountryCode { get; set; }
         public string PhoneNumber { get; set; }

@@ -1,28 +1,13 @@
 ﻿using Ardalis.Result;
-using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Services;
-using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
-using System.Numerics;
 
 namespace Services.SharedServices.Auth
 {
-    public class OTPService : IOTPService
+    public class OTPService(IEmailService _emailService,
+        IUnitOfWork _unitOfWork, UserManager<ApplicationUser> _userManager)
+        : IOTPService
     {
-        private readonly IEmailService _emailService;
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly UserManager<ApplicationUser> _userManager;
-
-        public OTPService(
-            IUnitOfWork unitOfWork,
-            UserManager<ApplicationUser> userManager
-
-            )
-        {
-            _unitOfWork = unitOfWork;
-            _userManager = userManager;
-
-        }
 
         public string GenerateOtp()
         {
@@ -79,7 +64,7 @@ namespace Services.SharedServices.Auth
 
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
-                return Result.Error("Otp.InvalidOrExpired");
+                return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
             otpEntry.IsUsed = true;
             var user = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == phone && x.CountryCode == CountryCode);
@@ -99,7 +84,7 @@ namespace Services.SharedServices.Auth
 
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
-                return Result.Error("Otp.InvalidOrExpired");
+                return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
             otpEntry.IsUsed = true;
             var user = _userManager.Users.FirstOrDefault(x => x.Email == Email);
@@ -122,6 +107,18 @@ namespace Services.SharedServices.Auth
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
         }
+
+        public async Task DeleteExpiredOtpsAsync()
+        {
+            var expiredOtps = _unitOfWork.Repository<OtpEntry>()
+                .GetAllAsTracking(e => e.ExpiryTime <= DateTime.UtcNow)
+                .ToList();
+
+            await _unitOfWork.Repository<OtpEntry>().DeleteRangeAsync(expiredOtps);
+
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+        }
         public async Task DeleteEmailOtpsAsync(string Email)
         {
             var expiredOtps = _unitOfWork.Repository<OtpEntry>()
@@ -140,7 +137,7 @@ namespace Services.SharedServices.Auth
         {
             var user = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == phone && x.CountryCode == CountryCode);
             if (user == null)
-                return Result.Error("User.NotFound");
+                return Result.Error("USER_NOT_FOUND");
             var lastOtp = await _unitOfWork.Repository<OtpEntry>().GetAllAsNoTracking(o => o.phoneNumber == phone && o.CountryCode == CountryCode)
                          .OrderByDescending(o => o.Created)
                          .FirstOrDefaultAsync();
@@ -157,60 +154,34 @@ namespace Services.SharedServices.Auth
                 //}
             }
 
-            // Delete Otp
-            await DeleteOtpsAsync(phone, CountryCode);
-
             // OTP
             var otp = await OtpForPhoneAsync(phone, CountryCode);
 
-
             return Result.Success(user);
-
-            // Send Email
         }
         public async Task<Result<ApplicationUser>> ResendEmailOtpAsync(string Email)
         {
             var user = _userManager.Users.FirstOrDefault(x => x.Email == Email);
             if (user == null)
-                return Result.Error("User.NotFound");
-            var lastOtp = await _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsNoTracking(o => o.Email == Email)
-                .OrderByDescending(o => o.Created)
-                .FirstOrDefaultAsync();
+                return Result.Error("USER_NOT_FOUND");
 
+            var otp = "1234";
+            await OtpForEmailAsync(Email);
 
-            var OtpDuration = _unitOfWork.Repository<SystemSetting>().GetAllNoTracking()
-                    .FirstOrDefaultAsync().Result.OtpDuration;
+            var OtpDuration = _unitOfWork.Repository<SystemSetting>()
+                .GetAllNoTracking()
+                .FirstOrDefaultAsync().Result.OtpDuration;
 
-            if (lastOtp != null)
-            {
-                var timeSinceLastOtp = DateTime.UtcNow - lastOtp.Created;
-                //if (timeSinceLastOtp.TotalMinutes < OtpDuration)
-                //{
-                //    var remainingSeconds = (int)((OtpDuration * 60) - timeSinceLastOtp.TotalSeconds);
-                //    return Result.Error($"Otp.WaitBeforeResend ({remainingSeconds} seconds remaining)");
-                //}
-            }
-
-            // Delete Otp
-            await DeleteEmailOtpsAsync(Email);
-
-            // OTP
-            var otp = await OtpForEmailAsync(Email);
-            string subject = " Verification Code";
+            string subject = "Verification Code";
             string body = $@"
-                    <p>Dear {user.FullName},</p>
-                    <p>Your verification code is: <strong>{otp}</strong></p>
-                    <p>This code will expire in {OtpDuration} minutes.</p>
-                    <p>Thank you,<br/>Load24 Team</p>";
+            <p>Dear {user.FullName},</p>
+            <p>Your verification code is: <strong>{otp}</strong></p>
+            <p>This code will expire in {OtpDuration} minutes.</p>
+            <p>Thank you,<br/>Gradex Team</p>";
 
-            //await _emailService.SendEmailAsync(user.Email, subject, body);
-            //return Result.Success();
-
+            await _emailService.SendEmailAsync(user.Email, subject, body);
 
             return Result.Success(user);
-
-            // Send Email
         }
     }
 }

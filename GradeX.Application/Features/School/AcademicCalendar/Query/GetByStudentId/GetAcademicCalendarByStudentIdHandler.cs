@@ -1,7 +1,4 @@
-﻿
-
-
-namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByStudentId
+﻿namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByStudentId
 {
     public class GetAcademicCalendarByStudentIdHandler(IUnitOfWork _unitOfWork)
         : IRequestHandler<GetAcademicCalendarByStudentIdQuery, ResponseResult<GetAcademicCalendarByStudentIdResponse>>
@@ -25,7 +22,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByStudent
                           {
                               StudyEndDate = x.StudyEndDate,
                               StudyStartDate = x.StudyStartDate,
-                              Days = x.DaySchedules
+                              Days = x.DaySchedules.Where(x => !x.IsDeleted)
                                     .SelectMany(ds => ds.Days)
                                     .Select(d => d.Day)
                                     .Distinct()

@@ -1,9 +1,9 @@
 ﻿using GradeX.Application.Features.School.Preparation.Dto;
-using System.Collections.Generic;
 
 namespace GradeX.Application.Features.School.Preparation.Query.GetById
 {
-    public class GetPreparationByIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetPreparationByIdQuery, ResponseResult<Preparation.Dto.PreparationDto>>
+    public class GetPreparationByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
+        IRequestHandler<GetPreparationByIdQuery, ResponseResult<Preparation.Dto.PreparationDto>>
     {
         public async Task<ResponseResult<PreparationDto>> Handle(GetPreparationByIdQuery request, CancellationToken cancellationToken)
         {
@@ -18,18 +18,17 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetById
                     GradeId = x.GradeId,
                     GradeNameAr = x.Grade.NameAr ?? "",
                     GradeNameEn = x.Grade.NameEn ?? "",
-                    ContentAr = x.ContentAr,
-                    ContentEn = x.ContentEn,
+                    Topic = x.Topic,
+                    Content = x.Content,
                     FromPage = x.FromPage,
                     MaterialId = x.MaterialId,
                     MaterialNameAr = x.Material.Name,
                     MaterialNameEn = x.Material.NameEn,
                     PreparationDate = x.PreparationDate,
                     ToPage = x.ToPage,
-                    TopicAr = x.TopicAr,
-                    TopicEn = x.TopicEn,
+
                     SchoolBrancheId = x.SchoolBrancheId ?? Guid.Empty,
-                    ClassRooms = x.PreparationClassRooms.Select(x=> new PreparationClassRoomDto()
+                    ClassRooms = x.PreparationClassRooms.Select(x => new PreparationClassRoomDto()
                     {
                         Id = x.Id,
                         ClassRoomId = x.ClassRoomId,
@@ -40,16 +39,16 @@ namespace GradeX.Application.Features.School.Preparation.Query.GetById
                     {
                         Id = at.Id,
                         FileName = at.FileName,
-                        FilePath   = at.FilePath,
+                        FilePath = at.FilePath,
                     }).ToList(),
                     Createdby = x.CreatedById,
 
                 })
                 .FirstOrDefault();
 
-            
 
-            return ResponseResult<PreparationDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+
+            return ResponseResult<PreparationDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

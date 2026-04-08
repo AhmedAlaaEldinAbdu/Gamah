@@ -1,12 +1,11 @@
 ﻿using GradeX.Application.Features.Books.Queries.GetBookGradeById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Books.Commands.Create
 {
-    public class CreateBookHandler(IUnitOfWork _unitOfWork, 
-        IMapper _mapper, IMediator _mediator,
-        IWebHostEnvironment _hosting) : IRequestHandler<CreateBookCommand, ResponseResult<BookGradeDto>>
+    public class CreateBookHandler(IUnitOfWork _unitOfWork,
+        IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer,
+        IUploadService _uploadService)
+        : IRequestHandler<CreateBookCommand, ResponseResult<BookGradeDto>>
     {
         public async Task<ResponseResult<BookGradeDto>> Handle(CreateBookCommand request, CancellationToken cancellationToken)
         {
@@ -29,7 +28,7 @@ namespace GradeX.Application.Features.Books.Commands.Create
                     PackageType = dto.PackageType,
                     priceView = dto.PriceView
                 };
-                
+
                 await bookGradeRepo.AddAsync(existingBookGrade);
                 await _unitOfWork.SaveChangesAsync();
             }
@@ -38,7 +37,7 @@ namespace GradeX.Application.Features.Books.Commands.Create
             var book = _mapper.Map<Book>(dto);
             if (dto.FilePath != null)
             {
-                book.FilePath = await Upload.UploadFileSmartAsync(dto.FilePath, _hosting, $"Books/{request.Dto.Name}/Files");
+                book.FilePath = await _uploadService.UploadFileSmartAsync(dto.FilePath, $"Books/{request.Dto.Name}/Files");
             }
             book.BookGradeId = existingBookGrade.Id;
 
@@ -47,7 +46,7 @@ namespace GradeX.Application.Features.Books.Commands.Create
             await _unitOfWork.CommitAsync();
 
             var bookDto = await _mediator.Send(new GetBookGradeByIdQuery { Id = book.Id });
-            return ResponseResult<BookGradeDto>.Success(bookDto.Data, "ADDED_SUCCESSFULLY");
+            return ResponseResult<BookGradeDto>.Success(bookDto.Data, _localizer["ADDED_SUCCESSFULLY"]);
         }
     }
 

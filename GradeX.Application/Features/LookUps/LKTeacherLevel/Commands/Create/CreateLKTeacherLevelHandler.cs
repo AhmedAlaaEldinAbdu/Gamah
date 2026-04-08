@@ -3,7 +3,8 @@
 namespace GradeX.Application.Features.LKTeacherLevels.Commands.Create
 
 {
-    public class CreateLKTeacherLevelHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator) : IRequestHandler<CreateLKTeacherLevelCommand, ResponseResult<LKTeacherLevelDto>>
+    public class CreateLKTeacherLevelHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateLKTeacherLevelCommand, ResponseResult<LKTeacherLevelDto>>
     {
 
 
@@ -20,7 +21,7 @@ namespace GradeX.Application.Features.LKTeacherLevels.Commands.Create
 
             var dto = await _mediator.Send(new GetLKTeacherLevelByIdQuery { Id = entity.Id });
 
-            return ResponseResult<LKTeacherLevelDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<LKTeacherLevelDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 

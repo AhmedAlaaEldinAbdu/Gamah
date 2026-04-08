@@ -1,21 +1,13 @@
-﻿using GradeX.Domain.Entities.Education;
-
-namespace GradeX.Application.Features.Education.AcademicSystem.Command.DeleteAcademicSystem
+﻿namespace GradeX.Application.Features.Education.AcademicSystem.Command.DeleteAcademicSystem
 {
     public class DeleteAcademicSystemCommand : IRequest<Ardalis.Result.Result<Guid>>
     {
         public Guid Id { get; set; }
     }
 
-    public class DeleteAcademicSystemCommandHandler : IRequestHandler<DeleteAcademicSystemCommand, Ardalis.Result.Result<Guid>>
+    public class DeleteAcademicSystemCommandHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<DeleteAcademicSystemCommand, Ardalis.Result.Result<Guid>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-
-        public DeleteAcademicSystemCommandHandler(IUnitOfWork unitOfWork)
-        {
-            _unitOfWork = unitOfWork;
-        }
-
         public async Task<Ardalis.Result.Result<Guid>> Handle(DeleteAcademicSystemCommand request, CancellationToken cancellationToken)
         {
             try
@@ -24,7 +16,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Command.DeleteAca
                     .GetByIdAsync(request.Id);
 
                 if (academicSystem == null)
-                    return Ardalis.Result.Result.Error("Academic system not found");
+                    return Ardalis.Result.Result.Error(_localizer["NOT_FOUND"]);
 
                 var subRelations = await _unitOfWork.Repository<AcademicsystemSubSystem>()
                     .GetAllAsTracking(x => x.AcademicSystemId == request.Id)
@@ -42,13 +34,13 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Command.DeleteAca
 
                 await _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>().DeleteAsync(academicSystem);
                 await _unitOfWork.SaveChangesAsync();
-                await _unitOfWork.CommitAsync();    
+                await _unitOfWork.CommitAsync();
 
-                return Ardalis.Result.Result.Success(request.Id, "DELETEDSUCCESSFULY");
+                return Ardalis.Result.Result.Success(request.Id, _localizer["DELETED_SUCCESSFULY"]);
             }
             catch (Exception ex)
             {
-                return Ardalis.Result.Result.Error($"Error deleting Academic system: {ex.Message}");
+                return Ardalis.Result.Result.Error(_localizer[$"AnErrorOccurred  {ex.Message}"]);
             }
         }
     }

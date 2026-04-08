@@ -1,5 +1,4 @@
-﻿using GradeX.Application.Helpers;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
@@ -18,19 +17,19 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public decimal? MaxTuitionAmount { get; set; }
         public bool IsNearset { get; set; } = true;
         public string? SearchName { get; set; }
-        public string Language { get; set; } = "ar";
 
         public class GetSchoolsByDistanceQueryHandler(
             IUnitOfWork _unitOfWork,
             ICurrentUser _currentUser,
-            UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager)
+            UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager,
+            IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
             : IRequestHandler<GetSchoolsByDistanceQuery, ResponseResult<GetAllSchooDistancelResponseDto>>
         {
             public async Task<ResponseResult<GetAllSchooDistancelResponseDto>> Handle(
                 GetSchoolsByDistanceQuery request,
                 CancellationToken cancellationToken)
             {
-                var lang = request.Language?.ToLower() ?? "ar";
+                var lang = _currentLanguage.Language;
 
                 #region User Location
                 double userLat, userLng;
@@ -48,7 +47,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
 
                     if (user == null || user.Latitude == null || user.Longitude == null)
                         return ResponseResult<GetAllSchooDistancelResponseDto>
-                            .Error("USER_LOCATION_NOT_FOUND");
+                            .Error(_localizer["USER_LOCATION_NOT_FOUND"]);
 
                     userLat = user.Latitude.Value;
                     userLng = user.Longitude.Value;
@@ -83,12 +82,21 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         .Where(b => b.School.SchoolStages
                             .Any(ss => request.LKSchoolStageIds.Contains(ss.LKSchoolStageId)));
 
-                if (!string.IsNullOrWhiteSpace(request.SearchName))
-                    branchesQuery = branchesQuery.Where(b =>
-                        (lang == "en"
-                            ? b.School.NameEn
-                            : b.School.NameAr)
-                        .Contains(request.SearchName));
+                var term = request.SearchName?.Trim();
+
+                if (!string.IsNullOrWhiteSpace(term))
+                {
+                    if (lang == AppLanguage.Arabic)
+                    {
+                        branchesQuery = branchesQuery.Where(b =>
+                            EF.Functions.Like(b.School.NameAr ?? "", $"%{term}%"));
+                    }
+                    else
+                    {
+                        branchesQuery = branchesQuery.Where(b =>
+                            EF.Functions.Like(b.School.NameEn ?? "", $"%{term}%"));
+                    }
+                }
 
                 if (request.MinTuitionAmount.HasValue)
                     branchesQuery = branchesQuery.Where(b =>
@@ -113,11 +121,20 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         b.Region,
                         b.Street,
                         SchoolId = b.School.Id,
-                        SchoolName = lang == "en" ? b.School.NameEn : b.School.NameAr,
+                        SchoolName = lang.Localize(b.School.NameAr ?? "", b.School.NameEn ?? ""),
                         TuitionFee = b.TuitionFees
                         .OrderBy(tf => tf.TuitionAmount)
                         .Select(tf => tf.TuitionAmount)
-                        .FirstOrDefault()
+                        .FirstOrDefault(),
+                        SchoolImageAttachments = b.School.SchoolBranches
+                        .Where(sb => sb.Id == b.Id)
+                        .SelectMany(sb => sb.SchoolAttacments)
+                        .Select(att => new GetAllSchoolImageAttachmentsDistaneDto
+                        {
+                            Id = att.Id,
+                            AttachmentFile = att.FileUrl
+                        })
+                        .ToList()
                     })
                     .ToList();
                 #endregion
@@ -133,7 +150,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                             x.Latitude.Value,
                             x.Longitude.Value)
                     });
-                    //.Where(x => x.DistanceKm <= distanceSetting);
+                //.Where(x => x.DistanceKm <= distanceSetting);
                 #endregion
 
                 withDistance = request.IsNearset
@@ -150,7 +167,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     .ToList();
                 #endregion
 
-                #region 
+                #region Mapping Dto
                 var items = page.Select(x => new GetAllSchoolDistaneDto
                 {
                     Id = x.Data.BranchId,
@@ -164,7 +181,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Longitude = x.Data.Longitude,
                     Address = x.Data.Address,
                     DistanceKm = x.DistanceKm,
-                    TuitionAmount = x.Data.TuitionFee
+                    TuitionAmount = x.Data.TuitionFee,
+                    SchoolImageAttachments = x.Data.SchoolImageAttachments
                 }).ToList();
                 #endregion
 
@@ -177,7 +195,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         PageIndex = request.PageIndex,
                         PageSize = request.PageSize
                     },
-                    "RETRIEVED_SUCCESSFULLY");
+                    _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
         }
     }

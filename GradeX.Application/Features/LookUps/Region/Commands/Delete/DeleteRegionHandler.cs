@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Regions.Commands.Delete
 {
-    public class DeleteRegionHandler(IUnitOfWork _unitOfWork) : IRequestHandler<DeleteRegionCommand, Ardalis.Result.Result<Guid>>
+    public class DeleteRegionHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<DeleteRegionCommand, Ardalis.Result.Result<Guid>>
     {
 
 
@@ -16,7 +16,7 @@ namespace GradeX.Application.Features.Regions.Commands.Delete
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            return Ardalis.Result.Result.Success(request.Id, "DELETED_SUCCESSFULLY");
+            return Ardalis.Result.Result.Success(request.Id, _localizer["DELETED_SUCCESSFULLY"]);
         }
     }
 

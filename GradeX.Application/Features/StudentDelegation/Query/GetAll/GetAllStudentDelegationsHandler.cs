@@ -1,11 +1,8 @@
-﻿
-
-
-using GradeX.Application.Features.StudentDelegation.Dto;
+﻿using GradeX.Application.Features.StudentDelegation.Dto;
 
 namespace GradeX.Application.Features.StudentDelegation.Query.GetAll
 {
-    public class GetAllStudentDelegationsHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllStudentDelegationsQuery, ResponseResult<GetAllStudentDelegationsResponse>>
+    public class GetAllStudentDelegationsHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllStudentDelegationsQuery, ResponseResult<GetAllStudentDelegationsResponse>>
     {
         public async Task<ResponseResult<GetAllStudentDelegationsResponse>> Handle(GetAllStudentDelegationsQuery request, CancellationToken cancellationToken)
         {
@@ -39,7 +36,7 @@ namespace GradeX.Application.Features.StudentDelegation.Query.GetAll
                 TotalItems = pagination.TotalItems,
                 TotalPages = pagination.TotalPages, 
             };
-            return ResponseResult<GetAllStudentDelegationsResponse>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllStudentDelegationsResponse>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

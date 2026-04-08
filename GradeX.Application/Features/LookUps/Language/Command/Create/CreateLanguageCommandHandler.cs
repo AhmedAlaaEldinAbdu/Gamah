@@ -3,7 +3,8 @@ using GradeX.Application.Features.LookUps.Language.Queries.GetById;
 
 namespace GradeX.Application.Features.LookUps.Language.Command.Create
 {
-    public class CreateLanguageCommandHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator)
+    public class CreateLanguageCommandHandler(IUnitOfWork _unitOfWork, IMapper _mapper, IMediator _mediator,
+        IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<CreateLanguageCommand, ResponseResult<LanguageDto>>
     {
         public async Task<ResponseResult<LanguageDto>> Handle(CreateLanguageCommand request, CancellationToken cancellationToken)
@@ -17,7 +18,7 @@ namespace GradeX.Application.Features.LookUps.Language.Command.Create
 
             var dto = _mediator.Send(new GetLanguageByIdQuery { Id = entity.Id });
 
-            return Ardalis.Result.Result.Success(dto.Result, "ADDED_SUCCESSFULY");
+            return Ardalis.Result.Result.Success(dto.Result, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

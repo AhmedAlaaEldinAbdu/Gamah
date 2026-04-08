@@ -4,58 +4,45 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateClassroomValidator(IUnitOfWork unitOfWork)
+        public CreateClassroomValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.Dtos)
-                .NotEmpty().WithMessage("At least one classroom is required.");
+                .NotEmpty().WithMessage(_localizer["AT_LEAST_ONE_CLASSROOM_REQUIRED"]);
 
             RuleForEach(x => x.Dtos).ChildRules(classroom =>
             {
                 classroom.RuleFor(x => x.Name)
-                    .NotEmpty().WithMessage("Classroom name is required.")
-                    .MaximumLength(200).WithMessage("Classroom name cannot exceed 200 characters.");
+                    .NotEmpty().WithMessage(_localizer["CLASSROOM_NAME_REQUIRED"])
+                    .MaximumLength(200).WithMessage(_localizer["CLASSROOM_NAME_CANNOT_EXCEED_200_CHARACTERS"]);
 
                 classroom.RuleFor(x => x.Alias)
-                    .MaximumLength(100).WithMessage("Alias cannot exceed 100 characters.");
+                    .MaximumLength(100).WithMessage(_localizer["ALIAS_CANNOT_EXCEED_100_CHARACTERS"]);
 
                 classroom.RuleFor(x => x.StudentNumber)
-                    .GreaterThan(0).WithMessage("Student number must be greater than zero.");
+                    .GreaterThan(0).WithMessage(_localizer["STUDENT_NUMBER_MUST_BE_GREATER_THAN_ZERO"]);
 
                 classroom.RuleFor(x => x.Note)
-                    .MaximumLength(500).WithMessage("Note cannot exceed 500 characters.");
+                    .MaximumLength(500).WithMessage(_localizer["NOTE_CANNOT_EXCEED_500_CHARACTERS"]);
 
                 // التحقق من AcademicSystemId
                 classroom.RuleFor(x => x.AcademicSystemId)
-                    .NotEmpty().WithMessage("Academic system is required.")
+                    .NotEmpty().WithMessage(_localizer["ACADEMIC_SYSTEM_REQUIRED"])
                     .MustAsync(async (id, cancellation) =>
                     {
                         var exists = await _unitOfWork.Repository<AcademicSystem>().ExistsAsync(id);
                         return exists;
-                    }).WithMessage("Academic system does not exist.");
+                    }).WithMessage(_localizer["ACADEMIC_SYSTEM_DOSENT_EXSIT"]);
 
                 // التحقق من GradeId
                 classroom.RuleFor(x => x.GradeId)
-                    .NotEmpty().WithMessage("Grade is required.")
+                    .NotEmpty().WithMessage(_localizer["GRADE_REQUIRED"])
                     .MustAsync(async (id, cancellation) =>
                     {
                         var exists = await _unitOfWork.Repository<Grade>().ExistsAsync(id);
                         return exists;
-                    }).WithMessage("Grade does not exist.");
-
-                // الصورة اختيارية
-                classroom.RuleFor(x => x.Image)
-                    .Must(file =>
-                    {
-                        if (file == null)
-                            return true;
-
-                        var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
-                        var extension = Path.GetExtension(file.FileName)?.ToLower();
-                        return extension != null && allowedExtensions.Contains(extension);
-                    })
-                    .WithMessage("The file must be a valid image (jpg, jpeg, png, gif).");
+                    }).WithMessage(_localizer["GRADE_DOESNT_EXSIT"]);
             });
         }
     }

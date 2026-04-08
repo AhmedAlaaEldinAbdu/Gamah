@@ -9,11 +9,9 @@ namespace GradeX.Application.Features.Teachers.Attendance.Dto
         public Guid? Id { get; set; }
         public Guid? TeacherId { get; set; }
         public string TeacherFullName { get; set; }
-        public Guid? LKSchoolStageId { get; set; }
-        public string?  LKSchoolStageNameAr { get; set; }
-        public string?  LKSchoolStageNameEn { get; set; }
 
         public List<TecherClassRoomDto>? ClassRooms { get; set; }    = new List<TecherClassRoomDto>();
+        public List<TeacherGradesDto>? Grades { get; set; }    = new List<TeacherGradesDto>();
         public QualificationType? Job {  get; set; }
 
         public DateTime? Date { get; set; }
@@ -44,5 +42,11 @@ namespace GradeX.Application.Features.Teachers.Attendance.Dto
         public Guid? ClassroomId { get; set; }
         public string? ClassroomNameAr { get; set; }
         public string? ClassroomNameEn { get; set; }
+    }
+    public class TeacherGradesDto
+    {
+       public Guid? GradeId { get; set; }
+       public string? GradeNameAr { get; set; }
+       public string? GradeNameEn { get; set; }
     }
 }

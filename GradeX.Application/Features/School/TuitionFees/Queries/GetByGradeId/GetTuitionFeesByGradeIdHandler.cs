@@ -1,16 +1,15 @@
 ﻿using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Offers;
-using GradeX.Domain.Enums;
-using Microsoft.EntityFrameworkCore;
 
 namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
 {
-    public class GetTuitionFeesByGradeIdHandler(IUnitOfWork _unitOfWork)
+    public class GetTuitionFeesByGradeIdHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
         : IRequestHandler<GetTuitionFeesByGradeIdQuery, ResponseResult<GetTuitionFeesByGradeIdDto>>
     {
         public async Task<ResponseResult<GetTuitionFeesByGradeIdDto>> Handle(GetTuitionFeesByGradeIdQuery request, CancellationToken cancellationToken)
         {
-            var lang = request.Language?.ToLower() ?? "ar";
+            var lang = _currentLanguage.Language;
             var now = DateTime.Now;
             var search = request.search?.Trim();
 
@@ -21,11 +20,11 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                     x.SchoolBrancheId == request.SchoolBrancheId &&
                     x.GradeId == request.GradeId &&
                     (string.IsNullOrEmpty(search) ||
-                        (lang == "en"
-                            ? (x.Grade.NameEn ?? "").Contains(search)
-                            : (x.Grade.NameAr ?? "").Contains(search)
-                        )
+                    (lang == AppLanguage.Arabic
+                        ? (x.Grade.NameAr ?? "").Contains(search)
+                        : (x.Grade.NameEn ?? "").Contains(search)
                     )
+                )
                 );
 
             var entity = await query
@@ -34,10 +33,10 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                     Id = x.Id,
                     SchoolBrancheId = x.SchoolBrancheId,
                     GradeId = x.GradeId,
-                    GradeName = lang == "en" ? (x.Grade.NameEn ?? "") : (x.Grade.NameAr ?? ""),
+                    GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
                     TuitionAmount = x.TuitionAmount,
 
-                    InstallmentPlansDto = x.InstallmentPlans.Select(pl => new InstallmentPlanDto
+                    InstallmentPlansDto = x.InstallmentPlans.Where(x => !x.IsDeleted).Select(pl => new InstallmentPlanDto
                     {
                         id = pl.Id,
                         DistributionType = pl.DistributionType,
@@ -49,22 +48,22 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                         }).ToList()
                     }).ToList(),
 
-                    PaymentMethodIds = x.TuitionFeesPaymentMethods.Select(pa => new PaymentMethodByGradeIdDto
+                    PaymentMethodIds = x.TuitionFeesPaymentMethods.Where(x => !x.IsDeleted).Select(pa => new PaymentMethodByGradeIdDto
                     {
-                        Name = lang == "en" ? (pa.PaymentMethod.EnglishName ?? "") : (pa.PaymentMethod.ArabicName ?? ""),
+                        Name = lang.Localize(pa.PaymentMethod.ArabicName ?? "", pa.PaymentMethod.EnglishName ?? ""),
                         PaymentMethodId = pa.PaymentMethodId
                     }).ToList(),
 
-                    TuitionFeesPaidServicesDto = x.PaidServices.Select(ps => new TuitionFeesServiceByGradeIdDto
+                    TuitionFeesPaidServicesDto = x.PaidServices.Where(x => !x.IsDeleted).Select(ps => new TuitionFeesServiceByGradeIdDto
                     {
                         Id = ps.Id,
                         Amount = ps.Amount,
-                        Name = lang == "en" ? (ps.NameEn ?? "") : (ps.NameAr ?? ""),
+                        Name = lang.Localize(ps.NameAr ?? "", ps.NameEn ?? ""),
                     }).ToList(),
 
-                    TuitionFeesServicesDto = x.Services.Select(s => new TuitionFeesServiceByGradeIdDto
+                    TuitionFeesServicesDto = x.Services.Where(x => !x.IsDeleted).Select(s => new TuitionFeesServiceByGradeIdDto
                     {
-                        Name = lang == "en" ? (s.NameEn ?? "") : (s.NameAr ?? ""),
+                        Name = lang.Localize(s.NameAr ?? "", s.NameEn ?? ""),
                     }).ToList(),
 
                     Offers = new List<TuitionFeesOfferDto>() // هنعبيها بعدين
@@ -72,10 +71,10 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (entity == null)
-                return ResponseResult<GetTuitionFeesByGradeIdDto>.Error("NOT_FOUND");
+                return ResponseResult<GetTuitionFeesByGradeIdDto>.Error(_localizer["NOT_FOUND"]);
 
             var books = _unitOfWork.Repository<Domain.Entities.Books.Book>
-                ().GetAllAsNoTracking(x => x.BookGrade.GradeId == request.GradeId && 
+                ().GetAllAsNoTracking(x => x.BookGrade.GradeId == request.GradeId &&
                  (x.TotalQuantity - x.SoldQuantity) > 0)
                 .Select(x => new TuitionFeesBookDto()
                 {
@@ -114,7 +113,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                 .Select(o => new TuitionFeesOfferDto
                 {
                     Id = o.Id,
-                    Name = lang == "en" ? (o.NameEn ?? "") : (o.NameAr ?? ""),
+                    Name = lang.Localize(o.NameAr ?? "", o.NameEn ?? ""),
                     StartDate = o.StartDate,
                     EndDate = o.EndDate,
                     Amount = o.Amount,
@@ -124,7 +123,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId
                 })
                 .ToList();
 
-            return ResponseResult<GetTuitionFeesByGradeIdDto>.Success(entity, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetTuitionFeesByGradeIdDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

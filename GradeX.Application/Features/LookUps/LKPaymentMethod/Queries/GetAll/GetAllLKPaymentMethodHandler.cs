@@ -1,7 +1,8 @@
 ﻿
 namespace GradeX.Application.Features.LKPaymentMethods.Queries.GetAll
 {
-    public class GetAllLKPaymentMethodHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetAllLKPaymentMethodsQuery, ResponseResult<GetAllLKPaymentMethodDto>>
+    public class GetAllLKPaymentMethodHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<GetAllLKPaymentMethodsQuery, ResponseResult<GetAllLKPaymentMethodDto>>
     {
 
 
@@ -23,7 +24,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllLKPaymentMethodDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllLKPaymentMethodDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllLKPaymentMethodDto
@@ -35,7 +36,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllLKPaymentMethodDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllLKPaymentMethodDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

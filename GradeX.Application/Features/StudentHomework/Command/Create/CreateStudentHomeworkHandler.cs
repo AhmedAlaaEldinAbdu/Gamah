@@ -1,13 +1,10 @@
-﻿
-
-using GradeX.Application.Features.StudentHomework.Dto;
+﻿using GradeX.Application.Features.StudentHomework.Dto;
 using GradeX.Application.Features.StudentHomework.Query.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.StudentHomework.Command.Create
 {
-    public class CreateStudentHomeworkHandler(IUnitOfWork _unitOfWork, IWebHostEnvironment _hosting , IMediator _mediator) : 
+    public class CreateStudentHomeworkHandler(
+        IUnitOfWork _unitOfWork, IUploadService _uploadService, IMediator _mediator, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<CreateStudentHomeworkCommand, ResponseResult<StudentHomeworkDto>>
     {
         public async Task<ResponseResult<StudentHomeworkDto>> Handle(CreateStudentHomeworkCommand request, CancellationToken cancellationToken)
@@ -17,17 +14,13 @@ namespace GradeX.Application.Features.StudentHomework.Command.Create
             entity.SchoolBrancheId = request.Dto.SchoolBrancheId;
             entity.MaterialId = request.Dto.MaterialId;
 
-            if(request.Dto.Attachments != null)
+            if (request.Dto.Attachments != null)
             {
-                foreach(var attachment in request.Dto.Attachments)
+                foreach (var attachment in request.Dto.Attachments)
                 {
-                    var path = await Upload.UploadFileSmartAsync(
-                    attachment, _hosting, "StudentHomework/" + Guid.NewGuid() + "Attachments");
+                    var path = await _uploadService.UploadFileSmartAsync(
+                    attachment, "StudentHomework/" + Guid.NewGuid() + "Attachments");
 
-                    if (path == "نوع الملف غير مسموح." || path == "حجم الملف كبير." || path == "الملف فارغ.")
-                    {
-                        return ResponseResult<StudentHomeworkDto>.Error(path);
-                    }
                     entity.Attachments.Add(new Domain.Entities.Students.StudentHomework.StudentHomeworkAttachment()
                     {
                         FileName = attachment.FileName,
@@ -42,7 +35,7 @@ namespace GradeX.Application.Features.StudentHomework.Command.Create
 
             var dto = await _mediator.Send(new GetStudentHomeworkByIdQuery { Id = entity.Id });
 
-            return ResponseResult<StudentHomeworkDto>.Success(dto.Data, "ADDED_SUCCESSFULY");
+            return ResponseResult<StudentHomeworkDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

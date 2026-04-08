@@ -4,7 +4,8 @@
 
 }
 
-public class GetAllCountriesHandler(IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<GetAllCountriesQuery, ResponseResult<List<CountriesDto>>>
+public class GetAllCountriesHandler(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
+    : IRequestHandler<GetAllCountriesQuery, ResponseResult<List<CountriesDto>>>
 {
 
     public async Task<ResponseResult<List<CountriesDto>>> Handle(GetAllCountriesQuery request, CancellationToken cancellationToken)
@@ -37,7 +38,7 @@ public class GetAllCountriesHandler(IUnitOfWork unitOfWork, IMapper mapper) : IR
 
 
             if (countries == null || !countries.Any())
-                return ResponseResult<List<CountriesDto>>.Error("NO_COUNTRY_FOUND");
+                return ResponseResult<List<CountriesDto>>.Error(_localizer["NOT_FOUND"]);
 
             return ResponseResult<List<CountriesDto>>.Success(countries, "");
         }

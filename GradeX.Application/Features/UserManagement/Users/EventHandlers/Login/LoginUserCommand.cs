@@ -64,7 +64,8 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
                 {
                     Success = true,
                     Message = "Login successful.",
-                    Token = token
+                    Token = token,
+                    SchoolBrancheId=user.SchoolBrancheId
                 };
             }
             catch (Exception ex)

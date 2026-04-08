@@ -1,12 +1,12 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
-using GradeX.Application.Helpers.UploadHelper;
 
 namespace GradeX.Application.Features.Teachers.Query.GetById
 {
     public class GetTeacherByIdMobileHandler(
         IUnitOfWork unitOfWork,
-        UrlHelperService _urlHelperService)
+        UrlHelperService _urlHelperService, ICurrentLanguage _currentLanguage,
+        ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetTeacherByIdMobileQuery, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
@@ -15,10 +15,12 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
         {
             try
             {
-                var lang = request.Language?.ToLower() ?? "ar";
+                var userId = _currentUser.Id.ToString();
+
+                var lang = _currentLanguage.Language;
 
                 var entity = unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
-                    .GetAllAsNoTracking(x => x.UserId == request.UserId)
+                    .GetAllAsNoTracking(x => x.UserId == userId)
                     .AsSplitQuery()
                     .Select(x => new GetTeacherByIdDto
                     {
@@ -28,27 +30,28 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         CountryCode = x.User.CountryCode ?? "",
                         PhoneNumber = x.User.PhoneNumber ?? "",
                         Email = x.User.Email ?? "",
+                        SchoolBranchId = x.SchoolBrancheId ?? Guid.Empty,
+                        SchoolBranchName = x.SchoolBranches == null ? "" : lang.Localize(x.SchoolBranches.School.NameAr ?? "", x.SchoolBranches.School.NameEn ?? ""),
                         appLanguage = x.User.appLanguage,
                         UserType = x.User.userType,
                         BuildingNumber = x.User.BuildingNumber,
                         CityId = x.User.CityId,
-                        CityName = x.User.City == null ? "" : (lang == "en" ? x.User.City.EnglishName : x.User.City.ArabicName),
+                        CityName = x.User.City == null ? "" : lang.Localize(x.User.City.ArabicName, x.User.City.EnglishName),
                         RegionId = x.User.RegionId,
-                        RegionName = x.User.Region == null ? "" : (lang == "en" ? x.User.Region.EnglishName : x.User.Region.ArabicName),
+                        RegionName = x.User.Region == null ? "" : lang.Localize(x.User.Region.ArabicName, x.User.Region.EnglishName),
                         LKCountryId = x.User.LKCountryId,
-                        CountryName = x.User.lKCountries == null ? "" : (lang == "en" ? x.User.lKCountries.EnglishName : x.User.lKCountries.ArabicName),
+                        CountryName = x.User.lKCountries == null ? "" : lang.Localize(x.User.lKCountries.ArabicName, x.User.lKCountries.EnglishName),
                         DistrictName = x.User.DistrictName ?? "",
                         Latitude = x.User.Latitude,
                         Longitude = x.User.Longitude,
                         LocationUrl = x.User.LocationUrl ?? null,
                         StreetName = x.User.StreetName,
                         PhoneNumberConfirmed = x.User.PhoneNumberConfirmed,
-                        Token = "",
                         PictureProfilePath = _urlHelperService.ToFullUrl(x.PictureProfilePath),
                         BerthDate = x.BerthDate,
                         Job = x.Job,
                         NationalityId = x.NationalityId,
-                        NationalityName = x.Nationality == null ? "" : (lang == "en" ? x.Nationality.EnglishName : x.Nationality.ArabicName),
+                        NationalityName = x.Nationality == null ? "" : lang.Localize(x.Nationality.ArabicName, x.Nationality.EnglishName),
                         Indrodaction = x.Indrodaction,
                         SocialStatus = x.SocialStatus,
                         IdentityType = x.IdentityType,
@@ -57,19 +60,19 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         Materials = x.TeacherMaterials.Select(m => new GetTeacherMaterialDto
                         {
                             Materiald = m.MaterialId,
-                            MaterialName = m.Material == null ? "" : (lang == "en" ? m.Material.NameEn ?? "" : m.Material.Name ?? "")
+                            MaterialName = m.Material == null ? "" : lang.Localize(m.Material.Name, m.Material.NameEn)
                         }).ToList(),
                         // Qualifications
                         Qualifications = x.Qualifications.Select(q => new GetTeacherLkQualificationDto
                         {
                             Id = q.Id,
                             LKQualificationId = q.LKQualificationId,
-                            QualificationName = lang == "en" ? q.LKQualification.EnglishName ?? "" : q.LKQualification.ArabicName ?? "",
+                            QualificationName = lang.Localize(q.LKQualification.ArabicName ?? "", q.LKQualification.EnglishName ?? ""),
                             GraduationYear = q.GraduationYear,
                             CountryUniversityId = q.CountryUniversityId ?? Guid.Empty,
-                            CountryUniversityName = q.CountryUniversityId == null ? "" : (lang == "en" ? q.LKCountriesUniversity.EnglishName ?? "" : q.LKCountriesUniversity.ArabicName ?? ""),
+                            CountryUniversityName = q.CountryUniversityId == null ? "" : lang.Localize(q.LKCountriesUniversity.ArabicName, q.LKCountriesUniversity.EnglishName),
                             LKUniversityId = q.LKUniversityId ?? Guid.Empty,
-                            UniversityName = q.LKUniversity == null ? "" : (lang == "en" ? q.LKUniversity.EnglishName ?? "" : q.LKUniversity.ArabicName ?? ""),
+                            UniversityName = q.LKUniversity == null ? "" : lang.Localize(q.LKUniversity.ArabicName, q.LKUniversity.EnglishName),
                             College = q.College ?? "",
                             Specialty = q.Specialty ?? "",
                             QualificationStudyType = q.QualificationStudyType,
@@ -81,10 +84,10 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         {
                             Id = e.Id,
                             LKTeacherLevelId = e.LKTeacherLevelId,
-                            TeacherLevelName = e.LKTeacherLevel == null ? "" : (lang == "en" ? e.LKTeacherLevel.EnglishName : e.LKTeacherLevel.EnglishName),
+                            TeacherLevelName = e.LKTeacherLevel == null ? "" : lang.Localize(e.LKTeacherLevel.ArabicName, e.LKTeacherLevel.EnglishName),
                             SchoolName = e.SchoolName ?? "",
                             AcademicSubSystemId = e.AcademicSubSystemId,
-                            AcademicSubSystemName = e.AcademicSubSystem == null ? "" : (lang == "en" ? e.AcademicSubSystem.NameEn : e.AcademicSubSystem.NameAr),
+                            AcademicSubSystemName = e.AcademicSubSystem == null ? "" : lang.Localize(e.AcademicSubSystem.NameAr, e.AcademicSubSystem.NameEn),
                             StartDate = e.StartDate,
                             EndDate = e.IsPresent ? null : e.EndDate,
                             IsPresent = e.IsPresent,
@@ -92,7 +95,7 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                             {
                                 Id = s.Id,
                                 LKSchoolStageId = s.LKSchoolStageId,
-                                StageName = s.LKSchoolStage == null ? "" : (lang == "en" ? s.LKSchoolStage.EnglishName : s.LKSchoolStage.ArabicName)
+                                StageName = s.LKSchoolStage == null ? "" : lang.Localize(s.LKSchoolStage.ArabicName, s.LKSchoolStage.EnglishName)
                             }).ToList(),
                             Attachments = e.ExperainceAttachments.Select(a => new GetTeacherExperienceAttachmentDto
                             {
@@ -106,9 +109,9 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         {
                             Id = l.Id,
                             LKLanguageId = l.LKLanguageId,
-                            LKLanguageName = l.LKLanguage == null ? "" : (lang == "en" ? l.LKLanguage.EnglishName : l.LKLanguage.ArabicName),
+                            LKLanguageName = l.LKLanguage == null ? "" : lang.Localize(l.LKLanguage.ArabicName, l.LKLanguage.EnglishName),
                             LKLanguageLevelId = l.LKLanguageLevelId,
-                            LKLanguageLevelName = l.LKLanguageLevel == null ? "" : (lang == "en" ? l.LKLanguageLevel.EnglishName : l.LKLanguageLevel.ArabicName)
+                            LKLanguageLevelName = l.LKLanguageLevel == null ? "" : lang.Localize(l.LKLanguageLevel.ArabicName, l.LKLanguageLevel.EnglishName)
                         }).ToList(),
 
                         // Courses
@@ -128,10 +131,10 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                     .FirstOrDefault();
 
                 if (entity == null)
-                    throw new NotFoundException("Teacher not found");
+                    throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
                 return TeacherResponseResult<GetTeacherByIdDto>
-                    .Success(entity, "RETRIEVED_SUCCESSFULLY");
+                    .Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception)
             {

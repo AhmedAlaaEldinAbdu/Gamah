@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Entities.Teachers;
-
-namespace GradeX.Domain.Entities.Education
+﻿namespace GradeX.Domain.Entities.Education
 {
     public class AcademicSubSystem : BaseAuditableEntity
     {
@@ -10,9 +8,5 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<Grade> Grades { get; set; } = new HashSet<Grade>();
         public virtual ICollection<Experaince> Experainces { get; set; } = new HashSet<Experaince>();
         public virtual ICollection<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; } = new HashSet<AcademicSubSystemSchool>();
-
-
-
-
     }
 }

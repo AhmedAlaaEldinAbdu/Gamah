@@ -1,5 +1,4 @@
 ﻿using Ardalis.Result;
-using GradeX.Domain.Enums;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
@@ -15,7 +14,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public string? Neighborhood { get; set; }
     }
 
-    public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork)
+    public class GetAllSchoolQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllSchoolQuery, Result<GetAllSchoolResponseDto>>
     {
         public async Task<Result<GetAllSchoolResponseDto>> Handle(GetAllSchoolQuery request, CancellationToken cancellationToken)
@@ -69,7 +68,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     Id = school.Id,
                     NameAr = school.NameAr,
                     NameEn = school.NameEn,
-                    AcademicSystemId = school.AcademicSystemSchools.Select(x=>x.AcademicSystemId).FirstOrDefault(),
+                    AcademicSystemId = school.AcademicSystemSchools.Select(x => x.AcademicSystemId).FirstOrDefault(),
                     FoundingDate = school.FoundingDate,
                     Description = school.Description ?? "",
                     Services = school.Services,
@@ -87,24 +86,21 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     {
                         Id = la.Id,
                         FileName = la.AttachmentName ?? la.FileName,
-                        FilePath = la.FileUrl,
-                        SchoolId = la.SchoolId
+                        FilePath = la.FileUrl
                     }).ToList(),
                     ApplicationFeaturesDto = school.SchoolApplicationFeatures.Select(af => new Dtos.GetAllApplicationFeaturesDto
                     {
                         Id = af.Id,
                         NameAr = af.LKApplicationFeature.ArabicName ?? "",
                         NameEn = af.LKApplicationFeature.EnglishName ?? "",
-                        LKApplicationFeatureId = af.LKApplicationFeatureId,
-                        SchoolId = af.SchoolId
+                        LKApplicationFeatureId = af.LKApplicationFeatureId
                     }).ToList(),
                     FinancialData = school.FinancialData != null ? new Dtos.GetAllFinancialDataDto
                     {
                         Id = school.FinancialData.Id,
                         BankName = school.FinancialData.BankName,
                         IBAN = school.FinancialData.IBAN,
-                        AccountNumber = school.FinancialData.AccountNumber,
-                        SchoolId = school.FinancialData.SchoolId
+                        AccountNumber = school.FinancialData.AccountNumber
                     } : null,
                     Email = school.Email,
                     WebSite = school.WebSite,
@@ -130,7 +126,11 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         buildingNumber = sb.buildingNumber,
                         ClassCount = sb.ClassCount,
                         SchoolSpace = sb.SchoolSpace,
-                        SchoolId = sb.SchoolId
+                        SchoolImageAttachments = sb.SchoolAttacments.Select(laf => new GetAllSchoolImageAttachmentDto
+                        {
+                            Id = laf.Id,
+                            AttachmentFile = laf.FileUrl
+                        }).ToList() ?? new List<GetAllSchoolImageAttachmentDto>(),
                     }).ToList(),
                     Facilities = school.Facilities.Select(f => new Dtos.GetAllFacilitiesDto
                     {
@@ -139,7 +139,6 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         EnglishName = f.EnglishName ?? "",
                         Description = f.Description ?? "",
                         ImageUrl = f.ImageUrl ?? "",
-                        SchoolId = f.SchoolId.Value,
                         LicensesAttachmentsFacilities = f.LicensesAttachmentsFacilities.Select(laf => new Dtos.GetAllLicensesAttachmentFacilitiesDto
                         {
                             Id = laf.Id,
@@ -152,7 +151,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 .ToListAsync(cancellationToken);
 
             if (schools == null || !schools.Any())
-                return Result.NotFound("NOT_FOUND");
+                return Result.NotFound(_localizer["NOT_FOUND"]);
 
             var response = new GetAllSchoolResponseDto
             {
@@ -163,7 +162,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 PageSize = request.PageSize
             };
 
-            return Result.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return Result.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

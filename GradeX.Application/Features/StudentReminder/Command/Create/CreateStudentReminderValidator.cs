@@ -1,12 +1,10 @@
-﻿using GradeX.Application.Features.StudentHomework.Command.Create;
-
-namespace GradeX.Application.Features.StudentReminder.Command.Create
+﻿namespace GradeX.Application.Features.StudentReminder.Command.Create
 {
     public class CreateStudentReminderValidator : AbstractValidator<CreateStudentReminderCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateStudentReminderValidator(IUnitOfWork unitOfWork)
+        public CreateStudentReminderValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 
@@ -17,7 +15,7 @@ namespace GradeX.Application.Features.StudentReminder.Command.Create
                   return await _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>()
                       .GetAllNoTracking()
                       .AnyAsync(s => s.Id == schoolId, cancellationToken: cancellation);
-              }).WithMessage("School branch not found.");
+              }).WithMessage(_localizer[_localizer["SCHOOL_BRANCH_NOT_FOUND"]]);
 
             RuleFor(x => x.Dto.StudentId)
              .MustAsync(async (studentId, cancellation) =>
@@ -26,17 +24,17 @@ namespace GradeX.Application.Features.StudentReminder.Command.Create
                  return await _unitOfWork.Repository<Domain.Entities.Students.Student>()
                      .GetAllNoTracking()
                      .AnyAsync(g => g.Id == studentId, cancellationToken: cancellation);
-             }).WithMessage("Student not found.");
+             }).WithMessage(_localizer["StudentNotFound"]);
 
             RuleFor(x => x.Dto.StartDate)
             .NotNull()
             .When(x => !x.Dto.IsPermanent)
-            .WithMessage("StartDateIsRequired");
+            .WithMessage(_localizer["StartDateRequired"]);
 
             RuleFor(x => x.Dto.EndDate)
             .NotNull()
             .When(x => !x.Dto.IsPermanent)
-            .WithMessage("EndDateIsRequired");
+            .WithMessage(_localizer["EndDateRequired"]);
 
             RuleFor(x => x)
                         .Must(x =>
@@ -45,7 +43,7 @@ namespace GradeX.Application.Features.StudentReminder.Command.Create
                              x.Dto.EndDate.HasValue &&
                              x.Dto.EndDate.Value.Date >= x.Dto.StartDate.Value.Date
                         )
-                        .WithMessage("EndDateMustBeGreaterThanOrEqualStartDate");
+                        .WithMessage(_localizer["EndDateMustBeGreaterThanOrEqualStartDate"]);
 
         }
     }

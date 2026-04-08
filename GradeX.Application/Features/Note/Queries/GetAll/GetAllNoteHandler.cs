@@ -1,7 +1,7 @@
 ﻿
 namespace GradeX.Application.Features.Notes.Queries.GetAll
 {
-    public class GetAllNoteHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser) : IRequestHandler<GetAllNotesQuery, ResponseResult<GetAllNoteDto>>
+    public class GetAllNoteHandler(IUnitOfWork _unitOfWork,ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllNotesQuery, ResponseResult<GetAllNoteDto>>
     {
 
 
@@ -32,7 +32,7 @@ namespace GradeX.Application.Features.Notes.Queries.GetAll
 
 
             if (!items.Any())
-                return ResponseResult<GetAllNoteDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllNoteDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllNoteDto
@@ -44,7 +44,7 @@ namespace GradeX.Application.Features.Notes.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllNoteDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllNoteDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 

@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.LookUps.Language.Queries.GetAll
 {
-    public class GetAllLanguagesQueryHandler(IUnitOfWork _unitOfWork) :
+    public class GetAllLanguagesQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetAllLanguagesQuery, ResponseResult<GetAllLanguagesDto>>
     {
         public async Task<ResponseResult<GetAllLanguagesDto>> Handle(GetAllLanguagesQuery request, CancellationToken cancellationToken)
@@ -20,7 +20,7 @@ namespace GradeX.Application.Features.LookUps.Language.Queries.GetAll
                         .ToList();
 
             if (!items.Any())
-                return ResponseResult<GetAllLanguagesDto>.Error("NOT_FOUND");
+                return ResponseResult<GetAllLanguagesDto>.Error(_localizer["NOT_FOUND"]);
 
 
             var response = new GetAllLanguagesDto
@@ -32,7 +32,7 @@ namespace GradeX.Application.Features.LookUps.Language.Queries.GetAll
                 PageSize = pagination.PageSize
             };
 
-            return ResponseResult<GetAllLanguagesDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetAllLanguagesDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

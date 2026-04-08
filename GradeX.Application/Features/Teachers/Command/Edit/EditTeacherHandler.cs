@@ -1,15 +1,13 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
-using GradeX.Application.Helpers.UploadHelper;
-using Microsoft.AspNetCore.Hosting;
 
 namespace GradeX.Application.Features.Teachers.Command.Edit
 {
     public class EditTeacherHandler(
         IUnitOfWork _unitOfWork,
         IMediator _mediator,
-        IWebHostEnvironment _hosting)
+        IUploadService _uploadService, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<EditTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
@@ -23,7 +21,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                 .FirstOrDefault();
 
             if (teacher == null)
-                throw new NotFoundException("Teacher not found");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             #region UserData
 
@@ -62,9 +60,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             if (request.PictureProfilePath != null)
             {
                 teacher.PictureProfilePath =
-                    await Upload.UploadFileSmartAsync(
+                    await _uploadService.UploadFileSmartAsync(
                         request.PictureProfilePath,
-                        _hosting,
                         "Teachers/Profile");
             }
 
@@ -75,18 +72,16 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             if (request.ResumeFile != null)
             {
                 teacher.ResumeFile =
-                    await Upload.UploadFileSmartAsync(
+                    await _uploadService.UploadFileSmartAsync(
                         request.ResumeFile,
-                        _hosting,
                         "Teachers/ResumeFile");
             }
 
             if (request.IntroVideo != null)
             {
                 teacher.IntroVideo =
-                    await Upload.UploadFileSmartAsync(
+                    await _uploadService.UploadFileSmartAsync(
                         request.IntroVideo,
-                        _hosting,
                         "Teachers/IntroVideos");
             }
 
@@ -156,9 +151,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
                         if (q.certificateUrl != null)
                         {
-                            var attachment = await Upload.UploadFileSmartAsync(
+                            var attachment = await _uploadService.UploadFileSmartAsync(
                                 q.certificateUrl,
-                                _hosting,
                                 "Teachers/Qualifications");
 
                             existing.certificateUrl = attachment;
@@ -178,9 +172,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                             Specialty = q.Specialty,
                             QualificationStudyType = q.QualificationStudyType,
                             certificateUrl = q.certificateUrl != null
-                                ? await Upload.UploadFileSmartAsync(
+                                ? await _uploadService.UploadFileSmartAsync(
                                     q.certificateUrl,
-                                    _hosting,
                                     "Teachers/Qualifications")
                                 : null
                         });
@@ -258,9 +251,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
                             if (att.File != null)
                             {
-                                var newFilePath = await Upload.UploadFileSmartAsync(
+                                var newFilePath = await _uploadService.UploadFileSmartAsync(
                                     att.File,
-                                    _hosting,
                                     "Teachers/Experiences");
 
                                 if (oldExpAttachments.Any(a => a.Id == att.Id))
@@ -313,9 +305,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                                 await attachmentRepo.AddAsync(new ExperainceAttachment
                                 {
                                     ExperainceId = newExperience.Id,
-                                    FilePath = await Upload.UploadFileSmartAsync(
+                                    FilePath = await _uploadService.UploadFileSmartAsync(
                                         att.File,
-                                        _hosting,
                                         "Teachers/Experiences")
                                 });
                             }
@@ -385,9 +376,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
 
                         if (courseDto.CertificateImage != null)
                         {
-                            var newFilePath = await Upload.UploadFileSmartAsync(
+                            var newFilePath = await _uploadService.UploadFileSmartAsync(
                                 courseDto.CertificateImage,
-                                _hosting,
                                 "Teachers/Courses");
 
                             existingCourse.CertificateImage = newFilePath;
@@ -403,9 +393,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                             StartDate = courseDto.StartDate,
                             EndDate = courseDto.EndDate,
                             CertificateImage = courseDto.CertificateImage != null && courseDto.CertificateImage.Length > 0
-                                ? await Upload.UploadFileSmartAsync(
+                                ? await _uploadService.UploadFileSmartAsync(
                                     courseDto.CertificateImage,
-                                    _hosting,
                                     "Teachers/Courses")
                                 : null
                         });
@@ -420,8 +409,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
-            var response = await _mediator.Send(new GetTeacherByIdMobileQuery { UserId = teacher.UserId });
-            return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, "UPDATED_SUCCESSFULY");
+            var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
+            return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, _localizer["UPDATED_SUCCESSFULY"]);
         }
     }
 }
