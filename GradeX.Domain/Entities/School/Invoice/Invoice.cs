@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Parents;
+﻿using GradeX.Domain.Entities.Customers;
+using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.Students;
 
 namespace GradeX.Domain.Entities.School.Invoice
@@ -7,6 +8,8 @@ namespace GradeX.Domain.Entities.School.Invoice
     {
         public Guid StudentId { get; set; }
         public virtual Student Student { get; set; }
+        public Guid CustomerId { get; set; }
+        public virtual Customer Customer { get; set; }
 
         public Guid SchoolBranchId { get; set; }
         public virtual SchoolBranches SchoolBranch { get; set; }
