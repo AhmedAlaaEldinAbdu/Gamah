@@ -1,5 +1,6 @@
 ﻿using GradeX.Domain.Entities;
 using GradeX.Domain.Entities.Attendance;
+using GradeX.Domain.Entities.Customers;
 using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps;
@@ -221,6 +222,8 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<DailyReportStudent> DailyReportStudents { get; set; }
     public DbSet<Notification> Notifications { get; set; }
     public DbSet<DeviceToken> DeviceTokens { get; set; }
+    public DbSet<Customer> Customers { get; set; }
+
 
 
 

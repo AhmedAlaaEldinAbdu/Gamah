@@ -1,5 +1,6 @@
 ﻿namespace GradeX.Domain.Enums;
 
+
 public enum Platform
 {
     Android = 1,
@@ -11,6 +12,12 @@ public enum NotificationTypes
     Read = 1,
     Unread = 2,
     All = 3
+}
+public enum CustomerType
+{
+    Company = 1,
+    Institution = 2,
+    Individual = 3
 }
 public enum NotificationSources
 {

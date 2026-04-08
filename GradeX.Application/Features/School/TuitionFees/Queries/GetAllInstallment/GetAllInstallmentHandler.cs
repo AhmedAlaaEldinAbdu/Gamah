@@ -13,6 +13,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAllInstallme
             request.Request.PageNumber, request.Request.PageSize, ref pagination)
                 .Select(x => new GetAllInstallmentDto()
                 {
+                    Id = x.Id,
                     Percentage = x.Percentage,
                     DueDate = x.DueDate,
                 })

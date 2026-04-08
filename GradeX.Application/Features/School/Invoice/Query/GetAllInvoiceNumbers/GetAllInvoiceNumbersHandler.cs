@@ -9,7 +9,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoiceNumbers
         public async Task<ResponseResult<GetAllInvoiceNumbersResponse>> Handle(GetAllInvoiceNumbersQuery request, CancellationToken cancellationToken)          
         {
             var pagination = new PaginationResultDto();
-            var list= _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>().GetAllAsNoTracking(x=> !x.IsDeleted , request.Request.PageNumber , request.Request.PageSize  , ref pagination)
+            var list= _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>()
+                .GetAllAsNoTracking(x=> x.SchoolBranchId == request.Request.SchoolBranchId , request.Request.PageNumber , request.Request.PageSize  , ref pagination)
                 .Select(x=> new GetAllInvoiceNumbersDto()
                 {
                     InvoiceId = x.Id,

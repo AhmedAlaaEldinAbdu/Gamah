@@ -18,7 +18,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools.Invoice
             builder.HasOne(la => la.Invoice)
                 .WithMany(t => t.Items)
                 .HasForeignKey(la => la.InvoiceId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.Restrict);
 
 
         }
