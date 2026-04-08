@@ -1,8 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Domain.Entities.RegistrationAdvertisements;
-using Microsoft.EntityFrameworkCore;
-
-namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
+﻿namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
 {
     public class UpdateRegistrationAdvertisementValidator : AbstractValidator<UpdateRegistrationAdvertisementCommand>
     {

@@ -1,8 +1,4 @@
-﻿
-
-using GradeX.Application.Features.LKQualifications.Commands.Create;
-
-namespace GradeX.Application.Features.LKTeacherLevels.Commands.Create
+﻿namespace GradeX.Application.Features.LKTeacherLevels.Commands.Create
 {
     public class CreateLKTeacherLevelValidator : AbstractValidator<CreateLKTeacherLevelCommand>
     {
@@ -10,11 +6,11 @@ namespace GradeX.Application.Features.LKTeacherLevels.Commands.Create
 
         public CreateLKTeacherLevelValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
-                _unitOfWork = unitOfWork;
-                RuleFor(x => x.Dto.ArabicName)
-        .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
-        .Matches(@"^[\u0600-\u06FF\s]+$")
-        .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
+            _unitOfWork = unitOfWork;
+            RuleFor(x => x.Dto.ArabicName)
+    .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+    .Matches(@"^[\u0600-\u06FF\s]+$")
+    .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.Dto.EnglishName)
                 .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])

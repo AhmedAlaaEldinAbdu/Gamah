@@ -1,9 +1,4 @@
-﻿
-
-using FluentValidation;
-using GradeX.Application.Features.LKLevels.Commands.Create;
-
-namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
+﻿namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
 {
     public class CreateLKPaymentMethodValidator : AbstractValidator<CreateLKPaymentMethodCommand>
     {
@@ -33,7 +28,7 @@ namespace GradeX.Application.Features.LKPaymentMethods.Commands.Create
 
             var entities = repository.GetAllNoTracking()
                 .Where(x => !x.IsDeleted)
-                .AsEnumerable(); 
+                .AsEnumerable();
 
             var duplicate = entities.FirstOrDefault(x =>
                 command.Dto.ArabicName == x.ArabicName || command.Dto.EnglishName == x.EnglishName);

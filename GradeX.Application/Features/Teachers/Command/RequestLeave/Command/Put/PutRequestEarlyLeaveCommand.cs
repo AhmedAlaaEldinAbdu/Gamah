@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
 
 namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
 {
-    public class PutRequestEarlyLeaveCommand : IRequest<TeacherResponseResult<bool>>
+    public class PutRequestEarlyLeaveCommand : IRequest<TeacherResponseResult<RequestEarlyLeaveDto>>
     {
         public Guid Id { get; set; }
         public Guid TeacherId { get; set; }
@@ -14,6 +14,5 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
 
         public string? Reason { get; set; }
         public IFormFile? Attachment { get; set; }
-        public string? AttachmentFile { get; set; }
     }
 }
