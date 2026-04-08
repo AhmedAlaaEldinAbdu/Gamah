@@ -1,8 +1,8 @@
 ﻿
 
-namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAllInstallmentPlan
+namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAllInstallment
 {
-    public class GetAllInstallmentPlanRequest
+    public class GetAllInstallmentRequest
     {
         public int PageNumber { get; set; }
         public int PageSize { get; set; }

@@ -4,7 +4,7 @@ using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.School.RegistrationAnouncement;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.Tasks;
 using GradeX.Domain.Entities.Teachers;
