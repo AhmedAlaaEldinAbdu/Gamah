@@ -56,6 +56,8 @@ namespace GradeX.Domain.Entities.School
 
         public virtual ICollection<Attendance.RequestEarlyLeave> RequestEarlyLeaves { get; set; } = new HashSet<Attendance.RequestEarlyLeave>();
         public virtual ICollection<SchoolAttacment> SchoolAttacments { get; set; } = new HashSet<SchoolAttacment>();
+        public virtual ICollection<Invoice.Invoice> Invoices { get; set; } = new List<Invoice.Invoice>();  // الفاوتير
+
 
         public virtual ICollection<RegistrationAnouncement> RegistrationAnouncement { get; set; } = new HashSet<RegistrationAnouncement>();
     }

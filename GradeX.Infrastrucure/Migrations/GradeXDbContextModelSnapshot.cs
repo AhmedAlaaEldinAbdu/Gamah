@@ -2480,7 +2480,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("TuitionFeesId")
+                    b.Property<Guid?>("TuitionFeesId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
@@ -2488,6 +2488,174 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("TuitionFeesId");
 
                     b.ToTable("InstallmentPlans", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.Invoice", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("GradeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("InstallmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("InstallmentPlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("InvoiceDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("InvoiceNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("NetAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("PaymentMethodId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PaymentType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ReceiptUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("SchoolBranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("TaxPercentage")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("TotalDiscount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GradeId");
+
+                    b.HasIndex("InstallmentId");
+
+                    b.HasIndex("InstallmentPlanId");
+
+                    b.HasIndex("PaymentMethodId");
+
+                    b.HasIndex("SchoolBranchId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("Invoices", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.InvoiceItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Discount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("InvoiceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceId");
+
+                    b.ToTable("InvoiceItems", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.InvoicePayment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InvoiceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("PaymentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("PaymentMethodId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceId");
+
+                    b.HasIndex("PaymentMethodId");
+
+                    b.ToTable("InvoicePayments", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisement", b =>
@@ -6731,10 +6899,87 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.School.TuitionFees", "TuitionFees")
                         .WithMany("InstallmentPlans")
                         .HasForeignKey("TuitionFeesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("TuitionFees");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.Invoice", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
+                        .WithMany("Invoices")
+                        .HasForeignKey("GradeId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.School.Installment", "Installment")
+                        .WithMany("Invoices")
+                        .HasForeignKey("InstallmentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.School.InstallmentPlan", "InstallmentPlan")
+                        .WithMany("Invoices")
+                        .HasForeignKey("InstallmentPlanId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKPaymentMethod", "PaymentMethod")
+                        .WithMany("Invoices")
+                        .HasForeignKey("PaymentMethodId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranch")
+                        .WithMany("Invoices")
+                        .HasForeignKey("SchoolBranchId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("Invoices")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
+                    b.Navigation("Grade");
+
+                    b.Navigation("Installment");
+
+                    b.Navigation("InstallmentPlan");
+
+                    b.Navigation("PaymentMethod");
+
+                    b.Navigation("SchoolBranch");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.InvoiceItem", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.Invoice.Invoice", "Invoice")
+                        .WithMany("Items")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
+                    b.Navigation("Invoice");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.InvoicePayment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.Invoice.Invoice", "Invoice")
+                        .WithMany("Payments")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKPaymentMethod", "PaymentMethod")
+                        .WithMany("InVoicePayments")
+                        .HasForeignKey("PaymentMethodId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .IsRequired();
+
+                    b.Navigation("Invoice");
+
+                    b.Navigation("PaymentMethod");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisement", b =>
@@ -8159,6 +8404,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("DailyReports");
 
+                    b.Navigation("Invoices");
+
                     b.Navigation("Lessons");
 
                     b.Navigation("MaterialGrades");
@@ -8282,6 +8529,10 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKPaymentMethod", b =>
                 {
+                    b.Navigation("InVoicePayments");
+
+                    b.Navigation("Invoices");
+
                     b.Navigation("StudentApplications");
 
                     b.Navigation("TuitionFeesPaymentMethods");
@@ -8372,11 +8623,25 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Days");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Installment", b =>
+                {
+                    b.Navigation("Invoices");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.School.InstallmentPlan", b =>
                 {
                     b.Navigation("Installments");
 
+                    b.Navigation("Invoices");
+
                     b.Navigation("StudentApplications");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.Invoice", b =>
+                {
+                    b.Navigation("Items");
+
+                    b.Navigation("Payments");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.JobAdvertisement", b =>
@@ -8459,6 +8724,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Interviews");
 
+                    b.Navigation("Invoices");
+
                     b.Navigation("JobAdvertisement");
 
                     b.Navigation("Lessons");
@@ -8525,6 +8792,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Attendances");
 
                     b.Navigation("DailyReportStudents");
+
+                    b.Navigation("Invoices");
 
                     b.Navigation("LessonsStudent");
 

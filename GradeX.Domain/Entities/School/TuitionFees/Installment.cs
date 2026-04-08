@@ -10,6 +10,8 @@ namespace GradeX.Domain.Entities.School
 
             public Guid InstallmentPlanId { get; set; }
             public virtual InstallmentPlan InstallmentPlan { get; set; }
-        
+            public virtual ICollection<Invoice.Invoice> Invoices { get; set; } = new List<Invoice.Invoice>();  // الفاوتير
+
+
     }
 }

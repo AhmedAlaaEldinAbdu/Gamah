@@ -5,7 +5,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacherId
 {
-    public class GetAcademicCalendarByTeacherIdHandler(IUnitOfWork _unitOfWork) :
+    public class GetAcademicCalendarByTeacherIdHandler(IUnitOfWork _unitOfWork , IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetAcademicCalendarByTeacherIdQuery, TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>>
     {
         public async Task<TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>> Handle(
@@ -19,7 +19,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacher
                 .FirstOrDefault();
 
             if (teacher == null)
-                throw new NotFoundException("TEACHER_NOT_FOUND");
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             var gradeIds = teacher.TeacherAssignments.Select(x => x.GradeId).ToList();
             var branchId = teacher.SchoolBrancheId ?? Guid.Empty;
@@ -39,7 +39,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacher
                 }).FirstOrDefault();
 
             if (calendar == null)
-                return TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>.Success(null, "NO_DATA");
+                return TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>.Success(null, _localizer["NOT_FOUND"]);
 
             // ✅ لو فيه فترة جاية من الريكوست
             if (request.Request.StartDate != null && request.Request.EndDate != null)
@@ -106,7 +106,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacher
             }
 
             return TeacherResponseResult<GetAcademicCalendarByTeacherIdResponse>
-                .Success(calendar, "RETRIVED_SUCCESSFULLY");
+                .Success(calendar, _localizer["RETRIVED_SUCCESSFULLY"]);
         }
     }
 }

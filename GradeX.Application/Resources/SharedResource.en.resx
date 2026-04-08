@@ -1032,6 +1032,18 @@
   <data name="COUNTRY_NOT_SUPPORTED" xml:space="preserve">
     <value>Country not supported</value>
   </data>
+  <data name="INSTALLMENT_PLAN_NOT_FOUND" xml:space="preserve">
+    <value>Installment Plan Not Found</value>
+  </data>
+  <data name="INSTALLMENT_NOT_FOUND" xml:space="preserve">
+    <value>Installment Plan Not Found</value>
+  </data>
+  <data name="STUDENT_NOT_FOUND" xml:space="preserve">
+    <value>Student Not Found</value>
+  </data>
+  <data name="INVOICE_STATUS_NOT_DRAFT" xml:space="preserve">
+    <value>Invoice Status Not Draft</value>
+  </data>
   <data name="EndDateMustBeInFuture" xml:space="preserve">
     <value>End date must be in future</value>
   </data>

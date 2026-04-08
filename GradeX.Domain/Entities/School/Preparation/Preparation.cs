@@ -3,6 +3,7 @@ using GradeX.Domain.Entities.Books;
 
 namespace GradeX.Domain.Entities.School
 {
+    // التحضير
     public class Preparation : BaseAuditableEntity
     {
         public int? PreparationNumber { get; set; }

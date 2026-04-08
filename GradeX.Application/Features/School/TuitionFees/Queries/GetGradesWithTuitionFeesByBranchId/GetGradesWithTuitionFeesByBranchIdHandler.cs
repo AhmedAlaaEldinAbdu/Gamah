@@ -63,6 +63,7 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
 
                     TuitionFeesServicesDto = x.Services.Where(x => !x.IsDeleted).Select(s => new TuitionFeesServiceByGradeIdDto
                     {
+                        Id = s.Id,
                         Name = lang.Localize(s.NameAr ?? "", s.NameEn ?? "")
                     }).ToList(),
 

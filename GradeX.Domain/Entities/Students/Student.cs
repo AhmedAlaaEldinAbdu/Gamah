@@ -1,5 +1,8 @@
 ﻿using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.Invoice;
+using GradeX.Domain.Entities.School.Lesson;
+using GradeX.Domain.Entities.Tasks;
 
 namespace GradeX.Domain.Entities.Students
 {
@@ -50,6 +53,8 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<MessageStudents> MessageStudents { get; set; } = new HashSet<MessageStudents>();
         public virtual ICollection<NoteStudents> NoteStudents { get; set; } = new HashSet<NoteStudents>();
         public virtual ICollection<DailyReportStudent> DailyReportStudents { get; set; } = new List<DailyReportStudent>();
+        public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();  // الفاوتير
+
 
     }
 }

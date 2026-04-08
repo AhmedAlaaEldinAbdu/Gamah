@@ -8,6 +8,7 @@ using GradeX.Domain.Entities.Notifications;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School;
+using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
 using GradeX.Domain.Entities.Students;
@@ -82,6 +83,12 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public DbSet<RegistrationAnouncement> RegistrationAnnouncements { get; set; }
     public DbSet<RegistrationAnouncementGrade> RegistrationAnnouncementsGrade { get; set; }
+
+    #region Invoice 
+    public DbSet<Invoice> Invoices { get; set; }
+    public DbSet<InvoiceItem> InvoiceItems { get; set; }
+    public DbSet<InvoicePayment> InvoicePayments { get; set; }
+    #endregion
 
 
 
@@ -214,6 +221,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<DailyReportStudent> DailyReportStudents { get; set; }
     public DbSet<Notification> Notifications { get; set; }
     public DbSet<DeviceToken> DeviceTokens { get; set; }
+
 
 
 

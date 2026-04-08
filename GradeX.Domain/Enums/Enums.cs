@@ -488,3 +488,14 @@ public enum RegistrationAnouncementStatus
     Finished = 2, // منتهي
     Canceled = 3 // ملغي
 }
+public enum InvoicePaymentType
+{
+    Cash = 1,
+    Installment = 2
+}
+public enum InvoiceStatus
+{
+    Draft = 1 ,
+    Paid =2,
+    Cancelled=3
+}
