@@ -7,9 +7,11 @@ using GradeX.Application.Features.School.TuitionFees.Command.Update;
 using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.CalculationTuitionFees;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
+using GradeX.Application.Features.School.TuitionFees.Queries.GetAllInstallment;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetByGradeId;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetById;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTuitionFeesByBranchId;
+using GradeX.Application.Features.School.TuitionFees.Queries.GetInstallmentPlanByInstallmentId;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School
@@ -93,6 +95,27 @@ namespace GradeX.Controllers.School
         public async Task<IActionResult> Delete(Guid Id)
         {
             var result = await _mediator.Send(new DeleteTuitionFeesCommand(Id));
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? GetAllInstallment  
+        /// </summary>
+        [HttpGet("GetAllInstallments")]
+        public async Task<IActionResult> GetAllInstallment(Guid schoolBranchId,[FromQuery] GetAllInstallmentRequest dto)
+        {
+            var result = await _mediator.Send(new GetAllInstallmentQuery(dto , schoolBranchId));
+            return Ok(result);
+        }
+
+
+        /// <summary>
+        /// ?? Get  by ID
+        /// </summary>
+        [HttpGet("InstallmentPlanByInstallmentId{installmentId:guid}")]
+        public async Task<IActionResult> InstallmentPlanByInstallmentId(Guid installmentId)
+        {
+            var result = await _mediator.Send(new GetInstallmentPlanByInstallmentIdQuery(installmentId));
             return Ok(result);
         }
     }

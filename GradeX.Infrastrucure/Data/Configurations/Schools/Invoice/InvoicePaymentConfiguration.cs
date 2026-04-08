@@ -19,12 +19,12 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools.Invoice
             builder.HasOne(la => la.Invoice)
                 .WithMany(t => t.Payments)
                 .HasForeignKey(la => la.InvoiceId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(la => la.PaymentMethod)
                 .WithMany(t => t.InVoicePayments)
                 .HasForeignKey(la => la.PaymentMethodId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
