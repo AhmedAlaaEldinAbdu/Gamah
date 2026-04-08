@@ -1,11 +1,9 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.School.JobAdvertisment.Command.Create;
+﻿using GradeX.Application.Features.School.JobAdvertisment.Command.Create;
 using GradeX.Application.Features.School.JobAdvertisment.Command.Delete;
 using GradeX.Application.Features.School.JobAdvertisment.Command.Update;
 using GradeX.Application.Features.School.JobAdvertisment.Dto;
 using GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll;
 using GradeX.Application.Features.School.JobAdvertisment.Queries.GetById;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.School
 {

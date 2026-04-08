@@ -1044,4 +1044,13 @@
   <data name="INVOICE_STATUS_NOT_DRAFT" xml:space="preserve">
     <value>Invoice Status Not Draft</value>
   </data>
+  <data name="EndDateMustBeInFuture" xml:space="preserve">
+    <value>End date must be in future</value>
+  </data>
+  <data name="ID_REQUIRED" xml:space="preserve">
+    <value>Id required</value>
+  </data>
+  <data name="DUPLICATED_GRADES" xml:space="preserve">
+    <value>Duplicate grades</value>
+  </data>
 </root>

@@ -1,7 +1,4 @@
-﻿using FluentValidation;
-using GradeX.Domain.Entities.School;
-
-namespace GradeX.Application.Features.Notes.Commands.Create
+﻿namespace GradeX.Application.Features.Notes.Commands.Create
 {
     public class CreateNoteValidator : AbstractValidator<CreateNoteCommand>
     {

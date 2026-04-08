@@ -1,17 +1,15 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Dto;
+using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
 
 namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 {
-    public class PostRequestLeaveCommand : IRequest<TeacherResponseResult<bool>>
+    public class PostRequestLeaveCommand : IRequest<TeacherResponseResult<RequestEarlyLeaveDto>>
     {
-        public Guid TeacherId { get; set; }
-        public Guid SchoolBranchId { get; set; }
+        public PostRequestLeaveCommand(CreateRequestLeaveDto dto)
+        {
+            Dto = dto;
+        }
 
-        public DateTime Date { get; set; }
-        public TimeSpan FromTime { get; set; }
-        public TimeSpan ToTime { get; set; }
-
-        public string? Reason { get; set; }
-        public IFormFile? Attachment { get; set; }
+        public CreateRequestLeaveDto Dto { get; set; }
     }
 }

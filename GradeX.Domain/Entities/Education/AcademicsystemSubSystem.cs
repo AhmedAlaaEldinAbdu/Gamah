@@ -6,6 +6,5 @@
         public virtual AcademicSystem AcademicSystem { get; set; }
         public Guid AcademicSubSystemId { get; set; }
         public virtual AcademicSubSystem AcademicSubSystem { get; set; }
-
     }
 }

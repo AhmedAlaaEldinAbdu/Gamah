@@ -1,7 +1,4 @@
-﻿
-using GradeX.Domain.Entities.LookUps;
-
-namespace GradeX.Application.Features.Regions.Commands.Update
+﻿namespace GradeX.Application.Features.Regions.Commands.Update
 {
     public class UpdateRegionValidator : AbstractValidator<UpdateRegionCommand>
     {
@@ -32,10 +29,10 @@ namespace GradeX.Application.Features.Regions.Commands.Update
                 .NotEmpty().WithMessage(_localizer["ENGLISH_NAME_REQUIRED"])
                 .MaximumLength(100).WithMessage(_localizer["ENGLISH_NAME_MAX_LENGTH_100"])
                 .Matches(@"^[a-zA-Z\s]+$").WithMessage(_localizer["ENGLISH_NAME_MUST_BE_IN_ENGLISH"])
-                .MustAsync(async (Command,name, cancellation) =>
+                .MustAsync(async (Command, name, cancellation) =>
                 {
                     // التحقق من عدم تكرار الاسم الإنجليزي
-                    var exists = await _unitOfWork.LKRepository<Region>().ExistsAsync(c => c.EnglishName == name&&c.Id!= Command.Id);
+                    var exists = await _unitOfWork.LKRepository<Region>().ExistsAsync(c => c.EnglishName == name && c.Id != Command.Id);
                     return !exists;
                 })
                 .WithMessage(_localizer["ENGLISH_NAME_ALREADY_EXISTS"]);

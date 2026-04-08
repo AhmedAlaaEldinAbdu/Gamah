@@ -1044,4 +1044,13 @@
   <data name="INVOICE_STATUS_NOT_DRAFT" xml:space="preserve">
     <value>حالة الفاتورة ليست مسودة</value>
   </data>
+  <data name="EndDateMustBeInFuture" xml:space="preserve">
+    <value>يجب أن يكون تاريخ الانتهاء في المستقبل</value>
+  </data>
+  <data name="ID_REQUIRED" xml:space="preserve">
+    <value>المعرف مطلوب</value>
+  </data>
+  <data name="DUPLICATED_GRADES" xml:space="preserve">
+    <value>المراحل التعليمية مكررة</value>
+  </data>
 </root>

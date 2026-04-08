@@ -35,7 +35,12 @@ namespace GradeX.Application.Features.Students.Queries.GetById
                                 MotherCountryCode = x.MotherCountryCode,
                                 MotherNumber = x.MotherNumber,
                                 ParentId = x.ParentId,
-                                ProfilePicture = x.ProfilePicture
+                                ProfilePicture = x.ProfilePicture,
+                                ParentNationalId = x.ParentNationalId,
+                                HasAnotherNationality = x.HasAnotherNationality,
+                                NationalityId = x.NationalityId,
+                                StudentNationalId = x.StudentNationalId,
+                                Nationality = lang == "en" ? x.Nationality.EnglishName : x.Nationality.ArabicName
                             })
                             .FirstOrDefaultAsync(cancellationToken);
 

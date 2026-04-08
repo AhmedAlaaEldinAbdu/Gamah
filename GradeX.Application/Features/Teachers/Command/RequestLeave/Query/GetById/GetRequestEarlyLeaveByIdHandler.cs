@@ -21,6 +21,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetByI
                     Id = r.Id,
                     TeacherId = r.TeacherId,
                     SchoolBranchId = r.SchoolBranchId,
+                    AttendanceId = r.AttendanceId,
                     schoolName = lang.Localize(r.SchoolBranch.School.NameAr ?? "", r.SchoolBranch.School.NameEn ?? ""),
                     Reason = r.Reason ?? "",
                     Date = r.Date,

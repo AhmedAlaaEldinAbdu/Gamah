@@ -34,6 +34,7 @@ public class StudentApplicationDto
     public string? VaccinationCertificatePath { get; set; }
     public string? LastEducationCertificatePath { get; set; }
     public string? EditRequest {  get; set; }
+    public DateTime CreatedDate { get; set; }
     public StudentParentDto ParentInfo { get; set; }
 
 

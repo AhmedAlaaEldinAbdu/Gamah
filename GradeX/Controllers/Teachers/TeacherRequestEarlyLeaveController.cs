@@ -1,5 +1,6 @@
 ﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Delete;
+using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Dto;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetAll;
@@ -29,9 +30,9 @@ namespace GradeX.Controllers.Teachers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Post([FromForm] PostRequestLeaveCommand dto)
+        public async Task<IActionResult> Post([FromForm] CreateRequestLeaveDto dto)
         {
-            var result = await _mediator.Send(dto);
+            var result = await _mediator.Send(new PostRequestLeaveCommand(dto));
             return Ok(result);
         }
 
