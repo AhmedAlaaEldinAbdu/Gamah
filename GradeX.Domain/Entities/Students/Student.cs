@@ -1,9 +1,5 @@
 ﻿using GradeX.Domain.Entities.DailyReports;
-using GradeX.Domain.Entities.Messages;
-using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.Parents;
-using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.Tasks;
 
 namespace GradeX.Domain.Entities.Students
 {
@@ -23,6 +19,11 @@ namespace GradeX.Domain.Entities.Students
         public string? EmergencyNumber { get; set; }
         public string? EmergencyCountryCode { get; set; }
         public string? ProfilePicture { get; set; }
+        public string? ParentNationalId { get; set; }   // رقم هوية الأب
+        public string? StudentNationalId { get; set; }  // رقم هوية الطالب
+        public Guid? NationalityId { get; set; }
+        public virtual LKCountries? Nationality { get; set; }
+        public bool? HasAnotherNationality { get; set; } // هل يمتلك جنسية أخرى
         public Guid? SchoolBrancheId { get; set; }
         public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
         public Guid? GradeId { get; set; }

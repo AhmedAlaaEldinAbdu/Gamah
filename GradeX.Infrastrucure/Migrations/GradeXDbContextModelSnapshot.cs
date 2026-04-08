@@ -4016,6 +4016,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid?>("GradeId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool?>("HasAnotherNationality")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("HasDisability")
                         .HasColumnType("bit");
 
@@ -4039,8 +4042,14 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<Guid?>("NationalityId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("ParentId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ParentNationalId")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ProfilePicture")
                         .HasMaxLength(255)
@@ -4054,6 +4063,9 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<string>("StudentNationalId")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ThirdName")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -4066,6 +4078,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("GradeId");
 
                     b.HasIndex("LKCountryId");
+
+                    b.HasIndex("NationalityId");
 
                     b.HasIndex("ParentId");
 
@@ -7295,6 +7309,11 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "Nationality")
+                        .WithMany("StudentsByNationality")
+                        .HasForeignKey("NationalityId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("GradeX.Domain.Entities.Parents.Parent", "Parent")
                         .WithMany("Students")
                         .HasForeignKey("ParentId")
@@ -7309,6 +7328,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Classroom");
 
                     b.Navigation("Grade");
+
+                    b.Navigation("Nationality");
 
                     b.Navigation("Parent");
 
@@ -8223,6 +8244,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("SchoolBranches");
 
                     b.Navigation("Students");
+
+                    b.Navigation("StudentsByNationality");
 
                     b.Navigation("Teachers");
 

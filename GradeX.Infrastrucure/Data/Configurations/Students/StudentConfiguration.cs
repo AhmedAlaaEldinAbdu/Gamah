@@ -63,6 +63,10 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
                    .WithMany(s => s.Students)
                    .HasForeignKey(s => s.LKCountryId)
                    .OnDelete(DeleteBehavior.Restrict);
+            builder.HasOne(s => s.Nationality)
+                     .WithMany(s => s.StudentsByNationality)
+                     .HasForeignKey(s => s.NationalityId)
+                     .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(s => s.SchoolBranches)
                    .WithMany(s => s.Students)
