@@ -1,29 +1,25 @@
-﻿
-using FluentValidation;
-using GradeX.Application.Features.LKLevels.Commands.Update;
-
-namespace GradeX.Application.Features.LKPaymentMethods.Commands.Update
+﻿namespace GradeX.Application.Features.LKPaymentMethods.Commands.Update
 {
     public class UpdateLKPaymentMethodValidator : AbstractValidator<UpdateLKPaymentMethodCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateLKPaymentMethodValidator(IUnitOfWork unitOfWork)
+        public UpdateLKPaymentMethodValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
             RuleFor(x => x.Dto.ArabicName)
-               .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+               .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
                .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage("NAME_MUST_BE_ARABIC");
+               .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.Dto.EnglishName)
-                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
+                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
                 .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage("NAME_MUST_BE_ENGLISH");
+                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)
-                .WithMessage("The combination of NameAr and NameEn must be unique.");
+                .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
         }
         private bool IsUniqueNameCombination(UpdateLKPaymentMethodCommand command)
         {
@@ -39,14 +35,5 @@ namespace GradeX.Application.Features.LKPaymentMethods.Commands.Update
 
             return !exists;
         }
-
-
-
-
-
     }
-
-
-
-    
 }
