@@ -1,0 +1,76 @@
+﻿
+
+
+namespace GradeX.Application.Features.School.Invoice.Command.Create
+{
+    public class CreateInvoiceHandler (IUnitOfWork _unitOfWork , IStringLocalizer<SharedResource> _localizer)
+        : IRequestHandler<CreateInvoiceCommand, ResponseResult<CreateInvoiceResponse>>
+    {
+        public async Task<ResponseResult<CreateInvoiceResponse>> Handle(CreateInvoiceCommand request, CancellationToken cancellationToken)
+        {
+            var student = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.Request.StudentId).FirstOrDefault();
+            var dto = request.Request;
+            var entity = new Domain.Entities.School.Invoice.Invoice();
+
+            var lastInvoiceNumber = _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>()
+                .GetAllAsNoTracking(x=> !x.IsDeleted)
+                .OrderByDescending(x => x.Created) // أو حسب الـ Id
+                .Select(x => x.InvoiceNumber)
+                .FirstOrDefault();
+
+            int nextNumber = 1;
+
+            if (!string.IsNullOrEmpty(lastInvoiceNumber))
+            {
+                // نشيل الـ #
+                var numericPart = lastInvoiceNumber.Replace("#", "");
+
+                if (int.TryParse(numericPart, out int lastNumber))
+                {
+                    nextNumber = lastNumber + 1;
+                }
+            }
+
+            // نرجع نضيف #
+            var newInvoiceNumber = $"{nextNumber}#";
+
+            #region map
+            entity.StudentId = dto.StudentId;
+            entity.SchoolBranchId = dto.SchoolBranchId;
+            entity.TaxPercentage = dto.TaxPercentage;
+            entity.GradeId = student.GradeId;
+            entity.InstallmentId = dto.InstallmentId;
+            entity.InstallmentPlanId = dto.InstallmentPlanId;
+            entity.InvoiceNumber = newInvoiceNumber;
+            entity.PaymentMethodId = dto.PaymentMethodId;
+            entity.NetAmount = dto.NetAmount;
+            entity.TotalAmount = dto.TotalAmount;
+            entity.TotalDiscount = dto.TotalDiscount;
+            entity.InvoiceDate = dto.InvoiceDate;
+            entity.PaymentType = dto.PaymentType;
+            entity.Status = InvoiceStatus.Draft;
+
+            #endregion
+
+            #region items
+            if(dto.InvoiceItemDtos != null)
+            {
+                foreach(var item in dto.InvoiceItemDtos)
+                {
+                    entity.Items.Add(new Domain.Entities.School.Invoice.InvoiceItem()
+                    {
+                        Amount = item.Amount,
+                        Discount = item.Discount,
+                        Name = item.Name,
+                    });
+                }
+            }
+            #endregion
+            await _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>().AddAsync(entity);
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
+            return ResponseResult<CreateInvoiceResponse>.Success(new CreateInvoiceResponse() { InvoiceId = entity.Id }, _localizer["ADDED_SUCCESSFULY"]);
+        }
+    }
+}

@@ -1032,4 +1032,16 @@
   <data name="COUNTRY_NOT_SUPPORTED" xml:space="preserve">
     <value>الدولة غير مدعمة</value>
   </data>
+  <data name="INSTALLMENT_PLAN_NOT_FOUND" xml:space="preserve">
+    <value>خطة التقسيط غير موجودة</value>
+  </data>
+  <data name="INSTALLMENT_NOT_FOUND" xml:space="preserve">
+    <value>القسط غير موجود</value>
+  </data>
+  <data name="STUDENT_NOT_FOUND" xml:space="preserve">
+    <value>الطالب غير موجود</value>
+  </data>
+  <data name="INVOICE_STATUS_NOT_DRAFT" xml:space="preserve">
+    <value>حالة الفاتورة ليست مسودة</value>
+  </data>
 </root>
