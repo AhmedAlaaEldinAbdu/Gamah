@@ -1053,4 +1053,37 @@
   <data name="DUPLICATED_GRADES" xml:space="preserve">
     <value>Duplicate grades</value>
   </data>
+  <data name="AddedBefore" xml:space="preserve">
+    <value>Added before</value>
+  </data>
+  <data name="InvalidAttendanceStatusValue" xml:space="preserve">
+    <value>Invalid attendance status value</value>
+  </data>
+  <data name="DisabilityTypeIsRequiredIfHasDisabilityIsTrue" xml:space="preserve">
+    <value>Disability type is required if Have Disability is true</value>
+  </data>
+  <data name="HasDisabilityRequired" xml:space="preserve">
+    <value>Is disability field required</value>
+  </data>
+  <data name="PARENT_REQUIRED" xml:space="preserve">
+    <value>Parent required</value>
+  </data>
+  <data name="COUNTRY_REQUIRED" xml:space="preserve">
+    <value>Country required</value>
+  </data>
+  <data name="FOURTH_NAME_REQUIRED" xml:space="preserve">
+    <value>Fourth name required</value>
+  </data>
+  <data name="THIRD_NAME_REQUIRED" xml:space="preserve">
+    <value>Third name required</value>
+  </data>
+  <data name="SECOND_NAME_REQUIRED" xml:space="preserve">
+    <value>Second name required </value>
+  </data>
+  <data name="FIRST_NAME_REQUIRED" xml:space="preserve">
+    <value>First name required</value>
+  </data>
+  <data name="STUDENT_REQUIRED" xml:space="preserve">
+    <value>Student required</value>
+  </data>
 </root>

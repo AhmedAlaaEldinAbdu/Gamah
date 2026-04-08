@@ -1053,4 +1053,37 @@
   <data name="DUPLICATED_GRADES" xml:space="preserve">
     <value>المراحل التعليمية مكررة</value>
   </data>
+  <data name="AddedBefore" xml:space="preserve">
+    <value>أضيفت من قبل</value>
+  </data>
+  <data name="InvalidAttendanceStatusValue" xml:space="preserve">
+    <value>قيمة حالة الحضور غير صالحة</value>
+  </data>
+  <data name="DisabilityTypeIsRequiredIfHasDisabilityIsTrue" xml:space="preserve">
+    <value>يُشترط تحديد نوع الإعاقة إذا كانت حالة "لدي إعاقة" صحيحة.</value>
+  </data>
+  <data name="HasDisabilityRequired" xml:space="preserve">
+    <value>حقل تحديد حالة الإعاقة مطلوب</value>
+  </data>
+  <data name="PARENT_REQUIRED" xml:space="preserve">
+    <value>ولي الأمر مطلوب</value>
+  </data>
+  <data name="COUNTRY_REQUIRED" xml:space="preserve">
+    <value>البلد مطلوب</value>
+  </data>
+  <data name="FOURTH_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم الرابع مطلوب</value>
+  </data>
+  <data name="THIRD_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم الثالث مطلوب</value>
+  </data>
+  <data name="SECOND_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم الثاني مطلوب</value>
+  </data>
+  <data name="FIRST_NAME_REQUIRED" xml:space="preserve">
+    <value>الاسم الأول مطلوب </value>
+  </data>
+  <data name="STUDENT_REQUIRED" xml:space="preserve">
+    <value>الطالب مطلوب</value>
+  </data>
 </root>
