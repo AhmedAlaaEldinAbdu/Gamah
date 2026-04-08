@@ -1,4 +1,5 @@
 ﻿using GradeX.Application.Features.School.RegistrationAnouncement.Query.GetById;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Application.Features.School.RegistrationAnouncement.Command.Create
 {
@@ -22,7 +23,12 @@ namespace GradeX.Application.Features.School.RegistrationAnouncement.Command.Cre
                 StartDate = dto.StartDate,
                 EndDate = dto.EndDate,
                 RegistrationAnouncementStatus = RegistrationAnouncementStatus.Valid,
-                //Grades = grades
+                RegistrationAnouncementGrade = dto.GradeIds
+                .Select(gradeId => new RegistrationAnouncementGrade
+                {
+                    GradeId = gradeId
+                })
+                .ToList()
             };
 
             await _unitOfWork.Repository<Domain.Entities.School.RegistrationAnouncements.RegistrationAnouncement>()

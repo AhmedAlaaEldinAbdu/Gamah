@@ -1,13 +1,9 @@
-﻿
-
-using FluentValidation;
-
-namespace GradeX.Application.Features.School.Preparation.Command.Create
+﻿namespace GradeX.Application.Features.School.Preparation.Command.Create
 {
     public class CreatePreparationValidator : AbstractValidator<CreatePreparationCommand>
     {
         private readonly IUnitOfWork _unitOfWork;
-        public CreatePreparationValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer) 
+        public CreatePreparationValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
             RuleFor(s => s)

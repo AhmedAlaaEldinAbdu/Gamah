@@ -5,9 +5,8 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
     public class CreateAttendanceValidator : AbstractValidator<CreateAttendanceDto>
     {
         private readonly IUnitOfWork _unitOfWork;
-        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public CreateAttendanceValidator(IUnitOfWork unitOfWork)
+        public CreateAttendanceValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
 

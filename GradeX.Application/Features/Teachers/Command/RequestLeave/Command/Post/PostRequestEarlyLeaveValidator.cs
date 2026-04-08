@@ -6,13 +6,13 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICurrentUser _currentUser;
-        private readonly IStringLocalizer<SharedResource> _localizer;
-        public PostRequestLeaveValidator(IUnitOfWork unitOfWork, ICurrentUser currentUser)
+        public PostRequestLeaveValidator(IUnitOfWork unitOfWork, ICurrentUser currentUser,
+            IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
 
-            RuleFor(x => x.SchoolBranchId)
+            RuleFor(x => x.Dto.SchoolBranchId)
                 .MustAsync(async (id, ct) =>
                 {
                     var exists = await _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>()
@@ -32,8 +32,11 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
 
                     var today = DateTime.UtcNow.Date;
                     var attendance = await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>()
-                        .GetAllAsNoTracking(a => a.TeacherId == teacher.Id && a.Date == today)
+                        .GetAllAsNoTracking(a => a.TeacherId == teacher.Id && a.Date.Date == today)
                         .FirstOrDefaultAsync(ct);
+
+                    if (attendance == null)
+                        return true;
 
                     var existingLeave = await _unitOfWork.Repository<RequestEarlyLeave>()
                         .GetAllAsNoTracking(l => l.AttendanceId == attendance.Id)
@@ -44,7 +47,7 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post
                 .WithMessage(_localizer["YouAlreadySubmittedALeaveRequestForToday"]);
 
             RuleFor(x => x)
-                .Must(cmd => cmd.FromTime < cmd.ToTime)
+                .Must(cmd => cmd.Dto.FromTime < cmd.Dto.ToTime)
                 .WithMessage(_localizer["FromTimeMustBeEarlierThanToTime"]);
         }
     }
