@@ -4,6 +4,8 @@
     {
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        public List<Guid> GradeIds { get; set; } = new List<Guid>();
+        public Guid SchoolBranchId { get; set; }
+
+        public List<Guid> GradeIds { get; set; } = new();
     }
 }

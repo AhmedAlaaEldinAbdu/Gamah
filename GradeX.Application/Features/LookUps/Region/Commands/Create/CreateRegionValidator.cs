@@ -1,8 +1,4 @@
-﻿
-
-using GradeX.Domain.Entities.LookUps;
-
-namespace GradeX.Application.Features.Regions.Commands.Create
+﻿namespace GradeX.Application.Features.Regions.Commands.Create
 {
     public class CreateRegionValidator : AbstractValidator<CreateRegionCommand>
     {

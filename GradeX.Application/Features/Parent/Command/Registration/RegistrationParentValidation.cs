@@ -1,5 +1,4 @@
-﻿using GradeX.Domain.Entities.UserManagement;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.Parent.Command.Registration
 {
@@ -18,10 +17,10 @@ namespace GradeX.Application.Features.Parent.Command.Registration
 
             RuleFor(x => x.UserRegisterDto)
                 .NotNull().WithMessage(_localizer["USER_DATA_REQUIRED"]);
-                    RuleFor(x => x.UserRegisterDto.CountryCode)
-            .NotEmpty().WithMessage(_localizer["COUNTRY_CODE_REQUIRED"])
-            .Matches(@"^\+\d{1,4}$").WithMessage(_localizer["COUNTRY_CODE_INVALID_FORMAT"])
-            .MaximumLength(5).WithMessage(_localizer["COUNTRY_CODE_MAX_LENGTH_5"]);
+            RuleFor(x => x.UserRegisterDto.CountryCode)
+    .NotEmpty().WithMessage(_localizer["COUNTRY_CODE_REQUIRED"])
+    .Matches(@"^\+\d{1,4}$").WithMessage(_localizer["COUNTRY_CODE_INVALID_FORMAT"])
+    .MaximumLength(5).WithMessage(_localizer["COUNTRY_CODE_MAX_LENGTH_5"]);
 
             RuleFor(x => x.UserRegisterDto.FullName)
                 .NotEmpty().WithMessage(_localizer["FULL_NAME_REQUIRED"])
@@ -84,15 +83,15 @@ namespace GradeX.Application.Features.Parent.Command.Registration
         // ✅ Check if email is unique
         private async Task<bool> BeUniqueEmail(string email, CancellationToken cancellationToken)
         {
-     
+
             var exists = await _userManager.Users.Where(u => u.Email.ToLower() == email.ToLower()).FirstOrDefaultAsync();
             return exists == null;
         }
 
         // ✅ Check if phone is unique
-        private async Task<bool> BeUniquePhone(string phone,string CountryCode, CancellationToken cancellationToken)
+        private async Task<bool> BeUniquePhone(string phone, string CountryCode, CancellationToken cancellationToken)
         {
-            var exists = await _userManager.Users.Where(u => u.PhoneNumber == phone &&u.CountryCode==CountryCode).FirstOrDefaultAsync();
+            var exists = await _userManager.Users.Where(u => u.PhoneNumber == phone && u.CountryCode == CountryCode).FirstOrDefaultAsync();
             return exists == null;
         }
 

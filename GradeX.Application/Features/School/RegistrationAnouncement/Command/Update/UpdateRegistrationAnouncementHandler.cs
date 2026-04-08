@@ -7,15 +7,13 @@ namespace GradeX.Application.Features.School.RegistrationAnouncement.Command.Upd
         IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
         : IRequestHandler<UpdateRegistrationAnouncementCommand, ResponseResult<RegistrationAnouncementDto>>
     {
-        public async Task<ResponseResult<RegistrationAnouncementDto>> Handle(
-     UpdateRegistrationAnouncementCommand request,
-     CancellationToken cancellationToken)
+        public async Task<ResponseResult<RegistrationAnouncementDto>> Handle(UpdateRegistrationAnouncementCommand request, CancellationToken cancellationToken)
         {
             var dto = request.Dto;
 
             var entity = await _unitOfWork.Repository<Domain.Entities.School.RegistrationAnouncements.RegistrationAnouncement>()
                 .GetAllAsTracking(x => x.Id == dto.Id)
-             //   .Include(x => x.Grades)
+                .Include(x => x.RegistrationAnouncementGrade)
                 .FirstOrDefaultAsync(cancellationToken);
 
             if (entity == null)
@@ -23,42 +21,50 @@ namespace GradeX.Application.Features.School.RegistrationAnouncement.Command.Upd
 
             entity.StartDate = dto.StartDate;
             entity.EndDate = dto.EndDate;
+            entity.schoolBranchId = dto.SchoolBranchId;
             entity.RegistrationAnouncementStatus = RegistrationAnouncementStatus.Valid;
 
-            //var currentGradeIds = entity.Grades.Select(g => g.Id).ToList();
+            var newGradeIds = dto.GradeIds.Distinct().ToList();
 
-            //var newGradeIds = dto.GradeIds.Distinct().ToList();
+            var currentGradeIds = entity.RegistrationAnouncementGrade
+                .Select(x => x.GradeId)
+                .ToList();
 
-            //var gradesToRemove = entity.Grades
-            //    .Where(g => !newGradeIds.Contains(g.Id))
-            //    .ToList();
+            var gradesToRemove = entity.RegistrationAnouncementGrade
+                .Where(x => !newGradeIds.Contains(x.GradeId))
+                .ToList();
 
-            //foreach (var grade in gradesToRemove)
-            //{
-            //    await _unitOfWork.Repository<Domain.Entities.School.RegistrationAnouncement.RegistrationAnouncement>()
-            //        .DeleteRangeAsync(x=> x.Grades.Contains(grade));
-            //}
+            if (gradesToRemove.Any())
+            {
+               await _unitOfWork.Repository<Domain.Entities.School.RegistrationAnouncements.RegistrationAnouncementGrade>()
+                    .DeleteRangeAsync(gradesToRemove);
+            }
 
-            //// ✅ Grades to add (موجودة في request ومش في DB)
-            //var gradesToAddIds = newGradeIds
-            //    .Where(id => !currentGradeIds.Contains(id))
-            //    .ToList();
+            var gradesToAddIds = newGradeIds
+                .Where(id => !currentGradeIds.Contains(id))
+                .ToList();
 
-            //var gradesToAdd = await _unitOfWork.Repository<Grade>()
-            //    .GetAllAsNoTracking(g => gradesToAddIds.Contains(g.Id))
-            //    .ToListAsync(cancellationToken);
+            var newEntities = gradesToAddIds.Select(id => new Domain.Entities.School.RegistrationAnouncements.RegistrationAnouncementGrade
+            {
+                RegistrationAnouncementId = entity.Id,
+                GradeId = id
+            }).ToList();
 
-            //foreach (var grade in gradesToAdd)
-            //{
-            //    entity.Grades.Add(grade);
-            //}
+            if (newEntities.Any())
+            {
+                await _unitOfWork.Repository<Domain.Entities.School.RegistrationAnouncements.RegistrationAnouncementGrade>()
+                    .AddRangeAsync(newEntities);
+            }
+
+            await _unitOfWork.Repository<Domain.Entities.School.RegistrationAnouncements.RegistrationAnouncement>()
+                .UpdateAsync(entity);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(
-                 new GetRegistrationAnouncementByIdQuery { Id = entity.Id },
-                 cancellationToken);
+                new GetRegistrationAnouncementByIdQuery { Id = entity.Id },
+                cancellationToken);
 
             return ResponseResult<RegistrationAnouncementDto>.Success(result.Data, _localizer["UPDATED_SUCCESSFULLY"]);
         }

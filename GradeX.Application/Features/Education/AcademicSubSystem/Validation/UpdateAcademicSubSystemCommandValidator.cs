@@ -1,8 +1,4 @@
-﻿
-using FluentValidation;
-using GradeX.Application.Features.Education.AcademicSubSystem.Commands.UpdateAcademicSubSystem;
-using GradeX.Infrastructure.UnitOfWorks;
-using Microsoft.EntityFrameworkCore;
+﻿using GradeX.Application.Features.Education.AcademicSubSystem.Commands.UpdateAcademicSubSystem;
 
 namespace GradeX.Application.Features.Education.AcademicSubSystem.Validation
 {

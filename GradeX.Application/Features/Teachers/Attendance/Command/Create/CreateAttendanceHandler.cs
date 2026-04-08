@@ -8,14 +8,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.Create
     {
         public async Task<ResponseResult<AttendanceDto>> Handle(CreateAttendanceCommand request, CancellationToken cancellationToken)
         {
-            var validator = new CreateAttendanceValidator(_unitOfWork);
-            var validation = validator.Validate(request.dto);
-            if (!validation.IsValid)
-            {
-                var errorMessage = string.Join(", ", validation.Errors.Select(e => e.ErrorMessage));
-                return ResponseResult<AttendanceDto>.Error(errorMessage);
-            }
-
+            var validator = new CreateAttendanceValidator(_unitOfWork, _localizer);
             var entity = new Domain.Entities.Attendance.Attendance()
             {
                 TeacherId = request.dto.TeacherId,
