@@ -4,38 +4,38 @@
     {
         private readonly IUnitOfWork _unitOfWork;
 
-        public CreateStudentValidator(IUnitOfWork unitOfWork)
+        public CreateStudentValidator(IUnitOfWork unitOfWork, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
             RuleFor(x => x.Dto)
                 .NotNull()
-                .WithMessage("Student data is required.");
+                .WithMessage(_localizer["STUDENT_REQUIRED"]);
 
 
             RuleFor(x => x.Dto.FirstName)
-                .NotEmpty().WithMessage("First name is required.")
+                .NotEmpty().WithMessage(_localizer["FIRST_NAME_REQUIRED"])
                 .MaximumLength(50);
 
             RuleFor(x => x.Dto.SecondName)
-                .NotEmpty().WithMessage("Second name is required.")
+                .NotEmpty().WithMessage(_localizer["SECOND_NAME_REQUIRED"])
                 .MaximumLength(50);
 
             RuleFor(x => x.Dto.ThirdName)
-                .NotEmpty().WithMessage("Third name is required.")
+                .NotEmpty().WithMessage(_localizer["THIRD_NAME_REQUIRED"])
                 .MaximumLength(50);
 
             RuleFor(x => x.Dto.FourthName)
-                .NotEmpty().WithMessage("Fourth name is required.")
+                .NotEmpty().WithMessage(_localizer["FOURTH_NAME_REQUIRED"])
                 .MaximumLength(50);
 
             RuleFor(x => x.Dto.LKCountryId)
-                .NotEmpty().WithMessage("Country is required.")
+                .NotEmpty().WithMessage(_localizer["COUNTRY_REQUIRED"])
                 .MustAsync(async (countryId, cancellation) =>
                 {
                     return await _unitOfWork.LKRepository<LKCountries>()
                         .GetAllNoTracking()
                         .AnyAsync(c => c.Id == countryId, cancellationToken: cancellation);
-                }).WithMessage("Country not found.");
+                }).WithMessage(_localizer["COUNTRY_NOT_FOUND"]);
 
             RuleFor(x => x.Dto.SchoolBrancheId)
                 .MustAsync(async (schoolId, cancellation) =>
@@ -44,7 +44,7 @@
                     return await _unitOfWork.Repository<Domain.Entities.School.SchoolBranches>()
                         .GetAllNoTracking()
                         .AnyAsync(s => s.Id == schoolId, cancellationToken: cancellation);
-                }).WithMessage("School branch not found.");
+                }).WithMessage(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
 
             RuleFor(x => x.Dto.GradeId)
                 .MustAsync(async (gradeId, cancellation) =>
@@ -53,7 +53,7 @@
                     return await _unitOfWork.Repository<Grade>()
                         .GetAllNoTracking()
                         .AnyAsync(g => g.Id == gradeId, cancellationToken: cancellation);
-                }).WithMessage("Grade not found.");
+                }).WithMessage(_localizer["GRADE_NOT_FOUND"]);
             RuleFor(x => x.Dto.ClassroomId)
              .MustAsync(async (ClassroomId, cancellation) =>
              {
@@ -61,27 +61,27 @@
                  return await _unitOfWork.Repository<Classroom>()
                      .GetAllNoTracking()
                      .AnyAsync(g => g.Id == ClassroomId, cancellationToken: cancellation);
-             }).WithMessage("Classroom not found.");
+             }).WithMessage(_localizer["CLASSROOM_NOT_FOUND"]);
 
             RuleFor(x => x.Dto.DateOfBirth)
-                .NotEmpty().WithMessage("Date of birth is required.")
-                .LessThan(DateTime.Now).WithMessage("Date of birth must be in the past.");
+                .NotEmpty().WithMessage(_localizer["BIRTH_DATE_REQUIRED"])
+                .LessThan(DateTime.Now).WithMessage(_localizer["BirthDateMustBeinThePast"]);
 
             RuleFor(x => x.Dto.HasDisability)
-                .NotNull().WithMessage("HasDisability is required.");
+                .NotNull().WithMessage(_localizer["HasDisabilityRequired"]);
 
             RuleFor(x => x.Dto.DisabilityType)
                 .NotEmpty().When(x => x.Dto.HasDisability)
-                .WithMessage("Disability type is required if HasDisability is true.");
+                .WithMessage(_localizer["DisabilityTypeIsRequiredIfHasDisabilityIsTrue"]);
 
             RuleFor(x => x.Dto.ParentId)
-                .NotEmpty().WithMessage("Parent is required.")
+                .NotEmpty().WithMessage(_localizer["PARENT_REQUIRED"])
                 .MustAsync(async (parentId, cancellation) =>
                 {
                     return await _unitOfWork.Repository<Domain.Entities.Parents.Parent>()
                         .GetAllNoTracking()
                         .AnyAsync(p => p.Id == parentId, cancellationToken: cancellation);
-                }).WithMessage("Parent not found.");
+                }).WithMessage(_localizer["PARENT_NOT_FOUND"]);
         }
     }
 }
