@@ -1,0 +1,57 @@
+﻿
+namespace GradeX.Application.Features.Customers.Queries.GetAll
+{
+    public class GetAllCustomerHandler(IUnitOfWork _unitOfWork,ICurrentLanguage _currentLanguage, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetAllCustomersQuery, ResponseResult<GetAllCustomerDto>>
+    {
+
+
+        public async Task<ResponseResult<GetAllCustomerDto>> Handle(GetAllCustomersQuery request, CancellationToken cancellationToken)
+        {
+            var pagination = new PaginationResultDto();
+            var lang = _currentLanguage.Language;
+
+
+            var items = _unitOfWork.Repository<Customer>()
+                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                      .Select(x => new CustomerDto
+                      {
+                          Id = x.Id,
+                          Name = x.Name,
+                          StreetNo = x.StreetNo,
+                          AdditionalAreaCode = x.AdditionalAreaCode,
+                          AdditionalPhoneNumber = x.AdditionalPhoneNumber,
+                          AreaCode = x.AreaCode,
+                          BuldingNo = x.BuldingNo,
+                          CustomerType = x.CustomerType,
+                          Email=x.Email,
+                          LKCountryId= x.LKCountryId,
+                          NationalId= x.NationalId,
+                          Neighborhood=x.Neighborhood,
+                          RegionId= x.RegionId,
+                          PhoneNumber= x.PhoneNumber,
+                          lKCountries= lang.Localize(x.lKCountries.ArabicName,x.lKCountries.EnglishName),
+                          Region = lang.Localize(x.Region.ArabicName, x.Region.EnglishName)
+
+
+
+                      })
+                        .ToList();
+
+
+
+
+
+            var response = new GetAllCustomerDto
+            {
+                CustomerDto = items,
+                TotalItems = pagination.TotalItems,
+                TotalPages = pagination.TotalPages,
+                PageIndex = pagination.PageIndex,
+                PageSize = pagination.PageSize
+            };
+
+            return ResponseResult<GetAllCustomerDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
+        }
+    }
+
+}

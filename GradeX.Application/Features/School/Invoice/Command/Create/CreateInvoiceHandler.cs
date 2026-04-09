@@ -38,7 +38,7 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
             entity.StudentId = dto.StudentId;
             entity.SchoolBranchId = dto.SchoolBranchId;
             entity.TaxPercentage = dto.TaxPercentage;
-            entity.GradeId = student.GradeId;
+            entity.GradeId = student?.GradeId ?? null;
             entity.InstallmentId = dto.InstallmentId;
             entity.InstallmentPlanId = dto.InstallmentPlanId;
             entity.InvoiceNumber = newInvoiceNumber;

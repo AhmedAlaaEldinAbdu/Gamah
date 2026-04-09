@@ -14,21 +14,25 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools.Invoice
             // Primary Key
             builder.HasKey(la => la.Id);
 
-            // Relationships
+            builder.HasOne(la => la.Student)
+                 .WithMany(s => s.Invoices)
+                 .HasForeignKey(la => la.StudentId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(la => la.Customer)
+                .WithMany(s => s.Invoices)
+                .HasForeignKey(la => la.CustomerId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             builder.HasOne(la => la.SchoolBranch)
                 .WithMany(t => t.Invoices)
                 .HasForeignKey(la => la.SchoolBranchId)
-                .OnDelete(DeleteBehavior.SetNull);
-
-            builder.HasOne(la => la.Student)
-               .WithMany(s => s.Invoices)
-               .HasForeignKey(la => la.StudentId)
-               .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(la => la.PaymentMethod)
-            .WithMany(s => s.Invoices)
-            .HasForeignKey(la => la.PaymentMethodId)
-            .OnDelete(DeleteBehavior.SetNull);
+                .WithMany(s => s.Invoices)
+                .HasForeignKey(la => la.PaymentMethodId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasOne(la => la.Installment)
             .WithMany(s => s.Invoices)

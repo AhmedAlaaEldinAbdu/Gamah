@@ -11,6 +11,7 @@ namespace GradeX.Application.Common.Mapper
             ApplyMappingsFromAssembly(Assembly.GetExecutingAssembly());
             LeaveMapping();
             SystemSettingMapping();
+            CustomerMapping();
             CityMapping();
             RegionMapping();
             ClassroomMapping();

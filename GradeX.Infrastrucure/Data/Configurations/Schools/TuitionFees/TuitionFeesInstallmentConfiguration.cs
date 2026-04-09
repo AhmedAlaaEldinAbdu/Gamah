@@ -18,7 +18,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Schools.TuitionFees
             builder.HasOne(la => la.InstallmentPlan)
                .WithMany(f => f.Installments)
                .HasForeignKey(la => la.InstallmentPlanId)
-               .OnDelete(DeleteBehavior.Cascade);
+               .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
