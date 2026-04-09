@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GradeX.Infrastructure.Migrations
 {
     [DbContext(typeof(GradeXDbContext))]
-    [Migration("20260408214738_addcustomer")]
-    partial class addcustomer
+    [Migration("20260408234402_FixInvoic")]
+    partial class FixInvoic
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -2594,7 +2594,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("CustomerId")
+                    b.Property<Guid?>("CustomerId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("DueDate")
@@ -7004,7 +7004,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.School.InstallmentPlan", "InstallmentPlan")
                         .WithMany("Installments")
                         .HasForeignKey("InstallmentPlanId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("InstallmentPlan");
@@ -7025,8 +7025,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Customers.Customer", "Customer")
                         .WithMany("Invoices")
                         .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
                         .WithMany("Invoices")
@@ -7046,19 +7045,19 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKPaymentMethod", "PaymentMethod")
                         .WithMany("Invoices")
                         .HasForeignKey("PaymentMethodId")
-                        .OnDelete(DeleteBehavior.SetNull)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranch")
                         .WithMany("Invoices")
                         .HasForeignKey("SchoolBranchId")
-                        .OnDelete(DeleteBehavior.SetNull)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
                         .WithMany("Invoices")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.SetNull)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Customer");
@@ -7081,7 +7080,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.School.Invoice.Invoice", "Invoice")
                         .WithMany("Items")
                         .HasForeignKey("InvoiceId")
-                        .OnDelete(DeleteBehavior.SetNull)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Invoice");
@@ -7092,13 +7091,13 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.School.Invoice.Invoice", "Invoice")
                         .WithMany("Payments")
                         .HasForeignKey("InvoiceId")
-                        .OnDelete(DeleteBehavior.SetNull)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKPaymentMethod", "PaymentMethod")
                         .WithMany("InVoicePayments")
                         .HasForeignKey("PaymentMethodId")
-                        .OnDelete(DeleteBehavior.SetNull)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Invoice");
