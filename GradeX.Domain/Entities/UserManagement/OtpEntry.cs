@@ -6,6 +6,7 @@
         public string? CountryCode { get; set; }
         public string? phoneNumber { get; set; }
         public string Code { get; set; } = string.Empty;
+        public string Salt { get; set; }
         public bool IsUsed { get; set; } = false;
         public DateTime ExpiryTime { get; set; }
     }

@@ -1,6 +1,8 @@
 ﻿using Ardalis.Result;
+using GradeX.Application.Helpers.OtpHasherHelper;
 using GradeX.Application.Helpers.Services;
 using Microsoft.AspNetCore.Identity;
+using System.Security.Cryptography;
 
 namespace Services.SharedServices.Auth
 {
@@ -11,23 +13,29 @@ namespace Services.SharedServices.Auth
 
         public string GenerateOtp()
         {
-            var random = new Random();
-            return random.Next(100000, 999999).ToString();
+            var bytes = RandomNumberGenerator.GetBytes(4);
+            var number = BitConverter.ToUInt32(bytes, 0) % 1000000;
+            return number.ToString("D6");
         }
 
         public async Task<string> OtpForPhoneAsync(string phonenumber, string CountryCode)
         {
             //  var otp = GenerateOtp();
             var otp = "1234";
+
+            var salt = Guid.NewGuid().ToString();
+            var hashedOtp = OtpHasher.Hash(otp, salt);
+
             var otpEntry = new OtpEntry
             {
                 CountryCode = CountryCode,
                 phoneNumber = phonenumber,
-                Code = otp
+                Code = hashedOtp,
+                Salt = salt,
+                Created = DateTime.UtcNow,
+                ExpiryTime  = DateTime.UtcNow.AddSeconds(40),
+                IsUsed = false
             };
-            otpEntry.Created = DateTime.UtcNow;
-            otpEntry.ExpiryTime = DateTime.UtcNow.AddSeconds(40);
-            otpEntry.IsUsed = false;
 
             await _unitOfWork.Repository<OtpEntry>().AddAsync(otpEntry);
             await _unitOfWork.SaveChangesAsync();
@@ -38,14 +46,19 @@ namespace Services.SharedServices.Auth
         public async Task<string> OtpForEmailAsync(string Email)
         {
             var otp = "1234";
+
+            var salt = Guid.NewGuid().ToString();
+            var hashedOtp = OtpHasher.Hash(otp, salt);
+
             var otpEntry = new OtpEntry
             {
                 Email = Email,
-                Code = otp
+                Code = hashedOtp,
+                Salt = salt,
+                Created = DateTime.UtcNow,
+                ExpiryTime = DateTime.UtcNow.AddMinutes(10),
+                IsUsed = false
             };
-            otpEntry.Created = DateTime.UtcNow;
-            otpEntry.ExpiryTime = DateTime.UtcNow.AddMinutes(10);
-            otpEntry.IsUsed = false;
 
             await _unitOfWork.Repository<OtpEntry>().AddAsync(otpEntry);
             await _unitOfWork.SaveChangesAsync();
@@ -55,81 +68,79 @@ namespace Services.SharedServices.Auth
         }
         public async Task<Result<ApplicationUser>> OtpConsumptionAsync(string phone, string CountryCode, string otp)
         {
-            var allMatching = _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsNoTracking(e => e.phoneNumber == phone && e.CountryCode == CountryCode && !e.IsUsed && e.Code == otp);
-
-            var otpEntry = allMatching
+            var otpEntry = _unitOfWork.Repository<OtpEntry>()
+                .GetAllAsTracking(e =>
+                e.phoneNumber == phone &&
+                e.CountryCode == CountryCode &&
+                !e.IsUsed)
                 .OrderByDescending(e => e.Created)
-                .FirstOrDefault();
+                .FirstOrDefault(); 
 
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
                 return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
+
+            var hashedInput = OtpHasher.Hash(otp, otpEntry.Salt);
+
+            if (hashedInput != otpEntry.Code)
+                return Result.Error("OTP_INVALID_OR_EXPIRED");
+
             otpEntry.IsUsed = true;
-            var user = _userManager.Users.FirstOrDefault(x => x.PhoneNumber == phone && x.CountryCode == CountryCode);
+
+            var user = _userManager.Users.FirstOrDefault(x
+                => x.PhoneNumber == phone &&
+                x.CountryCode == CountryCode);
+
+            if (user == null)
+                return Result.Error("USER_NOT_FOUND");
+
             user.PhoneNumberConfirmed = true;
+
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
+
             return Result.Success(user);
         }
         public async Task<Result<ApplicationUser>> OtpEmailConsumptionAsync(string Email, string otp)
         {
-            var allMatching = _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsNoTracking(e => e.Email == Email && !e.IsUsed && e.Code == otp);
-
-            var otpEntry = allMatching
+            var otpEntry = _unitOfWork.Repository<OtpEntry>()
+                .GetAllAsTracking(e => e.Email == Email && !e.IsUsed)
                 .OrderByDescending(e => e.Created)
-                .FirstOrDefault();
-
+                .FirstOrDefault(); 
+                
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
                 return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
+
+            var hashedInput = OtpHasher.Hash(otp, otpEntry.Salt);
+
+            if (hashedInput != otpEntry.Code)
+                return Result.Error("OTP_INVALID_OR_EXPIRED");
+
             otpEntry.IsUsed = true;
+
             var user = _userManager.Users.FirstOrDefault(x => x.Email == Email);
+
+            if (user == null)
+                return Result.Error("USER_NOT_FOUND");
+
             user.EmailConfirmed = true;
+
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
+
             return Result.Success(user);
         }
-        public async Task DeleteOtpsAsync(string phone, string CountryCode)
-        {
-            var expiredOtps = _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsNoTracking(e => e.phoneNumber == phone && e.CountryCode == CountryCode)
-                .ToList();
-
-            if (expiredOtps.Any())
-            {
-
-                await _unitOfWork.Repository<OtpEntry>().DeleteRangeAsync(expiredOtps);
-            }
-            await _unitOfWork.SaveChangesAsync();
-            await _unitOfWork.CommitAsync();
-        }
-
         public async Task DeleteExpiredOtpsAsync()
         {
             var expiredOtps = _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsTracking(e => e.ExpiryTime <= DateTime.UtcNow)
+                .GetAllAsTracking(e => e.ExpiryTime <= DateTime.UtcNow && !e.IsUsed)
                 .ToList();
 
             await _unitOfWork.Repository<OtpEntry>().DeleteRangeAsync(expiredOtps);
 
-            await _unitOfWork.SaveChangesAsync();
-            await _unitOfWork.CommitAsync();
-        }
-        public async Task DeleteEmailOtpsAsync(string Email)
-        {
-            var expiredOtps = _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsNoTracking(e => e.Email == Email)
-                .ToList();
-
-            if (expiredOtps.Any())
-            {
-
-                await _unitOfWork.Repository<OtpEntry>().DeleteRangeAsync(expiredOtps);
-            }
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
         }
@@ -162,11 +173,11 @@ namespace Services.SharedServices.Auth
         public async Task<Result<ApplicationUser>> ResendEmailOtpAsync(string Email)
         {
             var user = _userManager.Users.FirstOrDefault(x => x.Email == Email);
+
             if (user == null)
                 return Result.Error("USER_NOT_FOUND");
 
-            var otp = "1234";
-            await OtpForEmailAsync(Email);
+            var otp = await OtpForEmailAsync(Email);
 
             var OtpDuration = _unitOfWork.Repository<SystemSetting>()
                 .GetAllNoTracking()

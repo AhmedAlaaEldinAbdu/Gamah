@@ -1,8 +1,5 @@
 ﻿using Ardalis.Result;
-using GradeX.Application.Helpers;
 using GradeX.Application.Helpers.Dto;
-using GradeX.Application.Helpers.Interface;
-using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 
 namespace Services.SharedServices.Auth
@@ -178,7 +175,7 @@ namespace Services.SharedServices.Auth
             return Result.Success(new VerifyForgetPasswordResponseDto
             {
                 ResetToken = resetToken,
-                UserId=user.Id
+                UserId = user.Id
             });
         }
     }
