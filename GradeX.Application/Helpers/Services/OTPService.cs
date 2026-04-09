@@ -56,7 +56,7 @@ namespace Services.SharedServices.Auth
                 Code = hashedOtp,
                 Salt = salt,
                 Created = DateTime.UtcNow,
-                ExpiryTime = DateTime.UtcNow.AddMinutes(10),
+                ExpiryTime = DateTime.UtcNow.AddMinutes(5),
                 IsUsed = false
             };
 
@@ -132,17 +132,6 @@ namespace Services.SharedServices.Auth
             await _unitOfWork.CommitAsync();
 
             return Result.Success(user);
-        }
-        public async Task DeleteExpiredOtpsAsync()
-        {
-            var expiredOtps = _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsTracking(e => e.ExpiryTime <= DateTime.UtcNow && !e.IsUsed)
-                .ToList();
-
-            await _unitOfWork.Repository<OtpEntry>().DeleteRangeAsync(expiredOtps);
-
-            await _unitOfWork.SaveChangesAsync();
-            await _unitOfWork.CommitAsync();
         }
         public async Task<Result<ApplicationUser>> ResendOtpAsync(string phone, string CountryCode)
         {
