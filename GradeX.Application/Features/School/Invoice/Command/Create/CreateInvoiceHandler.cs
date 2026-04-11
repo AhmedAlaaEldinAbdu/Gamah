@@ -1,12 +1,15 @@
 ﻿
 
 
+using GradeX.Application.Features.School.Invoice.Query.GetInvoiceById;
+using GradeX.Application.Features.School.Preparation.Query.GetById;
+
 namespace GradeX.Application.Features.School.Invoice.Command.Create
 {
-    public class CreateInvoiceHandler (IUnitOfWork _unitOfWork , IStringLocalizer<SharedResource> _localizer)
-        : IRequestHandler<CreateInvoiceCommand, ResponseResult<CreateInvoiceResponse>>
+    public class CreateInvoiceHandler (IUnitOfWork _unitOfWork , IStringLocalizer<SharedResource> _localizer , IMediator _mediator)
+        : IRequestHandler<CreateInvoiceCommand, ResponseResult<GetInvoiceByIdResponse>>
     {
-        public async Task<ResponseResult<CreateInvoiceResponse>> Handle(CreateInvoiceCommand request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<GetInvoiceByIdResponse>> Handle(CreateInvoiceCommand request, CancellationToken cancellationToken)
         {
             var student = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.Request.StudentId).FirstOrDefault();
             var dto = request.Request;
@@ -69,8 +72,8 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
             await _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
-
-            return ResponseResult<CreateInvoiceResponse>.Success(new CreateInvoiceResponse() { InvoiceId = entity.Id }, _localizer["ADDED_SUCCESSFULY"]);
+            var result = await _mediator.Send(new GetInvoiceByIdQuery(entity.Id));
+            return ResponseResult<GetInvoiceByIdResponse>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }
