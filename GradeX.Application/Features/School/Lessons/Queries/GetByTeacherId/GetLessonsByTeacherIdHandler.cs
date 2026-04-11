@@ -50,6 +50,13 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                     StartTime = x.StartTime,
                     EndTime = x.EndTime,
                     Date = x.Date,
+                    ClassworkFromPage = x.ClassworkFromPage,
+                    ClassworkToPage =x.ClassworkToPage,
+                    HomeworkFromPage = x.HomeworkFromPage,
+                    BookId = x.BookId,
+                    BookName = x.Book.Name,
+                    HomeworkToPage = x.HomeworkToPage,
+                    
                 })
                 .ToList();
 
