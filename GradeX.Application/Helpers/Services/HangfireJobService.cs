@@ -31,8 +31,9 @@ namespace GradeX.Application.Helpers.Services
             var now = DateTime.UtcNow;
 
             var expiredAnnouncements = _unitOfWork.Repository<RegistrationAnouncement>()
-                .GetAllAsTracking(x => x.EndDate < now &&
-                                       x.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid)
+                .GetAllAsTracking(x =>
+                x.EndDate < now &&
+                x.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid)
                 .ToList();
 
             if (expiredAnnouncements.Any())
