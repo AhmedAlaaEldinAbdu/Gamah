@@ -2,10 +2,12 @@
 using GradeX.Application.Features.School.Lessons.Command.Delete;
 using GradeX.Application.Features.School.Lessons.Command.DeleteMobile;
 using GradeX.Application.Features.School.Lessons.Command.Edit;
+using GradeX.Application.Features.School.Lessons.Command.EditMobile;
 using GradeX.Application.Features.School.Lessons.Command.Insert;
 using GradeX.Application.Features.School.Lessons.Dto;
 using GradeX.Application.Features.School.Lessons.Queries.GetAll;
 using GradeX.Application.Features.School.Lessons.Queries.GetById;
+using GradeX.Application.Features.School.Lessons.Queries.GetByIdMobile;
 using GradeX.Application.Features.School.Lessons.Queries.GetByStudentId;
 using GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId;
 using GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPreparation;
@@ -32,6 +34,16 @@ namespace GradeX.Controllers.School.Lessons
             var result = await _mediator.Send(command);
             return Ok(result);
         }
+        [HttpPut("mobile")]
+        public async Task<IActionResult> UpdateMobile(Guid Id , [FromForm] EditLessonMobileRequest dto)
+        {
+            var command = new EditLessonMobileCommand(Id,
+                dto
+            );
+
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
 
         [HttpDelete]
         public async Task<IActionResult> Delete(Guid Id)
@@ -52,6 +64,13 @@ namespace GradeX.Controllers.School.Lessons
             var result = await _mediator.Send(new GetLessonByIdQuery { Id = id });
             return Ok(result);
         }
+        [HttpGet("mobile/{id}")]
+        public async Task<IActionResult> GetByIdMobile(Guid id)
+        {
+            var result = await _mediator.Send(new GetLessonByIdMobileQuery(id));
+            return Ok(result);
+        }
+       
         [HttpGet]
         public async Task<IActionResult> Get([FromQuery] GetAlLessonQuery dto)
         {
