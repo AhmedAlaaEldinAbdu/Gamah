@@ -1,5 +1,6 @@
 ﻿using GradeX.Api.Controllers;
 using GradeX.Application.Features.School.Lessons.Command.Delete;
+using GradeX.Application.Features.School.Lessons.Command.DeleteMobile;
 using GradeX.Application.Features.School.Lessons.Command.Edit;
 using GradeX.Application.Features.School.Lessons.Command.Insert;
 using GradeX.Application.Features.School.Lessons.Dto;
@@ -38,6 +39,12 @@ namespace GradeX.Controllers.School.Lessons
             var result = await _mediator.Send(new DeleteLessonCommand { Id = Id });
             return Ok(result);
         }
+        [HttpDelete("mobile/{Id:guid}")]
+        public async Task<IActionResult> DeleteMobile(Guid Id)
+        {
+            var result = await _mediator.Send(new DeleteLessonMobileCommand(Id));
+            return Ok(result);
+        }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(Guid id)
@@ -72,5 +79,6 @@ namespace GradeX.Controllers.School.Lessons
             var result = await _mediator.Send(new GetLessonsWithPreparationQuery( dto , teacherId));
             return Ok(result);
         }
+       
     }
 }
