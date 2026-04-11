@@ -3168,6 +3168,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int?>("ClassworkFromPage")
                         .HasColumnType("int");
 
+                    b.Property<string>("ClassworkNote")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("ClassworkToPage")
                         .HasColumnType("int");
 
@@ -3196,6 +3199,12 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<int?>("HomeworkFromPage")
                         .HasColumnType("int");
+
+                    b.Property<string>("HomeworkName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HomeworkNote")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("HomeworkToPage")
                         .HasColumnType("int");
