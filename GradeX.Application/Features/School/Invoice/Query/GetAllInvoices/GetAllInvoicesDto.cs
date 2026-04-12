@@ -4,8 +4,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
     public class GetAllInvoicesDto
     {
         public Guid Id { get; set; }
-        public Guid StudentId { get; set; }
-        public string?  StudentName { get; set; }
+        public Guid? CustomerId { get; set; }
+        public string?  CustomerName { get; set; }
 
         // رقم الفاتورة 
         public string? InvoiceNumber { get; set; }

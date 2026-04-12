@@ -6,7 +6,7 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
 {
     public class CreateInvoiceRequest
     {
-        public Guid StudentId { get; set; }
+        public Guid CustomerId { get; set; }
 
         // المدرسة / الفرع
         public Guid SchoolBranchId { get; set; }
