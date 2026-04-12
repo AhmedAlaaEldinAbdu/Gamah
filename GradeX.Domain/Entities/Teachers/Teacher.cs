@@ -1,9 +1,4 @@
 ﻿using GradeX.Domain.Entities.DailyReports;
-using GradeX.Domain.Entities.Messages;
-using GradeX.Domain.Entities.Notes;
-using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.Students;
-using GradeX.Domain.Entities.UserManagement;
 
 namespace GradeX.Domain.Entities.Teachers
 {

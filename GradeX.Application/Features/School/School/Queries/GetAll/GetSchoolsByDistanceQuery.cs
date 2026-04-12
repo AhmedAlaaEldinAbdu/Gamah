@@ -1,10 +1,13 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using GradeX.Domain.Entities.Parents;
+using Microsoft.AspNetCore.Identity;
+using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
     public class GetSchoolsByDistanceQuery
         : IRequest<ResponseResult<GetAllSchooDistancelResponseDto>>
     {
+        public bool IsFavorite { get; set; }
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
         public double? Latitude { get; set; }
@@ -54,6 +57,24 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 }
                 #endregion
 
+                var parent = await _unitOfWork
+                .Repository<Domain.Entities.Parents.Parent>()
+                .GetAllAsNoTracking(t => t.UserId == _currentUser.Id.ToString())
+                .FirstOrDefaultAsync(cancellationToken);
+
+                if (parent == null)
+                    return ResponseResult<GetAllSchooDistancelResponseDto>.Error(_localizer["PARENT_NOT_FOUND"]);
+
+                var favorites = await _unitOfWork
+                .Repository<ParentFavoriteSchool>()
+                .GetAllAsNoTracking(f => f.ParentId == parent.Id)
+                .Select(f => new
+                {
+                    f.Id,
+                    f.SchoolBranchId
+                })
+                .ToListAsync(cancellationToken);
+
                 var distanceSetting = _unitOfWork
                 .Repository<Domain.Entities.SystemSetting>()
                 .GetAllAsNoTracking(x => true)
@@ -69,6 +90,16 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         b.School.SchoolStatus == SchoolStatus.Accept);
 
                 #region Filters
+                var favoriteBranchIds = favorites
+                .Select(f => f.SchoolBranchId)
+                .ToList();
+
+                if (request.IsFavorite == true)
+                {
+                    branchesQuery = branchesQuery
+                        .Where(j => favoriteBranchIds.Contains(j.Id));
+                }
+
                 if (request.AcademicSystemId.HasValue)
                     branchesQuery = branchesQuery
                         .Where(b => b.School.AcademicSystemSchools.Any(x => x.AcademicSystemId == request.AcademicSystemId));
@@ -121,6 +152,15 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         b.Region,
                         b.Street,
                         SchoolId = b.School.Id,
+                        AcademicSubSystems = b.School.AcademicSubSystemSchools
+                        .Select(x => new
+                        {
+                            Id = x.AcademicSubSystemId,
+                            Name = lang.Localize(
+                                x.AcademicSubSystem.NameAr ?? "",
+                                x.AcademicSubSystem.NameEn ?? "")
+                        })
+                        .ToList(),
                         SchoolName = lang.Localize(b.School.NameAr ?? "", b.School.NameEn ?? ""),
                         TuitionFee = b.TuitionFees
                         .OrderBy(tf => tf.TuitionAmount)
@@ -168,21 +208,36 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                 #endregion
 
                 #region Mapping Dto
-                var items = page.Select(x => new GetAllSchoolDistaneDto
+                var items = page.Select(x =>
                 {
-                    Id = x.Data.BranchId,
-                    NameBranch = x.Data.SchoolName,
-                    CodeSchoolCity = x.Data.CodeSchoolCity,
-                    City = x.Data.City,
-                    Neighborhood = x.Data.Neighborhood,
-                    Region = x.Data.Region,
-                    Street = x.Data.Street,
-                    Latitude = x.Data.Latitude,
-                    Longitude = x.Data.Longitude,
-                    Address = x.Data.Address,
-                    DistanceKm = x.DistanceKm,
-                    TuitionAmount = x.Data.TuitionFee,
-                    SchoolImageAttachments = x.Data.SchoolImageAttachments
+                    var favDict = favorites.ToDictionary(f => f.SchoolBranchId, f => f.Id);
+
+                    return new GetAllSchoolDistaneDto
+                    {
+                        IsFavorite = favDict.ContainsKey(x.Data.BranchId),
+                        FavoriteId = favDict.GetValueOrDefault(x.Data.BranchId),
+
+                        Id = x.Data.BranchId,
+                        NameBranch = x.Data.SchoolName,
+                        AcademicSubSystems = x.Data.AcademicSubSystems
+                            .Select(a => new GetAllSchooAcademicSubSystemDto
+                            {
+                                Id = a.Id,
+                                Name = a.Name
+                            }).ToList(),
+
+                        CodeSchoolCity = x.Data.CodeSchoolCity,
+                        City = x.Data.City,
+                        Neighborhood = x.Data.Neighborhood,
+                        Region = x.Data.Region,
+                        Street = x.Data.Street,
+                        Latitude = x.Data.Latitude,
+                        Longitude = x.Data.Longitude,
+                        Address = x.Data.Address,
+                        DistanceKm = x.DistanceKm,
+                        TuitionAmount = x.Data.TuitionFee,
+                        SchoolImageAttachments = x.Data.SchoolImageAttachments
+                    };
                 }).ToList();
                 #endregion
 

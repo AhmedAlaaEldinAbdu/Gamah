@@ -137,6 +137,14 @@
                         existingBranch.Latitude = branchDto.Latitude;
                         existingBranch.Longitude = branchDto.Longitude;
 
+                        if (branchDto.Logo != null)
+                        {
+                            existingBranch.Logo = await _uploadService.UploadImageAsync(
+                                branchDto.Logo,
+                                "School/Logo"
+                            );
+                        }
+
                         var oldAttachments = existingBranch.SchoolAttacments.ToList();
                         var dtoIds = branchDto.SchoolImageAttachmentsDto
                             .Where(a => a.Id.HasValue)
@@ -173,6 +181,7 @@
                             }
                             else
                             {
+
                                 var path = await _uploadService.UploadFileSmartAsync(
                                     imageDto.AttachmentFile,
                                     $"SchoolBranches/{branchDto.City}/Images/{Guid.NewGuid()}"
@@ -195,6 +204,16 @@
                         var randomNumber = new Random().Next(10, 99);
                         var codeSchoolCity = $"{countryCode}{cityCode}{year}{randomNumber}";
 
+                        string? logoPath = null;
+
+                        if (branchDto.Logo != null)
+                        {
+                            logoPath = await _uploadService.UploadImageAsync(
+                                branchDto.Logo,
+                                "School/Logo"
+                            );
+                        }
+
                         var newBranch = new SchoolBranches
                         {
                             LKCountryId = branchDto.LKCountryId,
@@ -210,7 +229,8 @@
                             SchoolSpace = branchDto.SchoolSpace,
                             Latitude = branchDto.Latitude,
                             Longitude = branchDto.Longitude,
-                            SchoolId = school.Id
+                            SchoolId = school.Id,
+                            Logo = logoPath
                         };
 
                         // رفع كل الصور الجديدة

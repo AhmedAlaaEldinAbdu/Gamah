@@ -1952,6 +1952,42 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("Parents", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Parents.ParentFavoriteSchool", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ParentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SchoolBranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("SchoolBranchId");
+
+                    b.ToTable("ParentFavoriteSchools");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisement", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3976,6 +4012,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<decimal?>("Latitude")
                         .HasColumnType("decimal(9,6)");
+
+                    b.Property<string>("Logo")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal?>("Longitude")
                         .HasColumnType("decimal(9,6)");
@@ -6848,6 +6887,25 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Parents.ParentFavoriteSchool", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Parents.Parent", "Parent")
+                        .WithMany("ParentFavoriteSchools")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranche")
+                        .WithMany("ParentFavoriteSchools")
+                        .HasForeignKey("SchoolBranchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Parent");
+
+                    b.Navigation("SchoolBranche");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisement", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
@@ -8756,6 +8814,8 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.Parent", b =>
                 {
+                    b.Navigation("ParentFavoriteSchools");
+
                     b.Navigation("RequestAppointments");
 
                     b.Navigation("Students");
@@ -8906,6 +8966,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Notes");
 
                     b.Navigation("Offers");
+
+                    b.Navigation("ParentFavoriteSchools");
 
                     b.Navigation("Preparations");
 

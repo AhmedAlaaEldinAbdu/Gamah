@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.School.RegistrationAnouncements;
+﻿using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Domain.Entities.School
 {
@@ -23,8 +24,12 @@ namespace GradeX.Domain.Entities.School
         // اوقات العمل
         public TimeSpan? WorkingHoursFrom { get; set; }
         public TimeSpan? WorkingHoursTo { get; set; }
+
+        public string? Logo { get; set; }
+
         public Guid SchoolId { get; set; }
         public virtual School School { get; set; }
+
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
         public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
         public virtual ICollection<ApplicationUser> Users { get; set; } = new List<ApplicationUser>();
@@ -60,5 +65,7 @@ namespace GradeX.Domain.Entities.School
 
 
         public virtual ICollection<RegistrationAnouncement> RegistrationAnouncement { get; set; } = new HashSet<RegistrationAnouncement>();
+
+        public virtual ICollection<ParentFavoriteSchool> ParentFavoriteSchools { get; set; } = new HashSet<ParentFavoriteSchool>();
     }
 }

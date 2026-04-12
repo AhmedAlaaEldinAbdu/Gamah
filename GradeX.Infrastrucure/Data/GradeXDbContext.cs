@@ -42,6 +42,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<RolePermission> RolePermissions { get; set; }
     public DbSet<OtpEntry> OtpEntry { get; set; }
     public DbSet<Parent> Parents { get; set; }
+    public DbSet<ParentFavoriteSchool> ParentFavoriteSchools { get; set; }
 
 
 
