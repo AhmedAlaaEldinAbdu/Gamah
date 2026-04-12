@@ -7,6 +7,7 @@ public class MessageDto
     public Guid? SchoolBranchesId { get; set; }
     public Guid? StudentId { get; set; }
     public string StudentName { get; set; }
+    public string StudentPicture { get; set; }
     public virtual List<MessageTeacherDto> Teachers { get; set; } = new List<MessageTeacherDto>();
     public virtual List<MessageAttachmentDto> Atachments { get; set; } = new List<MessageAttachmentDto>();
     public string message { get; set; }

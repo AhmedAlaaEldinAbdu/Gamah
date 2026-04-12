@@ -17,6 +17,7 @@ namespace GradeX.Application.Features.Messages.Queries.GetAll
                           SchoolBranchesId = x.SchoolBranchesId,
                           StudentId = x.StudentId,
                           StudentName = x.Student.FirstName + " " + x.Student.SecondName + " " + x.Student.ThirdName + " " + x.Student.FourthName,
+                          StudentPicture=x.Student.ProfilePicture,
                           message = x.message,
                           Teachers = x.MessageTeachers.Select(t => new MessageTeacherDto
                           {
