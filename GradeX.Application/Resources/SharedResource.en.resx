@@ -1086,4 +1086,7 @@
   <data name="STUDENT_REQUIRED" xml:space="preserve">
     <value>Student required</value>
   </data>
+  <data name="CUSTOMER_NOT_FOUND" xml:space="preserve">
+    <value>Customer Not Found</value>
+  </data>
 </root>
