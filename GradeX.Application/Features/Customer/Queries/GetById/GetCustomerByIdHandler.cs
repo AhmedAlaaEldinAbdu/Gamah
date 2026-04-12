@@ -30,7 +30,11 @@ namespace GradeX.Application.Features.Customers.Queries.GetById
                                 RegionId = x.RegionId,
                                 PhoneNumber = x.PhoneNumber,
                                 lKCountries = lang.Localize(x.lKCountries.ArabicName, x.lKCountries.EnglishName),
-                                Region = lang.Localize(x.Region.ArabicName, x.Region.EnglishName)
+                                Region = lang.Localize(x.Region.ArabicName, x.Region.EnglishName),
+                                GradeId = x.GradeId,
+                                GradeName = lang.Localize(x.Grade.NameAr, x.Grade.NameEn),
+                                ClassroomId = x.ClassroomId,
+                                ClassroomName = lang.Localize(x.Classroom.Name, x.Classroom.NameEn)
 
                             })
                             .FirstOrDefaultAsync(cancellationToken);

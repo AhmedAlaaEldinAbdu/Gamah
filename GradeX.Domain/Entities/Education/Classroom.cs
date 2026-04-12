@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities.Calendar;
+using GradeX.Domain.Entities.Customers;
 using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.Notes;
@@ -39,6 +40,7 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<PreparationClassRoom> PreparationClassRooms { get; set; }  // التحضير
         public virtual ICollection<SchoolTask> SchoolTasks { get; set; } = new HashSet<SchoolTask>();
         public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
+        public virtual ICollection<Customer> Customers { get; set; } = new HashSet<Customer>();
 
 
 
