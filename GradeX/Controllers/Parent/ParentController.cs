@@ -1,16 +1,14 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Parent.Command.ChangePasswoed;
+﻿using GradeX.Application.Features.Parent.Command.ChangePasswoed;
 using GradeX.Application.Features.Parent.Command.ConfiremOtp;
 using GradeX.Application.Features.Parent.Command.Login;
 using GradeX.Application.Features.Parent.Command.Registration;
 using GradeX.Application.Features.Parent.Command.ResendOtp;
 using GradeX.Application.Features.Parent.Command.ResetPassword;
 using GradeX.Application.Features.Parent.Command.Update;
+using GradeX.Application.Features.Parent.ParentFavoriteSchool.Command.Create;
+using GradeX.Application.Features.Parent.ParentFavoriteSchool.Command.Delete;
 using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers;
-using GradeX.Application.Helpers.Dto;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Parent
 {
@@ -79,5 +77,19 @@ namespace GradeX.Controllers.Parent
             return Ok(result);
         }
 
+
+        [HttpPost("LikeFavoriteSchoolBranch")]
+        public async Task<IActionResult> FavoriteSchoolBranch(CreateParentFavoriteSchoolCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpDelete("DisLikeFavoriteSchoolBranch")]
+        public async Task<IActionResult> FavoriteSchoolBranch([FromForm] DeleteParentFavoriteSchoolCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
     }
 }

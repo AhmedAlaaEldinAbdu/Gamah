@@ -1,11 +1,6 @@
 ﻿using GradeX.Domain.Entities.Parents;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GradeX.Infrastructure.Data.Configurations.Parents
 {
@@ -21,12 +16,9 @@ namespace GradeX.Infrastructure.Data.Configurations.Parents
                 .IsRequired();
 
             builder.HasOne(p => p.User)
-                .WithOne() 
+                .WithOne()
                 .HasForeignKey<Parent>(p => p.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
-
-
-
 
         }
     }
