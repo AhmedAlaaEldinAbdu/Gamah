@@ -2685,7 +2685,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("StudentId")
+                    b.Property<Guid?>("StudentId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal?>("TaxPercentage")
@@ -7145,11 +7145,9 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", null)
                         .WithMany("Invoices")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .HasForeignKey("StudentId");
 
                     b.Navigation("Customer");
 
@@ -7162,8 +7160,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("PaymentMethod");
 
                     b.Navigation("SchoolBranch");
-
-                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Invoice.InvoiceItem", b =>
