@@ -425,6 +425,9 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<Guid?>("ClassroomId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -438,6 +441,9 @@ namespace GradeX.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
+
+                    b.Property<Guid?>("GradeId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
@@ -479,7 +485,11 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ClassroomId");
+
                     b.HasIndex("Email");
+
+                    b.HasIndex("GradeId");
 
                     b.HasIndex("LKCountryId");
 
@@ -6393,6 +6403,16 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Customers.Customer", b =>
                 {
+                    b.HasOne("GradeX.Domain.Entities.Education.Classroom", "Classroom")
+                        .WithMany("Customers")
+                        .HasForeignKey("ClassroomId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("GradeX.Domain.Entities.Education.Grade", "Grade")
+                        .WithMany("Customers")
+                        .HasForeignKey("GradeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "lKCountries")
                         .WithMany("Customers")
                         .HasForeignKey("LKCountryId")
@@ -6404,6 +6424,10 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("RegionId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Classroom");
+
+                    b.Navigation("Grade");
 
                     b.Navigation("Region");
 
@@ -8514,6 +8538,8 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.Navigation("Classrooms");
 
+                    b.Navigation("Customers");
+
                     b.Navigation("DailyReports");
 
                     b.Navigation("Lessons");
@@ -8538,6 +8564,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("BookGrades");
 
                     b.Navigation("Classrooms");
+
+                    b.Navigation("Customers");
 
                     b.Navigation("DailyReports");
 

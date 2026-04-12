@@ -17,6 +17,11 @@ public class CustomerDto
     public string? BuldingNo { get; set; }
     public string? StreetNo { get; set; }
     public string? Neighborhood { get; set; }
+    public Guid? GradeId { get; set; }
+    public string?  GradeName { get; set; }
+    public Guid? ClassroomId { get; set; }
+    public string? ClassroomName { get; set; }
+
 
 }
 

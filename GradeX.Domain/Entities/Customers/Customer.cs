@@ -21,6 +21,10 @@ namespace GradeX.Domain.Entities.Customers
         public string? StreetNo { get; set; }
         public string? Neighborhood { get; set; }
         public virtual ICollection<Invoice> Invoices { get; set; } = new HashSet<Invoice>();
+        public Guid? GradeId { get; set; }
+        public virtual Grade? Grade { get; set; }
+        public Guid? ClassroomId { get; set; }
+        public virtual Classroom? Classroom { get; set; }
 
 
 

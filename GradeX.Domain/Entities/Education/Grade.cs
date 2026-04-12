@@ -1,14 +1,15 @@
 ﻿using GradeX.Domain.Entities.Books;
+using GradeX.Domain.Entities.Customers;
 using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Messages;
 using GradeX.Domain.Entities.Notes;
 using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.Tasks;
 using GradeX.Domain.Entities.Teachers;
-using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Domain.Entities.Education
 {
@@ -44,6 +45,8 @@ namespace GradeX.Domain.Entities.Education
         public virtual ICollection<AcademicCalendar> AcademicCalendars { get; set; } = new HashSet<AcademicCalendar>(); // التقويم الاكاديمي
 
         public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();  // الفاوتير
+        public virtual ICollection<Customer> Customers { get; set; } = new HashSet<Customer>();
+
 
     }
 }
