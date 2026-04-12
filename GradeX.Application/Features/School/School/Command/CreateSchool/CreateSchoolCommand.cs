@@ -41,24 +41,10 @@
                     }).ToList(),
                 };
 
-                //المراحل التعليمية 
-                //if (request.createSchoolDto.SchoolStageIds != null && request.createSchoolDto.SchoolStageIds.Any())
-                //{
-                //    foreach (var stageId in request.createSchoolDto.SchoolStageIds)
-                //    {
-                //        var existingStage = await _unitOfWork.LKRepository<LKSchoolStage>().GetByIdAsync(stageId);
-                //        if (existingStage != null && existingStage.IsSeed)
-                //        {
-                //            school.SchoolStages.Add(new SchoolStage
-                //            {
-                //                LKSchoolStageId = stageId
-                //            });
-                //        }
-                //    }
-                //}
                 school.SchoolStages = request.createSchoolDto.SchoolStageIds?
                     .Select(id => new SchoolStage { LKSchoolStageId = id })
                     .ToList() ?? new List<SchoolStage>();
+
                 //مميزات التطبيق
                 school.SchoolApplicationFeatures = request.createSchoolDto.ApplicationFeaturesId?
                 .Select(id => new SchoolApplicationFeature { LKApplicationFeatureId = id })
@@ -186,6 +172,14 @@
 
                         var codeSchoolCity = $"{countryCode}{cityCode}{year}{randomNumber}";
 
+                        string? logoPath = null;
+
+                        if (branchDto.Logo != null)
+                        {
+                            logoPath = await _uploadService
+                                .UploadImageAsync(branchDto.Logo, "School/Logo");
+                        }
+
                         var branch = new SchoolBranches
                         {
                             LKCountryId = branchDto.LKCountryId,
@@ -200,7 +194,8 @@
                             ClassCount = branchDto.ClassCount,
                             SchoolSpace = branchDto.SchoolSpace,
                             Latitude = branchDto.Latitude,
-                            Longitude = branchDto.Longitude
+                            Longitude = branchDto.Longitude,
+                            Logo = logoPath
                         };
 
                         //صور المدرسة

@@ -1,7 +1,6 @@
 ﻿using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers.Dto;
-using GradeX.Application.Helpers.Interface;
 
 namespace GradeX.Application.Features.Parent.Command.Login
 {

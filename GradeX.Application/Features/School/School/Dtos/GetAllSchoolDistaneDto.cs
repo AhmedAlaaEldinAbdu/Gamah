@@ -2,6 +2,8 @@
 {
     public class GetAllSchoolDistaneDto
     {
+        public bool IsFavorite { get; set; }
+        public Guid? FavoriteId { get; set; }
         public Guid Id { get; set; }
         public string NameBranch { get; set; }
         public string City { get; set; }
@@ -15,10 +17,16 @@
         public double DistanceKm { get; set; }
         public decimal TuitionAmount { get; set; }
         public virtual ICollection<GetAllSchoolImageAttachmentsDistaneDto> SchoolImageAttachments { get; set; } = new List<GetAllSchoolImageAttachmentsDistaneDto>();
+        public virtual ICollection<GetAllSchooAcademicSubSystemDto> AcademicSubSystems { get; set; } = new List<GetAllSchooAcademicSubSystemDto>();
     }
     public class GetAllSchoolImageAttachmentsDistaneDto
     {
         public Guid Id { get; set; }
         public string AttachmentFile { get; set; }
+    }
+    public class GetAllSchooAcademicSubSystemDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
     }
 }

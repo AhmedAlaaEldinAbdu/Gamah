@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-
-namespace GradeX.Application.Features.School.School.Dtos
+﻿namespace GradeX.Application.Features.School.School.Dtos
 {
     public class SchoolDto
     {
@@ -72,6 +70,7 @@ namespace GradeX.Application.Features.School.School.Dtos
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address
+        public IFormFile? Logo { get; set; }
         public virtual IList<SchoolImageAttachmentsDto> SchoolImageAttachmentsDto { get; set; } = new List<SchoolImageAttachmentsDto>();
     }
     public class SchoolImageAttachmentsDto
