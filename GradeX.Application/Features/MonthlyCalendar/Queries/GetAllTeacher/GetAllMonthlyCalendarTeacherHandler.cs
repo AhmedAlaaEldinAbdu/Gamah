@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
             var lang = _currentLanguage.Language;
 
             var items = _unitOfWork.Repository<MonthlyCalendar>()
-                .GetAllAsTracking(x =>
+                .GetAll(x =>
                     x.SchoolBranchesId == request.SchoolBrancheId
                   
                         // فلتر StartDate
@@ -27,7 +27,7 @@ namespace GradeX.Application.Features.MonthlyCalendars.Queries.GetAll
                         || x.Day.Date <= request.EndDate.Value.Date),
 
 
-                    request.PageIndex, request.PageSize, ref pagination)
+                    request.PageIndex, request.PageSize, ref pagination,orderBy:x=>x.Created,descending : true)
 
                       .Select(x => new MonthlyCalendarMobileDto
                       {
