@@ -1,7 +1,5 @@
 ﻿
 
-using GradeX.Application.Features.School.Invoice.Command.Delete;
-
 namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
 {
     public class GetInvoiceByIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
@@ -31,11 +29,14 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
                     PaymentMethodNameAr = x.PaymentMethod.ArabicName,
                     PaymentMethodNameEn = x.PaymentMethod.EnglishName,
                     PaymentType = x.PaymentType,
-                    StudentId = x.StudentId,
-                    StudentName = $"{x.Student.FirstName + " " + x.Student.SecondName + " " + x.Student.ThirdName + " " + x.Student.FourthName}",
-                    PhoneNumber = x.Student.Parent.User.PhoneNumber,
+                    CustomerId = x.CustomerId,
+                    CustomerName = x.Customer.Name,
+                    PhoneNumber = x.Customer.PhoneNumber,
                     ReceiptUrl = x.ReceiptUrl,
                     TaxPercentage = x.TaxPercentage,
+                    ClassroomId = x.Customer.ClassroomId,
+                    ClassroomNameAr = x.Customer.Classroom.Name,
+                    ClassroomNameEn = x.Customer.Classroom.NameEn,
                     Status = x.Status,
                     TotalAmount = x.TotalAmount,
                     Items = x.Items.Select(i => new InvoiceItemDto()

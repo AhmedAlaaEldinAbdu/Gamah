@@ -6,8 +6,6 @@ namespace GradeX.Domain.Entities.School.Invoice
 {
     public class Invoice : BaseAuditableEntity
     {
-        public Guid StudentId { get; set; }
-        public virtual Student Student { get; set; }
         public Guid? CustomerId { get; set; }
         public virtual Customer? Customer { get; set; }
 

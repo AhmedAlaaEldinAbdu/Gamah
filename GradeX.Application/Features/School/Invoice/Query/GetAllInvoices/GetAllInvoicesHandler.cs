@@ -31,8 +31,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
                      Status =x.Status,
                      PaymentType = x.PaymentType,
                      TaxPercentage = x.TaxPercentage,
-                     StudentId =x.StudentId,
-                     StudentName =  $"{ x.Student.FirstName +" "  +x.Student.SecondName +" " +x.Student.ThirdName + " " +x.Student.FourthName }",
+                     CustomerId =x.CustomerId,
+                     CustomerName = x.Customer.Name,
                      TotalAmount = x.TotalAmount,
                      ItemsName = x.Items.Select(x=> x.Name).ToList()
 

@@ -5,10 +5,11 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
     public class GetInvoiceByIdResponse
     {
         public Guid Id { get; set; }
-        #region student info
-        public Guid StudentId { get; set; }
-        public string? StudentName { get; set; }
+        #region customer info
+        public Guid? CustomerId { get; set; }
+        public string? CustomerName { get; set; }
         public string? PhoneNumber { get; set; }
+
         #endregion
         #region school info
         public Guid SchoolBranchId { get; set; }
@@ -45,7 +46,9 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
         public Guid? GradeId { get; set; }
         public string? GradeNameAr { get; set; }
         public string? GradeNameEn { get; set; }
-
+        public Guid? ClassroomId { get; set; }
+        public string? ClassroomNameAr { get; set; }
+        public string? ClassroomNameEn { get; set; }
         public InvoiceStatus Status { get; set; } // Draft , Paid , Cancelled
 
         public string? ReceiptUrl { get; set; }  // مستند الدفع 

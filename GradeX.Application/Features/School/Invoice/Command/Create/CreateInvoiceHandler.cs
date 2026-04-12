@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
     {
         public async Task<ResponseResult<GetInvoiceByIdResponse>> Handle(CreateInvoiceCommand request, CancellationToken cancellationToken)
         {
-            var student = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.Request.StudentId).FirstOrDefault();
+            var customer = _unitOfWork.Repository<Domain.Entities.Customers.Customer>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.Request.CustomerId).FirstOrDefault();
             var dto = request.Request;
             var entity = new Domain.Entities.School.Invoice.Invoice();
 
@@ -38,10 +38,10 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
             var newInvoiceNumber = $"{nextNumber}#";
 
             #region map
-            entity.StudentId = dto.StudentId;
+            entity.CustomerId = dto.CustomerId;
             entity.SchoolBranchId = dto.SchoolBranchId;
             entity.TaxPercentage = dto.TaxPercentage;
-            entity.GradeId = student?.GradeId ?? null;
+            entity.GradeId = customer?.GradeId ?? null;
             entity.InstallmentId = dto.InstallmentId;
             entity.InstallmentPlanId = dto.InstallmentPlanId;
             entity.InvoiceNumber = newInvoiceNumber;

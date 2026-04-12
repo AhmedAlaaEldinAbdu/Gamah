@@ -22,11 +22,11 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
            }).WithMessage(_localizer["SCHOOL_NOT_FOUND"])
            .Must(s =>
            {
-               var entity = _unitOfWork.Repository<Domain.Entities.Students.Student>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.StudentId).FirstOrDefault();
+               var entity = _unitOfWork.Repository<Domain.Entities.Customers.Customer>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == s.Request.CustomerId).FirstOrDefault();
 
                return entity != null;
 
-           }).WithMessage(_localizer["STUDENT_NOT_FOUND"])
+           }).WithMessage(_localizer["CUSTOMER_NOT_FOUND"])
       .Must(s =>
       {
           if (s.Request.InstallmentId == null)
