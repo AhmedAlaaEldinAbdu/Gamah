@@ -28,7 +28,9 @@ namespace GradeX.Application.Features.DailyReports.Queries.GetById
                                 Students = x.DailyReportStudents.Select(s => new studentReport
                                 {
                                     Id = s.StudentId,
-                                    Name = s.Student.FirstName + " " + s.Student.SecondName + " " + s.Student.ThirdName + " " + s.Student.FourthName
+                                    Name = s.Student.FirstName + " " + s.Student.SecondName + " " + s.Student.ThirdName + " " + s.Student.FourthName,
+                                    StudentPicture = s.Student.ProfilePicture,
+
                                 }).ToList()
                             })
                             .FirstOrDefaultAsync(cancellationToken);

@@ -13,6 +13,7 @@ namespace GradeX.Application.Common.Mapper
             SystemSettingMapping();
             CustomerMapping();
             CityMapping();
+
             RegionMapping();
             ClassroomMapping();
             BookMapping();

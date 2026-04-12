@@ -17,6 +17,7 @@ namespace GradeX.Application.Features.Notes.Queries.GetById
                                 StudentId = x.StudentId,
                                 SchoolBranchesId = x.SchoolBranchesId,
                                 StudentName = x.Student.FirstName + " " + x.Student.SecondName + " " + x.Student.ThirdName + " " + x.Student.FourthName,
+                                StudentPicture = x.Student.ProfilePicture,
                                 note = x.note,
                                 NoteType = x.NoteType,
                                 Attachments = x.NoteAttachments.Select(a => new MessageAttachmentDto

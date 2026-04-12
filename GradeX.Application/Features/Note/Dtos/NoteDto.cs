@@ -7,7 +7,7 @@ public class NoteDto
     public Guid? SchoolBranchesId { get; set; }
     public Guid? StudentId { get; set; }
     public string StudentName { get; set; }
-
+    public string StudentPicture { get; set; }
     public string note { get; set; }
     public NoteType NoteType { get; set; }
 
