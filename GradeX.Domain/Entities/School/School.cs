@@ -1,4 +1,6 @@
-﻿namespace GradeX.Domain.Entities.School
+﻿using GradeX.Domain.Entities.School.Contracts;
+
+namespace GradeX.Domain.Entities.School
 {
     public class School : BaseAuditableEntity
     {
@@ -32,5 +34,6 @@
 
         public virtual SchoolUpdateRequest? SchoolUpdateRequest { get; set; }
 
+        public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
     }
 }
