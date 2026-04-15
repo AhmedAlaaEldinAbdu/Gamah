@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Entities.School.Contracts;
-
-namespace GradeX.Application.Features.School.School.Contract.Command.Create
+﻿namespace GradeX.Application.Features.School.School.Contract.Command.Create
 {
     public class CreateSchoolContractHandler(
         IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentUser _currentUser)

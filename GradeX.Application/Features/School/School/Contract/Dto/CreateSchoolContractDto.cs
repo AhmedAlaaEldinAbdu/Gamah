@@ -2,13 +2,7 @@
 {
     public class CreateSchoolContractDto
     {
-        public Guid SchoolId { get; set; }
-
-        public Guid InvoiceId { get; set; }
-
-        public Guid ParentId { get; set; }
-
-        public Guid StudentId { get; set; }
+        public Guid SchoolBranchId { get; set; }
 
         public Description Description { get; set; } //الوصف
         public string CommercialRegister { get; set; } //السجل التجاري
@@ -19,10 +13,10 @@
         public string RepresentativePosition { get; set; } //صفة الممثل
         public string RepresentativeDocument { get; set; } //مستند الصفة
 
-        public virtual ICollection<CreateSchoolContractWithdrawalPeriodsDto> WithdrawalPeriods { get; set; } = new HashSet<CreateSchoolContractWithdrawalPeriodsDto>();
+        public string AdministrativeFees { get; set; } //الرسوم الادارية
+        public string ValueAddedtax { get; set; } // ضريبة القيمة المضافة
 
-        public bool IsSigned { get; set; }
-        public DateTime? SignedAt { get; set; }
+        public virtual ICollection<CreateSchoolContractWithdrawalPeriodsDto> WithdrawalPeriods { get; set; } = new HashSet<CreateSchoolContractWithdrawalPeriodsDto>();
     }
     public class CreateSchoolContractWithdrawalPeriodsDto
     {
