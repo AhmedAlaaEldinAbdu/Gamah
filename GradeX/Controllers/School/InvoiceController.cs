@@ -69,10 +69,10 @@ namespace GradeX.Controllers.School
         /// <summary>
         /// ?? Get all  items
         /// </summary>
-        [HttpGet("Items/{studentId: guid}")]
-        public async Task<IActionResult> GetItemsByStudentId(Guid studentId , int pageSize , int pageIndex)
+        [HttpGet("Items")]
+        public async Task<IActionResult> GetItemsByStudentId([FromQuery] GetItemsByStudentIdRequest dto)
         {
-            var result = await _mediator.Send(new GetItemsByStudentIdQuery(new GetItemsByStudentIdRequest() { PageSize = pageSize ,PageNumber = pageIndex ,StudentId = studentId }));
+            var result = await _mediator.Send(new GetItemsByStudentIdQuery(dto));
 
             return Ok(result);
         }
