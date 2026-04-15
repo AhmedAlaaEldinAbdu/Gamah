@@ -33,7 +33,5 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<AcademicSubSystemSchool> AcademicSubSystemSchools { get; set; } = new HashSet<AcademicSubSystemSchool>();
 
         public virtual SchoolUpdateRequest? SchoolUpdateRequest { get; set; }
-
-        public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
     }
 }

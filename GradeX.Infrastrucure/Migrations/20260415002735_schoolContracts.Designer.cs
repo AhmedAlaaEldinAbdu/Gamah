@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace GradeX.Infrastructure.Migrations
 {
     [DbContext(typeof(GradeXDbContext))]
-    [Migration("20260414231923_schoolContracts")]
+    [Migration("20260415002735_schoolContracts")]
     partial class schoolContracts
     {
         /// <inheritdoc />
@@ -2508,6 +2508,9 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AdministrativeFees")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("CommercialRegister")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -2521,13 +2524,10 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int>("Description")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("InvoiceId")
+                    b.Property<Guid?>("InvoiceId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsSigned")
                         .HasColumnType("bit");
 
                     b.Property<DateTime?>("LastModified")
@@ -2540,7 +2540,7 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
-                    b.Property<Guid>("ParentId")
+                    b.Property<Guid?>("ParentId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("RepresentativeDocument")
@@ -2555,18 +2555,18 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<Guid>("SchoolId")
+                    b.Property<Guid>("SchoolBranchesId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime?>("SignedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("StudentId")
+                    b.Property<Guid?>("StudentId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("TaxNumber")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ValueAddedtax")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -2574,7 +2574,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("ParentId");
 
-                    b.HasIndex("SchoolId");
+                    b.HasIndex("SchoolBranchesId");
 
                     b.HasIndex("StudentId");
 
@@ -7214,37 +7214,25 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Contracts.SchoolContract", b =>
                 {
-                    b.HasOne("GradeX.Domain.Entities.School.Invoice.Invoice", "Invoice")
+                    b.HasOne("GradeX.Domain.Entities.School.Invoice.Invoice", null)
                         .WithMany("SchoolContracts")
-                        .HasForeignKey("InvoiceId")
+                        .HasForeignKey("InvoiceId");
+
+                    b.HasOne("GradeX.Domain.Entities.Parents.Parent", null)
+                        .WithMany("SchoolContracts")
+                        .HasForeignKey("ParentId");
+
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("SchoolContracts")
+                        .HasForeignKey("SchoolBranchesId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("GradeX.Domain.Entities.Parents.Parent", "Parent")
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", null)
                         .WithMany("SchoolContracts")
-                        .HasForeignKey("ParentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .HasForeignKey("StudentId");
 
-                    b.HasOne("GradeX.Domain.Entities.School.School", "School")
-                        .WithMany("SchoolContracts")
-                        .HasForeignKey("SchoolId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
-                        .WithMany("SchoolContracts")
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Invoice");
-
-                    b.Navigation("Parent");
-
-                    b.Navigation("School");
-
-                    b.Navigation("Student");
+                    b.Navigation("SchoolBranches");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.Contracts.WithdrawalPeriod", b =>
@@ -9124,8 +9112,6 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("SchoolBranches");
 
-                    b.Navigation("SchoolContracts");
-
                     b.Navigation("SchoolStages");
 
                     b.Navigation("SchoolUpdateRequest");
@@ -9164,6 +9150,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("RequestEarlyLeaves");
 
                     b.Navigation("SchoolAttacments");
+
+                    b.Navigation("SchoolContracts");
 
                     b.Navigation("SchoolTasks");
 

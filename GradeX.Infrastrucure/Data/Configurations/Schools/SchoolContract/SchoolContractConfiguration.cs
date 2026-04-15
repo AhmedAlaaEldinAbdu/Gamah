@@ -13,24 +13,9 @@ namespace GradeX.Infrastructure.Persistence.Configurations
             builder.HasKey(x => x.Id);
 
             // Relations
-            builder.HasOne(x => x.School)
+            builder.HasOne(x => x.SchoolBranches)
                    .WithMany(x=>x.SchoolContracts) 
-                   .HasForeignKey(x => x.SchoolId)
-                   .OnDelete(DeleteBehavior.Restrict);
-
-            builder.HasOne(x => x.Parent)
-                   .WithMany(x=>x.SchoolContracts) 
-                   .HasForeignKey(x => x.ParentId)
-                   .OnDelete(DeleteBehavior.Restrict);
-
-            builder.HasOne(x => x.Student)
-                   .WithMany(x=>x.SchoolContracts) 
-                   .HasForeignKey(x => x.StudentId)
-                   .OnDelete(DeleteBehavior.Restrict);
-
-            builder.HasOne(x => x.Invoice)
-                   .WithMany(x=>x.SchoolContracts) 
-                   .HasForeignKey(x => x.InvoiceId)
+                   .HasForeignKey(x => x.SchoolBranchesId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasMany(x => x.WithdrawalPeriods)

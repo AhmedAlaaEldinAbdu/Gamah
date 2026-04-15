@@ -16,10 +16,7 @@ namespace GradeX.Infrastructure.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    SchoolId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    InvoiceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    ParentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    StudentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    SchoolBranchesId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Description = table.Column<int>(type: "int", nullable: false),
                     CommercialRegister = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     TaxNumber = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
@@ -27,8 +24,11 @@ namespace GradeX.Infrastructure.Migrations
                     RepresentativeName = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
                     RepresentativePosition = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
                     RepresentativeDocument = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
-                    IsSigned = table.Column<bool>(type: "bit", nullable: false),
-                    SignedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    AdministrativeFees = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ValueAddedtax = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    InvoiceId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    ParentId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    StudentId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     Created = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CreatedById = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     LastModified = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -42,26 +42,23 @@ namespace GradeX.Infrastructure.Migrations
                         name: "FK_SchoolContracts_Invoices_InvoiceId",
                         column: x => x.InvoiceId,
                         principalTable: "Invoices",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "Id");
                     table.ForeignKey(
                         name: "FK_SchoolContracts_Parents_ParentId",
                         column: x => x.ParentId,
                         principalTable: "Parents",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_SchoolContracts_Schools_SchoolId",
-                        column: x => x.SchoolId,
-                        principalTable: "Schools",
+                        name: "FK_SchoolContracts_SchoolBranches_SchoolBranchesId",
+                        column: x => x.SchoolBranchesId,
+                        principalTable: "SchoolBranches",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_SchoolContracts_Students_StudentId",
                         column: x => x.StudentId,
                         principalTable: "Students",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -103,9 +100,9 @@ namespace GradeX.Infrastructure.Migrations
                 column: "ParentId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_SchoolContracts_SchoolId",
+                name: "IX_SchoolContracts_SchoolBranchesId",
                 table: "SchoolContracts",
-                column: "SchoolId");
+                column: "SchoolBranchesId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_SchoolContracts_StudentId",
