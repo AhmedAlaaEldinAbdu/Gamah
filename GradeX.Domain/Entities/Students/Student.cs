@@ -1,8 +1,7 @@
 ﻿using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.Contracts;
 using GradeX.Domain.Entities.School.Invoice;
-using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.Tasks;
 
 namespace GradeX.Domain.Entities.Students
 {
@@ -16,7 +15,7 @@ namespace GradeX.Domain.Entities.Students
         public virtual LKCountries lKCountries { get; set; }
         public DateTime DateOfBirth { get; set; }
         public bool HasDisability { get; set; }
-        public string? DisabilityType { get; set; } 
+        public string? DisabilityType { get; set; }
         public string? MotherNumber { get; set; }
         public string? MotherCountryCode { get; set; }
         public string? EmergencyNumber { get; set; }
@@ -55,6 +54,6 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<DailyReportStudent> DailyReportStudents { get; set; } = new List<DailyReportStudent>();
         public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();  // الفاوتير
 
-
+        public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
     }
 }

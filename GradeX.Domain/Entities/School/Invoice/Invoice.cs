@@ -1,6 +1,5 @@
 ﻿using GradeX.Domain.Entities.Customers;
-using GradeX.Domain.Entities.Parents;
-using GradeX.Domain.Entities.Students;
+using GradeX.Domain.Entities.School.Contracts;
 
 namespace GradeX.Domain.Entities.School.Invoice
 {
@@ -60,5 +59,7 @@ namespace GradeX.Domain.Entities.School.Invoice
 
         // حالة الدفع الذكية (اختياري)
         public bool IsFullyPaid => DueAmount <= 0;
+
+        public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
     }
 }
