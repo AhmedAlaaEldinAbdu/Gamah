@@ -12,7 +12,9 @@ namespace GradeX.Application.Features.Customers.Queries.GetAll
 
 
             var items = _unitOfWork.Repository<Customer>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>
+                       (string.IsNullOrEmpty(request.Search) ||x.Name.Contains(request.Search) ),
+                       request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new CustomerDto
                       {
                           Id = x.Id,
