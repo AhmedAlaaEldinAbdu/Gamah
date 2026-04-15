@@ -14,6 +14,7 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
                  &&(string.IsNullOrEmpty(request.Request.Search) || x.InvoiceNumber.Contains(request.Request.Search)  )
                  &&(request.Request.PaymentMethodId == null || x.PaymentMethodId == request.Request.PaymentMethodId  )
                  &&(request.Request.GradeId == null || x.GradeId == request.Request.GradeId  )
+                 &&(request.Request.CustomerId == null || x.CustomerId == request.Request.CustomerId  )
                  , request.Request.PageIndex , request.Request.PageSize , ref pagination)
                  .Select(x=> new GetAllInvoicesDto(){
                      Id = x.Id,
@@ -34,7 +35,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
                      CustomerId =x.CustomerId,
                      CustomerName = x.Customer.Name,
                      TotalAmount = x.TotalAmount,
-                     ItemsName = x.Items.Select(x=> x.Name).ToList()
+                     ItemsName = x.Items.Select(x=> x.Name).ToList(),
+                     
 
                  })
                 .ToList();
