@@ -4,6 +4,7 @@ using GradeX.Application.Features.School.Invoice.Command.Delete;
 using GradeX.Application.Features.School.Invoice.Query.GetAllInvoiceNumbers;
 using GradeX.Application.Features.School.Invoice.Query.GetAllInvoices;
 using GradeX.Application.Features.School.Invoice.Query.GetInvoiceById;
+using GradeX.Application.Features.School.Invoice.Query.GetItemsByStudentId;
 using GradeX.Application.Features.School.TuitionFees.Command.Delete;
 using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
@@ -62,6 +63,17 @@ namespace GradeX.Controllers.School
         public async Task<IActionResult> Delete(Guid invoiceId)
         {
             var result = await _mediator.Send(new DeleteInvoiceCommand(invoiceId));
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? Get all  items
+        /// </summary>
+        [HttpGet("Items/{studentId: guid}")]
+        public async Task<IActionResult> GetItemsByStudentId(Guid studentId , int pageSize , int pageIndex)
+        {
+            var result = await _mediator.Send(new GetItemsByStudentIdQuery(new GetItemsByStudentIdRequest() { PageSize = pageSize ,PageNumber = pageIndex ,StudentId = studentId }));
+
             return Ok(result);
         }
     }
