@@ -506,3 +506,13 @@ public enum InvoiceStatus
     Paid =2,
     Cancelled=3
 }
+public enum WithdrawalTime
+{
+    BeforeSemesterStart,
+    AfterSemesterStart
+}
+public enum Description
+{
+    Company = 1,
+    Establishment = 2
+}

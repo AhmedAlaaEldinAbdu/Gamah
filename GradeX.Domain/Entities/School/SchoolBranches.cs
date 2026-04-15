@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.Contracts;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Domain.Entities.School
@@ -67,5 +68,7 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<RegistrationAnouncement> RegistrationAnouncement { get; set; } = new HashSet<RegistrationAnouncement>();
 
         public virtual ICollection<ParentFavoriteSchool> ParentFavoriteSchools { get; set; } = new HashSet<ParentFavoriteSchool>();
+
+        public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
     }
 }

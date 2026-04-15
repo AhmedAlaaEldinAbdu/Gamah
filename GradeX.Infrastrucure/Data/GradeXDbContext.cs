@@ -9,6 +9,7 @@ using GradeX.Domain.Entities.Notifications;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School;
+using GradeX.Domain.Entities.School.Contracts;
 using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
@@ -85,6 +86,9 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
     public DbSet<RegistrationAnouncement> RegistrationAnnouncements { get; set; }
     public DbSet<RegistrationAnouncementGrade> RegistrationAnnouncementsGrade { get; set; }
+
+    public DbSet<SchoolContract> SchoolContracts { get; set; }
+    public DbSet<WithdrawalPeriod> WithdrawalPeriods { get; set; }
 
     #region Invoice 
     public DbSet<Invoice> Invoices { get; set; }
