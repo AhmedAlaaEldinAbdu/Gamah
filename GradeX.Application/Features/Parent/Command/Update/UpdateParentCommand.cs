@@ -16,8 +16,8 @@ namespace GradeX.Application.Features.Parent.Command.Update
         public string? DistrictName { get; set; }
         public string? StreetName { get; set; }
         public string? BuildingNumber { get; set; }
-        public double? Latitude { get; set; }
-        public double? Longitude { get; set; }
+        public string? Latitude { get; set; }
+        public string? Longitude { get; set; }
         public string? LocationUrl { get; set; }
         public RelationshipType? RelationshipType { get; set; }
         public IFormFile? PictureProfile { get; set; }
