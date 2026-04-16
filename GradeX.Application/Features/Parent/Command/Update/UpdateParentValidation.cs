@@ -45,15 +45,15 @@
                 .WithMessage(_localizer["CITY_NOT_FOUND"]);
 
             // ✅ خطوط الطول والعرض (لو اتبعت، لازم تكون ضمن النطاق الصحيح)
-            RuleFor(x => x.Latitude)
-                .InclusiveBetween(-90, 90)
-                .When(x => x.Latitude.HasValue)
-                .WithMessage(_localizer["INVALID_LATITUDE_RANGE"]);
+            //RuleFor(x => x.Latitude)
+            //    .InclusiveBetween(-90, 90)
+            //    .When(x => x.Latitude.HasValue)
+            //    .WithMessage(_localizer["INVALID_LATITUDE_RANGE"]);
 
-            RuleFor(x => x.Longitude)
-                .InclusiveBetween(-180, 180)
-                .When(x => x.Longitude.HasValue)
-                .WithMessage(_localizer["INVALID_LONGITUDE_RANGE"]);
+            //RuleFor(x => x.Longitude)
+            //    .InclusiveBetween(-180, 180)
+            //    .When(x => x.Longitude.HasValue)
+            //    .WithMessage(_localizer["INVALID_LONGITUDE_RANGE"]);
 
             // ✅ عناوين نصية (اختيارية لكن بطول محدود)
             RuleFor(x => x.DistrictName)
