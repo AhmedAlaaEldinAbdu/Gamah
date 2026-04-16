@@ -19,6 +19,9 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
         // ✅ فلتر Classroom
         && (!request.ClassroomId.HasValue || x.ClassroomId == request.ClassroomId.Value)
 
+        && ( x.SchoolBrancheId == request.SchoolBrancheId)
+
+
         // ✅ فلتر CreatedBy
         && (!request.Createby.HasValue || x.CreatedById == request.Createby.Value)
 
