@@ -7,13 +7,14 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
     {
         public async Task<ResponseResult<GetInvoiceByIdResponse>> Handle(GetInvoiceByIdQuery request, CancellationToken cancellationToken)
         {
+            var lang = request.Language?.ToLower();
             var entity = _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>()
                 .GetAllAsTracking(x => x.Id == request.Id)
                 .Select(x => new GetInvoiceByIdResponse()
                 {
                     Id = request.Id,
-                    DueAmount = x.DueAmount,
                     DueDate = x.DueDate,
+                    
                     SchoolBranchId = x.SchoolBranchId,
                     SchoolBranchNameAr = x.SchoolBranch.School.NameAr,
                     SchoolBranchNameEn = x.SchoolBranch.School.NameEn,
@@ -24,7 +25,7 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
                     GradeNameEn = x.Grade.NameEn,
                     InvoiceNumber = x.InvoiceNumber,
                     NetAmount = x.NetAmount,
-                    PaidAmount = x.PaidAmount,
+                    //PaidAmount = x.PaidAmount,
                     PaymentMethodId = x.PaymentMethodId,
                     PaymentMethodNameAr = x.PaymentMethod.ArabicName,
                     PaymentMethodNameEn = x.PaymentMethod.EnglishName,
@@ -37,14 +38,16 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
                     ClassroomId = x.Customer.ClassroomId,
                     ClassroomNameAr = x.Customer.Classroom.Name,
                     ClassroomNameEn = x.Customer.Classroom.NameEn,
+                    
                     Status = x.Status,
                     TotalAmount = x.TotalAmount,
                     Items = x.Items.Select(i => new InvoiceItemDto()
                     {
                         Id = i.Id,
-                        Name = i.Name,
+                        Name = lang == "en" ? i.NameEn ?? "" : i.Name ?? "",
                         Amount = i.Amount,
-                        Discount = i.Discount,
+
+                        //Discount = i.Discount,
                     }).ToList(),
                 })
                 .FirstOrDefault();

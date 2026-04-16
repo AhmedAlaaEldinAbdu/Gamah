@@ -1,6 +1,9 @@
 ﻿
 
 
+using GradeX.Application.Features.School.Invoice.Query.GetInvoiceById;
+using GradeX.Infrastructure.Migrations;
+
 namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
 {
     public class GetAllInvoicesHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
@@ -9,6 +12,7 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
         public async Task<ResponseResult<GetAllInvoicesResponse>> Handle(GetAllInvoicesQuery request, CancellationToken cancellationToken)
         {
             var pagination = new PaginationResultDto();
+            var lang = request.Request.Language?.ToLower();
             var list = _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>()
                 .GetAllAsTracking(x=> x.SchoolBranchId == request.SchoolBranchId 
                  &&(string.IsNullOrEmpty(request.Request.Search) || x.InvoiceNumber.Contains(request.Request.Search)  )
@@ -35,8 +39,15 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
                      CustomerId =x.CustomerId,
                      CustomerName = x.Customer.Name,
                      TotalAmount = x.TotalAmount,
-                     ItemsName = x.Items.Select(x=> x.Name).ToList(),
-                     
+                     Items = x.Items.Select(i => new InvoiceItemDto()
+                     {
+                         Id = i.Id,
+                         Name  = lang == "en" ? i.NameEn ?? "" : i.Name ?? "",
+                         Amount = i.Amount,
+
+                         //Discount = i.Discount,
+                     }).ToList(),
+
 
                  })
                 .ToList();

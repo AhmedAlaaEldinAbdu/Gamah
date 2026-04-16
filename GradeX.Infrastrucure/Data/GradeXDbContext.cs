@@ -93,7 +93,6 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     #region Invoice 
     public DbSet<Invoice> Invoices { get; set; }
     public DbSet<InvoiceItem> InvoiceItems { get; set; }
-    public DbSet<InvoicePayment> InvoicePayments { get; set; }
     #endregion
 
 

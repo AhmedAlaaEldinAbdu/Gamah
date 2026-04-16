@@ -24,8 +24,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetById
                     ClassworkToPage = l.ClassworkToPage,
                     HomeworkFromPage = l.HomeworkFromPage,
                     HomeworkToPage = l.HomeworkToPage,
-                    HomeworkDescriptionAr = l.HomeworkDescriptionAr,
-                    HomeworkDescriptionEn = l.HomeworkDescriptionEn,
+                    HomeworkDescription= l.HomeworkDescription,
                     StartTime = l.StartTime.Value,
                     EndTime = l.EndTime.Value,
                     Date = l.Date.Value,
@@ -35,6 +34,9 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetById
                     ClassroomId = l.ClassroomId.Value,
                     ClassroomNameAr = l.Classroom.Name,
                     ClassroomNameEn = l.Classroom.NameEn,
+                    ClassworkNote = l.ClassworkNote,
+                    BookNote = l.BookNote,
+                    HomeworkName = l.HomeworkName,
                     IsHomeworkForAllStudents = l.IsHomeworkForAllStudents,
                     LessonsStudent = l.LessonsStudent.Select(ls => new LessonsStudentDto
                     {

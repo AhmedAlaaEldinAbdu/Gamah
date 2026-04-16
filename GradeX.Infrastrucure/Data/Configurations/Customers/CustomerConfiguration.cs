@@ -75,6 +75,16 @@ namespace GradeX.Infrastructure.Data.Configurations.Customers
                 .HasForeignKey(x => x.ClassroomId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasOne(x => x.Student)
+               .WithMany(x => x.Customers) // لو Region مفيهاش Customers
+               .HasForeignKey(x => x.StudentId)
+               .OnDelete(DeleteBehavior.Restrict);
+
+            builder.HasOne(x => x.SchoolBranch)
+             .WithMany(x => x.Customers) // لو Region مفيهاش Customers
+             .HasForeignKey(x => x.SchoolBranchId)
+             .OnDelete(DeleteBehavior.Restrict);
+
             // 🧾 Invoices (One-to-Many)
             builder.HasMany(x => x.Invoices)
                 .WithOne(i => i.Customer)

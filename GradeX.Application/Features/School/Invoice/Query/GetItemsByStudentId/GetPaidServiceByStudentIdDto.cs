@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.School.Invoice.Query.GetItemsByStudentId
 {
-    public class GetItemsByStudentIdDto
+    public class GetPaidServiceByStudentIdDto
     {
         public Guid Id { get; set; }
         public string? NameAr { get; set; }
