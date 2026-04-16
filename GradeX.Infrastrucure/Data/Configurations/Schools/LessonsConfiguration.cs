@@ -17,11 +17,9 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School.WeeklySchedule
             builder.Property(w => w.HomeworkFromPage);
             builder.Property(w => w.HomeworkToPage);
 
-            builder.Property(w => w.HomeworkDescriptionAr)
+            builder.Property(w => w.HomeworkDescription)
                 .HasMaxLength(1000);
 
-            builder.Property(w => w.HomeworkDescriptionEn)
-                .HasMaxLength(1000);
 
             builder.Property(w => w.IsHomeworkForAllStudents)
                 .HasDefaultValue(false);

@@ -8,6 +8,7 @@ using GradeX.Application.Features.School.Invoice.Query.GetItemsByStudentId;
 using GradeX.Application.Features.School.TuitionFees.Command.Delete;
 using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
+using GradeX.Domain.Entities.LookUps;
 
 
 namespace GradeX.Controllers.School
@@ -39,9 +40,9 @@ namespace GradeX.Controllers.School
         /// ?? Get 
         /// </summary>
         [HttpGet("{Id:guid}")]
-        public async Task<IActionResult> GetById(Guid Id)
+        public async Task<IActionResult> GetById(Guid Id,string language = "ar")
         {
-            var result = await _mediator.Send(new GetInvoiceByIdQuery(Id));
+            var result = await _mediator.Send(new GetInvoiceByIdQuery(Id ,language));
             return Ok(result);
         }
 

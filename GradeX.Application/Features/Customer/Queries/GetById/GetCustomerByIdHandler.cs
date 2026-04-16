@@ -16,6 +16,8 @@ namespace GradeX.Application.Features.Customers.Queries.GetById
                             .Select(x => new CustomerDto
                             {
                                 Id = x.Id,
+                                SchoolBranchId = x.SchoolBranchId,
+                                StudentId = x.StudentId,
                                 Name = x.Name,
                                 StreetNo = x.StreetNo,
                                 AdditionalAreaCode = x.AdditionalAreaCode,

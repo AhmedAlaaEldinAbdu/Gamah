@@ -13,11 +13,14 @@ namespace GradeX.Application.Features.Customers.Queries.GetAll
 
             var items = _unitOfWork.Repository<Customer>()
                        .GetAllAsTracking(x=>
-                       (string.IsNullOrEmpty(request.Search) ||x.Name.Contains(request.Search) ),
+                       x.SchoolBranchId == request.SchoolBranchId
+                      && (string.IsNullOrEmpty(request.Search) ||x.Name.Contains(request.Search) ),
                        request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new CustomerDto
                       {
                           Id = x.Id,
+                          SchoolBranchId = x.SchoolBranchId,
+                          StudentId = x.StudentId,
                           Name = x.Name,
                           StreetNo = x.StreetNo,
                           AdditionalAreaCode = x.AdditionalAreaCode,

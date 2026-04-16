@@ -70,7 +70,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
     {
         public Guid Id { get; set; }
         public string Name { get; set; } // بند (رسوم دراسية - باص - نشاط)
+
         public decimal Amount { get; set; }
-        public decimal Discount { get; set; }
+        //public decimal Discount { get; set; }
     }
 }

@@ -23,13 +23,13 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByIdMobile
                     ClassworkToPage = l.ClassworkToPage,
                     HomeworkFromPage = l.HomeworkFromPage,
                     HomeworkToPage = l.HomeworkToPage,
-                    HomeworkDescriptionAr = l.HomeworkDescriptionAr,
-                    HomeworkDescriptionEn = l.HomeworkDescriptionEn,
+                    HomeworkDescription = l.HomeworkDescription,
+                    
                     StartTime = l.StartTime.Value,
                     EndTime = l.EndTime.Value,
                     Date = l.Date.Value,
                     IsHomeworkForAllStudents = l.IsHomeworkForAllStudents,
-                    HomeworkNote= l.HomeworkNote,
+                    BookNote = l.BookNote,
                     HomeworkName= l.HomeworkName,
                     ClassworkNote = l.ClassworkNote,
                     LessonsStudent = l.LessonsStudent.Select(ls => new LessonsStudentDto

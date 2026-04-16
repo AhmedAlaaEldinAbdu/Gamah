@@ -45,8 +45,11 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
     }
     public class InvoiceItemDto
     {
-        public string Name { get; set; } // بند (رسوم دراسية - باص - نشاط)
+        public string Name { get; set; }
+        public string? NameEn { get; set; } // بند (رسوم دراسية - باص - نشاط)
+                                           // بند (رسوم دراسية - باص - نشاط)
         public decimal Amount { get; set; }
-        public decimal Discount { get; set; }
+
+        //public decimal Discount { get; set; }
     }
 }

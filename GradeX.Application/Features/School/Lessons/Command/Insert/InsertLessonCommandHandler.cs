@@ -22,8 +22,11 @@ namespace GradeX.Application.Features.School.Lessons.Command.Insert
                 ClassworkToPage = dto.ClassworkToPage,
                 HomeworkFromPage = dto.HomeworkFromPage,
                 HomeworkToPage = dto.HomeworkToPage,
-                HomeworkDescriptionAr = dto.HomeworkDescriptionAr,
-                HomeworkDescriptionEn = dto.HomeworkDescriptionEn,
+                HomeworkDescription = dto.HomeworkDescription,
+                HomeworkName = dto.HomeworkName,
+                BookNote = dto.BookNote,
+                ClassworkNote = dto.ClassworkNote,
+                
                 StartTime = dto.StartTime,
                 EndTime = dto.EndTime,
                 Date = dto.Date,

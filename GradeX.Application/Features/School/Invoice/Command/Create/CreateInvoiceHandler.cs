@@ -12,6 +12,8 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
         public async Task<ResponseResult<GetInvoiceByIdResponse>> Handle(CreateInvoiceCommand request, CancellationToken cancellationToken)
         {
             var customer = _unitOfWork.Repository<Domain.Entities.Customers.Customer>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.Request.CustomerId).FirstOrDefault();
+            var DueDate = _unitOfWork.Repository<Domain.Entities.School.Installment>().GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.Request.InstallmentId).Select(x=> x.DueDate).FirstOrDefault();
+
             var dto = request.Request;
             var entity = new Domain.Entities.School.Invoice.Invoice();
 
@@ -52,7 +54,7 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
             entity.InvoiceDate = dto.InvoiceDate;
             entity.PaymentType = dto.PaymentType;
             entity.Status = InvoiceStatus.Draft;
-
+            entity.DueDate = DueDate;
             #endregion
 
             #region items
@@ -63,7 +65,8 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
                     entity.Items.Add(new Domain.Entities.School.Invoice.InvoiceItem()
                     {
                         Amount = item.Amount,
-                        Discount = item.Discount,
+                        NameEn = item.NameEn,
+                       // Discount = item.Discount,
                         Name = item.Name,
                     });
                 }
@@ -72,7 +75,7 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
             await _unitOfWork.Repository<Domain.Entities.School.Invoice.Invoice>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
-            var result = await _mediator.Send(new GetInvoiceByIdQuery(entity.Id));
+            var result = await _mediator.Send(new GetInvoiceByIdQuery(entity.Id,null));
             return ResponseResult<GetInvoiceByIdResponse>.Success(result.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }

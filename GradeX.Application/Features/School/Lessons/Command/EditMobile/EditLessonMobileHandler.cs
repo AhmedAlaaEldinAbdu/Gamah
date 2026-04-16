@@ -32,9 +32,8 @@ namespace GradeX.Application.Features.School.Lessons.Command.EditMobile
             entity.HomeworkFromPage = request.Request.HomeworkFromPage;
             entity.HomeworkToPage = request.Request.HomeworkToPage;
             entity.IsHomeworkForAllStudents = request.Request.IsHomeworkForAllStudents;
-            entity.HomeworkNote = request.Request.HomeworkNote;
-            entity.HomeworkDescriptionAr = request.Request.HomeworkDescriptionAr ;
-            entity.HomeworkDescriptionEn = request.Request.HomeworkDescriptionEn;
+            entity.BookNote = request.Request.BookNote;
+            entity.HomeworkDescription= request.Request.HomeworkDescription;
             entity.HomeworkName = request.Request.HomeworkName;
             #endregion
 
