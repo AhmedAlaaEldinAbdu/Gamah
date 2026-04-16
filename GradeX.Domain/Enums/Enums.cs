@@ -270,6 +270,7 @@ public enum StudentApplicationStatus
     Pending = 3, //قيد المراجعة
     EditRequest= 4,
     Edited= 5,
+    InterviewScheduled = 6 // تم تحديد مقابلة
 
 }
 public enum TimePeriodScope
@@ -493,7 +494,6 @@ public enum RegistrationAnouncementStatus
 {
     Valid = 1, //ساري 
     Finished = 2, // منتهي
-    Canceled = 3 // ملغي
 }
 public enum InvoicePaymentType
 {

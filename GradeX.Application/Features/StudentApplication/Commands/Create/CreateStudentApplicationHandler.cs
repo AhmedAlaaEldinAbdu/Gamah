@@ -1,4 +1,5 @@
 ﻿using GradeX.Application.Features.StudentApplications.Queries.GetById;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Application.Features.StudentApplications.Commands.Create
 
@@ -9,6 +10,17 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
     {
         public async Task<ResponseResult<StudentApplicationDto>> Handle(CreateStudentApplicationCommand request, CancellationToken cancellationToken)
         {
+            var RegistrationAnouncement =  _unitOfWork.Repository<RegistrationAnouncementGrade>()
+                .GetAllAsTracking(x=>x.RegistrationAnouncement.schoolBranchId == request.Dto.SchoolBrancheId
+            && x.RegistrationAnouncement.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid
+            &&x.GradeId==request.Dto.GradeId).FirstOrDefault();
+
+            if (RegistrationAnouncement == null)
+            {
+                throw new Exception(_localizer["NO_VALID_REGISTRATION_ANNOUNCEMENT"]);
+            }
+
+
             var entity = new Domain.Entities.Students.StudentApplication
             {
                 SchoolBrancheId = request.Dto.SchoolBrancheId,
