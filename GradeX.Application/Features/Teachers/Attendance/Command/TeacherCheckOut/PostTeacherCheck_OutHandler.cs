@@ -25,7 +25,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Command.TeacherCheckOu
 
             if (attendance != null)
             {
-                attendance.CheckInTime = request.Request.CheckOutTime;
+                attendance.CheckOutTime = request.Request.CheckOutTime;
                 await _unitOfWork.Repository<Domain.Entities.Attendance.Attendance>().UpdateAsync(attendance);
             }
             else
