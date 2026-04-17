@@ -35,10 +35,14 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetAll
                     ClassroomNameEn = x.Classroom.NameEn,
                     ClassworkFromPage = x.ClassworkFromPage,
                     ClassworkToPage = x.ClassworkToPage,
-                    HomeworkDescriptionEn = x.HomeworkDescriptionEn,
-                    HomeworkDescriptionAr = x.HomeworkDescriptionAr,
+                    HomeworkDescription = x.HomeworkDescription,
                     HomeworkFromPage = x.HomeworkFromPage,
                     HomeworkToPage = x.HomeworkToPage,
+                    HomeworkName = x.HomeworkName,
+                    BookNote = x.BookNote,
+                    ClassworkNote = x.ClassworkNote,
+                    IsHomeworkForAllStudents = x.IsHomeworkForAllStudents,
+                     
 
                 }).ToList();
 

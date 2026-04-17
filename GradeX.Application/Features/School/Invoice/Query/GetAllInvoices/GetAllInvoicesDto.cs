@@ -1,4 +1,7 @@
 ﻿
+
+using GradeX.Application.Features.School.Invoice.Query.GetInvoiceById;
+
 namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
 {
     public class GetAllInvoicesDto
@@ -44,6 +47,6 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
 
 
         // 🔹 التصنيفات  (اللي في الجدول: بند - مبلغ - خصم)
-        public  List<string> ItemsName { get; set; } = new List<string>();
+        public  List<InvoiceItemDto> Items { get; set; } = new List<InvoiceItemDto>();
     }
 }

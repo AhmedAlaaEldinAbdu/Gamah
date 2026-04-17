@@ -1,5 +1,6 @@
 ﻿[
   {
+    "Id": "f1a1c7c0-3b6d-4a5a-9f1a-1c2d3e4f5a61",
     "CountryCode": "DZA",
     "AreaCode": "+213",
     "Flag": "🇩🇿",
@@ -8,6 +9,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a2b2d8d1-4c7e-5b6b-8a2b-2d3e4f5a6b72",
     "CountryCode": "AGO",
     "AreaCode": "+244",
     "Flag": "🇦🇴",
@@ -16,6 +18,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b3c3e9e2-5d8f-6c7c-9b3c-3e4f5a6b7c83",
     "CountryCode": "BEN",
     "AreaCode": "+229",
     "Flag": "🇧🇯",
@@ -24,6 +27,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c4d4faf3-6e90-7d8d-ac4d-4f5a6b7c8d94",
     "CountryCode": "BWA",
     "AreaCode": "+267",
     "Flag": "🇧🇼",
@@ -32,6 +36,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d5e50b04-7fa1-8e9e-bd5e-5a6b7c8d9ea5",
     "CountryCode": "BFA",
     "AreaCode": "+226",
     "Flag": "🇧🇫",
@@ -40,6 +45,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e6f61c15-81b2-4faf-8e6f-6b7c8d9eafb6",
     "CountryCode": "BDI",
     "AreaCode": "+257",
     "Flag": "🇧🇮",
@@ -48,6 +54,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f7a72d26-92c3-45ab-9f7a-7c8d9eafb0c7",
     "CountryCode": "CMR",
     "AreaCode": "+237",
     "Flag": "🇨🇲",
@@ -56,6 +63,7 @@
     "IsSeed": true
   },
   {
+    "Id": "08b83e37-a3d4-46bc-a08b-8d9eafb1c1d8",
     "CountryCode": "CPV",
     "AreaCode": "+238",
     "Flag": "🇨🇻",
@@ -64,6 +72,7 @@
     "IsSeed": true
   },
   {
+    "Id": "19c94f48-b4e5-47cd-b19c-9eafb2c2d2e9",
     "CountryCode": "CAF",
     "AreaCode": "+236",
     "Flag": "🇨🇫",
@@ -72,6 +81,7 @@
     "IsSeed": true
   },
   {
+    "Id": "2ada6059-c5f6-48de-c2ad-afb3c3d3e3fa",
     "CountryCode": "TCD",
     "AreaCode": "+235",
     "Flag": "🇹🇩",
@@ -80,6 +90,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3bfb716a-1d2c-4e7a-8a3f-9c1d2e3f4a51",
     "CountryCode": "COM",
     "AreaCode": "+269",
     "Flag": "🇰🇲",
@@ -88,6 +99,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4c0c827b-2e3d-4f8b-9b4a-ad2e3f4a5b62",
     "CountryCode": "COG",
     "AreaCode": "+242",
     "Flag": "🇨🇬",
@@ -96,6 +108,7 @@
     "IsSeed": true
   },
   {
+    "Id": "5d1d938c-3f4e-409c-ac5b-be3f4a5b6c73",
     "CountryCode": "COD",
     "AreaCode": "+243",
     "Flag": "🇨🇩",
@@ -104,6 +117,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6e2ea49d-4a5f-41ad-bd6c-cf4a5b6c7d84",
     "CountryCode": "CIV",
     "AreaCode": "+225",
     "Flag": "🇨🇮",
@@ -112,6 +126,7 @@
     "IsSeed": true
   },
   {
+    "Id": "7f3fb5ae-5b6a-42be-ce7d-d05b6c7d8e95",
     "CountryCode": "DJI",
     "AreaCode": "+253",
     "Flag": "🇩🇯",
@@ -120,6 +135,7 @@
     "IsSeed": true
   },
   {
+    "Id": "8a4c6d21-6c7b-43cf-9e8a-1b2c3d4e5f61",
     "CountryCode": "EGY",
     "AreaCode": "+20",
     "Flag": "🇪🇬",
@@ -128,6 +144,7 @@
     "IsSeed": true
   },
   {
+    "Id": "9b5d7e32-7d8c-44d0-af9b-2c3d4e5f6a72",
     "CountryCode": "GNQ",
     "AreaCode": "+240",
     "Flag": "🇬🇶",
@@ -136,6 +153,7 @@
     "IsSeed": true
   },
   {
+    "Id": "ac6e8f43-8e9d-45e1-b0ac-3d4e5f6a7b83",
     "CountryCode": "ERI",
     "AreaCode": "+291",
     "Flag": "🇪🇷",
@@ -144,6 +162,7 @@
     "IsSeed": true
   },
   {
+    "Id": "bd7fa054-9fae-46f2-c1bd-4e5f6a7b8c94",
     "CountryCode": "SWZ",
     "AreaCode": "+268",
     "Flag": "🇸🇿",
@@ -152,6 +171,7 @@
     "IsSeed": true
   },
   {
+    "Id": "211f1e29-e506-475c-97a3-1cc2eac4c56e",
     "CountryCode": "ETH",
     "AreaCode": "+251",
     "Flag": "🇪🇹",
@@ -160,6 +180,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d1f2a3b4-5c6d-47e8-9a01-b2c3d4e5f611",
     "CountryCode": "GAB",
     "AreaCode": "+241",
     "Flag": "🇬🇦",
@@ -168,6 +189,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e2a3b4c5-6d7e-48f9-ab12-c3d4e5f62222",
     "CountryCode": "GMB",
     "AreaCode": "+220",
     "Flag": "🇬🇲",
@@ -176,6 +198,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f3b4c5d6-7e8f-490a-bc23-d4e5f6333333",
     "CountryCode": "GHA",
     "AreaCode": "+233",
     "Flag": "🇬🇭",
@@ -184,6 +207,7 @@
     "IsSeed": true
   },
   {
+    "Id": "04c5d6e7-8f90-4a1b-cd34-e5f644444444",
     "CountryCode": "GIN",
     "AreaCode": "+224",
     "Flag": "🇬🇳",
@@ -192,6 +216,7 @@
     "IsSeed": true
   },
   {
+    "Id": "15d6e7f8-901a-4b2c-de45-f65555555555",
     "CountryCode": "GNB",
     "AreaCode": "+245",
     "Flag": "🇬🇼",
@@ -200,6 +225,7 @@
     "IsSeed": true
   },
   {
+    "Id": "26e7f8a9-1b2c-4c3d-8e4f-a1b2c3d4e501",
     "CountryCode": "KEN",
     "AreaCode": "+254",
     "Flag": "🇰🇪",
@@ -208,6 +234,7 @@
     "IsSeed": true
   },
   {
+    "Id": "37f8a9b0-2c3d-4d4e-9f50-b2c3d4e5f612",
     "CountryCode": "LSO",
     "AreaCode": "+266",
     "Flag": "🇱🇸",
@@ -216,6 +243,7 @@
     "IsSeed": true
   },
   {
+    "Id": "48a9b0c1-3d4e-4e5f-a061-c3d4e5f62323",
     "CountryCode": "LBR",
     "AreaCode": "+231",
     "Flag": "🇱🇷",
@@ -224,6 +252,7 @@
     "IsSeed": true
   },
   {
+    "Id": "59b0c1d2-4e5f-4f60-b172-d4e5f6343434",
     "CountryCode": "LBY",
     "AreaCode": "+218",
     "Flag": "🇱🇾",
@@ -232,6 +261,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6ac1d2e3-5f60-4071-c283-e5f645454545",
     "CountryCode": "MDG",
     "AreaCode": "+261",
     "Flag": "🇲🇬",
@@ -240,6 +270,7 @@
     "IsSeed": true
   },
   {
+    "Id": "7bd2e3f4-6a71-4a82-d394-f6a756565656",
     "CountryCode": "MWI",
     "AreaCode": "+265",
     "Flag": "🇲🇼",
@@ -248,6 +279,7 @@
     "IsSeed": true
   },
   {
+    "Id": "8ce3f405-7b82-4b93-e4a5-a7b867676767",
     "CountryCode": "MLI",
     "AreaCode": "+223",
     "Flag": "🇲🇱",
@@ -256,6 +288,7 @@
     "IsSeed": true
   },
   {
+    "Id": "9df40516-8c93-4ca4-f5b6-b8c978787878",
     "CountryCode": "MRT",
     "AreaCode": "+222",
     "Flag": "🇲🇷",
@@ -264,6 +297,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a0f51627-9da4-4db5-a6c7-c9da89898989",
     "CountryCode": "MUS",
     "AreaCode": "+230",
     "Flag": "🇲🇺",
@@ -272,6 +306,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b1162738-aeb5-4ec6-b7d8-daeaa9a9a9a9",
     "CountryCode": "MAR",
     "AreaCode": "+212",
     "Flag": "🇲🇦",
@@ -280,6 +315,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c2273849-bfc6-4fd7-c8e9-ebfbbbbbbbbb",
     "CountryCode": "MOZ",
     "AreaCode": "+258",
     "Flag": "🇲🇿",
@@ -288,6 +324,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d338495a-c0d7-40e8-d9fa-f0cccccccccc",
     "CountryCode": "NAM",
     "AreaCode": "+264",
     "Flag": "🇳🇦",
@@ -296,6 +333,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e4495a6b-d1e8-41f9-ea0b-a1dddddddddd",
     "CountryCode": "NER",
     "AreaCode": "+227",
     "Flag": "🇳🇪",
@@ -304,22 +342,7 @@
     "IsSeed": true
   },
   {
-    "CountryCode": "NGA",
-    "AreaCode": "+234",
-    "Flag": "🇳🇬",
-    "EnglishName": "Nigeria",
-    "ArabicName": "نيجيريا",
-    "IsSeed": true
-  },
-  {
-    "CountryCode": "RWA",
-    "AreaCode": "+250",
-    "Flag": "🇷🇼",
-    "EnglishName": "Rwanda",
-    "ArabicName": "رواندا",
-    "IsSeed": true
-  },
-  {
+    "Id": "b3c4d5e6-f708-4233-a345-cdef12340321",
     "CountryCode": "STP",
     "AreaCode": "+239",
     "Flag": "🇸🇹",
@@ -328,6 +351,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c4d5e6f7-0819-4344-b456-def123404321",
     "CountryCode": "SEN",
     "AreaCode": "+221",
     "Flag": "🇸🇳",
@@ -336,6 +360,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d5e6f708-192a-4455-c567-ef1234054321",
     "CountryCode": "SYC",
     "AreaCode": "+248",
     "Flag": "🇸🇨",
@@ -344,6 +369,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e6f70819-2a3b-4566-d678-f12340654321",
     "CountryCode": "SLE",
     "AreaCode": "+232",
     "Flag": "🇸🇱",
@@ -352,6 +378,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f708192a-3b4c-4677-e789-123407654321",
     "CountryCode": "SOM",
     "AreaCode": "+252",
     "Flag": "🇸🇴",
@@ -360,6 +387,7 @@
     "IsSeed": true
   },
   {
+    "Id": "08192a3b-4c5d-4788-f89a-234508765432",
     "CountryCode": "ZAF",
     "AreaCode": "+27",
     "Flag": "🇿🇦",
@@ -368,6 +396,7 @@
     "IsSeed": true
   },
   {
+    "Id": "192a3b4c-5d6e-4899-0aab-345609876543",
     "CountryCode": "SSD",
     "AreaCode": "+211",
     "Flag": "🇸🇸",
@@ -376,6 +405,7 @@
     "IsSeed": true
   },
   {
+    "Id": "2a3b4c5d-6e7f-49aa-1bbc-45670a987654",
     "CountryCode": "SDN",
     "AreaCode": "+249",
     "Flag": "🇸🇩",
@@ -384,6 +414,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3b4c5d6e-7f80-4abb-2ccd-56781b098765",
     "CountryCode": "TZA",
     "AreaCode": "+255",
     "Flag": "🇹🇿",
@@ -392,6 +423,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4c5d6e7f-8091-4bcc-3dde-67892c109876",
     "CountryCode": "TGO",
     "AreaCode": "+228",
     "Flag": "🇹🇬",
@@ -400,6 +432,7 @@
     "IsSeed": true
   },
   {
+    "Id": "5d6e7f80-91a2-4cdd-4eef-789a3d210987",
     "CountryCode": "TUN",
     "AreaCode": "+216",
     "Flag": "🇹🇳",
@@ -408,6 +441,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6e7f8091-a2b3-4dee-5ff0-89ab4e321098",
     "CountryCode": "UGA",
     "AreaCode": "+256",
     "Flag": "🇺🇬",
@@ -416,6 +450,7 @@
     "IsSeed": true
   },
   {
+    "Id": "7f8091a2-b3c4-4eff-6011-9abc5f432109",
     "CountryCode": "ZMB",
     "AreaCode": "+260",
     "Flag": "🇿🇲",
@@ -424,6 +459,7 @@
     "IsSeed": true
   },
   {
+    "Id": "8091a2b3-c4d5-4001-7122-abcd60432109",
     "CountryCode": "ZWE",
     "AreaCode": "+263",
     "Flag": "🇿🇼",
@@ -432,6 +468,7 @@
     "IsSeed": true
   },
   {
+    "Id": "91a2b3c4-d5e6-4112-8233-bcde71543210",
     "CountryCode": "AFG",
     "AreaCode": "+93",
     "Flag": "🇦🇫",
@@ -440,6 +477,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a2b3c4d5-e6f7-4223-9344-cdef82654321",
     "CountryCode": "ARM",
     "AreaCode": "+374",
     "Flag": "🇦🇲",
@@ -448,6 +486,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b3c4d5e6-f708-4334-a455-def937654321",
     "CountryCode": "AZE",
     "AreaCode": "+994",
     "Flag": "🇦🇿",
@@ -456,6 +495,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c4d5e6f7-0819-4445-b566-efa048765432",
     "CountryCode": "BHR",
     "AreaCode": "+973",
     "Flag": "🇧🇭",
@@ -464,6 +504,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d5e6f708-192a-4556-c677-f1b159876543",
     "CountryCode": "BGD",
     "AreaCode": "+880",
     "Flag": "🇧🇩",
@@ -472,6 +513,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e6f70819-2a3b-4667-d788-12c26a987654",
     "CountryCode": "BTN",
     "AreaCode": "+975",
     "Flag": "🇧🇹",
@@ -480,6 +522,7 @@
     "IsSeed": true
   },
   {
+    "Id": "11a2b3c4-d5e6-4011-8123-aaaabbbb0001",
     "CountryCode": "BRN",
     "AreaCode": "+673",
     "Flag": "🇧🇳",
@@ -488,6 +531,7 @@
     "IsSeed": true
   },
   {
+    "Id": "22b3c4d5-e6f7-4122-9234-bbbbcccc0002",
     "CountryCode": "KHM",
     "AreaCode": "+855",
     "Flag": "🇰🇭",
@@ -496,6 +540,7 @@
     "IsSeed": true
   },
   {
+    "Id": "33c4d5e6-f708-4233-a345-ccccdddd0003",
     "CountryCode": "CHN",
     "AreaCode": "+86",
     "Flag": "🇨🇳",
@@ -504,6 +549,7 @@
     "IsSeed": true
   },
   {
+    "Id": "44d5e6f7-0819-4344-b456-ddddeeee0004",
     "CountryCode": "CYP",
     "AreaCode": "+357",
     "Flag": "🇨🇾",
@@ -512,6 +558,7 @@
     "IsSeed": true
   },
   {
+    "Id": "55e6f708-192a-4455-c567-eeeeffff0005",
     "CountryCode": "GEO",
     "AreaCode": "+995",
     "Flag": "🇬🇪",
@@ -520,6 +567,7 @@
     "IsSeed": true
   },
   {
+    "Id": "66f70819-2a3b-4566-d678-ffffaaaa0006",
     "CountryCode": "IND",
     "AreaCode": "+91",
     "Flag": "🇮🇳",
@@ -528,6 +576,7 @@
     "IsSeed": true
   },
   {
+    "Id": "77a8192a-3b4c-4677-e789-aaaa11110007",
     "CountryCode": "IDN",
     "AreaCode": "+62",
     "Flag": "🇮🇩",
@@ -536,6 +585,7 @@
     "IsSeed": true
   },
   {
+    "Id": "88b92a3b-4c5d-4788-f89a-bbbb22220008",
     "CountryCode": "IRN",
     "AreaCode": "+98",
     "Flag": "🇮🇷",
@@ -544,6 +594,7 @@
     "IsSeed": true
   },
   {
+    "Id": "99ca3b4c-5d6e-4899-0aab-cccc33330009",
     "CountryCode": "IRQ",
     "AreaCode": "+964",
     "Flag": "🇮🇶",
@@ -553,6 +604,7 @@
   },
 
   {
+    "Id": "aa1b2c3d-6e7f-49aa-1bbc-dddd44440010",
     "CountryCode": "JPN",
     "AreaCode": "+81",
     "Flag": "🇯🇵",
@@ -561,6 +613,7 @@
     "IsSeed": true
   },
   {
+    "Id": "bb2c3d4e-7f80-4abb-2ccd-eeee55550011",
     "CountryCode": "JOR",
     "AreaCode": "+962",
     "Flag": "🇯🇴",
@@ -569,6 +622,7 @@
     "IsSeed": true
   },
   {
+    "Id": "cc3d4e5f-8091-4bcc-3dde-ffff66660012",
     "CountryCode": "KAZ",
     "AreaCode": "+7",
     "Flag": "🇰🇿",
@@ -577,6 +631,7 @@
     "IsSeed": true
   },
   {
+    "Id": "dd4e5f60-91a2-4cdd-4eef-aaaa77770013",
     "CountryCode": "KWT",
     "AreaCode": "+965",
     "Flag": "🇰🇼",
@@ -585,6 +640,7 @@
     "IsSeed": true
   },
   {
+    "Id": "ee5f6071-a2b3-4dee-5ff0-bbbb88880014",
     "CountryCode": "KGZ",
     "AreaCode": "+996",
     "Flag": "🇰🇬",
@@ -593,6 +649,7 @@
     "IsSeed": true
   },
   {
+    "Id": "ff607182-b3c4-4eff-6011-cccc99990015",
     "CountryCode": "LAO",
     "AreaCode": "+856",
     "Flag": "🇱🇦",
@@ -601,6 +658,7 @@
     "IsSeed": true
   },
   {
+    "Id": "10617293-c4d5-4001-7122-ddddaaaa0016",
     "CountryCode": "LBN",
     "AreaCode": "+961",
     "Flag": "🇱🇧",
@@ -609,6 +667,7 @@
     "IsSeed": true
   },
   {
+    "Id": "217283a4-d5e6-4112-8233-eeeebbbb0017",
     "CountryCode": "MYS",
     "AreaCode": "+60",
     "Flag": "🇲🇾",
@@ -617,6 +676,7 @@
     "IsSeed": true
   },
   {
+    "Id": "328394b5-e6f7-4223-9344-ffffcccc0018",
     "CountryCode": "MDV",
     "AreaCode": "+960",
     "Flag": "🇲🇻",
@@ -625,6 +685,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4394a5c6-f708-4334-a455-aaaa11110019",
     "CountryCode": "MNG",
     "AreaCode": "+976",
     "Flag": "🇲🇳",
@@ -633,6 +694,7 @@
     "IsSeed": true
   },
   {
+    "Id": "54a5b6d7-0819-4445-b566-bbbb22220020",
     "CountryCode": "MMR",
     "AreaCode": "+95",
     "Flag": "🇲🇲",
@@ -641,6 +703,7 @@
     "IsSeed": true
   },
   {
+    "Id": "65b6c7e8-192a-4556-c677-cccc33330021",
     "CountryCode": "NPL",
     "AreaCode": "+977",
     "Flag": "🇳🇵",
@@ -649,6 +712,7 @@
     "IsSeed": true
   },
   {
+    "Id": "70112233-4455-4001-8111-aaabbbccc001",
     "CountryCode": "PRK",
     "AreaCode": "+850",
     "Flag": "🇰🇵",
@@ -657,6 +721,7 @@
     "IsSeed": true
   },
   {
+    "Id": "81223344-5566-4112-9222-bbbcccddd002",
     "CountryCode": "OMN",
     "AreaCode": "+968",
     "Flag": "🇴🇲",
@@ -665,6 +730,7 @@
     "IsSeed": true
   },
   {
+    "Id": "92334455-6677-4223-a333-cccdddeee003",
     "CountryCode": "PAK",
     "AreaCode": "+92",
     "Flag": "🇵🇰",
@@ -673,6 +739,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a3445566-7788-4334-b444-dddeeefff004",
     "CountryCode": "PSE",
     "AreaCode": "+970",
     "Flag": "🇵🇸",
@@ -681,6 +748,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b4556677-8899-4445-c555-eeefffaaa005",
     "CountryCode": "PHL",
     "AreaCode": "+63",
     "Flag": "🇵🇭",
@@ -689,6 +757,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c5667788-99aa-4556-d666-fffaaabbb006",
     "CountryCode": "QAT",
     "AreaCode": "+974",
     "Flag": "🇶🇦",
@@ -697,6 +766,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d6778899-aabb-4667-e777-aaabbbccc007",
     "CountryCode": "KSA",
     "AreaCode": "+966",
     "Flag": "🇸🇦",
@@ -705,6 +775,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e78899aa-bbcc-4778-f888-bbbcccddd008",
     "CountryCode": "SGP",
     "AreaCode": "+65",
     "Flag": "🇸🇬",
@@ -713,6 +784,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f899aabb-ccdd-4889-0999-cccdddeee009",
     "CountryCode": "KOR",
     "AreaCode": "+82",
     "Flag": "🇰🇷",
@@ -721,6 +793,7 @@
     "IsSeed": true
   },
   {
+    "Id": "09aabbcc-ddee-499a-1aaa-dddeeefff010",
     "CountryCode": "LKA",
     "AreaCode": "+94",
     "Flag": "🇱🇰",
@@ -729,6 +802,7 @@
     "IsSeed": true
   },
   {
+    "Id": "1abbccdd-eeff-4aab-2bbb-eeefffaaa011",
     "CountryCode": "SYR",
     "AreaCode": "+963",
     "Flag": "🇸🇾",
@@ -737,6 +811,7 @@
     "IsSeed": true
   },
   {
+    "Id": "2bccddee-ff00-4bbc-3ccc-fffaaabbb012",
     "CountryCode": "TJK",
     "AreaCode": "+992",
     "Flag": "🇹🇯",
@@ -745,6 +820,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3cddeeff-0011-4ccd-4ddd-aaabbbccc013",
     "CountryCode": "THA",
     "AreaCode": "+66",
     "Flag": "🇹🇭",
@@ -753,6 +829,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4deeff00-1122-4dde-5eee-bbbcccddd014",
     "CountryCode": "TLS",
     "AreaCode": "+670",
     "Flag": "🇹🇱",
@@ -761,6 +838,7 @@
     "IsSeed": true
   },
   {
+    "Id": "5eff0011-2233-4eef-6fff-cccdddeee015",
     "CountryCode": "TUR",
     "AreaCode": "+90",
     "Flag": "🇹🇷",
@@ -769,6 +847,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6f001122-3344-4001-7000-dddeeefff016",
     "CountryCode": "TKM",
     "AreaCode": "+993",
     "Flag": "🇹🇲",
@@ -777,6 +856,7 @@
     "IsSeed": true
   },
   {
+    "Id": "70011223-4455-4112-8111-eeefffaaa017",
     "CountryCode": "UAE",
     "AreaCode": "+971",
     "Flag": "🇦🇪",
@@ -785,6 +865,7 @@
     "IsSeed": true
   },
   {
+    "Id": "81122334-5566-4223-9222-fffaaabbb018",
     "CountryCode": "UZB",
     "AreaCode": "+998",
     "Flag": "🇺🇿",
@@ -793,6 +874,7 @@
     "IsSeed": true
   },
   {
+    "Id": "92233445-6677-4334-a333-aaabbbccc019",
     "CountryCode": "VNM",
     "AreaCode": "+84",
     "Flag": "🇻🇳",
@@ -801,6 +883,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a2334455-7788-4445-b444-bbbcccddd020",
     "CountryCode": "YEM",
     "AreaCode": "+967",
     "Flag": "🇾🇪",
@@ -808,7 +891,9 @@
     "ArabicName": "اليمن",
     "IsSeed": true
   },
+
   {
+    "Id": "b3445566-8899-4556-c555-cccdddeee021",
     "CountryCode": "ALB",
     "AreaCode": "+355",
     "Flag": "🇦🇱",
@@ -817,6 +902,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c4556677-99aa-4667-d666-dddeeefff022",
     "CountryCode": "AND",
     "AreaCode": "+376",
     "Flag": "🇦🇩",
@@ -825,6 +911,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d5667788-aabb-4778-e777-eeefffaaa023",
     "CountryCode": "AUT",
     "AreaCode": "+43",
     "Flag": "🇦🇹",
@@ -833,6 +920,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e6778899-bbcc-4889-f888-fffaaabbb024",
     "CountryCode": "BLR",
     "AreaCode": "+375",
     "Flag": "🇧🇾",
@@ -841,6 +929,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f78899aa-ccdd-499a-0999-aaabbbccc025",
     "CountryCode": "BEL",
     "AreaCode": "+32",
     "Flag": "🇧🇪",
@@ -849,6 +938,7 @@
     "IsSeed": true
   },
   {
+    "Id": "0899aabb-ddee-4aab-1aaa-bbbcccddd026",
     "CountryCode": "BIH",
     "AreaCode": "+387",
     "Flag": "🇧🇦",
@@ -857,6 +947,7 @@
     "IsSeed": true
   },
   {
+    "Id": "19aabbcc-eeff-4bbc-2bbb-cccdddeee027",
     "CountryCode": "BGR",
     "AreaCode": "+359",
     "Flag": "🇧🇬",
@@ -865,6 +956,7 @@
     "IsSeed": true
   },
   {
+    "Id": "2abbccdd-ff00-4ccd-3ccc-dddeeefff028",
     "CountryCode": "HRV",
     "AreaCode": "+385",
     "Flag": "🇭🇷",
@@ -873,6 +965,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3bccddee-0011-4dde-4ddd-eeefffaaa029",
     "CountryCode": "CZE",
     "AreaCode": "+420",
     "Flag": "🇨🇿",
@@ -881,6 +974,7 @@
     "IsSeed": true
   },
   {
+    "Id": "41112233-4455-4001-8111-aaaabbbb0301",
     "CountryCode": "DNK",
     "AreaCode": "+45",
     "Flag": "🇩🇰",
@@ -889,6 +983,7 @@
     "IsSeed": true
   },
   {
+    "Id": "52223344-5566-4112-9222-bbbbcccc0302",
     "CountryCode": "EST",
     "AreaCode": "+372",
     "Flag": "🇪🇪",
@@ -897,6 +992,7 @@
     "IsSeed": true
   },
   {
+    "Id": "63334455-6677-4223-a333-ccccdddd0303",
     "CountryCode": "FIN",
     "AreaCode": "+358",
     "Flag": "🇫🇮",
@@ -905,6 +1001,7 @@
     "IsSeed": true
   },
   {
+    "Id": "74445566-7788-4334-b444-ddddeeee0304",
     "CountryCode": "FRA",
     "AreaCode": "+33",
     "Flag": "🇫🇷",
@@ -913,6 +1010,7 @@
     "IsSeed": true
   },
   {
+    "Id": "85556677-8899-4445-c555-eeeeffff0305",
     "CountryCode": "DEU",
     "AreaCode": "+49",
     "Flag": "🇩🇪",
@@ -921,6 +1019,7 @@
     "IsSeed": true
   },
   {
+    "Id": "96667788-99aa-4556-d666-ffffaaaa0306",
     "CountryCode": "GRC",
     "AreaCode": "+30",
     "Flag": "🇬🇷",
@@ -929,6 +1028,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a7778899-aabb-4667-e777-aaaabbbb0307",
     "CountryCode": "HUN",
     "AreaCode": "+36",
     "Flag": "🇭🇺",
@@ -937,6 +1037,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b88899aa-bbcc-4778-f888-bbbbcccc0308",
     "CountryCode": "ISL",
     "AreaCode": "+354",
     "Flag": "🇮🇸",
@@ -945,6 +1046,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c999aabb-ccdd-4889-0999-ccccdddd0309",
     "CountryCode": "IRL",
     "AreaCode": "+353",
     "Flag": "🇮🇪",
@@ -953,6 +1055,7 @@
     "IsSeed": true
   },
   {
+    "Id": "daaaabbb-ddee-499a-1aaa-ddddeeee0310",
     "CountryCode": "ITA",
     "AreaCode": "+39",
     "Flag": "🇮🇹",
@@ -961,6 +1064,7 @@
     "IsSeed": true
   },
   {
+    "Id": "ebbbbccc-eeff-4aab-2bbb-eeeeffff0311",
     "CountryCode": "LVA",
     "AreaCode": "+371",
     "Flag": "🇱🇻",
@@ -969,6 +1073,7 @@
     "IsSeed": true
   },
   {
+    "Id": "fccccddd-ff00-4bbc-3ccc-ffffaaaa0312",
     "CountryCode": "LIE",
     "AreaCode": "+423",
     "Flag": "🇱🇮",
@@ -977,6 +1082,7 @@
     "IsSeed": true
   },
   {
+    "Id": "0ddddeee-0011-4ccd-4ddd-aaaabbbb0313",
     "CountryCode": "LTU",
     "AreaCode": "+370",
     "Flag": "🇱🇹",
@@ -985,6 +1091,7 @@
     "IsSeed": true
   },
   {
+    "Id": "1eeeefff-1122-4dde-5eee-bbbbcccc0314",
     "CountryCode": "LUX",
     "AreaCode": "+352",
     "Flag": "🇱🇺",
@@ -993,6 +1100,7 @@
     "IsSeed": true
   },
   {
+    "Id": "2ffffaaa-2233-4eef-6fff-ccccdddd0315",
     "CountryCode": "MLT",
     "AreaCode": "+356",
     "Flag": "🇲🇹",
@@ -1001,6 +1109,7 @@
     "IsSeed": true
   },
   {
+    "Id": "30000bbb-3344-4001-7000-ddddeeee0316",
     "CountryCode": "MDA",
     "AreaCode": "+373",
     "Flag": "🇲🇩",
@@ -1009,6 +1118,7 @@
     "IsSeed": true
   },
   {
+    "Id": "41111ccc-4455-4112-8111-eeeeffff0317",
     "CountryCode": "MCO",
     "AreaCode": "+377",
     "Flag": "🇲🇨",
@@ -1017,6 +1127,7 @@
     "IsSeed": true
   },
   {
+    "Id": "52222ddd-5566-4223-9222-ffffaaaa0318",
     "CountryCode": "MNE",
     "AreaCode": "+382",
     "Flag": "🇲🇪",
@@ -1025,6 +1136,7 @@
     "IsSeed": true
   },
   {
+    "Id": "63333eee-6677-4334-a333-aaaabbbb0319",
     "CountryCode": "NLD",
     "AreaCode": "+31",
     "Flag": "🇳🇱",
@@ -1033,6 +1145,7 @@
     "IsSeed": true
   },
   {
+    "Id": "74444fff-7788-4445-b444-bbbbcccc0320",
     "CountryCode": "MKD",
     "AreaCode": "+389",
     "Flag": "🇲🇰",
@@ -1041,6 +1154,7 @@
     "IsSeed": true
   },
   {
+    "Id": "85555aaa-8899-4556-c555-ccccdddd0321",
     "CountryCode": "NOR",
     "AreaCode": "+47",
     "Flag": "🇳🇴",
@@ -1049,6 +1163,7 @@
     "IsSeed": true
   },
   {
+    "Id": "90112233-4455-4001-8111-aaaabbbb0401",
     "CountryCode": "POL",
     "AreaCode": "+48",
     "Flag": "🇵🇱",
@@ -1057,6 +1172,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a1223344-5566-4112-9222-bbbbcccc0402",
     "CountryCode": "PRT",
     "AreaCode": "+351",
     "Flag": "🇵🇹",
@@ -1065,6 +1181,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b2334455-6677-4223-a333-ccccdddd0403",
     "CountryCode": "ROU",
     "AreaCode": "+40",
     "Flag": "🇷🇴",
@@ -1073,6 +1190,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c3445566-7788-4334-b444-ddddeeee0404",
     "CountryCode": "RUS",
     "AreaCode": "+7",
     "Flag": "🇷🇺",
@@ -1081,6 +1199,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d4556677-8899-4445-c555-eeeeffff0405",
     "CountryCode": "SMR",
     "AreaCode": "+378",
     "Flag": "🇸🇲",
@@ -1089,6 +1208,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e5667788-99aa-4556-d666-ffffaaaa0406",
     "CountryCode": "SRB",
     "AreaCode": "+381",
     "Flag": "🇷🇸",
@@ -1097,6 +1217,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f6778899-aabb-4667-e777-aaaabbbb0407",
     "CountryCode": "SVK",
     "AreaCode": "+421",
     "Flag": "🇸🇰",
@@ -1105,6 +1226,7 @@
     "IsSeed": true
   },
   {
+    "Id": "078899aa-bbcc-4778-f888-bbbbcccc0408",
     "CountryCode": "SVN",
     "AreaCode": "+386",
     "Flag": "🇸🇮",
@@ -1113,6 +1235,7 @@
     "IsSeed": true
   },
   {
+    "Id": "1899aabb-ccdd-4889-0999-ccccdddd0409",
     "CountryCode": "ESP",
     "AreaCode": "+34",
     "Flag": "🇪🇸",
@@ -1121,6 +1244,7 @@
     "IsSeed": true
   },
   {
+    "Id": "29aabbcc-ddee-499a-1aaa-ddddeeee0410",
     "CountryCode": "SWE",
     "AreaCode": "+46",
     "Flag": "🇸🇪",
@@ -1129,6 +1253,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3abbccdd-eeff-4aab-2bbb-eeeeffff0411",
     "CountryCode": "CHE",
     "AreaCode": "+41",
     "Flag": "🇨🇭",
@@ -1137,6 +1262,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4bccddee-ff00-4bbc-3ccc-ffffaaaa0412",
     "CountryCode": "UKR",
     "AreaCode": "+380",
     "Flag": "🇺🇦",
@@ -1145,6 +1271,7 @@
     "IsSeed": true
   },
   {
+    "Id": "5cddeeff-0011-4ccd-4ddd-aaaabbbb0413",
     "CountryCode": "GBR",
     "AreaCode": "+44",
     "Flag": "🇬🇧",
@@ -1153,6 +1280,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6deeff00-1122-4dde-5eee-bbbbcccc0414",
     "CountryCode": "VAT",
     "AreaCode": "+379",
     "Flag": "🇻🇦",
@@ -1160,7 +1288,9 @@
     "ArabicName": "الفاتيكان",
     "IsSeed": true
   },
+
   {
+    "Id": "7eff0011-2233-4eef-6fff-ccccdddd0415",
     "CountryCode": "ATG",
     "AreaCode": "+1268",
     "Flag": "🇦🇬",
@@ -1169,6 +1299,7 @@
     "IsSeed": true
   },
   {
+    "Id": "80001122-3344-4001-7000-ddddeeee0416",
     "CountryCode": "BHS",
     "AreaCode": "+1242",
     "Flag": "🇧🇸",
@@ -1177,6 +1308,7 @@
     "IsSeed": true
   },
   {
+    "Id": "91112233-4455-4112-8111-eeeeffff0417",
     "CountryCode": "BRB",
     "AreaCode": "+1246",
     "Flag": "🇧🇧",
@@ -1185,6 +1317,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a2223344-5566-4223-9222-ffffaaaa0418",
     "CountryCode": "BLZ",
     "AreaCode": "+501",
     "Flag": "🇧🇿",
@@ -1193,6 +1326,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b3334455-6677-4334-a333-aaaabbbb0419",
     "CountryCode": "CAN",
     "AreaCode": "+1",
     "Flag": "🇨🇦",
@@ -1201,6 +1335,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c4445566-7788-4445-b444-bbbbcccc0420",
     "CountryCode": "CRI",
     "AreaCode": "+506",
     "Flag": "🇨🇷",
@@ -1209,6 +1344,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d5556677-8899-4556-c555-ccccdddd0421",
     "CountryCode": "CUB",
     "AreaCode": "+53",
     "Flag": "🇨🇺",
@@ -1217,6 +1353,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e6667788-99aa-4667-d666-ddddeeee0422",
     "CountryCode": "DMA",
     "AreaCode": "+1767",
     "Flag": "🇩🇲",
@@ -1225,6 +1362,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f7778899-aabb-4778-e777-eeeeffff0423",
     "CountryCode": "DOM",
     "AreaCode": "+1",
     "Flag": "🇩🇴",
@@ -1233,6 +1371,7 @@
     "IsSeed": true
   },
   {
+    "Id": "088899aa-bbcc-4889-f888-ffffaaaa0424",
     "CountryCode": "SLV",
     "AreaCode": "+503",
     "Flag": "🇸🇻",
@@ -1241,6 +1380,7 @@
     "IsSeed": true
   },
   {
+    "Id": "1999aabb-ccdd-499a-0999-aaaabbbb0425",
     "CountryCode": "GRD",
     "AreaCode": "+1473",
     "Flag": "🇬🇩",
@@ -1249,6 +1389,7 @@
     "IsSeed": true
   },
   {
+    "Id": "2aaabbcc-ddee-4aab-1aaa-bbbbcccc0426",
     "CountryCode": "GTM",
     "AreaCode": "+502",
     "Flag": "🇬🇹",
@@ -1257,6 +1398,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3bbbccdd-eeff-4bbc-2bbb-ccccdddd0427",
     "CountryCode": "HTI",
     "AreaCode": "+509",
     "Flag": "🇭🇹",
@@ -1265,6 +1407,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4cccddee-ff00-4ccd-3ccc-ddddeeee0428",
     "CountryCode": "HND",
     "AreaCode": "+504",
     "Flag": "🇭🇳",
@@ -1273,6 +1416,7 @@
     "IsSeed": true
   },
   {
+    "Id": "5dddeeee-0011-4dde-4ddd-eeeeffff0429",
     "CountryCode": "JAM",
     "AreaCode": "+1876",
     "Flag": "🇯🇲",
@@ -1281,6 +1425,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6eeeffff-1122-4eef-5eee-ffffaaaa0430",
     "CountryCode": "MEX",
     "AreaCode": "+52",
     "Flag": "🇲🇽",
@@ -1289,6 +1434,7 @@
     "IsSeed": true
   },
   {
+    "Id": "7fffaaaa-2233-4001-6000-aaaabbbb0431",
     "CountryCode": "NIC",
     "AreaCode": "+505",
     "Flag": "🇳🇮",
@@ -1297,6 +1443,7 @@
     "IsSeed": true
   },
   {
+    "Id": "8aaabbbb-3344-4112-7111-bbbbcccc0432",
     "CountryCode": "PAN",
     "AreaCode": "+507",
     "Flag": "🇵🇦",
@@ -1305,6 +1452,7 @@
     "IsSeed": true
   },
   {
+    "Id": "91112233-4455-4001-8111-aaaabbbb0501",
     "CountryCode": "KNA",
     "AreaCode": "+1869",
     "Flag": "🇰🇳",
@@ -1313,6 +1461,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a1223344-5566-4112-9222-bbbbcccc0502",
     "CountryCode": "LCA",
     "AreaCode": "+1758",
     "Flag": "🇱🇨",
@@ -1321,6 +1470,7 @@
     "IsSeed": true
   },
   {
+    "Id": "b2334455-6677-4223-a333-ccccdddd0503",
     "CountryCode": "VCT",
     "AreaCode": "+1784",
     "Flag": "🇻🇨",
@@ -1329,6 +1479,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c3445566-7788-4334-b444-ddddeeee0504",
     "CountryCode": "TTO",
     "AreaCode": "+1868",
     "Flag": "🇹🇹",
@@ -1337,6 +1488,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d4556677-8899-4445-c555-eeeeffff0505",
     "CountryCode": "USA",
     "AreaCode": "+1",
     "Flag": "🇺🇸",
@@ -1345,6 +1497,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e5667788-99aa-4556-d666-ffffaaaa0506",
     "CountryCode": "GRL",
     "AreaCode": "+299",
     "Flag": "🇬🇱",
@@ -1353,6 +1506,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f6778899-aabb-4667-e777-aaaabbbb0507",
     "CountryCode": "ARG",
     "AreaCode": "+54",
     "Flag": "🇦🇷",
@@ -1361,6 +1515,7 @@
     "IsSeed": true
   },
   {
+    "Id": "078899aa-bbcc-4778-f888-bbbbcccc0508",
     "CountryCode": "BOL",
     "AreaCode": "+591",
     "Flag": "🇧🇴",
@@ -1369,6 +1524,7 @@
     "IsSeed": true
   },
   {
+    "Id": "1899aabb-ccdd-4889-0999-ccccdddd0509",
     "CountryCode": "BRA",
     "AreaCode": "+55",
     "Flag": "🇧🇷",
@@ -1377,6 +1533,7 @@
     "IsSeed": true
   },
   {
+    "Id": "29aabbcc-ddee-499a-1aaa-ddddeeee0510",
     "CountryCode": "CHL",
     "AreaCode": "+56",
     "Flag": "🇨🇱",
@@ -1385,6 +1542,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3abbccdd-eeff-4aab-2bbb-eeeeffff0511",
     "CountryCode": "COL",
     "AreaCode": "+57",
     "Flag": "🇨🇴",
@@ -1393,6 +1551,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4bccddee-ff00-4bbc-3ccc-ffffaaaa0512",
     "CountryCode": "ECU",
     "AreaCode": "+593",
     "Flag": "🇪🇨",
@@ -1401,6 +1560,7 @@
     "IsSeed": true
   },
   {
+    "Id": "5cddeeff-0011-4ccd-4ddd-aaaabbbb0513",
     "CountryCode": "GUY",
     "AreaCode": "+592",
     "Flag": "🇬🇾",
@@ -1409,6 +1569,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6deeff00-1122-4dde-5eee-bbbbcccc0514",
     "CountryCode": "PRY",
     "AreaCode": "+595",
     "Flag": "🇵🇾",
@@ -1417,6 +1578,7 @@
     "IsSeed": true
   },
   {
+    "Id": "7eff0011-2233-4eef-6fff-ccccdddd0515",
     "CountryCode": "PER",
     "AreaCode": "+51",
     "Flag": "🇵🇪",
@@ -1425,6 +1587,7 @@
     "IsSeed": true
   },
   {
+    "Id": "80001122-3344-4001-7000-ddddeeee0516",
     "CountryCode": "SUR",
     "AreaCode": "+597",
     "Flag": "🇸🇷",
@@ -1433,6 +1596,7 @@
     "IsSeed": true
   },
   {
+    "Id": "91112233-4455-4112-8111-eeeeffff0517",
     "CountryCode": "URY",
     "AreaCode": "+598",
     "Flag": "🇺🇾",
@@ -1441,6 +1605,7 @@
     "IsSeed": true
   },
   {
+    "Id": "a2223344-5566-4223-9222-ffffaaaa0518",
     "CountryCode": "VEN",
     "AreaCode": "+58",
     "Flag": "🇻🇪",
@@ -1448,7 +1613,9 @@
     "ArabicName": "فنزويلا",
     "IsSeed": true
   },
+
   {
+    "Id": "b3334455-6677-4334-a333-aaaabbbb0519",
     "CountryCode": "AUS",
     "AreaCode": "+61",
     "Flag": "🇦🇺",
@@ -1457,6 +1624,7 @@
     "IsSeed": true
   },
   {
+    "Id": "c4445566-7788-4445-b444-bbbbcccc0520",
     "CountryCode": "NZL",
     "AreaCode": "+64",
     "Flag": "🇳🇿",
@@ -1465,6 +1633,7 @@
     "IsSeed": true
   },
   {
+    "Id": "d5556677-8899-4556-c555-ccccdddd0521",
     "CountryCode": "FJI",
     "AreaCode": "+679",
     "Flag": "🇫🇯",
@@ -1473,6 +1642,7 @@
     "IsSeed": true
   },
   {
+    "Id": "e6667788-99aa-4667-d666-ddddeeee0522",
     "CountryCode": "PNG",
     "AreaCode": "+675",
     "Flag": "🇵🇬",
@@ -1481,6 +1651,7 @@
     "IsSeed": true
   },
   {
+    "Id": "f7778899-aabb-4778-e777-eeeeffff0523",
     "CountryCode": "SLB",
     "AreaCode": "+677",
     "Flag": "🇸🇧",
@@ -1489,6 +1660,7 @@
     "IsSeed": true
   },
   {
+    "Id": "088899aa-bbcc-4889-f888-ffffaaaa0524",
     "CountryCode": "VUT",
     "AreaCode": "+678",
     "Flag": "🇻🇺",
@@ -1497,6 +1669,7 @@
     "IsSeed": true
   },
   {
+    "Id": "1999aabb-ccdd-499a-0999-aaaabbbb0525",
     "CountryCode": "WSM",
     "AreaCode": "+685",
     "Flag": "🇼🇸",
@@ -1505,6 +1678,7 @@
     "IsSeed": true
   },
   {
+    "Id": "2aaabbcc-ddee-4aab-1aaa-bbbbcccc0526",
     "CountryCode": "TON",
     "AreaCode": "+676",
     "Flag": "🇹🇴",
@@ -1513,6 +1687,7 @@
     "IsSeed": true
   },
   {
+    "Id": "3bbbccdd-eeff-4bbc-2bbb-ccccdddd0527",
     "CountryCode": "TUV",
     "AreaCode": "+688",
     "Flag": "🇹🇻",
@@ -1521,6 +1696,7 @@
     "IsSeed": true
   },
   {
+    "Id": "4cccddee-ff00-4ccd-3ccc-ddddeeee0528",
     "CountryCode": "NRU",
     "AreaCode": "+674",
     "Flag": "🇳🇷",
@@ -1529,6 +1705,7 @@
     "IsSeed": true
   },
   {
+    "Id": "5dddeeee-0011-4dde-4ddd-eeeeffff0529",
     "CountryCode": "KIR",
     "AreaCode": "+686",
     "Flag": "🇰🇮",
@@ -1537,6 +1714,7 @@
     "IsSeed": true
   },
   {
+    "Id": "6eeeffff-1122-4eef-5eee-ffffaaaa0530",
     "CountryCode": "FSM",
     "AreaCode": "+691",
     "Flag": "🇫🇲",
@@ -1545,6 +1723,7 @@
     "IsSeed": true
   },
   {
+    "Id": "7fffaaaa-2233-4001-6000-aaaabbbb0531",
     "CountryCode": "MHL",
     "AreaCode": "+692",
     "Flag": "🇲🇭",
@@ -1553,6 +1732,7 @@
     "IsSeed": true
   },
   {
+    "Id": "8aaabbbb-3344-4112-7111-bbbbcccc0532",
     "CountryCode": "PLW",
     "AreaCode": "+680",
     "Flag": "🇵🇼",
@@ -1561,6 +1741,7 @@
     "IsSeed": true
   },
   {
+    "Id": "9bbbcccc-4455-4223-8222-ccccdddd0533",
     "CountryCode": "XKX",
     "AreaCode": "+383",
     "Flag": "🇽🇰",
@@ -1569,6 +1750,7 @@
     "IsSeed": true
   },
   {
+    "Id": "acccddee-5566-4334-9333-ddddeeee0534",
     "CountryCode": "GUF",
     "AreaCode": "+594",
     "Flag": "🇬🇫",

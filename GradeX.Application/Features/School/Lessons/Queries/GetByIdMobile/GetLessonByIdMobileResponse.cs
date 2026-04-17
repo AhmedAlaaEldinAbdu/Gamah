@@ -17,12 +17,11 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByIdMobile
         // الواجب المنزلي
         public int? HomeworkFromPage { get; set; }
         public int? HomeworkToPage { get; set; }
+
         public string? HomeworkName { get; set; }
 
-        public string? HomeworkNote { get; set; }
-
-        public string? HomeworkDescriptionAr { get; set; }
-        public string? HomeworkDescriptionEn { get; set; }
+        public string? BookNote { get; set; }
+        public string? HomeworkDescription { get; set; }
         public TimeSpan StartTime { get; set; }
         public TimeSpan EndTime { get; set; }
         public DateTime Date { get; set; }

@@ -4,9 +4,11 @@ using GradeX.Application.Features.School.Invoice.Command.Delete;
 using GradeX.Application.Features.School.Invoice.Query.GetAllInvoiceNumbers;
 using GradeX.Application.Features.School.Invoice.Query.GetAllInvoices;
 using GradeX.Application.Features.School.Invoice.Query.GetInvoiceById;
+using GradeX.Application.Features.School.Invoice.Query.GetItemsByStudentId;
 using GradeX.Application.Features.School.TuitionFees.Command.Delete;
 using GradeX.Application.Features.School.TuitionFees.Dto;
 using GradeX.Application.Features.School.TuitionFees.Queries.GetAll;
+using GradeX.Domain.Entities.LookUps;
 
 
 namespace GradeX.Controllers.School
@@ -38,9 +40,9 @@ namespace GradeX.Controllers.School
         /// ?? Get 
         /// </summary>
         [HttpGet("{Id:guid}")]
-        public async Task<IActionResult> GetById(Guid Id)
+        public async Task<IActionResult> GetById(Guid Id,string language = "ar")
         {
-            var result = await _mediator.Send(new GetInvoiceByIdQuery(Id));
+            var result = await _mediator.Send(new GetInvoiceByIdQuery(Id ,language));
             return Ok(result);
         }
 
@@ -62,6 +64,17 @@ namespace GradeX.Controllers.School
         public async Task<IActionResult> Delete(Guid invoiceId)
         {
             var result = await _mediator.Send(new DeleteInvoiceCommand(invoiceId));
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// ?? Get all  items
+        /// </summary>
+        [HttpGet("Items")]
+        public async Task<IActionResult> GetItemsByStudentId([FromQuery] GetItemsByStudentIdRequest dto)
+        {
+            var result = await _mediator.Send(new GetItemsByStudentIdQuery(dto));
+
             return Ok(result);
         }
     }

@@ -5,6 +5,11 @@ namespace GradeX.Domain.Entities.Customers
 {
     public class Customer : BaseAuditableEntity
     {
+
+        public Guid? SchoolBranchId { get; set; }
+        public virtual SchoolBranches? SchoolBranch { get; set; }
+        public Guid? StudentId { get; set; }
+        public virtual Student? Student { get; set; }
         public string Name { get; set; }
         public CustomerType CustomerType { get; set; }
         public string NationalId { get; set; }

@@ -46,19 +46,8 @@ namespace GradeX.Domain.Entities.School.Invoice
 
         // 🔹 🔥 الجديد 👇
 
-        // كل عمليات الدفع الخاصة بالفاتورة
-        public virtual ICollection<InvoicePayment> Payments { get; set; } = new HashSet<InvoicePayment>();
-
-        // إجمالي المدفوع (محسوب)
-        public decimal? PaidAmount => Payments.Sum(x => x.Amount);
-
         // المستحق (محسوب)
-        public decimal? DueAmount => NetAmount - PaidAmount;
         public DateTime? DueDate { get; set; } // تاريخ الاستحقاق
-
-
-        // حالة الدفع الذكية (اختياري)
-        public bool IsFullyPaid => DueAmount <= 0;
 
         public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
     }

@@ -9,6 +9,8 @@ namespace GradeX.Application.Features.School.Lessons.Command.EditMobile
     public class EditLessonMobileRequest
     {
         public Guid? BookId { get; set; }
+        public string? BookNote { get; set; }
+
         // عمل الصف
         public int? ClassworkFromPage { get; set; }
         public int? ClassworkToPage { get; set; }
@@ -17,10 +19,7 @@ namespace GradeX.Application.Features.School.Lessons.Command.EditMobile
         public int? HomeworkFromPage { get; set; }
         public int? HomeworkToPage { get; set; }
         public string? HomeworkName { get; set; }
-
-        public string? HomeworkNote { get; set; }
-        public string? HomeworkDescriptionAr { get; set; }
-        public string? HomeworkDescriptionEn { get; set; }
+        public string? HomeworkDescription { get; set; }
         // إرسال الواجب
         public bool IsHomeworkForAllStudents { get; set; }
 

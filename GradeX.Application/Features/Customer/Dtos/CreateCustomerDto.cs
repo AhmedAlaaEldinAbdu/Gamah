@@ -1,6 +1,9 @@
 
 public class CreateCustomerDto
 {
+    public Guid? StudentId { get; set; }
+    public Guid? SchoolBranchId { get; set; }
+
     public string Name { get; set; }
     public CustomerType CustomerType { get; set; }
     public string NationalId { get; set; }
@@ -16,6 +19,7 @@ public class CreateCustomerDto
     public string? Neighborhood { get; set; }
     public Guid GradeId { get; set; }
     public Guid ClassroomId { get; set; }
+
 }
 
 

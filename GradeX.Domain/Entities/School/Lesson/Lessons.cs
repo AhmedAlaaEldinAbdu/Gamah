@@ -1,6 +1,5 @@
 ﻿using GradeX.Domain.Entities.Books;
-using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.Teachers;
+
 
 namespace GradeX.Domain.Entities.School.Lesson
 {
@@ -12,6 +11,7 @@ namespace GradeX.Domain.Entities.School.Lesson
         public virtual Teacher Teacher { get; set; }
         public Guid? BookId { get; set; }
         public virtual Book Book { get; set; }
+        public string? BookNote { get; set; }
         public Guid SchoolBranchesId { get; set; }
         public virtual SchoolBranches SchoolBranches { get; set; }
         // عمل الصف
@@ -30,10 +30,7 @@ namespace GradeX.Domain.Entities.School.Lesson
         public int? HomeworkFromPage { get; set; }
         public int? HomeworkToPage { get; set; }
         public string? HomeworkName { get; set; }
-
-        public string? HomeworkNote{ get; set; }
-        public string? HomeworkDescriptionAr { get; set; }
-        public string? HomeworkDescriptionEn { get; set; }
+        public string? HomeworkDescription { get; set; }
         // إرسال الواجب
         public bool IsHomeworkForAllStudents { get; set; }
         public virtual ICollection<LessonsStudent> LessonsStudent { get; set; } = new HashSet<LessonsStudent>();

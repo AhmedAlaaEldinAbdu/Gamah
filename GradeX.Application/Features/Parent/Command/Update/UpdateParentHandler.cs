@@ -1,5 +1,6 @@
 ﻿using GradeX.Application.Features.Parent.Dto;
 using GradeX.Application.Features.Parent.Query.GetById;
+using System.Globalization;
 
 namespace GradeX.Application.Features.Parent.Command.Update
 {
@@ -15,6 +16,18 @@ namespace GradeX.Application.Features.Parent.Command.Update
             {
                 return ResponseResult<GetParentByIdDto>.Error(_localizer["NOT_FOUND"]);
             }
+            double? lat = null;
+            double? lng = null;
+
+            if (!string.IsNullOrEmpty(request.Latitude))
+            {
+                lat = double.Parse(request.Latitude, CultureInfo.InvariantCulture);
+            }
+
+            if (!string.IsNullOrEmpty(request.Longitude))
+            {
+                lng = double.Parse(request.Longitude, CultureInfo.InvariantCulture);
+            }
             parent.User.FullName = request.FullName;
             parent.User.LKCountryId = request.LKCountryId;
             parent.User.appLanguage = request.appLanguage;
@@ -24,8 +37,8 @@ namespace GradeX.Application.Features.Parent.Command.Update
             parent.User.DistrictName = request.DistrictName;
             parent.User.StreetName = request.StreetName;
             parent.User.BuildingNumber = request.BuildingNumber;
-            parent.User.Latitude = request.Latitude;
-            parent.User.Longitude = request.Longitude;
+            parent.User.Latitude = lat;
+            parent.User.Longitude = lng;
             parent.User.LocationUrl = request.LocationUrl;
             parent.RelationshipType = request.RelationshipType;
             if (request.PictureProfile != null)

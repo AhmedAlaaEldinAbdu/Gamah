@@ -13,7 +13,8 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
             var date = request.Request.Date?.Date ?? DateTime.Now.Date;
             var time = request.Request.Time;
             var dayOfWeek = (Days)date.DayOfWeek;
-            var response = new GetLessonsByTeacherIdResponse(); var teacher = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
+            var response = new GetLessonsByTeacherIdResponse();
+            var teacher = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>()
              .GetAllAsTracking(x => x.Id == request.TeacherId)
              .Include(x => x.TeacherAssignments)
              .FirstOrDefault();

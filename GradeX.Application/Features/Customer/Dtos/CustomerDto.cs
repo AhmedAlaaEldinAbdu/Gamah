@@ -1,6 +1,9 @@
 
 public class CustomerDto
 {
+    public Guid? SchoolBranchId { get; set; }
+    public Guid? StudentId { get; set; }
+
     public Guid Id { get; set; }
     public string Name { get; set; }
     public CustomerType CustomerType { get; set; }

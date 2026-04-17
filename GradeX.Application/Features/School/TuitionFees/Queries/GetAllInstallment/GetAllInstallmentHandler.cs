@@ -9,7 +9,8 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetAllInstallme
         {
             var pagination = new PaginationResultDto();
             var list = _unitOfWork.Repository<Domain.Entities.School.Installment>().GetAllAsTracking(x => 
-            x.InstallmentPlan.TuitionFees.SchoolBrancheId == request.SchoolBranchId,
+            x.InstallmentPlan.TuitionFees.SchoolBrancheId == request.SchoolBranchId
+            &&(request.Request.InstallmentPlanId == null || x.InstallmentPlanId == request.Request.InstallmentPlanId),
             request.Request.PageNumber, request.Request.PageSize, ref pagination)
                 .Select(x => new GetAllInstallmentDto()
                 {
