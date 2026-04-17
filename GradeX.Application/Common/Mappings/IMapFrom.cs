@@ -1,6 +1,4 @@
-﻿using AutoMapper;
-
-namespace GradeX.Application.Common.Mappings
+﻿namespace GradeX.Application.Common.Mappings
 {
     public interface IMapFrom<T>
     {

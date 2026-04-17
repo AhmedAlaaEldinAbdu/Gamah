@@ -1,7 +1,5 @@
-﻿
-    public interface IPdfService
-    {
-        string ReadPdfContent(Stream pdfStream);
-        Task<byte[]> GeneratePdfFromHtmlAsync(string Html);
-    }
+﻿public interface IPdfService
+{
+    Task<string> PrintReport();
+}
 
