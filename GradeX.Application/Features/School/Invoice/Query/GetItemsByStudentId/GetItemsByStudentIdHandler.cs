@@ -14,26 +14,22 @@ public class GetItemsByStudentIdHandler(
         var item = _unitOfWork.Repository<StudentApplication>()
             .GetAllAsTracking(
                 x => x.StudentId == request.Request.StudentId &&
-                     x.Status == StudentApplicationStatus.Accept,
-                request.Request.PageNumber,
-                request.Request.PageSize,
-                ref pagination)
+                     x.Status == StudentApplicationStatus.Accept)
             .FirstOrDefault();
-        var response = new GetItemsByStudentIdResponse()
+        if(item == null)
         {
-            PageIndex = pagination.PageIndex,
-            PageSize = pagination.PageSize,
-            TotalItems = pagination.TotalItems,
-            TotalPages = pagination.TotalPages,
-        };
-
-            var dto = new List<GetPaidServiceByStudentIdDto>();
+            return ResponseResult<GetItemsByStudentIdResponse>
+       .Success(null, _localizer["RETRIVED_SUCCESSFULLY"]);
+        }
+        var response = new GetItemsByStudentIdResponse();
+       
+        var dto = new List<GetPaidServiceByStudentIdDto>();
 
         decimal subTotal = 0;
 
         // 🟢 كل الـ offers
-        var offers = item
-            .StudentApplicationOffers
+        var offers = item?
+            .StudentApplicationOffers?
             .Select(x => x.Offer)
             .Where(o => o.IsActive)
             .ToList();
