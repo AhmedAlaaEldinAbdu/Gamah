@@ -1,79 +1,104 @@
-﻿using GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto;
+﻿using GradeX.Application.Features.School.Contract.Contract.Dto;
 using GradeX.Application.Features.School.Contract.Dto;
+using GradeX.Application.Helpers.Services;
 using GradeX.Domain.Entities.School.Contracts;
-using Microsoft.CodeAnalysis.Operations;
-using NPOI.SS.Formula.Functions;
+using MaxMind.GeoIP2.Model;
 
 namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
 {
     public class GetContractByStudentIdHandler(
-    IUnitOfWork _unitOfWork,
-    IStringLocalizer<SharedResource> _localizer,
-    ICurrentLanguage _currentLanguage)
-    : IRequestHandler<GetContractByStudentIdQuery, ResponseResult<ContractDataDto>>
+        IUnitOfWork _unitOfWork,
+        IStringLocalizer<SharedResource> _localizer,
+        ICurrentLanguage _currentLanguage,
+        IPdfService _pdfService)           // ← inject هنا
+        : IRequestHandler<GetContractByStudentIdQuery, ResponseResult<ContractResultDto>>
     {
-        public async Task<ResponseResult<ContractDataDto>> Handle(GetContractByStudentIdQuery request, CancellationToken cancellationToken)
+        public async Task<ResponseResult<ContractResultDto>> Handle(
+            GetContractByStudentIdQuery request,
+            CancellationToken cancellationToken)
         {
             var lang = _currentLanguage.Language;
 
-            var data = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
-                .GetAllAsNoTracking(s => s.StudentId == request.StudentId)
-                .Select(x => new
-                {
-                    Entity = x,
-                    BranchId = x.SchoolBrancheId,
-                    Branch = x.SchoolBranche
-                })
-                .FirstOrDefaultAsync(cancellationToken);
+            // ── 1. جيب بيانات الطالب ───────────────────────────
+            var data = await _unitOfWork
+             .Repository<Domain.Entities.Students.StudentApplication>()
+             .GetAllAsTracking(s => s.StudentId == request.StudentId &&
+                 s.Status == StudentApplicationStatus.Accept)
+
+             .Include(x => x.SchoolBranche).ThenInclude(b => b.LKCountry)
+             .Include(x => x.SchoolBranche).ThenInclude(b => b.School)
+                 .ThenInclude(s => s.AcademicSubSystemSchools)
+                     .ThenInclude(a => a.AcademicSubSystem)
+             .Include(x => x.SchoolBranche).ThenInclude(b => b.SchoolContracts)
+                 .ThenInclude(c => c.WithdrawalPeriods)
+             .Include(x => x.Grade)
+             .Include(x => x.Student).ThenInclude(s => s.Parent)
+                 .ThenInclude(p => p.User).ThenInclude(u => u.lKCountries)
+             .Include(x => x.Student).ThenInclude(s => s.Classroom)
+             .Include(x => x.Student).ThenInclude(s => s.Nationality)
+             .Include(x => x.TuitionFees)
+             .Include(x => x.lKPaymentMethod)
+             .Include(x => x.StudentAspplicationPaidService)
+                 .ThenInclude(p => p.TuitionFeesPaidService)
+             .Include(x => x.InstallmentPlan).ThenInclude(i => i.Installments)
+             .FirstOrDefaultAsync(cancellationToken);
+
 
             if (data == null)
-                return ResponseResult<ContractDataDto>.Error(_localizer["NOT_FOUND"]);
+                return ResponseResult<ContractResultDto>.Error(_localizer["NOT_FOUND"]);
 
-
-            #region GeneratContractNumber
+            // ── 2. ولّد رقم العقد ────────────────────────────────
             var year = DateTime.Now.Year;
 
-            var countryCode = data.Branch.LKCountry.CountryCode?.ToUpper() ?? "XX";
+            var country = await _unitOfWork
+            .LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
+            .GetAllAsNoTracking(c => c.Id == data.SchoolBranche.LKCountryId)
+            .FirstOrDefaultAsync(cancellationToken);
 
-            var count = await _unitOfWork.Repository<SchoolContract>()
+            if (country == null)
+                return ResponseResult<ContractResultDto>.Error(_localizer["COUNTRY_NOT_FOUND"]);
+
+            var countryCode = country.CountryCode?.ToUpper() ?? "XX";
+            // var countryCode = data.SchoolBranche.LKCountry?.CountryCode?.ToUpper() ?? "XX";
+            var count = await _unitOfWork
+                .Repository<SchoolContract>()
                 .GetAllAsNoTracking(c =>
-                    c.SchoolBranchesId == data.BranchId &&
+                    c.SchoolBranchesId == data.SchoolBrancheId &&
                     c.Created.Year == year)
-                .CountAsync();
+                .CountAsync(cancellationToken);
 
-            var sequence = (count + 1).ToString("D5");
+            var contractNumber = $"CTR-{countryCode}-{year}-{(count + 1):D5}";
 
-            var contractNumber = $"CTR-{countryCode}-{year}-{sequence}";
-            #endregion
-
-            var x = data.Entity;
-
-            #region Currency Arabic / English
-            string currencyAr = "";
-            string currencyEn = "";
-
-            switch (x.SchoolBranche.LKCountry.CountryCode)
+            // ── 3. حدد العملة ────────────────────────────────────
+            var (currencyAr, currencyEn) = countryCode switch
             {
-                case "EG":
-                    currencyAr = "جنيه مصري";
-                    currencyEn = "Egyptian Pound";
-                    break;
+                "EG" => ("جنيه مصري", "Egyptian Pound"),
+                "SA" => ("ريال سعودي", "Saudi Riyal"),
+                _ => ("عملة", "Currency")
+            };
+            // ← بعد ما جبت country
+            var x = data;
 
-                case "SA":
-                    currencyAr = "ريال سعودي";
-                    currencyEn = "Saudi Riyal";
-                    break;
+            // Debug: شوف كل حاجة مش null
+            Console.WriteLine($"SchoolBranche: {x.SchoolBranche != null}");
+            Console.WriteLine($"School: {x.SchoolBranche?.School != null}");
+            Console.WriteLine($"AcademicSubSystemSchools: {x.SchoolBranche?.School?.AcademicSubSystemSchools != null}");
+            Console.WriteLine($"SchoolContracts: {x.SchoolBranche?.SchoolContracts != null}");
+            Console.WriteLine($"Grade: {x.Grade != null}");
+            Console.WriteLine($"Student: {x.Student != null}");
+            Console.WriteLine($"Parent: {x.Student?.Parent != null}");
+            Console.WriteLine($"User: {x.Student?.Parent?.User != null}");
+            Console.WriteLine($"lKCountries (User): {x.Student?.Parent?.User?.lKCountries != null}");
+            Console.WriteLine($"Classroom: {x.Student?.Classroom != null}");
+            Console.WriteLine($"Nationality: {x.Student?.Nationality != null}");
+            Console.WriteLine($"TuitionFees: {x.TuitionFees != null}");
+            Console.WriteLine($"lKPaymentMethod: {x.lKPaymentMethod != null}");
 
-                default:
-                    currencyAr = "عملة";
-                    currencyEn = "Currency";
-                    break;
-            }
-            #endregion
+            var contract = x.SchoolBranche.SchoolContracts.FirstOrDefault();
+            var total = x.Total ?? 0;
 
-            var total = x.Total ?? 0; //اجمالي الرسوم
-
-            var result = new ContractDataDto
+            // ── 4. ابني الـ DTO ──────────────────────────────────
+            var contractData = new ContractDataDto
             {
                 ContractNumber = contractNumber,
 
@@ -81,10 +106,11 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                 SchoolName = lang.Localize(
                     x.SchoolBranche.School.NameAr ?? "",
                     x.SchoolBranche.School.NameEn ?? ""),
+                LogoSchool = x.SchoolBranche.Logo ?? "",
 
                 Place = lang.Localize(
-                    x.SchoolBranche.LKCountry.ArabicName ?? "",
-                    x.SchoolBranche.LKCountry.EnglishName ?? ""),
+                   country.ArabicName ?? "",
+                    country.EnglishName ?? ""),
 
                 Semester = DateTime.Now.Year,
 
@@ -151,51 +177,63 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                 {
                     TuitionFeesId = x.TuitionFeesId,
                     TuitionAmount = x.TuitionFees.TuitionAmount,
-
-                    AdministrativeFees = x.SchoolBranche.SchoolContracts
-                        .Select(c => c.AdministrativeFees)
-                        .FirstOrDefault(),
-                    ValueAddedtax = x.SchoolBranche.SchoolContracts
-                        .Select(c => c.ValueAddedtax)
-                        .FirstOrDefault(),
-
-                    TotalNumber = x.Total ?? 0,
+                    AdministrativeFees = contract?.AdministrativeFees,
+                    ValueAddedtax = contract?.ValueAddedtax,
+                    TotalNumber = total,
                     TotalText = lang.Localize(
-                    $"{NumberToWordsHelper.Convert(x.Total, true)} {currencyAr} فقط لا غير",
-                    $"{NumberToWordsHelper.Convert(x.Total, false)} {currencyEn} only"),
-
+                        $"{NumberToWordsHelper.Convert(total, true)} {currencyAr} فقط لا غير",
+                        $"{NumberToWordsHelper.Convert(total, false)} {currencyEn} only"),
                     lKPaymentMethodId = x.lKPaymentMethodId,
                     lKPaymentMethodName = lang.Localize(
-                        x.lKPaymentMethod.ArabicName ?? "", 
+                        x.lKPaymentMethod.ArabicName ?? "",
                         x.lKPaymentMethod.EnglishName ?? ""),
-
                     FinancialDataStudentPaidService = x.StudentAspplicationPaidService
-                    .Select( p => new FinancialDataStudentPaidServiceDto
-                    {
-                        TuitionFeesPaidServiceId = p.TuitionFeesPaidServiceId,
-                        TuitionFeesPaidServiceName = lang.Localize(
-                            p.TuitionFeesPaidService.NameAr ?? "",
-                            p.TuitionFeesPaidService.NameEn ?? "")
-                    }).ToList(),
+                        .Select(p => new FinancialDataStudentPaidServiceDto
+                        {
+                            TuitionFeesPaidServiceId = p.TuitionFeesPaidServiceId,
+                            TuitionFeesPaidServiceName = lang.Localize(
+                                p.TuitionFeesPaidService.NameAr ?? "",
+                                p.TuitionFeesPaidService.NameEn ?? "")
+                        }).ToList(),
                 },
+
                 PaymentDetailsAndDueDate = new PaymentDetailsAndDueDateDto
                 {
                     InstallmentPlanId = x.InstallmentPlanId,
+                    Installments = x.InstallmentPlan != null
+                        ? x.InstallmentPlan.Installments
+                            .OrderBy(i => i.DueDate)
+                            .Select(i => new InstallmentItemDto
+                            {
+                                DueDate = i.DueDate,
+                                Percentage = i.Percentage,
+                                Value = Math.Round(total * (i.Percentage / 100m), 2)
+                            }).ToList()
+                        : new List<InstallmentItemDto>()
+                },
 
-                    Installments = x.InstallmentPlan.Installments
-                    .OrderBy(i => i.DueDate)
-                    .Select(i => new InstallmentItemDto
+                WithdrawalPeriods = contract?.WithdrawalPeriods
+                    .Select(w => new WithdrawalPeriodDto
                     {
-                        DueDate = i.DueDate,
-                        Percentage = i.Percentage,
-
-                       // Value = Math.Round(total * (i.Percentage / 100m), 2)
-                    })
-                    .ToList()
-                }
+                        Semester = w.Semester,
+                        WithdrawalPeriodText = w.WithdrawalPeriodText,
+                        AdminFeeDiscountPercentage = w.AdminFeeDiscountPercentage,
+                        TotalFees = w.TotalFees,
+                        WithdrawalTime = w.WithdrawalTime
+                    }).ToList()
             };
 
-            return ResponseResult<ContractDataDto>.Success(result, _localizer["RETRIEVED_SUCCESSFULLY"]);
+            // ── 5. ولّد الـ PDF ──────────────────────────────────
+            var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
+
+            // ── 6. رجّع النتيجة ──────────────────────────────────
+            return ResponseResult<ContractResultDto>.Success(
+                new ContractResultDto
+                {
+                    ContractData = contractData,
+                    PdfUrl = pdfPath
+                },
+                _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

@@ -9,7 +9,6 @@
         {
             var entity = _mapper.Map<Domain.Entities.School.Contracts.SchoolContract>(request.Dto);
 
-
             await _unitOfWork.Repository<Domain.Entities.School.Contracts.SchoolContract>().AddAsync(entity);
 
             await _unitOfWork.SaveChangesAsync();
