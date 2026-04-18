@@ -1,5 +1,4 @@
 
-using GradeX.Infrastructure.Migrations;
 
 public class TeacherMessageDto
 {

@@ -1,0 +1,57 @@
+﻿ [
+    {
+      "id": "9f4da3b5-74d2-4a47-b01b-3f7f53aacf8d",
+      "nameAr": "العروبة العالمية - ابتدائي بنات مسار أمريكي",
+      "nameEn": "AlArabiya International Primary girls American Track",
+      "schoolStatus": 1,
+      "schoolGender": 1,
+      "isCurrentSystem": true,
+      "otherBranches": false,
+      "email": "",
+      "phoneNumber": "",
+      "landlineNumber": "",
+      "communicationOfficer": "",
+      "services": "",
+      "description": null,
+      "webSite": null,
+      "rejectionReason": null,
+      "foundingDate": "2000-01-01T00:00:00",
+      "financialData": null,
+      "academicSubSystemSchools": [
+        {
+          "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
+          "schoolId": "9f4da3b5-74d2-4a47-b01b-3f7f53aacf8d"
+        }
+      ],
+      "schoolStages": [
+        {
+          "schoolId": "9f4da3b5-74d2-4a47-b01b-3f7f53aacf8d",
+          "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+        }
+      ],
+      "schoolBranches": [
+        {
+          "id": "f91d5609-bcb7-4017-ae9b-ec57327e154f",
+          "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+          "city": "الرياض",
+          "codeSchoolCity": null,
+          "neighborhood": "",
+          "region": "الرياض",
+          "street": "",
+          "buildingNumber": "",
+          "zipCode": "",
+          "buildingCount": 0,
+          "classCount": 0,
+          "schoolSpace": 0.0,
+          "latitude": 24.6421,
+          "longitude": 46.6574,
+          "address": "الرياض, الرياض",
+          "workingHoursFrom": "07:00:00",
+          "workingHoursTo": "15:00:00",
+          "logo": null,
+          "schoolId": "9f4da3b5-74d2-4a47-b01b-3f7f53aacf8d"
+
+        }
+      ]
+    }
+  ]
