@@ -29,7 +29,9 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                 x.TeacherId == request.TeacherId &&
                   x.SchoolBranchesId == teacher.SchoolBrancheId &&
                   x.Date.HasValue &&
-                  x.Date.Value.Date == date.Date
+                  x.Date.Value.Date == date.Date 
+                  && (request.Request.GradeId == null || x.GradeId == request.Request.GradeId) &&
+                  (request.Request.ClassroomId == null || x.ClassroomId == request.Request.ClassroomId)
               );
             if (time.HasValue)
             {
@@ -48,6 +50,8 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                     MaterialName = lang.Localize(x.Material.Name, x.Material.NameEn),
                     ClassroomId = x.ClassroomId ?? Guid.Empty,
                     ClassroomName = lang.Localize(x.Classroom.Name ?? "", x.Classroom.NameEn ?? ""),
+                    GradeId = x.GradeId ?? Guid.Empty,
+                    GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
                     StartTime = x.StartTime,
                     EndTime = x.EndTime,
                     Date = x.Date,
