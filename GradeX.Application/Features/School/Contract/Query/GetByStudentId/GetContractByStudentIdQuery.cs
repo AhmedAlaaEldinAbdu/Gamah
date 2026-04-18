@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using GradeX.Application.Features.School.Contract.Dto;
 
 namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
 {
-    internal class GetContractByStudentIdQuery
+    public class GetContractByStudentIdQuery : IRequest<ResponseResult<ContractDataDto>>
     {
+        public Guid StudentId { get; set; }
     }
 }

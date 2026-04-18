@@ -1,9 +1,6 @@
 ﻿using GradeX.Domain.Entities.Customers;
 using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps.City;
-using GradeX.Domain.Entities.Students;
-using GradeX.Domain.Entities.Teachers;
-using GradeX.Domain.Entities.UserManagement;
 
 namespace GradeX.Domain.Entities.LookUps
 {

@@ -4,8 +4,6 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
 {
     public class UpdateStudentApplicationHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator) : IRequestHandler<UpdateStudentApplicationCommand, ResponseResult<StudentApplicationDto>>
     {
-
-
         public async Task<ResponseResult<StudentApplicationDto>> Handle(UpdateStudentApplicationCommand request, CancellationToken cancellationToken)
         {
             var entity = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().GetByIdAsync(request.Id);
@@ -56,8 +54,6 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             var dto = await _mediator.Send(new GetStudentApplicationByIdQuery { Id = entity.Id });
 
             return ResponseResult<StudentApplicationDto>.Success(dto.Data, _localizer["UPDATED_SUCCESSFULLY"]);
-
         }
     }
-
 }

@@ -3,20 +3,31 @@
     public class ContractDataDto
     {
         public Guid SchoolBranchId { get; set; }
+        public string? LogoSchool {  get; set; }
         public string SchoolName { get; set; }
         public DateTime Date {  get; set; }
 
         public string ContractNumber { get; set; }
         public string Place { get; set; }
-        public string ContractType { get; set; }
-        public string Semester { get; set; }
+        //public string ContractType { get; set; }
+        public int Semester { get; set; }
 
         public Guid GradeId {  get; set; }
         public string GradeName {  get; set; }
+        public string AdditionalServices { get; set; }
+        public ICollection<ContractDataAcademicSubSystemDto> AcademicSubSystem { get; set; } = new HashSet<ContractDataAcademicSubSystemDto>();
+
+        public FirstPartyDataDto FirstParty { get; set; }
+        public SecondPartyDataDto secondParty { get; set; }
+        public SchoolStudentDataDto SchoolStudentData { get; set; }
+        public FinancialDataAndPaymentMethodDto FinancialDataAndPaymentMethod { get; set; }
+        public PaymentDetailsAndDueDateDto PaymentDetailsAndDueDate { get; set; }
+        public WithdrawalPeriodDto WithdrawalPeriod { get; set; }
+    }
+    public class ContractDataAcademicSubSystemDto
+    {
         public Guid AcademicSubSystemId { get; set; }
         public string AcademicSubSystemName { get; set; }
-        public string AdditionalServices { get; set; }
-
     }
     public class FirstPartyDataDto
     {
@@ -45,7 +56,7 @@
         public string? Email { get; set; }
 
         public Guid LKCountryId { get; set; }
-        public Guid LKCountryName  { get; set; }
+        public string LKCountryName  { get; set; }
 
         public Guid? NationalityId { get; set; }
         public Guid? NationalityName { get; set; }
@@ -60,7 +71,7 @@
         public Guid ClassroomId {  get; set; }
         public string ClassroomName {  get; set; }
         public Guid? NationalityId { get; set; }
-        public Guid? NationalityName { get; set; }
+        public string? NationalityName { get; set; }
         public string? StudentNationalId { get; set; }
         public bool HasDisability { get; set; }
     }
@@ -70,21 +81,26 @@
         public decimal TuitionAmount { get; set; }
         public string AdministrativeFees { get; set; } //الرسوم الادارية
         public string ValueAddedtax { get; set; } // ضريبة القيمة المضافة
-        public double? TotalNumber { get; set; }
+        public decimal? TotalNumber { get; set; }
         public string? TotalText { get; set; }
         public Guid lKPaymentMethodId { get; set; } 
-        public Guid lKPaymentMethodName { get; set; }
-        public virtual ICollection<FinancialDataStudentPaidServiceDto> FinancialDataStudentPaidServiceDto { get; set; } = new HashSet<FinancialDataStudentPaidServiceDto>();
+        public string lKPaymentMethodName { get; set; }
+        public virtual ICollection<FinancialDataStudentPaidServiceDto> FinancialDataStudentPaidService { get; set; } = new HashSet<FinancialDataStudentPaidServiceDto>();
     }
     public class FinancialDataStudentPaidServiceDto
     {
         public Guid TuitionFeesPaidServiceId { get; set; }
         public string TuitionFeesPaidServiceName { get; set; }
     }
-    public class PaymentDetailsAndDuedateDto
+    public class PaymentDetailsAndDueDateDto
     {
         public Guid? InstallmentPlanId { get; set; }
+        public List<InstallmentItemDto> Installments { get; set; }
+    }
+    public class InstallmentItemDto
+    {
         public DateTime DueDate { get; set; }
+        public decimal Percentage { get; set; }
         public decimal Value { get; set; }
     }
     public class WithdrawalPeriodDto

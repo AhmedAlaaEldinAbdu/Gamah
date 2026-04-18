@@ -1,69 +1,103 @@
-﻿using iText.Html2pdf;
-using iText.IO.Font;
-using iText.Kernel.Font;
-using iText.Layout.Font;
+﻿using PuppeteerSharp;
+using PuppeteerSharp.Media;
 
 namespace GradeX.Application.Helpers.Services
 {
     public class PdfService : IPdfService
     {
-        private const string CairoFontUrl = "https://fonts.gstatic.com/s/cairo/v28/SLXvx02YPrGMbdSg1yM0H79LkKCi.ttf";
-
-        private static ConverterProperties CreateConverterProperties()
-        {
-            var fontProvider = new FontProvider();
-
-            var fontPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Fonts", "Cairo-Regular.ttf");
-            if (File.Exists(fontPath))
-            {
-                fontProvider.AddFont(fontPath, PdfEncodings.IDENTITY_H);
-            }
-
-            // fallback لو مش موجود
-            fontProvider.AddSystemFonts();
-
-            var converterProperties = new ConverterProperties();
-            converterProperties.SetFontProvider(fontProvider);
-            converterProperties.SetBaseUri(Directory.GetCurrentDirectory());
-            converterProperties.SetCharset("UTF-8");
-
-            return converterProperties;
-        }
-
-        //public async Task<byte[]> GetReport(PermitsView permit, string languageCode, string userName, DateTime printingTime)
-        //{
-        //    var html = PreparePermitHtml(permit, languageCode, userName, printingTime);
-
-        //    using var memoryStream = new MemoryStream();
-        //    HtmlConverter.ConvertToPdf(html, memoryStream, CreateConverterProperties());
-        //    return await Task.FromResult(memoryStream.ToArray());
-        //}
+        private static IBrowser? _browser;
+        private static readonly SemaphoreSlim _semaphore = new(1, 1);
 
         public async Task<string> PrintReport()
         {
+            var browser = await GetBrowserAsync();
+            await using var page = await browser.NewPageAsync();
+
+            var html = PrepareHtml();
+
+            var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "PdfFolder");
+            if (!Directory.Exists(folderPath))
+                Directory.CreateDirectory(folderPath);
+
+            var filePath = Path.Combine(folderPath, $"Contract_{Guid.NewGuid()}.pdf");
+
+            await page.SetContentAsync(html, new NavigationOptions
+            {
+                WaitUntil = new[] { WaitUntilNavigation.Networkidle0 }
+            });
+
+            await page.PdfAsync(filePath, new PdfOptions
+            {
+                Format = PaperFormat.A4,
+                PrintBackground = true,
+                MarginOptions = new MarginOptions
+                {
+                    Top = "0px",
+                    Bottom = "0px",
+                    Left = "0px",
+                    Right = "0px"
+                }
+            });
+
+            return $"/PdfFolder/{Path.GetFileName(filePath)}";
+        }
+
+        private static async Task<IBrowser> GetBrowserAsync()
+        {
+            if (_browser != null && !_browser.IsClosed)
+                return _browser;
+
+            await _semaphore.WaitAsync();
             try
             {
-                var html = PrepareHtml();
+                if (_browser != null && !_browser.IsClosed)
+                    return _browser;
 
-                var folderPath = Path.Combine("PdfFolder");
-                if (!Directory.Exists(folderPath))
+                var options = new LaunchOptions
                 {
-                    Directory.CreateDirectory(folderPath);
+                    Headless = true,
+                    Args = new[]
+                    {
+                        "--no-sandbox",
+                        "--disable-setuid-sandbox",
+                        "--disable-dev-shm-usage",
+                        "--disable-gpu",
+                        "--disable-dbus",
+                        "--no-first-run",
+                        "--disable-extensions"
+                    }
+                };
+
+                // مسارات Chromium على كل OS
+                var chromiumPaths = new[]
+                {
+                    "/usr/bin/chromium",           // Linux (Debian/Ubuntu)
+                    "/usr/bin/chromium-browser",   // Linux (بعض distros)
+                    "/usr/bin/google-chrome",      // Linux (Chrome)
+                    @"C:\Program Files\Google\Chrome\Application\chrome.exe",  // Windows
+                    @"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+                    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" // Mac
+                };
+
+                var foundPath = chromiumPaths.FirstOrDefault(File.Exists);
+
+                if (foundPath != null)
+                {
+                    // استخدم المثبت على الجهاز
+                    options.ExecutablePath = foundPath;
+                }
+                else
+                {
+                    // مفيش Chromium - حمّله تلقائي (development fallback)
+                    await new BrowserFetcher().DownloadAsync();
                 }
 
-                var filePath = Path.Combine(folderPath, $"Contract.pdf");
-                var reportUrl = $"/PdfFolder/Contract.pdf";
-
-                using (var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write))
-                {
-                    HtmlConverter.ConvertToPdf(html, fileStream, CreateConverterProperties());
-                }
-
-                return await Task.FromResult(reportUrl);
+                _browser = await Puppeteer.LaunchAsync(options);
+                return _browser;
             }
-            catch (Exception)
+            finally
             {
-                throw;
+                _semaphore.Release();
             }
         }
         private string PrepareHtml()
@@ -73,6 +107,8 @@ namespace GradeX.Application.Helpers.Services
                 <html lang="ar" dir="rtl">
                 <head>
                 <meta charset="UTF-8">
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
                 <title>العقد الموحد لتسجيل طالب في المدرسة - ELM</title>
                 <style>
                   :root {
@@ -96,8 +132,15 @@ namespace GradeX.Application.Helpers.Services
                     font-size: 13px;
                     line-height: 1.7;
                     direction: rtl;
-                    unicode-bidi: embed;
                   }
+
+                    p, td, th, div, span {
+                    direction: rtl;
+                }
+                
+                .bi-en, .header-date, .fin-val {
+                direction: ltr;
+                }
 
                   .page {
                     width: 750px;
