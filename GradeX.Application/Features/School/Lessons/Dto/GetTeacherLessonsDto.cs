@@ -19,6 +19,8 @@ namespace GradeX.Application.Features.School.Lessons.Dto
         public int? ClassworkToPage { get; set; }
         public int? HomeworkFromPage { get; set; }
         public int? HomeworkToPage { get; set; }
+        public Guid? GradeId { get; set; }
+        public string? GradeName { get; set; }
 
     }
 }
