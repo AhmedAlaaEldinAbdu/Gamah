@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using GradeX.Application.Common.Mappings;
+﻿using GradeX.Application.Common.Mappings;
 using System.Reflection;
 
 namespace GradeX.Application.Common.Mapper
@@ -33,6 +32,7 @@ namespace GradeX.Application.Common.Mapper
             PreparationMapping();
             MessageMapping();
             RequestAppointmentMapping();
+            SchoolContractMapping();
         }
 
         private void ApplyMappingsFromAssembly(Assembly assembly)

@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Entities.School.Contracts;
-
-namespace GradeX.Domain.Entities.School
+﻿namespace GradeX.Domain.Entities.School
 {
     public class School : BaseAuditableEntity
     {
