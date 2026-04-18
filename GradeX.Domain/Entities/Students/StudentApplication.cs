@@ -18,7 +18,7 @@
         public virtual ICollection<StudentApplicationPaidService> StudentAspplicationPaidService { get; set; } = new HashSet<StudentApplicationPaidService>();
         public Guid? InstallmentPlanId { get; set; }
         public virtual InstallmentPlan? InstallmentPlan { get; set; }
-        public double? Total {  get; set; }
+        public decimal? Total {  get; set; }
 
         // ✅ بيانات ولي الأمر
         public string? GuardianName { get; set; }

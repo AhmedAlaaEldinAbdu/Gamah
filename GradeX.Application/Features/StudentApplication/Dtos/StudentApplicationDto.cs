@@ -22,7 +22,7 @@ public class StudentApplicationDto
     public Guid? InstallmentPlanId { get; set; }
     public List<StudentOffer> Offers { get; set; } = new List<StudentOffer>();
     public List<StudentPaidService> PaidServices { get; set; } = new List<StudentPaidService>();
-    public double? Total { get; set; }
+    public decimal? Total { get; set; }
     public StudentApplicationStatus Status { get; set; }
     public string GuardianName { get; set; }
     public RelationshipType? RelationshipType { get; set; }

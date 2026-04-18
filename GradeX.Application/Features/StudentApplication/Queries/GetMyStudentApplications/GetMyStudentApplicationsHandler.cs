@@ -1,5 +1,4 @@
-﻿
-using GradeX.Application.Features.StudentApplication.Dtos;
+﻿using GradeX.Application.Features.StudentApplication.Dtos;
 
 namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 {

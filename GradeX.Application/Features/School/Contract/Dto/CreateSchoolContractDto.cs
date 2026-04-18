@@ -1,4 +1,4 @@
-﻿namespace GradeX.Application.Features.School.School.Contract.Dto
+﻿namespace GradeX.Application.Features.School.Contract.Dto
 {
     public class CreateSchoolContractDto
     {

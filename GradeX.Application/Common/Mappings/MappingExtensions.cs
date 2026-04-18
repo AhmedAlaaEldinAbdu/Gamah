@@ -1,7 +1,4 @@
 ﻿using AutoMapper.QueryableExtensions;
-using Microsoft.EntityFrameworkCore;
-using GradeX.Application.Common.Models;
-using AutoMapper;
 
 namespace Rega.GradeX.Application.Common.Mappings
 {

@@ -12,7 +12,7 @@ public class CreateStudentApplicationDto
    // public Guid? InstallmentPlanId { get; set; }
    // public List<Guid> OfferIds { get; set; } = new List<Guid>();
     public List<Guid> PaidServiceIds { get; set; } = new List<Guid>();
-    public double? Total { get; set; }
+    public decimal? Total { get; set; }
     public string GuardianName { get; set; } = null!;
     public RelationshipType? RelationshipType { get; set; }
     public IFormFile? EducationalCustody { get; set; }

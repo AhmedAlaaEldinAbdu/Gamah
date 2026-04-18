@@ -1,7 +1,4 @@
-﻿
-using GradeX.Domain.Entities.Students;
-
-namespace GradeX.Domain.Entities.School
+﻿namespace GradeX.Domain.Entities.School
 {
     public class InstallmentPlan : BaseAuditableEntity
     {
