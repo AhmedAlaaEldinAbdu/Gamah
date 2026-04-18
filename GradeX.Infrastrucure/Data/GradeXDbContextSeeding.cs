@@ -35,6 +35,7 @@ public class GradeXDbContextSeeding
             await SeedEGYRegionsAndCitiesAsync(_GradeXDbContext);
             await SeedKSAUniversitiesAsync(_GradeXDbContext);
             await SeedEGYUniversitiesAsync(_GradeXDbContext);
+            await SeedSchool(_GradeXDbContext);
 
         }
         catch (Exception ex)
@@ -142,7 +143,7 @@ public class GradeXDbContextSeeding
                     var existingFacility = await _GradeXDbContext.LKFacilities
                         .FirstOrDefaultAsync(f => f.ArabicName == facility.ArabicName);
 
-                    if (existingFacility == null)
+                    if (existingFacility == null )
                     {
                         // لو مش موجود ضيفه
                         _GradeXDbContext.LKFacilities.Add(facility);
@@ -158,10 +159,15 @@ public class GradeXDbContextSeeding
 
                 await _GradeXDbContext.SaveChangesAsync();
             }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
             finally
             {
                 await _GradeXDbContext.Database.CloseConnectionAsync();
             }
+            
         }
     }
     private static async Task SeedSchoolStages(GradeXDbContext _GradeXDbContext)
@@ -752,9 +758,7 @@ public class GradeXDbContextSeeding
         {
 
             var existingUni = await context.LKUniversities
-                .FirstOrDefaultAsync(u =>
-                    u.CoutryCode == uni.CoutryCode &&
-                    u.EnglishName == uni.EnglishName);
+                .FirstOrDefaultAsync(u => u.Id == uni.Id);
 
             if (existingUni == null)
             {
@@ -821,9 +825,8 @@ public class GradeXDbContextSeeding
         {
 
             var existingUni = await context.LKUniversities
-                .FirstOrDefaultAsync(u =>
-                    u.CoutryCode == uni.CoutryCode &&
-                    u.EnglishName == uni.EnglishName);
+                        .FirstOrDefaultAsync(u => u.Id == uni.Id);
+
 
             if (existingUni == null)
             {
@@ -891,8 +894,10 @@ public class GradeXDbContextSeeding
                     FullName = "System Super Admin",
                     Email = "superadmin@gradex.com",
                     NormalizedEmail = "SUPERADMIN@GRADEX.COM",
-                    PhoneNumber = "+201000000000",
+                    PhoneNumber = "01000000000",
                     Auth0Id = string.Empty,
+                    CountryCode = "+2",
+                    LKCountryId=Guid.Parse("d6778899-aabb-4667-e777-aaabbbccc007"),
                     EmailConfirmed = true,
                     PhoneNumberConfirmed = true,
                     PasswordHash = hasher.HashPassword(null, "Admin@123") // 🔒 باسورد مشفر
@@ -958,4 +963,30 @@ public class GradeXDbContextSeeding
             }
         }
     }
+    private static async Task SeedSchool(GradeXDbContext _GradeXDbContext)
+    {
+        string entityDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "Schools.json")
+        );
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.School.School>>(entityDataAsJson);
+
+        if (entities != null && entities.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                if (!_GradeXDbContext.Schools.Any())
+                {
+                    _GradeXDbContext.AddRange(entities);
+                    await _GradeXDbContext.SaveChangesAsync();
+                }
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+
 }

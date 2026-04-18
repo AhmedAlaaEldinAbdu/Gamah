@@ -11,6 +11,7 @@
         public string Neighborhood { get; set; }
         public string Region { get; set; }
         public string Street { get; set; }
+        public bool IsAvailavleRegisteration { get; set; } = false;
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? Address { get; set; } //Full address

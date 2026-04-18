@@ -4,7 +4,7 @@
     "ArabicName": "جامعة الملك سعود",
     "EnglishName": "King Saud University (KSU)",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -12,7 +12,7 @@
     "ArabicName": "جامعة الملك عبدالعزيز",
     "EnglishName": "King Abdulaziz University (KAU)",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -20,7 +20,7 @@
     "ArabicName": "جامعة الإمام محمد بن سعود الإسلامية",
     "EnglishName": "Imam Mohammad Ibn Saud Islamic University (IMSIU)",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -28,7 +28,7 @@
     "ArabicName": "جامعة الملك فهد للبترول والمعادن",
     "EnglishName": "King Fahd University of Petroleum & Minerals (KFUPM)",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -36,7 +36,7 @@
     "ArabicName": "جامعة الملك خالد",
     "EnglishName": "King Khalid University (KKU)",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -44,7 +44,7 @@
     "ArabicName": "جامعة القصيم",
     "EnglishName": "Qassim University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -52,7 +52,7 @@
     "ArabicName": "جامعة طيبة",
     "EnglishName": "Taibah University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -60,7 +60,7 @@
     "ArabicName": "جامعة جازان",
     "EnglishName": "Jazan University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -68,7 +68,7 @@
     "ArabicName": "جامعة حائل",
     "EnglishName": "University of Hail",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -76,7 +76,7 @@
     "ArabicName": "جامعة الباحة",
     "EnglishName": "Al-Baha University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -84,7 +84,7 @@
     "ArabicName": "جامعة الجوف",
     "EnglishName": "Al Jouf University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -92,7 +92,7 @@
     "ArabicName": "جامعة نجران",
     "EnglishName": "Najran University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -100,7 +100,7 @@
     "ArabicName": "جامعة أم القرى",
     "EnglishName": "Umm Al-Qura University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -108,7 +108,7 @@
     "ArabicName": "جامعة تبوك",
     "EnglishName": "University of Tabuk",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -116,7 +116,7 @@
     "ArabicName": "جامعة جدة",
     "EnglishName": "University of Jeddah",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -124,7 +124,7 @@
     "ArabicName": "جامعة الإمام عبدالرحمن بن فيصل",
     "EnglishName": "Imam Abdulrahman Bin Faisal University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -132,7 +132,7 @@
     "ArabicName": "جامعة الأميرة نورة بنت عبدالرحمن",
     "EnglishName": "Princess Nourah Bint Abdulrahman University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -140,7 +140,7 @@
     "ArabicName": "جامعة الفيصل",
     "EnglishName": "AlFaisal University",
     "UniversityType": 2,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -148,7 +148,7 @@
     "ArabicName": "جامعة اليمامة",
     "EnglishName": "Yamamah University",
     "UniversityType": 2,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -156,7 +156,7 @@
     "ArabicName": "جامعة الأمير سلطان",
     "EnglishName": "Prince Sultan University",
     "UniversityType": 2,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -164,7 +164,7 @@
     "ArabicName": "جامعة دار العلوم",
     "EnglishName": "Dar Al Uloom University",
     "UniversityType": 2,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -172,7 +172,7 @@
     "ArabicName": "جامعة الأعمال والتكنولوجيا",
     "EnglishName": "University of Business & Technology (UBT)",
     "UniversityType": 2,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -180,7 +180,7 @@
     "ArabicName": "جامعة عفت",
     "EnglishName": "Effat University",
     "UniversityType": 2,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   },
   {
@@ -188,7 +188,7 @@
     "ArabicName": "الجامعة الإلكترونية السعودية",
     "EnglishName": "Saudi Electronic University",
     "UniversityType": 1,
-    "CountryCode": "KSA",
+    "CoutryCode": "KSA",
     "IsSeed": true
   }
 ]

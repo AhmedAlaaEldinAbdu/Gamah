@@ -2,7 +2,6 @@
 
 
 using GradeX.Application.Features.School.Invoice.Query.GetInvoiceById;
-using GradeX.Infrastructure.Migrations;
 
 namespace GradeX.Application.Features.School.Invoice.Query.GetAllInvoices
 {

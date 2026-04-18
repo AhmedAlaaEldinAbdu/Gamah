@@ -151,6 +151,14 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         b.Neighborhood,
                         b.Region,
                         b.Street,
+                        RegistrationAnouncement=b.RegistrationAnouncement.
+                        Select(r=>new
+                        {
+                            r.StartDate,
+                            r.EndDate,
+                            r.RegistrationAnouncementStatus,
+       
+                        }).ToList(),
                         SchoolId = b.School.Id,
                         AcademicSubSystems = b.School.AcademicSubSystemSchools
                         .Select(x => new
@@ -216,7 +224,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     {
                         IsFavorite = favDict.ContainsKey(x.Data.BranchId),
                         FavoriteId = favDict.GetValueOrDefault(x.Data.BranchId),
-
+                        IsAvailavleRegisteration= x.Data.RegistrationAnouncement.Any(r => r.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid),
                         Id = x.Data.BranchId,
                         NameBranch = x.Data.SchoolName,
                         AcademicSubSystems = x.Data.AcademicSubSystems
