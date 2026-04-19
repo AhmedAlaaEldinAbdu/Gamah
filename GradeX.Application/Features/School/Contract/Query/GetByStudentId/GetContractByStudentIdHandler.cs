@@ -99,7 +99,19 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             Console.WriteLine($"lKPaymentMethod: {x.lKPaymentMethod != null}");
 
             var contract = x.SchoolBranche.SchoolContracts.FirstOrDefault();
-            var total = x.Total ?? 0;
+
+            // ── حساب الـ Total ──────────────────────────────────
+            var tuition = x.TuitionFees.TuitionAmount;
+            var paidServicesTotal = x.StudentAspplicationPaidService
+                .Sum(p => p.TuitionFeesPaidService.Amount);
+
+            var baseTotal = x.Total ?? 0;
+            var adminFees = contract?.AdministrativeFees ?? 0;
+            var vatRate = contract?.ValueAddedtax ?? 0;
+
+            var adminAndBase = baseTotal + adminFees; // الأساس + الرسوم الإدارية
+            var vatAmount = Math.Round(adminAndBase * (vatRate / 100m), 2); // الضريبة على المجموع
+            var total = adminAndBase + vatAmount;   // الإجمالي النهائي
 
             // ── 4. ابني الـ DTO ──────────────────────────────────
             var contractData = new ContractDataDto
@@ -189,8 +201,9 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                 {
                     TuitionFeesId = x.TuitionFeesId,
                     TuitionAmount = x.TuitionFees.TuitionAmount,
-                    AdministrativeFees = contract?.AdministrativeFees,
-                    ValueAddedtax = contract?.ValueAddedtax,
+                    AdministrativeFees = adminFees,
+                    ValueAddedtax = vatRate,
+                    VatAmount = vatAmount,
                     TotalNumber = total,
                     TotalText = lang.Localize(
                         $"{NumberToWordsHelper.Convert(total, true)} {currencyAr} فقط لا غير",
