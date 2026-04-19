@@ -1,6 +1,7 @@
 ﻿using GradeX.Domain.Entities.Customers;
 using GradeX.Domain.Entities.Leaves;
 using GradeX.Domain.Entities.LookUps.City;
+using GradeX.Domain.Entities.School.Contracts;
 
 namespace GradeX.Domain.Entities.LookUps
 {
@@ -21,6 +22,8 @@ namespace GradeX.Domain.Entities.LookUps
         public virtual ICollection<Customer> Customers { get; set; } = new HashSet<Customer>();
 
         public virtual ICollection<Student> StudentsByNationality { get; set; }
+
+        public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
 
         public virtual ICollection<LKUniversity> LKUniversity { get; set; } = new HashSet<LKUniversity>();
         public virtual ICollection<TeacherQualification> TeachersQualification { get; set; } = new HashSet<TeacherQualification>();

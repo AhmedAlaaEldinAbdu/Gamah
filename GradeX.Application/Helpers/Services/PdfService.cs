@@ -50,15 +50,7 @@ namespace GradeX.Application.Helpers.Services
             await page.PdfAsync(filePath, new PdfOptions
             {
                 Format = PaperFormat.A4,
-                PrintBackground = true,
-                DisplayHeaderFooter = false,
-                MarginOptions = new MarginOptions
-                {
-                    Top = "0mm",
-                    Bottom = "0mm",  
-                    Left = "0mm",
-                    Right = "0mm"
-                }
+                PrintBackground = true
             });
 
             return $"/PdfFolder/{Path.GetFileName(filePath)}";
@@ -82,6 +74,13 @@ namespace GradeX.Application.Helpers.Services
             var hijriYear = new System.Globalization.HijriCalendar();
             var currentHijri = hijriYear.GetYear(DateTime.Now);
             var hijriDisplay = $"{currentHijri - 1}/{currentHijri}";
+
+            var lang = d.Language;
+
+            // ── قبل الـ return $$"""...""" مباشرة ──
+            var hasDisabilityText = (st?.HasDisability == true)
+                ? (lang == AppLanguage.Arabic ? "نعم" : "Yes")
+                : (lang == AppLanguage.Arabic ? "لا" : "No");
 
             var paidServices = string.Join(" | ",
                 fin?.FinancialDataStudentPaidService?.Select(p =>
@@ -132,22 +131,17 @@ namespace GradeX.Application.Helpers.Services
 
             foreach (var w in d.WithdrawalPeriods ?? [])
             {
-                var semesterName = w.Semester switch
-                {
-                    Semester.FirstSemester => "الفصل الدراسي الأول",
-                    Semester.SecondSemester => "الفصل الدراسي الثاني",
-                    _ => w.Semester.ToString()
-                };
+                var semesterName = w.Semester.Localize(lang);   // ✅ بتستخدم الـ extension
 
-                var row = $$$"""
+                var row = $"""
                 <tr>
                   <td>{semesterName}</td>
                   <td>{w.WithdrawalPeriodText}</td>
                   <td>{w.AdminFeeDiscountPercentage:F2}%</td>
                   <td>{w.TotalFees:F2}</td>
-                  <td>{w.TotalFees:F2} {{{currency}}}</td>
+                  <td>{w.TotalFees:F2} {currency}</td>
                 </tr>
-            """;
+            """;   
 
                 if (w.WithdrawalTime == WithdrawalTime.BeforeSemesterStart)
                     wdBefore.Append(row);
@@ -386,7 +380,7 @@ namespace GradeX.Application.Helpers.Services
         </tr>
         <tr>
           <td class="bi-en">Description (Company/Establishment):</td>
-          <td class="bi-val">{{fp?.Description}}</td>
+          <td class="bi-val">{{fp?.Description.Localize(lang)}}</td>
           <td class="bi-ar">:الوصف (شركة / مؤسسة)</td>
         </tr>
         <tr>
@@ -452,7 +446,7 @@ namespace GradeX.Application.Helpers.Services
         </tr>
         <tr>
           <td class="bi-en">Relation Type:</td>
-          <td class="bi-val">{{sp?.RelationshipType}}</td>
+          <td class="bi-val">{{sp?.RelationshipType?.Localize(lang)}}</td>
           <td class="bi-ar">:صلة القرابة بالطالب / الطالبة</td>
         </tr>
         <tr>
@@ -508,7 +502,7 @@ namespace GradeX.Application.Helpers.Services
         </tr>
         <tr>
           <td class="bi-en">Student with special needs?</td>
-          <td class="bi-val">{{(st?.HasDisability == true ? "نعم" : "لا")}}</td>
+         <td class="bi-val">{{hasDisabilityText}}</td>
           <td class="bi-ar">هل الطالب من ذوي الاحتياجات الخاصة؟</td>
         </tr>
       </table>

@@ -82,8 +82,8 @@
     {
         public Guid TuitionFeesId { get; set; }
         public decimal TuitionAmount { get; set; }
-        public string AdministrativeFees { get; set; } //الرسوم الادارية
-        public string ValueAddedtax { get; set; } // ضريبة القيمة المضافة
+        public decimal? AdministrativeFees { get; set; }  //الرسوم الادارية
+        public decimal? ValueAddedtax { get; set; } // ضريبة القيمة المضافة
         public decimal? TotalNumber { get; set; }
         public string? TotalText { get; set; }
         public Guid lKPaymentMethodId { get; set; } 

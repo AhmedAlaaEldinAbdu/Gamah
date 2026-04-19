@@ -2515,8 +2515,8 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("AdministrativeFees")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<decimal?>("AdministrativeFees")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("CommercialRegister")
                         .HasMaxLength(100)
@@ -2531,6 +2531,13 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int>("Description")
                         .HasColumnType("int");
 
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<int>("IdentityType")
+                        .HasColumnType("int");
+
                     b.Property<Guid?>("InvoiceId")
                         .HasColumnType("uniqueidentifier");
 
@@ -2543,20 +2550,29 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("MobileNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<string>("NationalAddress")
-                        .HasMaxLength(250)
-                        .HasColumnType("nvarchar(250)");
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("NationalityId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid?>("ParentId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("RepresentativeDocument")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
                     b.Property<string>("RepresentativeName")
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("RepresentativePosition")
                         .HasMaxLength(200)
@@ -2572,12 +2588,14 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("ValueAddedtax")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<decimal?>("ValueAddedtax")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("InvoiceId");
+
+                    b.HasIndex("NationalityId");
 
                     b.HasIndex("ParentId");
 
@@ -7190,6 +7208,12 @@ namespace GradeX.Infrastructure.Migrations
                         .WithMany("SchoolContracts")
                         .HasForeignKey("InvoiceId");
 
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "Nationality")
+                        .WithMany("SchoolContracts")
+                        .HasForeignKey("NationalityId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("GradeX.Domain.Entities.Parents.Parent", null)
                         .WithMany("SchoolContracts")
                         .HasForeignKey("ParentId");
@@ -7203,6 +7227,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Students.Student", null)
                         .WithMany("SchoolContracts")
                         .HasForeignKey("StudentId");
+
+                    b.Navigation("Nationality");
 
                     b.Navigation("SchoolBranches");
                 });
@@ -8832,6 +8858,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Regions");
 
                     b.Navigation("SchoolBranches");
+
+                    b.Navigation("SchoolContracts");
 
                     b.Navigation("Students");
 
