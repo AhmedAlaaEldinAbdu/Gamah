@@ -20,7 +20,7 @@
     }
     public class CreateSchoolContractWithdrawalPeriodsDto
     {
-        public string Semester { get; set; } // الفصل الدراسي
+        public Semester Semester { get; set; } // الفصل الدراسي
         public string WithdrawalPeriodText { get; set; } //فترة العدول
         public decimal AdminFeeDiscountPercentage { get; set; } // نسبة خصم الرسوم الإدارية
         public decimal TotalFees { get; set; }// إجمالي الرسوم

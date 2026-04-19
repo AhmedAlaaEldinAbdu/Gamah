@@ -71,10 +71,10 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             var contractNumber = $"CTR-{countryCode}-{year}-{(count + 1):D5}";
 
             // ── 3. حدد العملة ────────────────────────────────────
-            var (currencyAr, currencyEn) = countryCode switch
+            var (currencyAr, currencyEn) = countryCode.Trim().ToUpper() switch
             {
-                "EG" => ("جنيه مصري", "Egyptian Pound"),
-                "SA" => ("ريال سعودي", "Saudi Riyal"),
+                "EGY" => ("جنيه مصري", "Egyptian Pound"),
+                "KSA" => ("ريال سعودي", "Saudi Riyal"),
                 _ => ("عملة", "Currency")
             };
             // ← بعد ما جبت country
@@ -104,6 +104,8 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             // ── 4. ابني الـ DTO ──────────────────────────────────
             var contractData = new ContractDataDto
             {
+                CountryCode = countryCode,
+                Language = lang,
                 ContractNumber = contractNumber,
 
                 SchoolBranchId = x.SchoolBrancheId,
@@ -161,7 +163,13 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                 SchoolStudentData = new SchoolStudentDataDto
                 {
                     StudentId = x.StudentId,
-                    StudentName = $"{x.Student.FirstName} {x.Student.SecondName} {x.Student.ThirdName} {x.Student.FourthName}",
+                    StudentName = string.Join(" ", new[]
+                    {
+                        x.Student.FirstName,
+                        x.Student.SecondName,
+                        x.Student.ThirdName,
+                        x.Student.FourthName
+                    }.Where(n => !string.IsNullOrWhiteSpace(n))),
 
                     ClassroomId = x.Student.ClassroomId ?? Guid.Empty,
                     ClassroomName = lang.Localize(

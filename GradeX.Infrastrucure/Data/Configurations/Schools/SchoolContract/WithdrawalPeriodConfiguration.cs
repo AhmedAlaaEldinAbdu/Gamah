@@ -15,7 +15,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations
             // Properties
             builder.Property(x => x.Semester)
                    .IsRequired()
-                   .HasMaxLength(100);
+                    .HasConversion<int>(); 
 
             builder.Property(x => x.WithdrawalPeriodText)
                    .IsRequired()
@@ -30,9 +30,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations
             builder.Property(x => x.WithdrawalTime)
                    .IsRequired()
                    .HasConversion<int>();
-
-            builder.HasIndex(x => new { x.SchoolContractId, x.Semester, x.WithdrawalTime })
-                .IsUnique();
         }
     }
 }

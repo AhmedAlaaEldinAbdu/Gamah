@@ -1089,4 +1089,7 @@
   <data name="CUSTOMER_NOT_FOUND" xml:space="preserve">
     <value>Customer Not Found</value>
   </data>
+  <data name="DUPLICATE_WITHDRAWAL_PERIOD" xml:space="preserve">
+    <value>Duplicate withdrawal period </value>
+  </data>
 </root>

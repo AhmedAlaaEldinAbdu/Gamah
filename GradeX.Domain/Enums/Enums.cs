@@ -516,3 +516,8 @@ public enum Description
     Company = 1,
     Establishment = 2
 }
+public enum Semester
+{
+    FirstSemester = 1,
+    SecondSemester = 2
+}
