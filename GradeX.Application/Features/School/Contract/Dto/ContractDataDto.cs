@@ -84,6 +84,7 @@
         public decimal TuitionAmount { get; set; }
         public decimal? AdministrativeFees { get; set; }  //الرسوم الادارية
         public decimal? ValueAddedtax { get; set; } // ضريبة القيمة المضافة
+        public decimal? VatAmount { get; set; }  // ← مبلغ الـ VAT بعد الحساب
         public decimal? TotalNumber { get; set; }
         public string? TotalText { get; set; }
         public Guid lKPaymentMethodId { get; set; } 
