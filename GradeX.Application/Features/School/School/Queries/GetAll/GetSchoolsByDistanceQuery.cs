@@ -1,4 +1,5 @@
 ﻿using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.School.RegistrationAnouncements;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
@@ -6,7 +7,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
     public class GetSchoolsByDistanceQuery
         : IRequest<ResponseResult<GetAllSchooDistancelResponseDto>>
     {
-        public bool IsFavorite { get; set; }
+        public bool? IsFavorite { get; set; }
         public int PageIndex { get; set; } = 1;
         public int PageSize { get; set; } = 10;
         public double? Latitude { get; set; }
@@ -19,6 +20,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
         public decimal? MaxTuitionAmount { get; set; }
         public bool IsNearset { get; set; } = true;
         public string? SearchName { get; set; }
+        public bool? IsAvailableRegistration { get; set; }
 
         public class GetSchoolsByDistanceQueryHandler(
             IUnitOfWork _unitOfWork,
@@ -66,6 +68,14 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     if (parent == null)
                         return ResponseResult<GetAllSchooDistancelResponseDto>.Error(_localizer["PARENT_NOT_FOUND"]);
 
+                    var branchesQuery = _unitOfWork
+                        .Repository<Domain.Entities.School.SchoolBranches>()
+                        .GetAllAsNoTracking(b =>
+                            !b.IsDeleted &&
+                            b.Latitude.HasValue &&
+                            b.Longitude.HasValue &&
+                            b.School.SchoolStatus == SchoolStatus.Accept);
+
                     var favorites = await _unitOfWork
                     .Repository<ParentFavoriteSchool>()
                     .GetAllAsNoTracking(f => f.ParentId == parent.Id)
@@ -76,29 +86,50 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                     })
                     .ToListAsync(cancellationToken);
 
+                    var RegistrationAnouncement = await _unitOfWork
+                  .Repository<Domain.Entities.School.RegistrationAnouncements.RegistrationAnouncement>()
+                  .GetAllAsNoTracking(f => branchesQuery.Any(b => b.Id == f.schoolBranchId) && f.RegistrationAnouncementStatus== RegistrationAnouncementStatus.Valid)
+                  .Select(f => new
+                  {
+                      f.Id,
+                      f.schoolBranchId
+                  })
+                  .ToListAsync(cancellationToken);
                     var distanceSetting = _unitOfWork
                     .Repository<Domain.Entities.SystemSetting>()
                     .GetAllAsNoTracking(x => true)
                     .Select(x => x.SchoolDistance)
                     .FirstOrDefault();
 
-                    var branchesQuery = _unitOfWork
-                        .Repository<Domain.Entities.School.SchoolBranches>()
-                        .GetAllAsNoTracking(b =>
-                            !b.IsDeleted &&
-                            b.Latitude.HasValue &&
-                            b.Longitude.HasValue &&
-                            b.School.SchoolStatus == SchoolStatus.Accept);
 
                     #region Filters
-                    var favoriteBranchIds = favorites
-                    .Select(f => f.SchoolBranchId)
+                    var registerBranchIds = RegistrationAnouncement
+                    .Select(f => f.schoolBranchId)
                     .ToList();
+
+                    if (request.IsAvailableRegistration == true)
+                    {
+                        branchesQuery = branchesQuery
+                            .Where(j => registerBranchIds.Contains(j.Id));
+                    }
+                    else if (request.IsAvailableRegistration == false)
+                    {
+                        branchesQuery = branchesQuery
+                         .Where(j => !registerBranchIds.Contains(j.Id));
+                    }
+                    var favoriteBranchIds = favorites
+                       .Select(f => f.SchoolBranchId)
+                       .ToList();
 
                     if (request.IsFavorite == true)
                     {
                         branchesQuery = branchesQuery
                             .Where(j => favoriteBranchIds.Contains(j.Id));
+                    }
+                    else if (request.IsFavorite == false)
+                    {
+                        branchesQuery = branchesQuery
+                         .Where(j => !favoriteBranchIds.Contains(j.Id));
                     }
 
                     if (request.AcademicSystemId.HasValue)
@@ -222,14 +253,15 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                         var favDict = favorites
                         .GroupBy(f => f.SchoolBranchId)
                         .ToDictionary(g => g.Key, g => g.First().Id);
+                        var regDict = RegistrationAnouncement
+                                .GroupBy(f => f.schoolBranchId)
+                                .ToDictionary(g => g.Key, g => g.First().Id);
 
                         return new GetAllSchoolDistaneDto
                         {
                             IsFavorite = favDict.ContainsKey(x.Data.BranchId),
                             FavoriteId = favDict.GetValueOrDefault(x.Data.BranchId),
-                            IsAvailavleRegisteration = x.Data.RegistrationAnouncement.Any(r => r.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid),
-                            Id = x.Data.BranchId,
-                            NameBranch = x.Data.SchoolName,
+                            IsAvailavleRegisteration = regDict.ContainsKey(x.Data.BranchId),
                             AcademicSubSystems = x.Data.AcademicSubSystems
                                 .Select(a => new GetAllSchooAcademicSubSystemDto
                                 {
