@@ -15,14 +15,14 @@
         public Guid GradeId {  get; set; }
         public string GradeName {  get; set; }
         public string AdditionalServices { get; set; }
-        public ICollection<ContractDataAcademicSubSystemDto> AcademicSubSystem { get; set; } = new HashSet<ContractDataAcademicSubSystemDto>();
+        public virtual ICollection<ContractDataAcademicSubSystemDto> AcademicSubSystem { get; set; } = new HashSet<ContractDataAcademicSubSystemDto>();
 
         public FirstPartyDataDto FirstParty { get; set; }
         public SecondPartyDataDto secondParty { get; set; }
         public SchoolStudentDataDto SchoolStudentData { get; set; }
         public FinancialDataAndPaymentMethodDto FinancialDataAndPaymentMethod { get; set; }
         public PaymentDetailsAndDueDateDto PaymentDetailsAndDueDate { get; set; }
-        public WithdrawalPeriodDto WithdrawalPeriod { get; set; }
+        public virtual ICollection<WithdrawalPeriodDto> WithdrawalPeriods { get; set; } = new HashSet<WithdrawalPeriodDto>();
     }
     public class ContractDataAcademicSubSystemDto
     {
@@ -90,6 +90,7 @@
     public class FinancialDataStudentPaidServiceDto
     {
         public Guid TuitionFeesPaidServiceId { get; set; }
+        public decimal Amount { get; set; }
         public string TuitionFeesPaidServiceName { get; set; }
     }
     public class PaymentDetailsAndDueDateDto

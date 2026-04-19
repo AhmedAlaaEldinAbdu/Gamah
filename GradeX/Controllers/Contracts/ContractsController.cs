@@ -1,21 +1,29 @@
-﻿namespace GradeX.Controllers.Contracts
-{
-    public class ContractsController : ControllerBase
-    {
-        private readonly IPdfService _pdfService;
-        private readonly IWebHostEnvironment _env;
+﻿using GradeX.Application.Features.School.Contract.Command.Create;
+using GradeX.Application.Features.School.Contract.Query.GetByStudentId;
+using MediatR;
 
-        public ContractsController(IPdfService pdfService, IWebHostEnvironment env)
+namespace GradeX.Controllers.Contracts
+{
+    public class ContractsController(IMediator _mediator) : ControllerBase
+    {
+
+        [HttpPost("CreateSchoolContract")]
+        public async Task<IActionResult> Create([FromBody] CreateSchoolContractCommand command)
         {
-            _pdfService = pdfService;
-            _env = env;
+            var result = await _mediator.Send(command);
+            return Ok(result);
         }
+
         [AllowAnonymous]
-        [HttpPost("pdfConverter")]
-        public async Task<IActionResult> pdf() 
+        [HttpGet("student/{studentId}")]
+        public async Task<IActionResult> GetContractByStudent(Guid studentId)
         {
-          var pdf = await _pdfService.PrintReport();
-            return Ok(pdf);
+            var result = await _mediator.Send(new GetContractByStudentIdQuery
+            {
+                StudentId = studentId
+            });
+
+            return Ok(result);
         }
     }
 }

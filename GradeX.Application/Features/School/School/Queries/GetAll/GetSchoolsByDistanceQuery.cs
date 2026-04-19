@@ -1,6 +1,5 @@
 ﻿using GradeX.Domain.Entities.Parents;
 using Microsoft.AspNetCore.Identity;
-using Rega.Rega.GradeX.Application.Common.Interfaces;
 
 namespace GradeX.Application.Features.School.School.Queries.GetAll
 {
