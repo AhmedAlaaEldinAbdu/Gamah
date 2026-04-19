@@ -25,21 +25,39 @@ namespace GradeX.Application.Helpers.Services
             var safeName = string.Concat(studentFirstName.Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
             var filePath = Path.Combine(folderPath, $"Contract_{data.ContractNumber}_{safeName}.pdf");
 
+            // ✅ امسح الملف القديم عشان نكتب الجديد مكانه
+            if (File.Exists(filePath))
+            {
+                try
+                {
+                    File.Delete(filePath);
+                }
+                catch (IOException)
+                {
+                    // لو مقفول، حط timestamp عشان ما نكسرش العملية
+                    filePath = Path.Combine(folderPath,
+                        $"Contract_{data.ContractNumber}_{safeName}_{DateTime.Now:yyyyMMddHHmmss}.pdf");
+                }
+            }
+
+            // ✅ DOMContentLoaded بدل Networkidle0 + Timeout أكبر
             await page.SetContentAsync(html, new NavigationOptions
             {
-                WaitUntil = new[] { WaitUntilNavigation.Networkidle0 }
+                WaitUntil = new[] { WaitUntilNavigation.DOMContentLoaded },
+                Timeout = 60000
             });
 
             await page.PdfAsync(filePath, new PdfOptions
             {
                 Format = PaperFormat.A4,
                 PrintBackground = true,
+                DisplayHeaderFooter = false,
                 MarginOptions = new MarginOptions
                 {
-                    Top = "0px",
-                    Bottom = "0px",
-                    Left = "0px",
-                    Right = "0px"
+                    Top = "0mm",
+                    Bottom = "0mm",  
+                    Left = "0mm",
+                    Right = "0mm"
                 }
             });
 
@@ -60,9 +78,27 @@ namespace GradeX.Application.Helpers.Services
             var today = DateTime.Now.ToString("dd/MM/yyyy");
             var academicSystems = string.Join(" / ",
                 d.AcademicSubSystem?.Select(a => a.AcademicSubSystemName) ?? []);
-            var paidServices = string.Join("، ",
-                fin?.FinancialDataStudentPaidService?.Select(p => p.TuitionFeesPaidServiceName) ?? []);
 
+            var hijriYear = new System.Globalization.HijriCalendar();
+            var currentHijri = hijriYear.GetYear(DateTime.Now);
+            var hijriDisplay = $"{currentHijri - 1}/{currentHijri}";
+
+            var paidServices = string.Join(" | ",
+                fin?.FinancialDataStudentPaidService?.Select(p =>
+                    $"{p.TuitionFeesPaidServiceName}: العام الدراسي كاملاً - {hijriDisplay}") ?? []);
+
+            // ── Paid Services rows ─────────────────────────────
+            var paidServiceRows = new StringBuilder();
+            foreach (var svc in fin?.FinancialDataStudentPaidService ?? [])
+            {
+                paidServiceRows.Append($"""
+                <tr>
+                  <td class="bi-en">{svc.TuitionFeesPaidServiceName}:</td>
+                  <td class="bi-val">{svc.Amount:F2}</td>
+                  <td class="bi-ar">:{svc.TuitionFeesPaidServiceName}</td>
+                </tr>
+            """);
+            }
             // ── Installments rows ──────────────────────────────
             var installmentRows = new StringBuilder();
             int rowIdx = 1;
@@ -104,23 +140,71 @@ namespace GradeX.Application.Helpers.Services
             <html lang="ar" dir="rtl">
             <head>
             <meta charset="UTF-8">
-            <link rel="preconnect" href="https://fonts.googleapis.com">
-            <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+            
             <title>العقد الموحد لتسجيل طالب في المدرسة</title>
             <style>
-              * { box-sizing: border-box; margin: 0; padding: 0; }
-              body {
-                font-family: 'Cairo', sans-serif;
-                background: #f8f9f6;
+
+              * { box-sizing: border-box; }
+             body {
+                font-family: 'Cairo', 'Segoe UI', 'Tahoma', Arial, sans-serif;
+                background: #fff;
                 color: #1a1a1a;
                 font-size: 13px;
                 line-height: 1.7;
                 direction: rtl;
-              }
+                margin: 0;
+                padding: 0;
+            }
               p, td, th, div, span { direction: rtl; }
               .bi-en, .header-date, .fin-val { direction: ltr; }
 
-              .page { width: 750px; margin: 20px auto; background: #fff; }
+              .page { 
+                width: 100%;        
+                margin: 0; 
+                padding: 0;
+                background: #fff; 
+            }
+            .data-tbl td,
+            .bi-tbl td,
+            .fin-tbl td {
+              padding: 8px 6px;
+            }
+            .data-tbl, .bi-tbl, .fin-tbl, .pay-tbl, .wd-tbl,
+            .article-block, .section-header {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+             .section-header {
+              margin-top: 10px;
+              margin-bottom: 6px;
+            }
+            table {
+              border-spacing: 0;
+            }
+
+            td, th {
+              padding: 6px 8px;   
+            }
+
+                        .bi-en {
+              padding-left: 10px;
+            }
+
+            .bi-ar {
+              padding-right: 10px;
+            }
+
+            .bi-val {
+              padding: 0 10px;
+            }
+
+                        p {
+              margin-bottom: 6px;
+            }
+
+            .article-text {
+              line-height: 2;
+            }
 
               /* HEADER */
               .header-table { width: 100%; border-bottom: 2px solid #d4e4d8; padding: 16px 24px; }
@@ -136,12 +220,16 @@ namespace GradeX.Application.Helpers.Services
 
               /* SECTION HEADER */
               .section-header {
-                background: #1a5c35; color: #fff; font-size: 13px;
-                font-weight: bold; padding: 10px 24px; text-align: center;
+              page-break-after: avoid;
+              break-after: avoid;
+              background: #1a5c35; color: #fff; font-size: 13px;
+              font-weight: bold; padding: 10px 24px; text-align: center;
               }
 
               /* DATA TABLE */
-              .data-block { padding: 10px 24px; background: #fff; }
+              .data-block, .bi-block, .fin-block, .pay-block, .article-block {
+                padding: 10px 24px;
+            }
               .data-tbl   { width: 100%; border-collapse: collapse; }
               .data-tbl td { padding: 5px 4px; border-bottom: 1px solid #d4e4d8; font-size: 12px; }
               .data-tbl tr:last-child td { border-bottom: none; }
@@ -151,6 +239,10 @@ namespace GradeX.Application.Helpers.Services
                            padding: 2px 8px; border-radius: 3px; font-size: 12px; }
 
               /* BILINGUAL TABLE */
+             td {
+              vertical-align: middle;
+              word-break: break-word;
+            }
               .bi-block { padding: 10px 24px; background: #fff; }
               .bi-tbl   { width: 100%; border-collapse: collapse; }
               .bi-tbl td { padding: 6px 6px; border-bottom: 1px solid #d4e4d8;
@@ -189,25 +281,33 @@ namespace GradeX.Application.Helpers.Services
               .article-text {
                 font-size: 12px; color: #1a1a1a; line-height: 1.9;
                 text-align: justify; direction: rtl; margin-bottom: 8px;
+                line-height: 2;
               }
               .article-text:last-child { margin-bottom: 0; }
 
               /* SEPARATORS */
-              .sep    { height: 10px; background: #f0f7f2; }
+              .sep    { height: 6px; background: #f0f7f2; margin: 0; padding: 0; }
               .sep-lg { height: 20px; background: #e4ece6; }
 
               /* FOOTER */
-              .footer-tbl { width: 100%; background: #1a5c35; padding: 10px 24px; }
-              .footer-tbl td { color: rgba(255,255,255,.9); font-size: 11px;
-                               padding: 4px 6px; vertical-align: middle; }
-              .footer-logo-box { background: rgba(255,255,255,.15); color: #fff; font-size: 13px;
-                                 font-weight: bold; padding: 4px 10px; border-radius: 4px; display: inline-block; }
+            .footer-tbl { width: 100%; background: #1a5c35; padding: 10px 24px; margin: 0; }
+            .footer-tbl td { color: rgba(255,255,255,.9); font-size: 11px;
+                             padding: 4px 6px; vertical-align: middle; }
+            .footer-logo-box { background: rgba(255,255,255,.15); color: #fff; font-size: 13px;
+                               font-weight: bold; padding: 4px 10px; border-radius: 4px; display: inline-block; }
 
               /* PAGE BREAK */
-              .page-break-header {
-                border-top: 2px solid #d4e4d8; padding: 8px 24px; font-size: 11px;
-                color: #555; background: #fff; text-align: left; direction: ltr;
-              }
+            .page-break-header {
+                display: block;
+                page-break-before: always;
+                break-before: page;
+                height: 0;
+                overflow: hidden;
+                margin: 0;
+                padding: 0;
+                font-size: 0;
+                line-height: 0;
+            }
             </style>
             </head>
             <body>
@@ -250,12 +350,10 @@ namespace GradeX.Application.Helpers.Services
                 </tr>
                 <tr>
                   <td class="lbl">:فصل دراسي</td>
-                  <td class="val">العام الدراسي كاملاً - {{d.Semester}}</td>
+                  <td class="val">العام الدراسي كاملاً - {{hijriDisplay}}</td>
                 </tr>
               </table>
             </div>
-
-            <div class="sep"></div>
 
             <!-- بيانات البرنامج التعليمي -->
             <div class="section-header">بيانات البرنامج التعليمي للعام الدراسي</div>
@@ -275,8 +373,6 @@ namespace GradeX.Application.Helpers.Services
                 </tr>
               </table>
             </div>
-
-            <div class="sep"></div>
 
             <!-- بيانات الطرف الأول -->
             <div class="section-header">بيانات الطرف الأول</div>
@@ -341,7 +437,6 @@ namespace GradeX.Application.Helpers.Services
             <!-- ==================== PAGE 2 ==================== -->
             <div class="page-break-header">2/11</div>
 
-            <div class="sep"></div>
 
             <!-- بيانات الطرف الثاني -->
             <div class="section-header">بيانات الطرف الثاني</div>
@@ -385,8 +480,6 @@ namespace GradeX.Application.Helpers.Services
               </table>
             </div>
 
-            <div class="sep"></div>
-
             <!-- بيانات الطالب المدرسية -->
             <div class="section-header">بيانات الطالب المدرسية</div>
             <div class="bi-block">
@@ -411,9 +504,19 @@ namespace GradeX.Application.Helpers.Services
                   <td class="bi-val">{{st?.NationalityName}}</td>
                   <td class="bi-ar">:الجنسية</td>
                 </tr>
+                <tr>
+                  <td class="bi-en">IQ / Iqama Number:</td>
+                  <td class="bi-val">{{st?.StudentNationalId}}</td>
+                  <td class="bi-ar">:رقم الهوية</td>
+                </tr>
+                <tr>
+                  <td class="bi-en">Student with special needs?</td>
+                  <td class="bi-val">{{(st?.HasDisability == true ? "نعم" : "لا")}}</td>
+                  <td class="bi-ar">هل الطالب من ذوي الاحتياجات الخاصة؟</td>
+                </tr>
               </table>
             </div>
-
+            
             <!-- Footer -->
             <table class="footer-tbl" cellpadding="0" cellspacing="0" width="100%">
               <tr>
@@ -430,55 +533,44 @@ namespace GradeX.Application.Helpers.Services
             <!-- ==================== PAGE 3 ==================== -->
             <div class="page-break-header">3/11</div>
 
+            <!-- البيانات المالية -->
+            <div class="section-header">بيانات المالية و وسيلة الدفع</div>
             <div class="bi-block">
               <table class="bi-tbl" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td class="bi-en">IQ / Iqama Number:</td>
-                  <td class="bi-val">{{st?.StudentNationalId}}</td>
-                  <td class="bi-ar">:رقم الهوية</td>
+                  <td class="bi-en">Tuition Fee (Books fee included):</td>
+                  <td class="bi-val">{{fin?.TuitionAmount:F2}}</td>
+                  <td class="bi-ar">:رسوم الدراسة (شاملة الكتب)</td>
+                </tr>
+                {{paidServiceRows}}
+                <tr>
+                  <td class="bi-en">Administrative Fee:</td>
+                  <td class="bi-val">{{fin?.AdministrativeFees:F2}}</td>
+                  <td class="bi-ar">:الرسوم الإدارية</td>
                 </tr>
                 <tr>
-                  <td class="bi-en">Student with special needs?</td>
-                  <td class="bi-val">{{(st?.HasDisability == true ? "نعم" : "لا")}}</td>
-                  <td class="bi-ar">هل الطالب من ذوي الاحتياجات الخاصة؟</td>
+                  <td class="bi-en">VAT:</td>
+                  <td class="bi-val">{{fin?.ValueAddedtax:F2}}</td>
+                  <td class="bi-ar">:ضريبة القيمة المضافة</td>
                 </tr>
-              </table>
+                <tr style="background:#f0f7f2;">
+                  <td class="bi-en" style="font-weight:bold; color:#1a5c35;">Total Fees (Included VAT):</td>
+                  <td class="bi-val" style="font-size:14px; color:#1a5c35;">{{fin?.TotalNumber:F2}}</td>
+                  <td class="bi-ar" style="font-weight:bold; color:#1a5c35;">:إجمالي الرسوم شامل الضريبة</td>
+                </tr>
+             <tr>
+             <td class="bi-en">Total fees in Writing:</td>
+             <td class="bi-val">{{fin?.TotalText:F2}}</td>
+             <td class="bi-ar">:إجمالي الرسوم كتابة</td>
+             </tr>
+             <tr>
+              <td class="bi-en">Payment Method:</td>
+              <td class="bi-val">{{fin?.lKPaymentMethodName:F2}}</td>
+              <td class="bi-ar">:وسيلة الدفع</td>
+            </tr>
+            </table>
             </div>
 
-            <div class="sep"></div>
-
-            <!-- البيانات المالية -->
-            <div class="section-header">بيانات المالية و وسيلة الدفع</div>
-            <div class="fin-block">
-              <table class="fin-tbl" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td class="fin-lbl">:رسوم الدراسة</td>
-                  <td class="fin-val">{{fin?.TuitionAmount:F2}}</td>
-                </tr>
-                <tr>
-                  <td class="fin-lbl">:الرسوم الإدارية</td>
-                  <td class="fin-val">{{fin?.AdministrativeFees:F2}}</td>
-                </tr>
-                <tr>
-                  <td class="fin-lbl">:ضريبة القيمة المضافة</td>
-                  <td class="fin-val">{{fin?.ValueAddedtax:F2}}</td>
-                </tr>
-                <tr class="fin-total-row">
-                  <td class="fin-lbl" style="font-weight:bold; color:#1a5c35;">:إجمالي الرسوم شامل الضريبة</td>
-                  <td class="fin-val" style="font-size:14px; color:#1a5c35;">{{fin?.TotalNumber:F2}}</td>
-                </tr>
-                <tr>
-                  <td class="fin-lbl">:إجمالي الرسوم كتابة</td>
-                  <td class="fin-val" style="direction:rtl; text-align:right;">{{fin?.TotalText}}</td>
-                </tr>
-                <tr>
-                  <td class="fin-lbl">:وسيلة الدفع</td>
-                  <td class="fin-val" style="direction:rtl; text-align:right;">{{fin?.lKPaymentMethodName}}</td>
-                </tr>
-              </table>
-            </div>
-
-            <div class="sep"></div>
 
             <!-- جدول الدفعات -->
             <div class="section-header">بيانات سداد الدفعات و تواريخ الاستحقاق</div>
@@ -520,26 +612,22 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">تعد البيانات المحددة في البنود من (1 إلى 7) أعلاه و الملحق أدناه جزءًا لا يتجزأ من هذا العقد ومفسيراً ومكملاً له</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الثانية: محل العقد</div>
             <div class="article-block">
               <p class="article-text">اتفق الطرفان على أن يقدم الطرف الأول رقم (2) للطالب/ـة المحددة بياناته/ـا في البند (5). وفقاً للأحكام و الشروط و الالتزامات المنصوص عليها في هذا العقد</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الثالثة: سريان العقد</div>
             <div class="article-block">
               <p class="article-text">يسري هذا العقد من تاريخ بداية العام الدراسي ويكون ملزماً للطرفين و ينتهي بنهاية العام الدراسي</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الرابعة: سداد الرسوم الدراسية</div>
             <div class="article-block">
               <p class="article-text">1/4 إجمالي الرسوم {{fin?.TotalNumber:F2}} {{(d.Place?.Contains("مصر") == true || d.Place?.Contains("EG") == true ? "جنيهاً مصرياً" : "ريالاً سعودياً")}}. يلتزم الطرف الثاني بدفعها للطرف الأول في تاريخ الاستحقاق عبر وسيلة الدفع المعتمدة وبحسب ما هو محدد في البند رقم (7) من هذا العقد.</p>
               <p class="article-text">2/4 اتفق الطرفان على منح الطرف الثاني مهلة لسداد الدفعة المستحقة حسب جدول الدفعات الموضح في البند رقم (7) من هذا العقد. قبل اتخاذ أي إجراءات بموجب الفقرة (1/2) من المادة الثانية عشر من هذا العقد.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الخامسة: التزامات الطرف الأول</div>
             <div class="article-block">
               <p class="article-text">يلتزم الطرف الأول بالآتي:</p>
@@ -569,7 +657,6 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">5/5 عدم منع الطالب من الحضور إلى الصفوف الدراسية نتيجة لظروفه الطارئة بعد نهاية مهلة السداد الواردة في البند (7).</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة السادسة: التزامات الطرف الثاني</div>
             <div class="article-block">
               <p class="article-text">يلتزم الطرف الثاني بالآتي:</p>
@@ -578,7 +665,6 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">3/6 اتخاذ الإجراءات اللازمة للتنفيذ بأنظمة وزارة التعليم ولوائح وتعليمات المدارس الأهلية وما تتضمنه قواعد السلوك والمواظبة المعتمدة.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة السابعة: شروط وأحكام العدول عن الدراسة</div>
             <div class="article-block">
               <p class="article-text">1/7 في حال العدول عن الدراسة قبل بداية العام / الفصل الدراسي تكون نسبة الخصم من إجمالي الرسوم وفق الجدول الآتي:</p>
@@ -622,7 +708,6 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">3/7 في حال العدول عن الدراسة بعد بداية الفصل الدراسي وخلال الفترة المحددة في الجدول أدناه، تكون نسبة الخصم من إجمالي الرسوم وفق الجدول الآتي:</p>
             </div>
 
-            <div class="sep"></div>
 
             <!-- جدول العدول بعد الفصل -->
             <div class="section-header">العدول بعد بداية الفصل الدراسي</div>
@@ -662,7 +747,6 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">5/7 في حال العدول بعد الفترة المشار إليها في الفقرة (3/7) من بدء الفصل الدراسي، تكون الرسوم غير مستردة للفصل الذي عدل عنه.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الثامنة: القوة القاهرة</div>
             <div class="article-block">
               <p class="article-text">1/8 في حال تعرض أي من الطرفين للقوة القاهرة، فيلتزم الطرف المتأثر بإشعار الطرف الآخر عبر المنصة خلال مدة أقصاها 30 يوم من تاريخ التعرض للقوة القاهرة.</p>
@@ -670,14 +754,12 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">3/8 يجوز للطرفين إنهاء العقد بالتراضي عبر المنصة.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة التاسعة: فسخ العقد</div>
             <div class="article-block">
               <p class="article-text">1/9 يجوز لأي طرف طلب فسخ هذا العقد في حال إخلال الطرف الآخر بأحد التزاماته بعد إعذاره ومضي مدة 30 يوم دون تصحيح.</p>
               <p class="article-text">2/9 لا يؤثر فسخ العقد على الحقوق والالتزامات التي ترتبت على طرفيه خلال مدة سريانه.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة العاشرة: انتهاء العقد</div>
             <div class="article-block">
               <p class="article-text">ينتهي هذا العقد في الأحوال الآتية:</p>
@@ -711,7 +793,6 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">2/11 يلتزم الطرف الأول بتسليم الطرف الثاني كافة الوثائق والشهادات والنتائج خلال مدة 25 يوماً من تاريخ وقوع أي من الحالات المنصوص عليها في المادة العاشرة.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الثانية عشرة: النظام واجب التطبيق وتسوية النزاعات</div>
             <div class="article-block">
               <p class="article-text">1/12 يخضع العقد وفقاً للأنظمة واللوائح المعمول بها في المملكة العربية السعودية.</p>
@@ -719,7 +800,6 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">3/12 فيما عدا ذلك، فإن أي نزاع يُحل بالطرق الودية خلال (30) يوماً، وإلا رُفعت الدعوى أمام المحكمة المختصة في المملكة العربية السعودية.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الثالثة عشرة: العنوان الرسمي والمراسلات</div>
             <div class="article-block">
               <p class="article-text">تتم الإخطارات والإشعارات من خلال المنصة، ويحق للطرفين توجيه الإشعارات بواسطة العنوان الوطني أو البريد المسجل أو البريد الإلكتروني في حال عدم توفر خدمات المنصة.</p>
@@ -746,13 +826,11 @@ namespace GradeX.Application.Helpers.Services
               <p class="article-text">يعمل بالتاريخ (الميلادي) في جميع ما يتعلق بتنفيذ هذا العقد</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة الخامسة عشرة: لغة العقد</div>
             <div class="article-block">
               <p class="article-text">تعتبر اللغة العربية هي اللغة المعتمدة في تفسير وتنفيذ هذا العقد، وفي حال وجود اختلاف، فإن النص العربي هو المعتمد.</p>
             </div>
 
-            <div class="sep"></div>
             <div class="section-header">المادة السادسة عشرة: نسخ العقد</div>
             <div class="article-block">
               <p class="article-text">حُرر هذا العقد إلكترونياً ومصادقاً عليه من أطراف العقد عبر الوسائل الإلكترونية المعتمدة وقد تسلم كل طرف نسخته إلكترونياً للعمل بموجبها.</p>

@@ -90,6 +90,7 @@
     public class FinancialDataStudentPaidServiceDto
     {
         public Guid TuitionFeesPaidServiceId { get; set; }
+        public decimal Amount { get; set; }
         public string TuitionFeesPaidServiceName { get; set; }
     }
     public class PaymentDetailsAndDueDateDto

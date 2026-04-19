@@ -55,6 +55,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             .GetAllAsNoTracking(c => c.Id == data.SchoolBranche.LKCountryId)
             .FirstOrDefaultAsync(cancellationToken);
 
+           
             if (country == null)
                 return ResponseResult<ContractResultDto>.Error(_localizer["COUNTRY_NOT_FOUND"]);
 
@@ -78,7 +79,10 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             };
             // ← بعد ما جبت country
             var x = data;
-
+            var nationality = await _unitOfWork
+           .LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
+           .GetAllAsNoTracking(n => n.Id == x.Student.NationalityId)
+           .FirstOrDefaultAsync(cancellationToken);
             // Debug: شوف كل حاجة مش null
             Console.WriteLine($"SchoolBranche: {x.SchoolBranche != null}");
             Console.WriteLine($"School: {x.SchoolBranche?.School != null}");
@@ -90,7 +94,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             Console.WriteLine($"User: {x.Student?.Parent?.User != null}");
             Console.WriteLine($"lKCountries (User): {x.Student?.Parent?.User?.lKCountries != null}");
             Console.WriteLine($"Classroom: {x.Student?.Classroom != null}");
-            Console.WriteLine($"Nationality: {x.Student?.Nationality != null}");
+            Console.WriteLine($"Nationality: {nationality != null}");
             Console.WriteLine($"TuitionFees: {x.TuitionFees != null}");
             Console.WriteLine($"lKPaymentMethod: {x.lKPaymentMethod != null}");
 
@@ -164,10 +168,10 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                         x.Student.Classroom.Name ?? "",
                         x.Student.Classroom.NameEn ?? ""),
 
-                    NationalityId = x.Student.NationalityId,
+                    NationalityId = nationality.Id ,
                     NationalityName = lang.Localize(
-                        x.Student.Nationality.ArabicName ?? "",
-                        x.Student.Nationality.EnglishName ?? ""),
+                        nationality.ArabicName ?? "",
+                        nationality.EnglishName ?? ""),
 
                     StudentNationalId = x.Student.StudentNationalId,
                     HasDisability = x.Student.HasDisability,
@@ -193,7 +197,8 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                             TuitionFeesPaidServiceId = p.TuitionFeesPaidServiceId,
                             TuitionFeesPaidServiceName = lang.Localize(
                                 p.TuitionFeesPaidService.NameAr ?? "",
-                                p.TuitionFeesPaidService.NameEn ?? "")
+                                p.TuitionFeesPaidService.NameEn ?? ""),
+                            Amount = p.TuitionFeesPaidService.Amount
                         }).ToList(),
                 },
 
