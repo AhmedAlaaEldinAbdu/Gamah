@@ -1089,4 +1089,7 @@
   <data name="CUSTOMER_NOT_FOUND" xml:space="preserve">
     <value>العميل غير موجود</value>
   </data>
+  <data name="DUPLICATE_WITHDRAWAL_PERIOD" xml:space="preserve">
+    <value>لا يمكن إضافة فترة عدول مكررة لنفس الفصل الدراسي ونوع العدول</value>
+  </data>
 </root>

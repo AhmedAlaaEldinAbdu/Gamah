@@ -7,9 +7,13 @@ namespace GradeX.Application.Common.Mapper
     {
         public void SchoolContractMapping()
         {
-            CreateMap<CreateSchoolContractWithdrawalPeriodsDto, WithdrawalPeriod>().ReverseMap();
+            CreateMap<CreateSchoolContractWithdrawalPeriodsDto, WithdrawalPeriod>()
+             .ForMember(dest => dest.Id, opt => opt.Ignore())
+             .ForMember(dest => dest.SchoolContractId, opt => opt.Ignore())
+             .ReverseMap();
 
             CreateMap<CreateSchoolContractDto, SchoolContract>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.SchoolBranchesId, opt => opt.MapFrom(src => src.SchoolBranchId))
                 .ForMember(dest => dest.WithdrawalPeriods, opt => opt.MapFrom(src => src.WithdrawalPeriods))
                 .ReverseMap();

@@ -7,6 +7,9 @@
         public string SchoolName { get; set; }
         public DateTime Date {  get; set; }
 
+        public string CountryCode { get; set; }
+        public AppLanguage Language { get; set; }
+
         public string ContractNumber { get; set; }
         public string Place { get; set; }
         //public string ContractType { get; set; }
@@ -106,7 +109,7 @@
     }
     public class WithdrawalPeriodDto
     {
-        public string Semester { get; set; } // الفصل الدراسي
+        public Semester Semester { get; set; } // الفصل الدراسي
         public string WithdrawalPeriodText { get; set; } //فترة العدول
         public decimal AdminFeeDiscountPercentage { get; set; } // نسبة خصم الرسوم الإدارية
         public decimal TotalFees { get; set; }// إجمالي الرسوم
