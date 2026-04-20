@@ -52,7 +52,15 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
                         CommunicationOfficer = x.SchoolBranch.School.CommunicationOfficer,
                         Email = x.SchoolBranch.School.Email,
                         LandlineNumber = x.SchoolBranch.School.LandlineNumber,
+                        buildingNumber = x.SchoolBranch.buildingNumber,
+                        City = x.SchoolBranch.City,
+                        CodeSchoolCity = x.SchoolBranch.CodeSchoolCity,
+                        Neighborhood = x.SchoolBranch.Neighborhood,
+                        Region = x.SchoolBranch.Region,
+                        Street = x.SchoolBranch.Street,
+                        ZipCode = x.SchoolBranch.ZipCode,
                     }
+
                 })
                 .FirstOrDefault();
             if (entity == null)
