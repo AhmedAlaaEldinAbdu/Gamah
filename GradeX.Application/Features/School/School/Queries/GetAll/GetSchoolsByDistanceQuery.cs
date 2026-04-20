@@ -270,6 +270,8 @@ namespace GradeX.Application.Features.School.School.Queries.GetAll
                                 }).ToList(),
 
                             CodeSchoolCity = x.Data.CodeSchoolCity,
+                            Id=x.Data.BranchId,
+                            NameBranch=x.Data.SchoolName,
                             City = x.Data.City,
                             Neighborhood = x.Data.Neighborhood,
                             Region = x.Data.Region,
