@@ -7,9 +7,9 @@ namespace GradeX.Application.Features.Teachers.Validators
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public EditTeacherCommandValidator(IUnitOfWork unitOfWork, UserManager<ApplicationUser> userManager)
+        public EditTeacherCommandValidator(IUnitOfWork unitOfWork, UserManager<ApplicationUser> userManager,
+            IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
             _userManager = userManager;
@@ -56,9 +56,9 @@ namespace GradeX.Application.Features.Teachers.Validators
                  .MustAsync(IsValidNationality).WithMessage(_localizer["NATIONALITY_NOT_FOUND"]);
 
 
-            RuleForEach(x => x.Qualifications).SetValidator(new QualificationValidator());
-            RuleForEach(x => x.Experience).SetValidator(new ExperienceValidator());
-            RuleForEach(x => x.Courses).SetValidator(new CourseValidator());
+            RuleForEach(x => x.Qualifications).SetValidator(new QualificationValidator(_localizer));
+            RuleForEach(x => x.Experience).SetValidator(new ExperienceValidator(_localizer));
+            RuleForEach(x => x.Courses).SetValidator(new CourseValidator(_localizer));
         }
         private async Task<bool> IsValidCountry(Guid id, CancellationToken ct)
         {
@@ -119,8 +119,7 @@ namespace GradeX.Application.Features.Teachers.Validators
 
     public class QualificationValidator : AbstractValidator<EditTeacherLkQualificationDto>
     {
-        private readonly IStringLocalizer<SharedResource> _localizer;
-        public QualificationValidator()
+        public QualificationValidator(IStringLocalizer<SharedResource> _localizer)
         {
             RuleFor(x => x.LKQualificationId).NotEmpty();
             RuleFor(x => x.GraduationYear)
@@ -130,8 +129,7 @@ namespace GradeX.Application.Features.Teachers.Validators
 
     public class ExperienceValidator : AbstractValidator<EditTeacherExperienceDto>
     {
-        private readonly IStringLocalizer<SharedResource> _localizer;
-        public ExperienceValidator()
+        public ExperienceValidator(IStringLocalizer<SharedResource> _localizer)
         {
             RuleFor(x => x.StartDate)
                 .LessThanOrEqualTo(DateTime.UtcNow)
@@ -155,8 +153,7 @@ namespace GradeX.Application.Features.Teachers.Validators
     }
     public class CourseValidator : AbstractValidator<EditTeacherCourseDto>
     {
-        private readonly IStringLocalizer<SharedResource> _localizer;
-        public CourseValidator()
+        public CourseValidator(IStringLocalizer<SharedResource> _localizer)
         {
             RuleFor(x => x.StartDate).LessThanOrEqualTo(DateTime.Now);
             RuleFor(x => x.EndDate)
