@@ -34,6 +34,7 @@
 
   <ItemGroup>
     <Folder Include="PdfFolder\" />
+    <Folder Include="PdfFolder\SchoolBranch\e45f71f1-aeed-4765-2db0-08de255d5ebd\" />
     <Folder Include="wwwroot\logs\" />
     <Folder Include="wwwroot\Uploads\" />
     <Folder Include="wwwroot\Uploads\" />
