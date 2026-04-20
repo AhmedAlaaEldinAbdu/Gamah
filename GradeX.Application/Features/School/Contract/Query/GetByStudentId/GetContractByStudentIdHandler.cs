@@ -83,20 +83,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
            .LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
            .GetAllAsNoTracking(n => n.Id == x.Student.NationalityId)
            .FirstOrDefaultAsync(cancellationToken);
-            // Debug: شوف كل حاجة مش null
-            Console.WriteLine($"SchoolBranche: {x.SchoolBranche != null}");
-            Console.WriteLine($"School: {x.SchoolBranche?.School != null}");
-            Console.WriteLine($"AcademicSubSystemSchools: {x.SchoolBranche?.School?.AcademicSubSystemSchools != null}");
-            Console.WriteLine($"SchoolContracts: {x.SchoolBranche?.SchoolContracts != null}");
-            Console.WriteLine($"Grade: {x.Grade != null}");
-            Console.WriteLine($"Student: {x.Student != null}");
-            Console.WriteLine($"Parent: {x.Student?.Parent != null}");
-            Console.WriteLine($"User: {x.Student?.Parent?.User != null}");
-            Console.WriteLine($"lKCountries (User): {x.Student?.Parent?.User?.lKCountries != null}");
-            Console.WriteLine($"Classroom: {x.Student?.Classroom != null}");
-            Console.WriteLine($"Nationality: {nationality != null}");
-            Console.WriteLine($"TuitionFees: {x.TuitionFees != null}");
-            Console.WriteLine($"lKPaymentMethod: {x.lKPaymentMethod != null}");
+           
 
             var contract = x.SchoolBranche.SchoolContracts.FirstOrDefault();
 
@@ -125,6 +112,10 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                     x.SchoolBranche.School.NameAr ?? "",
                     x.SchoolBranche.School.NameEn ?? ""),
                 LogoSchool = x.SchoolBranche.Logo ?? "",
+                LandlineNumber = x.SchoolBranche.School.LandlineNumber ?? "",
+                PhoneNumber = x.SchoolBranche.School.PhoneNumber ?? "",
+                Email = x.SchoolBranche.School.Email ?? "",
+                WebSite = x.SchoolBranche.School.WebSite ?? "",
 
                 Place = lang.Localize(
                    country.ArabicName ?? "",
@@ -156,6 +147,11 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                         RepresentativeName = c.RepresentativeName,
                         RepresentativePosition = c.RepresentativePosition,
                         RepresentativeDocument = c.RepresentativeDocument,
+                        Email = c.Email ?? "",
+                        PhoneNumber = c.PhoneNumber ?? "",
+                        MobileNumber = c.MobileNumber ?? "",
+                        IdentityType = c.IdentityType,
+                        NationalityId = c.NationalityId,
                     }).FirstOrDefault(),
 
                 secondParty = new SecondPartyDataDto
