@@ -13,8 +13,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
         #endregion
         #region school info
         public Guid SchoolBranchId { get; set; }
-        public string? SchoolBranchNameAr { get; set; }
-        public string? SchoolBranchNameEn { get; set; }
+        public string? SchoolBranchName { get; set; }
+        public SchoolInfo? SchoolInfo { get; set; }
 
         #endregion
         // رقم الفاتورة 
@@ -39,16 +39,13 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
 
         // 🔹 وسيلة السداد (Apple Pay - حساب بنكي - محفظة...)
         public Guid PaymentMethodId { get; set; }
-        public string? PaymentMethodNameAr { get; set; }
-        public string? PaymentMethodNameEn { get; set; }
+        public string? PaymentMethodName{ get; set; }
 
         // 🔹 المرحلة التعليمية (رياض أطفال - ابتدائي...)
         public Guid? GradeId { get; set; }
-        public string? GradeNameAr { get; set; }
-        public string? GradeNameEn { get; set; }
+        public string? GradeName { get; set; }
         public Guid? ClassroomId { get; set; }
-        public string? ClassroomNameAr { get; set; }
-        public string? ClassroomNameEn { get; set; }
+        public string? ClassroomName { get; set; }
         public InvoiceStatus Status { get; set; } // Draft , Paid , Cancelled
 
         public string? ReceiptUrl { get; set; }  // مستند الدفع 
@@ -60,6 +57,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
         public decimal? DueAmount { get; set; }
 
         public DateTime? DueDate { get; set; } // تاريخ الاستحقاق
+
+        
 
 
         // 🔹 التصنيفات  (اللي في الجدول: بند - مبلغ - خصم)
@@ -74,4 +73,14 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
         public decimal Amount { get; set; }
         //public decimal Discount { get; set; }
     }
+    public class SchoolInfo
+    {
+        public string? PhoneNumber { get; set; }
+        public string? Email { get; set; }
+        public string? WebSite { get; set; }
+        public string? LandlineNumber { get; set; }
+        public string? CommunicationOfficer { get; set; }
+    }
+
+
 }
