@@ -23,6 +23,11 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
                               LKSchoolStageName = x.Grade.LKSchoolStage != null 
                               ? (lang.Localize(x.Grade.LKSchoolStage.ArabicName ?? "", x.Grade.LKSchoolStage.EnglishName ?? "")) 
                               : null,
+                              CreatedDate = x.Created,
+                              NationalityId = x.Student.NationalityId,
+                              NationalityName = x.Student.Nationality != null
+                              ? (lang.Localize(x.Student.Nationality.ArabicName?? "", x.Student.Nationality.EnglishName ?? ""))
+                              : null,
                               SchoolBrancheId = x.SchoolBrancheId,
                               SchoolName = lang.Localize(x.SchoolBranche.School.NameAr ?? "", x.SchoolBranche.School.NameEn ?? ""),
                               SecondName = x.Student.SecondName,
