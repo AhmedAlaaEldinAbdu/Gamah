@@ -80,6 +80,13 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
         public string? WebSite { get; set; }
         public string? LandlineNumber { get; set; }
         public string? CommunicationOfficer { get; set; }
+        public string? City { get; set; }
+        public string? CodeSchoolCity { get; set; }
+        public string? Neighborhood { get; set; }
+        public string? Region { get; set; }
+        public string? Street { get; set; }
+        public string? buildingNumber { get; set; }
+        public string? ZipCode { get; set; }
     }
 
 
