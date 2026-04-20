@@ -37,6 +37,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetById
                                 TaskType = x.TaskType,
                                 AttachmentUrls = x.Attachments.Select(a => a.FileUrl).ToList(),
                                 SchoolBranchesId = x.SchoolBranchesId,
+                                TeacherId = x.CreatedById,
                                 TeatcherName = userManager.Users.FirstOrDefault(u => u.Id == x.CreatedById.ToString()).FullName ?? "",
                                 TotalTaskNumber = x.TaskStudents.Count(),
                                 CorrectTaskNumber = x.TaskStudents.Count(x => x.SubmissionStatus == SubmissionStatus.Corrected)

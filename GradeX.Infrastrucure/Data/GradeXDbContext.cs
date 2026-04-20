@@ -228,6 +228,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<DeviceToken> DeviceTokens { get; set; }
     public DbSet<Customer> Customers { get; set; }
 
+    public DbSet<RegistrationAdvertisementSchoolStage> RegistrationAdvertisementSchoolStages { get; set; }
 
 
 

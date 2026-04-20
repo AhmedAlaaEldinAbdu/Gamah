@@ -2,7 +2,7 @@
 public class CreateRegistrationAdvertisementDto
 {
 
-    public Guid LKSchoolStageId { get; set; }
+    public List<Guid> LKSchoolStageIds { get; set; } = new List<Guid>();
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
 }

@@ -2016,9 +2016,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<Guid>("LKSchoolStageId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("datetime2");
 
@@ -2033,11 +2030,45 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LKSchoolStageId");
-
                     b.HasIndex("Status");
 
                     b.ToTable("RegistrationAdvertisements", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisementSchoolStage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("LKSchoolStageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("RegistrationAdvertisementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LKSchoolStageId");
+
+                    b.HasIndex("RegistrationAdvertisementId");
+
+                    b.ToTable("RegistrationAdvertisementSchoolStages");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.AcademicAssembly", b =>
@@ -7029,15 +7060,23 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("SchoolBranche");
                 });
 
-            modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisement", b =>
+            modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisementSchoolStage", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKSchoolStage", "LKSchoolStage")
-                        .WithMany("RegistrationAdvertisements")
+                        .WithMany("RegistrationAdvertisementSchoolStages")
                         .HasForeignKey("LKSchoolStageId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisement", "RegistrationAdvertisement")
+                        .WithMany("RegistrationAdvertisementSchoolStages")
+                        .HasForeignKey("RegistrationAdvertisementId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("LKSchoolStage");
+
+                    b.Navigation("RegistrationAdvertisement");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.AcademicAssembly", b =>
@@ -8924,7 +8963,7 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Lessons");
 
-                    b.Navigation("RegistrationAdvertisements");
+                    b.Navigation("RegistrationAdvertisementSchoolStages");
 
                     b.Navigation("SchoolStages");
                 });
@@ -8963,6 +9002,11 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("SchoolContracts");
 
                     b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisement", b =>
+                {
+                    b.Navigation("RegistrationAdvertisementSchoolStages");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.School.AcademicAssembly", b =>

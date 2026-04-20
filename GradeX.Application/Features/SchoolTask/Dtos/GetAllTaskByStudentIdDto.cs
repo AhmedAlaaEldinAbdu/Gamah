@@ -27,6 +27,8 @@ public class GetTaskByStudentIdDto
     public string? Description { get; set; }
     public AssignmentType AssignmentType { get; set; }
     public List<string> AttachmentUrls { get; set; } = new List<string>();
+    public Guid? TeacherId { get; set; }
+
     public string TeatcherName { get; set; }
     public Guid SchoolBranchesId { get; set; }
 

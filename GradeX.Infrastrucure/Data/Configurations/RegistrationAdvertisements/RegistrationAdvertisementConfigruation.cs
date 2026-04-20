@@ -14,9 +14,9 @@ namespace GradeX.Infrastructure.Data.Configurations.RegistrationAdvertisements
             builder.HasKey(x => x.Id);
 
             // العلاقة مع LKSchoolStage
-            builder.HasOne(x => x.LKSchoolStage)
-                   .WithMany(x=>x.RegistrationAdvertisements) 
-                   .HasForeignKey(x => x.LKSchoolStageId)
+            builder.HasMany(x => x.RegistrationAdvertisementSchoolStages)
+                   .WithOne(x => x.RegistrationAdvertisement)
+                   .HasForeignKey(x => x.RegistrationAdvertisementId)
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.Property(x => x.StartDate)
@@ -29,7 +29,6 @@ namespace GradeX.Infrastructure.Data.Configurations.RegistrationAdvertisements
                    .IsRequired();
 
             // Index مهم للبحث
-            builder.HasIndex(x => x.LKSchoolStageId);
             builder.HasIndex(x => x.Status);
         }
     }

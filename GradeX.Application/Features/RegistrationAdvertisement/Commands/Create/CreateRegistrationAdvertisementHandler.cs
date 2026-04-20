@@ -13,12 +13,17 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Create
 
             var entity = new RegistrationAdvertisement
             {
-                LKSchoolStageId = request.Dto.LKSchoolStageId,
                 StartDate = request.Dto.StartDate,
                 EndDate = request.Dto.EndDate,
             };
 
-
+            foreach (var stageId in request.Dto.LKSchoolStageIds)
+            {
+                entity.RegistrationAdvertisementSchoolStages.Add(new RegistrationAdvertisementSchoolStage
+                {
+                    LKSchoolStageId = stageId
+                });
+            }
             await _unitOfWork.Repository<RegistrationAdvertisement>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

@@ -17,8 +17,18 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
                 
             entity.EndDate=request.Dto.EndDate;
             entity.StartDate=request.Dto.StartDate;
-            entity.LKSchoolStageId=request.Dto.LKSchoolStageId;
-            
+
+            await _unitOfWork.Repository<RegistrationAdvertisementSchoolStage>().DeleteRangeAsync(entity.RegistrationAdvertisementSchoolStages);
+
+            foreach (var stageId in request.Dto.LKSchoolStageIds)
+            {
+                entity.RegistrationAdvertisementSchoolStages.Add(new RegistrationAdvertisementSchoolStage
+                {
+                    LKSchoolStageId = stageId
+                });
+            }
+
+
 
             await _unitOfWork.Repository<RegistrationAdvertisement>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();

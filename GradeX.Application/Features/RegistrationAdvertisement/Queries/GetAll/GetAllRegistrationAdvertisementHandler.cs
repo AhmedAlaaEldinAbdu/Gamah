@@ -10,16 +10,22 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<RegistrationAdvertisement>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>
+                                    (!request.StartDate.HasValue || x.StartDate.Date >= request.StartDate.Value.Date) &&
+                    (!request.EndDate.HasValue || x.EndDate.Date <= request.EndDate.Value.Date), 
+                request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new RegistrationAdvertisementDto
                       {
                           Id = x.Id,
                           EndDate= x.EndDate,
                           StartDate= x.StartDate,
-                          LKSchoolStageId= x.LKSchoolStageId,
-                          StageNameAr=x.LKSchoolStage.ArabicName,
-                          StageNameEn=x.LKSchoolStage.EnglishName,
                           Status= x.Status,
+                          LKSchoolStages= x.RegistrationAdvertisementSchoolStages.Select(s => new LKSchoolStageAdvertisement
+                          {
+                              LKSchoolStageId = s.LKSchoolStageId,
+                              StageNameAr = s.LKSchoolStage.ArabicName,
+                              StageNameEn = s.LKSchoolStage.EnglishName
+                          }).ToList()
 
                       })
                         .ToList();

@@ -16,9 +16,12 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetById
                                 Id = x.Id,
                                 EndDate = x.EndDate,
                                 StartDate = x.StartDate,
-                                LKSchoolStageId = x.LKSchoolStageId,
-                                StageNameAr = x.LKSchoolStage.ArabicName,
-                                StageNameEn = x.LKSchoolStage.EnglishName,
+                                LKSchoolStages = x.RegistrationAdvertisementSchoolStages.Select(s => new LKSchoolStageAdvertisement
+                                {
+                                    LKSchoolStageId = s.LKSchoolStageId,
+                                    StageNameAr = s.LKSchoolStage.ArabicName,
+                                    StageNameEn = s.LKSchoolStage.EnglishName
+                                }).ToList(),
                                 Status = x.Status,
 
                             })

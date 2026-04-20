@@ -50,6 +50,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetAll
                                 TaskType = x.SchoolTask.TaskType,
                                 AttachmentUrls = x.Attachments.Select(a => a.FileUrl).ToList(),
                                 SchoolBranchesId = x.SchoolTask.SchoolBranchesId,
+                                TeacherId = x.CreatedById,
                                 TeatcherName = userManager.Users.FirstOrDefault(u => u.Id == x.SchoolTask.CreatedById.ToString()).FullName ?? "",
                                 StudentId=x.StudentId,
                                 SubmissionStatus = x.SubmissionStatus,
