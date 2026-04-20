@@ -35,6 +35,9 @@ public class StudentApplicationDto
     public string? LastEducationCertificatePath { get; set; }
     public string? EditRequest {  get; set; }
     public DateTime CreatedDate { get; set; }
+    public Guid? NationalityId { get; set; }
+    public string? NationalityName { get; set; }
+
     public StudentParentDto ParentInfo { get; set; }
 
 
@@ -43,6 +46,7 @@ public class StudentParentDto
 {
     public Guid ParentId { get; set; }
     public string? Email { get; set; }
+    public string? PhoneNumber { get; set; }
     public Guid? LKCountryId { get; set; }
     public string? LKCountryName { get; set; }
     public Guid? CityId { get; set; }
