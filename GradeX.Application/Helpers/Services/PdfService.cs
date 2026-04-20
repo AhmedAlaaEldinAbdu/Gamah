@@ -117,7 +117,6 @@ namespace GradeX.Application.Helpers.Services
                 installmentRows.Append($"""
                 <tr>
                   <td>{rowIdx++}</td>
-                  <td>-</td>
                   <td>{i.DueDate:dd-MM-yyyy}</td>
                   <td>-</td>
                   <td>{i.Value:F2} {currency}</td>
@@ -131,7 +130,7 @@ namespace GradeX.Application.Helpers.Services
 
             foreach (var w in d.WithdrawalPeriods ?? [])
             {
-                var semesterName = w.Semester.Localize(lang);   // ✅ بتستخدم الـ extension
+                var semesterName = w.Semester.Localize(lang);  
 
                 var row = $"""
                 <tr>
@@ -158,7 +157,7 @@ namespace GradeX.Application.Helpers.Services
                 ? wdAfter.ToString()
                 : """<tr><td colspan="5" style="text-align:center; color:#aaa;">-</td></tr>""";
 
-            return $$"""
+             return $$"""
     <!DOCTYPE html>
     <html lang="ar" dir="rtl">
     <head>
@@ -167,23 +166,29 @@ namespace GradeX.Application.Helpers.Services
     <style>
       * { box-sizing: border-box; }
       body {
-          font-family: 'Cairo', 'Segoe UI', 'Tahoma', Arial, sans-serif;
-          background: #fff;
-          color: #1a1a1a;
-          font-size: 13px;
-          line-height: 1.7;
-          direction: rtl;
-          margin: 0;
-          padding: 0;
+            font-family: 'Cairo', 'Segoe UI', 'Tahoma', Arial, sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            font-size: 13px;
+            line-height: 1.7;
+            direction: rtl;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
       }
       p, td, th, div, span { direction: rtl; }
       .bi-en, .header-date, .fin-val { direction: ltr; }
 
       .page { 
-          width: 100%;        
-          margin: 0; 
-          padding: 0;
-          background: #fff; 
+           width: 100%;
+           margin: 0;
+           padding: 0;
+           background: #fff;
+           flex: 1;
+       display: flex;
+       flex-direction: column; 
       }
       .data-tbl td,
       .bi-tbl td,
@@ -289,14 +294,29 @@ namespace GradeX.Application.Helpers.Services
       .sep-lg { height: 20px; background: #e4ece6; }
 
       /* FOOTER */
-      .footer-tbl { width: 100%; background: #1a5c35; padding: 10px 24px; margin: 0; }
+      .footer-tbl {
+        width: 100%;
+        background: #1a5c35;
+        padding: 10px 24px;
+        margin: 0;
+        margin-top: auto; 
+    }
       .footer-tbl td { color: rgba(255,255,255,.9); font-size: 11px;
                        padding: 4px 6px; vertical-align: middle; }
       .footer-logo-box { background: rgba(255,255,255,.15); color: #fff; font-size: 13px;
                          font-weight: bold; padding: 4px 10px; border-radius: 4px; display: inline-block; }
 
+      /* PAGE NUMBER */
+      .page-num {
+          text-align: center;
+          font-size: 11px;
+          color: #888;
+          padding: 4px 0 0 0;
+          margin: 0;
+      }
+
       /* PAGE BREAK */
-      .page-break-header {
+      .page-break-before {
           display: block;
           page-break-before: always;
           break-before: page;
@@ -374,44 +394,44 @@ namespace GradeX.Application.Helpers.Services
     <div class="bi-block">
       <table class="bi-tbl" cellpadding="0" cellspacing="0">
         <tr>
-          <td class="bi-en">Institue Name (School):</td>
-          <td class="bi-val">{{d.SchoolName}}</td>
           <td class="bi-ar">:اسم المنشأة التعليمية (المدرسة)</td>
+          <td class="bi-val">{{d.SchoolName}}</td>
+          <td class="bi-en">:Institue Name (School)</td>
         </tr>
         <tr>
-          <td class="bi-en">Description (Company/Establishment):</td>
-          <td class="bi-val">{{fp?.Description.Localize(lang)}}</td>
           <td class="bi-ar">:الوصف (شركة / مؤسسة)</td>
+          <td class="bi-val">{{fp?.Description.Localize(lang)}}</td>
+          <td class="bi-en">:Description (Company/Establishment)</td>
         </tr>
         <tr>
-          <td class="bi-en">Commercial Registration No:</td>
-          <td class="bi-val">{{fp?.CommercialRegister}}</td>
           <td class="bi-ar">:رقم التسجيل التجاري</td>
+          <td class="bi-val">{{fp?.CommercialRegister}}</td>
+          <td class="bi-en">:Commercial Registration No</td>
         </tr>
         <tr>
-          <td class="bi-en">Tax Number:</td>
-          <td class="bi-val">{{fp?.TaxNumber}}</td>
           <td class="bi-ar">:الرقم الضريبي</td>
+          <td class="bi-val">{{fp?.TaxNumber}}</td>
+          <td class="bi-en">:Tax Number</td>
         </tr>
         <tr>
-          <td class="bi-en">National Address:</td>
-          <td class="bi-val">{{fp?.NationalAddress}}</td>
           <td class="bi-ar">:العنوان الوطني المختصر</td>
+          <td class="bi-val">{{fp?.NationalAddress}}</td>
+          <td class="bi-en">:National Address</td>
         </tr>
         <tr>
-          <td class="bi-en">Institute Representative Name:</td>
-          <td class="bi-val">{{fp?.RepresentativeName}}</td>
           <td class="bi-ar">:اسم ممثل المنشأة التعليمية في العقد</td>
+          <td class="bi-val">{{fp?.RepresentativeName}}</td>
+          <td class="bi-en">:Institute Representative Name</td>
         </tr>
         <tr>
-          <td class="bi-en">Institute Rep Authority:</td>
-          <td class="bi-val">{{fp?.RepresentativePosition}}</td>
           <td class="bi-ar">:صفة ممثل المنشأة التعليمية</td>
+          <td class="bi-val">{{fp?.RepresentativePosition}}</td>
+          <td class="bi-en">:Institute Rep Authority</td>
         </tr>
         <tr>
-          <td class="bi-en">Authorized by:</td>
-          <td class="bi-val">{{fp?.RepresentativeDocument}}</td>
           <td class="bi-ar">:مستند الصفة</td>
+          <td class="bi-val">{{fp?.RepresentativeDocument}}</td>
+          <td class="bi-en">:Authorized by</td>
         </tr>
       </table>
     </div>
@@ -424,50 +444,51 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">1 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 2 ==================== -->
-    <div class="page-break-header">2/11</div>
+    <div class="page-break-before"></div>
 
     <div class="section-header">بيانات الطرف الثاني</div>
     <div class="bi-block">
       <table class="bi-tbl" cellpadding="0" cellspacing="0">
         <tr>
-          <td class="bi-en">Guardian Name:</td>
-          <td class="bi-val">{{sp?.ParentName}}</td>
           <td class="bi-ar">:إسم الطرف الثاني</td>
+          <td class="bi-val">{{sp?.ParentName}}</td>
+          <td class="bi-en">:Guardian Name</td>
         </tr>
         <tr>
-          <td class="bi-en">Guardian Legal Relation:</td>
-          <td class="bi-val">{{sp?.RelationshipType}}</td>
           <td class="bi-ar">:صفته</td>
-        </tr>
-        <tr>
-          <td class="bi-en">Relation Type:</td>
           <td class="bi-val">{{sp?.RelationshipType?.Localize(lang)}}</td>
+          <td class="bi-en">:Guardian Legal Relation</td>
+        </tr>
+        <tr>
           <td class="bi-ar">:صلة القرابة بالطالب / الطالبة</td>
+          <td class="bi-val">{{sp?.RelationshipType?.Localize(lang)}}</td>
+          <td class="bi-en">:Relation Type</td>
         </tr>
         <tr>
-          <td class="bi-en">ID/Iqama:</td>
-          <td class="bi-val">{{sp?.ParentNationalId}}</td>
           <td class="bi-ar">:رقم الهوية</td>
+          <td class="bi-val">{{sp?.ParentNationalId}}</td>
+          <td class="bi-en">:ID/Iqama</td>
         </tr>
         <tr>
-          <td class="bi-en">Mobile:</td>
-          <td class="bi-val">{{sp?.MobileNumber}}</td>
           <td class="bi-ar">:رقم الجوال</td>
+          <td class="bi-val">{{sp?.MobileNumber}}</td>
+          <td class="bi-en">:Mobile</td>
         </tr>
         <tr>
-          <td class="bi-en">Nationality:</td>
-          <td class="bi-val">{{sp?.LKCountryName}}</td>
           <td class="bi-ar">:الجنسية</td>
+          <td class="bi-val">{{sp?.LKCountryName}}</td>
+          <td class="bi-en">:Nationality</td>
         </tr>
         <tr>
-          <td class="bi-en">Email:</td>
-          <td class="bi-val">{{sp?.Email}}</td>
           <td class="bi-ar">:البريد الإلكتروني</td>
+          <td class="bi-val">{{sp?.Email}}</td>
+          <td class="bi-en">:Email</td>
         </tr>
       </table>
     </div>
@@ -476,34 +497,34 @@ namespace GradeX.Application.Helpers.Services
     <div class="bi-block">
       <table class="bi-tbl" cellpadding="0" cellspacing="0">
         <tr>
-          <td class="bi-en">Student name:</td>
-          <td class="bi-val">{{st?.StudentName}}</td>
           <td class="bi-ar">:اسم الطالب / الطالبة</td>
+          <td class="bi-val">{{st?.StudentName}}</td>
+          <td class="bi-en">:Student name</td>
         </tr>
         <tr>
-          <td class="bi-en">Educational Level:</td>
-          <td class="bi-val">{{d.GradeName}}</td>
           <td class="bi-ar">:المرحلة الدراسية</td>
+          <td class="bi-val">{{d.GradeName}}</td>
+          <td class="bi-en">:Educational Level</td>
         </tr>
         <tr>
-          <td class="bi-en">Classroom:</td>
-          <td class="bi-val">{{st?.ClassroomName}}</td>
           <td class="bi-ar">:الصف الدراسي</td>
+          <td class="bi-val">{{st?.ClassroomName}}</td>
+          <td class="bi-en">:Classroom</td>
         </tr>
         <tr>
-          <td class="bi-en">Nationality:</td>
-          <td class="bi-val">{{st?.NationalityName}}</td>
           <td class="bi-ar">:الجنسية</td>
+          <td class="bi-val">{{st?.NationalityName}}</td>
+          <td class="bi-en">:Nationality</td>
         </tr>
         <tr>
-          <td class="bi-en">IQ / Iqama Number:</td>
-          <td class="bi-val">{{st?.StudentNationalId}}</td>
           <td class="bi-ar">:رقم الهوية</td>
+          <td class="bi-val">{{st?.StudentNationalId}}</td>
+          <td class="bi-en">:IQ / Iqama Number</td>
         </tr>
         <tr>
-          <td class="bi-en">Student with special needs?</td>
-         <td class="bi-val">{{hasDisabilityText}}</td>
           <td class="bi-ar">هل الطالب من ذوي الاحتياجات الخاصة؟</td>
+          <td class="bi-val">{{hasDisabilityText}}</td>
+          <td class="bi-en">?Student with special needs</td>
         </tr>
       </table>
     </div>
@@ -516,46 +537,47 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">2 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 3 ==================== -->
-    <div class="page-break-header">3/11</div>
+    <div class="page-break-before"></div>
 
     <div class="section-header">بيانات المالية و وسيلة الدفع</div>
     <div class="bi-block">
       <table class="bi-tbl" cellpadding="0" cellspacing="0">
         <tr>
-          <td class="bi-en">Tuition Fee (Books fee included):</td>
-          <td class="bi-val">{{fin?.TuitionAmount:F2}} {{currency}}</td>
           <td class="bi-ar">:رسوم الدراسة (شاملة الكتب)</td>
+          <td class="bi-val">{{fin?.TuitionAmount:F2}} {{currency}}</td>
+          <td class="bi-en">:Tuition Fee (Books fee included)</td>
         </tr>
         {{paidServiceRows}}
         <tr>
-          <td class="bi-en">Administrative Fee:</td>
-          <td class="bi-val">{{fin?.AdministrativeFees:F2}} {{currency}}</td>
           <td class="bi-ar">:الرسوم الإدارية</td>
+          <td class="bi-val">{{fin?.AdministrativeFees:F2}} {{currency}}</td>
+          <td class="bi-en">:Administrative Fee</td>
         </tr>
         <tr>
-          <td class="bi-en">VAT:</td>
-          <td class="bi-val">{{fin?.ValueAddedtax:F2}}</td>
-          <td class="bi-ar">:ضريبة القيمة المضافة</td>
+          <td class="bi-ar">(:{{fin?.ValueAddedtax:F2}}%) :ضريبة القيمة المضافة</td>
+          <td class="bi-val">{{fin?.VatAmount:F2}} {{currency}}</td>
+          <td class="bi-en">:VAT ({{fin?.ValueAddedtax:F2}}%)</td>
         </tr>
         <tr style="background:#f0f7f2;">
-          <td class="bi-en" style="font-weight:bold; color:#1a5c35;">Total Fees (Included VAT):</td>
-          <td class="bi-val" style="font-size:14px; color:#1a5c35;">{{fin?.TotalNumber:F2}} {{currency}}</td>
           <td class="bi-ar" style="font-weight:bold; color:#1a5c35;">:إجمالي الرسوم شامل الضريبة</td>
+          <td class="bi-val" style="font-size:14px; color:#1a5c35;">{{fin?.TotalNumber:F2}} {{currency}}</td>
+          <td class="bi-en" style="font-weight:bold; color:#1a5c35;">:Total Fees (Included VAT)</td>
         </tr>
         <tr>
-          <td class="bi-en">Total fees in Writing:</td>
-          <td class="bi-val">{{fin?.TotalText}}</td>
           <td class="bi-ar">:إجمالي الرسوم كتابة</td>
+          <td class="bi-val">{{fin?.TotalText}}</td>
+          <td class="bi-en">:Total fees in Writing</td>
         </tr>
         <tr>
-          <td class="bi-en">Payment Method:</td>
-          <td class="bi-val">{{fin?.lKPaymentMethodName}}</td>
           <td class="bi-ar">:وسيلة الدفع</td>
+          <td class="bi-val">{{fin?.lKPaymentMethodName}}</td>
+          <td class="bi-en">:Payment Method</td>
         </tr>
       </table>
     </div>
@@ -566,9 +588,8 @@ namespace GradeX.Application.Helpers.Services
         <thead>
           <tr>
             <th>الرقم المسلسل</th>
-            <th>الفصل الدراسي</th>
-            <th>تاريخ الاستحقاق م/هـ</th>
-            <th>نهاية تاريخ الاستحقاق م/هـ</th>
+            <th>تاريخ الاستحقاق</th>
+            <th>نهاية تاريخ الاستحقاق</th>
             <th>القيمة</th>
           </tr>
         </thead>
@@ -586,12 +607,13 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">3 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 4 ==================== -->
-    <div class="page-break-header">4/11</div>
+    <div class="page-break-before"></div>
 
     <div class="section-header">المادة الأولى</div>
     <div class="article-block">
@@ -629,12 +651,13 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">4 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 5 ==================== -->
-    <div class="page-break-header">5/11</div>
+    <div class="page-break-before"></div>
 
     <div class="article-block">
       <p class="article-text">3/5 تقديم الخدمات الإضافية المنصوص عليها في البند رقم (2)</p>
@@ -663,14 +686,14 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">5 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 6 ==================== -->
-    <div class="page-break-header">6/11</div>
+    <div class="page-break-before"></div>
 
-    <!-- جدول العدول قبل بداية الفصل -->
     <div class="section-header">العدول قبل بداية الفصل الدراسي</div>
     <div class="pay-block">
       <table class="wd-tbl" cellpadding="0" cellspacing="0">
@@ -687,7 +710,6 @@ namespace GradeX.Application.Helpers.Services
       </table>
     </div>
 
-    <!-- جدول العدول بعد بداية الفصل -->
     <div class="section-header">العدول بعد بداية الفصل الدراسي</div>
     <div class="pay-block">
       <table class="wd-tbl" cellpadding="0" cellspacing="0">
@@ -712,12 +734,13 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">6 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 7 ==================== -->
-    <div class="page-break-header">7/11</div>
+    <div class="page-break-before"></div>
 
     <div class="article-block">
       <p class="article-text">4/7 يلتزم الطرف الأول برد المبلغ المتبقي من إجمالي الرسوم المدفوعة - مخصوماً منها الرسوم الإدارية الواردة في الفقرة (1/7) - عبر المنصة خلال مدة 15 يوم من تاريخ طلب العدول.</p>
@@ -756,12 +779,13 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">7 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 8 ==================== -->
-    <div class="page-break-header">8/11</div>
+    <div class="page-break-before"></div>
 
     <div class="section-header">المادة الحادية عشرة: آثار انتهاء العقد</div>
     <div class="article-block">
@@ -789,12 +813,13 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">8 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 9 ==================== -->
-    <div class="page-break-header">9/11</div>
+    <div class="page-break-before"></div>
 
     <div class="section-header">المادة الرابعة عشرة: التاريخ المعمول به</div>
     <div class="article-block">
@@ -819,12 +844,13 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">9 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 10 ==================== -->
-    <div class="page-break-header">10/11</div>
+    <div class="page-break-before"></div>
 
     <div class="section-header">ملحق التعريفات</div>
     <div class="data-block">
@@ -854,19 +880,20 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">10 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
 
     <!-- ==================== PAGE 11 ==================== -->
-    <div class="page-break-header">11/11</div>
+    <div class="page-break-before"></div>
 
-    <div style="text-align:left; padding:10px 24px 20px;">
-      <table cellpadding="0" cellspacing="0">
+    <div style="padding: 30px 24px;">
+      <table cellpadding="0" cellspacing="0" style="direction: ltr;">
         <tr>
-          <td style="border:2px solid #1a5c35; padding:8px; width:70px; height:70px;
-                     text-align:center; font-size:10px; color:#555;">QR Code</td>
-          <td style="padding-right:12px; font-size:11px; color:#555; vertical-align:bottom;">
+          <td style="border: 2px solid #1a5c35; padding: 8px; width: 70px; height: 70px;
+                     text-align: center; font-size: 10px; color: #555;">QR Code</td>
+          <td style="padding-left: 12px; font-size: 11px; color: #555; vertical-align: bottom;">
             رقم العقد: {{d.ContractNumber}}<br/>
             تاريخ الإصدار: {{today}}
           </td>
@@ -882,6 +909,7 @@ namespace GradeX.Application.Helpers.Services
           <span style="margin-left:12px;">&#128222; 0500029999</span>
           <span>&#128241; 0112223333</span>
         </td>
+        <td align="center" width="60"><span style="color:#fff; font-size:11px;">11 / 11</span></td>
         <td align="left" width="60"><span class="footer-logo-box">ELM</span></td>
       </tr>
     </table>
@@ -889,7 +917,7 @@ namespace GradeX.Application.Helpers.Services
     </div><!-- end .page -->
     </body>
     </html>
-    """;
+    """; ;
         }
 
         //  BROWSER SINGLETON

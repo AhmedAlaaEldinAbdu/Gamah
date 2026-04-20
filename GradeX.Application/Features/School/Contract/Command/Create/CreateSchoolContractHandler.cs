@@ -23,6 +23,7 @@
                 if (exists)
                     return ResponseResult<bool>.Error(
                         _localizer["DUPLICATE_WITHDRAWAL_PERIOD"]);
+            }
 
                 await _unitOfWork.Repository<Domain.Entities.School.Contracts.SchoolContract>().AddAsync(entity);
 
@@ -30,7 +31,6 @@
                 await _unitOfWork.CommitAsync();
 
 
-            }
             return ResponseResult<bool>.Success(true, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
