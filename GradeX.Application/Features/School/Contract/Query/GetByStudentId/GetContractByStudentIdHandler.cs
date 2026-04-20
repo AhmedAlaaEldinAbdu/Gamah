@@ -239,10 +239,8 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                     }).ToList()
             };
 
-            // ── 5. ولّد الـ PDF ──────────────────────────────────
             var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
-            // ── 6. رجّع النتيجة ──────────────────────────────────
             return ResponseResult<ContractResultDto>.Success(
                 new ContractResultDto
                 {
