@@ -1,8 +1,6 @@
 ﻿using GradeX.Application.Features.School.Contract.Contract.Dto;
 using GradeX.Application.Features.School.Contract.Dto;
 using GradeX.Application.Helpers.Services;
-using GradeX.Domain.Entities.School.Contracts;
-using MaxMind.GeoIP2.Model;
 
 namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
 {
@@ -10,7 +8,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
         IUnitOfWork _unitOfWork,
         IStringLocalizer<SharedResource> _localizer,
         ICurrentLanguage _currentLanguage,
-        IPdfService _pdfService)           // ← inject هنا
+        IPdfService _pdfService)
         : IRequestHandler<GetContractByStudentIdQuery, ResponseResult<ContractResultDto>>
     {
         public async Task<ResponseResult<ContractResultDto>> Handle(
@@ -47,7 +45,9 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             if (data == null)
                 return ResponseResult<ContractResultDto>.Error(_localizer["NOT_FOUND"]);
 
-            // ── 2. ولّد رقم العقد ────────────────────────────────
+            var x = data;
+
+            // ── 2. رمز العقد ────────────────────────────────
             var year = DateTime.Now.Year;
 
             var country = await _unitOfWork
@@ -55,35 +55,29 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
             .GetAllAsNoTracking(c => c.Id == data.SchoolBranche.LKCountryId)
             .FirstOrDefaultAsync(cancellationToken);
 
-           
+
             if (country == null)
                 return ResponseResult<ContractResultDto>.Error(_localizer["COUNTRY_NOT_FOUND"]);
 
             var countryCode = country.CountryCode?.ToUpper() ?? "XX";
             // var countryCode = data.SchoolBranche.LKCountry?.CountryCode?.ToUpper() ?? "XX";
-            var count = await _unitOfWork
-                .Repository<SchoolContract>()
-                .GetAllAsNoTracking(c =>
-                    c.SchoolBranchesId == data.SchoolBrancheId &&
-                    c.Created.Year == year)
-                .CountAsync(cancellationToken);
 
-            var contractNumber = $"CTR-{countryCode}-{year}-{(count + 1):D5}";
+            var shortStudentId = x.StudentId.ToString("N")[..8].ToUpper();
+            var contractNumber = $"CTR-{countryCode}-{year}-{shortStudentId}";
 
-            // ── 3. حدد العملة ────────────────────────────────────
+            // ── 3. حدد العملة ────────────────
             var (currencyAr, currencyEn) = countryCode.Trim().ToUpper() switch
             {
                 "EGY" => ("جنيه مصري", "Egyptian Pound"),
                 "KSA" => ("ريال سعودي", "Saudi Riyal"),
                 _ => ("عملة", "Currency")
             };
-            // ← بعد ما جبت country
-            var x = data;
+
             var nationality = await _unitOfWork
            .LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
            .GetAllAsNoTracking(n => n.Id == x.Student.NationalityId)
            .FirstOrDefaultAsync(cancellationToken);
-           
+
 
             var contract = x.SchoolBranche.SchoolContracts.FirstOrDefault();
 
@@ -184,7 +178,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                         x.Student.Classroom.Name ?? "",
                         x.Student.Classroom.NameEn ?? ""),
 
-                    NationalityId = nationality.Id ,
+                    NationalityId = nationality.Id,
                     NationalityName = lang.Localize(
                         nationality.ArabicName ?? "",
                         nationality.EnglishName ?? ""),
