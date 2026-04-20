@@ -16,19 +16,16 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
                     DueDate = x.DueDate,
                     
                     SchoolBranchId = x.SchoolBranchId,
-                    SchoolBranchNameAr = x.SchoolBranch.School.NameAr,
-                    SchoolBranchNameEn = x.SchoolBranch.School.NameEn,
+                    SchoolBranchName = lang == "en" ? x.SchoolBranch.School.NameEn ?? "" : x.SchoolBranch.School.NameAr ?? "",                   
                     InvoiceDate = x.InvoiceDate,
                     TotalDiscount = x.TotalDiscount,
                     GradeId = x.GradeId,
-                    GradeNameAr = x.Grade.NameAr,
-                    GradeNameEn = x.Grade.NameEn,
+                    GradeName = lang == "en"? x.Grade.NameEn : x.Grade.NameAr,
                     InvoiceNumber = x.InvoiceNumber,
                     NetAmount = x.NetAmount,
                     //PaidAmount = x.PaidAmount,
                     PaymentMethodId = x.PaymentMethodId,
-                    PaymentMethodNameAr = x.PaymentMethod.ArabicName,
-                    PaymentMethodNameEn = x.PaymentMethod.EnglishName,
+                    PaymentMethodName = lang == "en"? x.PaymentMethod.EnglishName : x.PaymentMethod.ArabicName,
                     PaymentType = x.PaymentType,
                     CustomerId = x.CustomerId,
                     CustomerName = x.Customer.Name,
@@ -36,8 +33,7 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
                     ReceiptUrl = x.ReceiptUrl,
                     TaxPercentage = x.TaxPercentage,
                     ClassroomId = x.Customer.ClassroomId,
-                    ClassroomNameAr = x.Customer.Classroom.Name,
-                    ClassroomNameEn = x.Customer.Classroom.NameEn,
+                    ClassroomName = lang == "en"? x.Customer.Classroom.NameEn: x.Customer.Classroom.Name,
                     
                     Status = x.Status,
                     TotalAmount = x.TotalAmount,
@@ -49,6 +45,14 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
 
                         //Discount = i.Discount,
                     }).ToList(),
+                    SchoolInfo = new SchoolInfo()
+                    {
+                        WebSite = x.SchoolBranch.School.WebSite,
+                        PhoneNumber = x.SchoolBranch.School.PhoneNumber,
+                        CommunicationOfficer = x.SchoolBranch.School.CommunicationOfficer,
+                        Email = x.SchoolBranch.School.Email,
+                        LandlineNumber = x.SchoolBranch.School.LandlineNumber,
+                    }
                 })
                 .FirstOrDefault();
             if (entity == null)
