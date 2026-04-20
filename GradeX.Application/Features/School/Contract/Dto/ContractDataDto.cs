@@ -5,6 +5,10 @@
         public Guid SchoolBranchId { get; set; }
         public string? LogoSchool {  get; set; }
         public string SchoolName { get; set; }
+        public string Email { get; set; }
+        public string? WebSite { get; set; }
+        public string PhoneNumber { get; set; }
+        public string LandlineNumber { get; set; }
         public DateTime Date {  get; set; }
 
         public string CountryCode { get; set; }
@@ -43,7 +47,12 @@
         public string RepresentativePosition { get; set; } //صفة الممثل
         public string RepresentativeDocument { get; set; } //مستند الصفة
 
+        public IdentityType IdentityType { get; set; } //نوع الهوية
+        public string MobileNumber { get; set; } //رقم الهاتف
+        public string? PhoneNumber { get; set; } // الجوال
+        public string? Email { get; set; }
 
+        public Guid NationalityId { get; set; }
     }
     public class SecondPartyDataDto
     {
