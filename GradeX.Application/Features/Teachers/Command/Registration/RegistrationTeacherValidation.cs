@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Entities.UserManagement;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Localization;
+﻿using Microsoft.AspNetCore.Identity;
 namespace GradeX.Application.Features.Teachers.Command.Registration
 {
 
@@ -8,9 +6,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public RegistrationTeacherValidation(IUnitOfWork unitOfWork, UserManager<ApplicationUser> userManager)
+        public RegistrationTeacherValidation(IUnitOfWork unitOfWork, UserManager<ApplicationUser> userManager, IStringLocalizer<SharedResource> _localizer)
         {
             _unitOfWork = unitOfWork;
             _userManager = userManager;
