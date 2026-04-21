@@ -1,4 +1,5 @@
-﻿using GradeX.Application.Features.StudentApplications.Queries.GetById;
+﻿using GradeX.Application.Common.Exceptions;
+using GradeX.Application.Features.StudentApplications.Queries.GetById;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Application.Features.StudentApplications.Commands.Create
@@ -12,12 +13,12 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
         {
             var RegistrationAnouncement =  _unitOfWork.Repository<RegistrationAnouncementGrade>()
                 .GetAllAsTracking(x=>x.RegistrationAnouncement.schoolBranchId == request.Dto.SchoolBrancheId
-            && x.RegistrationAnouncement.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid
-            &&x.GradeId==request.Dto.GradeId).FirstOrDefault();
+            && x.RegistrationAnouncement.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid).FirstOrDefault();
 
             if (RegistrationAnouncement == null)
             {
-                throw new Exception(_localizer["NO_VALID_REGISTRATION_ANNOUNCEMENT"]);
+                return ResponseResult<StudentApplicationDto>.Error( _localizer["NO_VALID_REGISTRATION_ANNOUNCEMENT"]);
+
             }
 
 

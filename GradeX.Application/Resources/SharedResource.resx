@@ -1092,4 +1092,7 @@
   <data name="DUPLICATE_WITHDRAWAL_PERIOD" xml:space="preserve">
     <value />
   </data>
+  <data name="NO_VALID_REGISTRATION_ANNOUNCEMENT" xml:space="preserve">
+    <value />
+  </data>
 </root>

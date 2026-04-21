@@ -39,6 +39,7 @@ namespace GradeX.Application.Features.Students.Queries.GetById
                                 ParentNationalId = x.ParentNationalId,
                                 HasAnotherNationality = x.HasAnotherNationality,
                                 NationalityId = x.NationalityId,
+                                IsAssignToClassroom = x.ClassroomId.HasValue && x.ClassroomId != Guid.Empty,
                                 StudentNationalId = x.StudentNationalId,
                                 Nationality = lang == "en" ? x.Nationality.EnglishName : x.Nationality.ArabicName
                             })
