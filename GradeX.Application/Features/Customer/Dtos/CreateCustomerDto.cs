@@ -17,8 +17,8 @@ public class CreateCustomerDto
     public string? BuldingNo { get; set; }
     public string? StreetNo { get; set; }
     public string? Neighborhood { get; set; }
-    public Guid GradeId { get; set; }
-    public Guid ClassroomId { get; set; }
+    public Guid? GradeId { get; set; }
+    public Guid? ClassroomId { get; set; }
 
 }
 

@@ -58,7 +58,9 @@ namespace GradeX.Application.Features.Students.Queries.GetAll
                           MotherNumber=x.MotherNumber,
                           ParentId=x.ParentId,
                           ProfilePicture=x.ProfilePicture,
-                          ParentNationalId=x.ParentNationalId,
+                          IsAssignToClassroom = x.ClassroomId.HasValue && x.ClassroomId != Guid.Empty,
+
+                          ParentNationalId = x.ParentNationalId,
                           HasAnotherNationality= x.HasAnotherNationality,
                           NationalityId=x.NationalityId,
                           StudentNationalId=x.StudentNationalId,

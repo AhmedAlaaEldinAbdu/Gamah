@@ -1092,4 +1092,7 @@
   <data name="DUPLICATE_WITHDRAWAL_PERIOD" xml:space="preserve">
     <value>لا يمكن إضافة فترة عدول مكررة لنفس الفصل الدراسي ونوع العدول</value>
   </data>
+  <data name="NO_VALID_REGISTRATION_ANNOUNCEMENT" xml:space="preserve">
+    <value>لا يوجد اعلانات تسجيل متاحة</value>
+  </data>
 </root>
