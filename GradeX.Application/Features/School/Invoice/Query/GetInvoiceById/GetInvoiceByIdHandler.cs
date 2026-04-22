@@ -58,7 +58,7 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
                         Neighborhood = x.SchoolBranch.Neighborhood,
                         Region = x.SchoolBranch.Region,
                         Street = x.SchoolBranch.Street,
-                        ZipCode = x.SchoolBranch.ZipCode,
+                        TaxNumber = x.SchoolBranch.School.TaxNumber,
                     }
 
                 })
