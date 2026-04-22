@@ -15,7 +15,23 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
         {
             try
             {
-                var userId = _currentUser.Id.ToString();
+                string userId;
+
+                if (request.TeacherId.HasValue)
+                {
+                    var teacherRepo = unitOfWork.Repository<Domain.Entities.Teachers.Teacher>();
+                    userId = await teacherRepo
+                        .GetAllAsNoTracking(x => x.Id == request.TeacherId.Value)
+                        .Select(x => x.UserId)
+                        .FirstOrDefaultAsync(cancellationToken);
+
+                    if (userId == null)
+                        throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
+                }
+                else
+                {
+                    userId = _currentUser.Id.ToString();
+                }
 
                 var lang = _currentLanguage.Language;
 
