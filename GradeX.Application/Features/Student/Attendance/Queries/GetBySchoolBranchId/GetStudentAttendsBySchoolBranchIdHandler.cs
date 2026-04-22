@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.Student.Attendance.Queries.GetBySchoolBran
                         !x.IsDeleted
                         && x.SchoolBrancheId == request.Request.SchoolBrancheId
                         && (request.Request.Status == null || x.Attendances.Where(x=> x.Date.Date == today.Date).FirstOrDefault().Status == request.Request.Status)
-                         && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any())
+                      //   && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any())
                         && (request.Request.LKSchoolStageId == null || x.Grade.LKSchoolStageId == request.Request.LKSchoolStageId)
                         && (request.Request.ClassroomId == null || x.ClassroomId == request.Request.ClassroomId)
                         && (string.IsNullOrEmpty(request.Request.Search) || 
@@ -49,6 +49,15 @@ namespace GradeX.Application.Features.Student.Attendance.Queries.GetBySchoolBran
 
             if (!list.Any())
                 return ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>.Success(null, "RETRIEVED_SUCCESSFULLY");
+            var totalAttendance = list.Count(x => x.Status == (int)AttendanceStatus.Present);
+            var totalAbsence = list.Count(x => x.Status == (int)AttendanceStatus.Absent);
+            var totalDelay = list.Count(x => x.Status == (int)AttendanceStatus.Late);
+
+            var total = list.Count;
+
+            decimal attendancePercentage = total > 0
+                ? Math.Round((decimal)totalAttendance / total * 100, 2)
+                : 0;
 
             var user = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().GetAllAsNoTracking(x => !x.IsDeleted && list.Select(c => c.CreatedBy.CreatedById.ToString()).ToList().Contains(x.UserId)).ToList();
 
@@ -67,6 +76,10 @@ namespace GradeX.Application.Features.Student.Attendance.Queries.GetBySchoolBran
                 TotalPages = pagination.TotalPages,
                 PageIndex = pagination.PageIndex,
                 PageSize = pagination.PageSize,
+                TotalAttendance = totalAttendance,
+                TotalAbsence = totalAbsence,
+                TotalDelay = totalDelay,
+                AttendancePercentage = attendancePercentage
             };
 
             return ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
