@@ -11,6 +11,8 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetAll
 
             var items = _unitOfWork.Repository<RegistrationAdvertisement>()
                        .GetAllAsTracking(x=>
+                       x.SchoolBranchesId==request.SchoolBranchesId &&
+
                                     (!request.StartDate.HasValue || x.StartDate.Date >= request.StartDate.Value.Date) &&
                     (!request.EndDate.HasValue || x.EndDate.Date <= request.EndDate.Value.Date), 
                 request.PageIndex, request.PageSize, ref pagination)
@@ -19,6 +21,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetAll
                           Id = x.Id,
                           EndDate= x.EndDate,
                           StartDate= x.StartDate,
+                          SchoolBranchesId=request.SchoolBranchesId,
                           Status= x.Status,
                           LKSchoolStages= x.RegistrationAdvertisementSchoolStages.Select(s => new LKSchoolStageAdvertisement
                           {

@@ -8,6 +8,8 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
         public string? StudentName { get; set; }
         public Guid? GradeId { get; set; }
         public DateTime? Date {  get; set; }
+        public Guid schoolBranchId { get; set; }
+
 
 
     }

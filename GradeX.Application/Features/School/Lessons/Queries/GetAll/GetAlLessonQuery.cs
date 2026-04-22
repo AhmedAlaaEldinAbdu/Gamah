@@ -6,5 +6,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetAll
     {
         public Guid? ClassroomId { get; set; }
         public Guid? GradeId { get; set; }
-        }
+
+        public Guid SchoolBranchesId { get; set; }
+    }
 }

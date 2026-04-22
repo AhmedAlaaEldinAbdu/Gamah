@@ -5,6 +5,7 @@ public class RegistrationAdvertisementDto
 
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
+        public Guid? SchoolBranchesId { get; set; }
     public RegistrationAdvertisementStatus Status { get; set; }
 
     public List<LKSchoolStageAdvertisement> LKSchoolStages { get; set; } = new List<LKSchoolStageAdvertisement>();

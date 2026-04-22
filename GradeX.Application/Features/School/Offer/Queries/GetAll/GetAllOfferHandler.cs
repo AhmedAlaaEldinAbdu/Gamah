@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.Offers.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<Offer>()
-                       .GetAllAsTracking(request.PageIndex, request.PageSize, ref pagination)
+                       .GetAllAsTracking(x=>x.SchoolBrancheId==request.SchoolBranchId, request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new OfferDto
                       {
                           Id = x.Id,

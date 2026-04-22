@@ -67,6 +67,19 @@ namespace GradeX.Infrastructure.Persistence.Configurations.School
                 .HasForeignKey(sb => sb.SchoolBrancheId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.HasMany(sb => sb.Books)
+                .WithOne(s => s.SchoolBranches)
+                .HasForeignKey(sb => sb.SchoolBranchesId)
+                .OnDelete(DeleteBehavior.Restrict);
+            builder.HasMany(sb => sb.Lessons)
+                .WithOne(s => s.SchoolBranches)
+                .HasForeignKey(sb => sb.SchoolBranchesId)
+                .OnDelete(DeleteBehavior.Restrict);
+            builder.HasMany(sb => sb.RegistrationAdvertisements)
+                .WithOne(s => s.SchoolBranches)
+                .HasForeignKey(sb => sb.SchoolBranchesId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.HasMany(s => s.SchoolAttacments)
                 .WithOne(la => la.SchoolBranches)
                 .HasForeignKey(la => la.SchoolBranchesId)

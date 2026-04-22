@@ -10,6 +10,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetAll
             var Lessons = _unitOfWork
                .Repository<Domain.Entities.School.Lesson.Lessons>()
                .GetAllAsTracking( l =>
+               l.SchoolBranchesId==request.SchoolBranchesId &&
                 (!request.ClassroomId.HasValue || l.ClassroomId == request.ClassroomId.Value) &&
                 (!request.GradeId.HasValue || l.GradeId == request.GradeId.Value) 
                 )

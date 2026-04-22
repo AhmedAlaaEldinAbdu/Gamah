@@ -13,6 +13,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
 
             var items = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
                        .GetAllAsTracking(x =>
+                       x.SchoolBrancheId==request.Request.SchoolBranchesId &&
                        (request.Request.LKSchoolStageId == null || x.Grade.LKSchoolStageId == request.Request.LKSchoolStageId) &&
                        (request.Request.Status == null || x.Status == request.Request.Status) &&
                        (string.IsNullOrEmpty(request.Request.Search) ||

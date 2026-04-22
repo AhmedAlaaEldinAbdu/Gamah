@@ -16,6 +16,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetById
                                 Id = x.Id,
                                 EndDate = x.EndDate,
                                 StartDate = x.StartDate,
+                                SchoolBranchesId=x.SchoolBranchesId,
                                 LKSchoolStages = x.RegistrationAdvertisementSchoolStages.Select(s => new LKSchoolStageAdvertisement
                                 {
                                     LKSchoolStageId = s.LKSchoolStageId,

@@ -12,7 +12,7 @@ namespace GradeX.Application.Features.Books.Queries.GetAll
                 where: b =>
                     (string.IsNullOrEmpty(request.SearchName) || b.Books.Any(x => x.Name.Contains(request.SearchName))) &&
                     (!request.GradeId.HasValue || b.GradeId == request.GradeId.Value) &&
-                    (!request.SchoolBranchesId.HasValue || b.Books.Any(s => s.SchoolBranchesId == request.SchoolBranchesId.Value)) &&
+                    ( b.Books.Any(s => s.SchoolBranchesId == request.SchoolBranchesId)) &&
                     (!request.MaterialId.HasValue || b.MaterialId == request.MaterialId.Value) &&
                     (!request.Status.HasValue ||
                         b.Books.Any(bo =>

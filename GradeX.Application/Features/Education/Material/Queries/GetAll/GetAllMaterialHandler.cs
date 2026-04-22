@@ -10,7 +10,7 @@
             var items = _unitOfWork.Repository<Material>()
                        .GetAll(
                 where : m =>
-                (!request.SchoolBranchesId.HasValue || m.SchoolBranchesId == request.SchoolBranchesId.Value)&&
+                ( m.SchoolBranchesId == request.SchoolBranchId)&&
                 (string.IsNullOrEmpty(request.SearchName) || m.Name.Contains(request.SearchName)) &&
                 (!request.Level.HasValue || m.MaterialLevel == request.Level.Value),
                 pageNumber: request.PageIndex, pageSize: request.PageSize, ref pagination,

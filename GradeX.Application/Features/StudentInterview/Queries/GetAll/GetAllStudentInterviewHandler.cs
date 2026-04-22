@@ -10,7 +10,7 @@ namespace GradeX.Application.Features.StudentInterviews.Queries.GetAll
             var pagination = new PaginationResultDto();
 
             var items = _unitOfWork.Repository<StudentInterview>()
-                       .GetAllAsTracking(x=>
+                       .GetAllAsTracking(x=>x.SchoolBranchesId==request.schoolBranchId&&
                         (!request.GradeId.HasValue || x.Student.GradeId == request.GradeId)
 
      

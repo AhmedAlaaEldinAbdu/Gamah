@@ -236,6 +236,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.HasIndex("BookGradeId");
 
+                    b.HasIndex("SchoolBranchesId");
+
                     b.ToTable("Books", (string)null);
                 });
 
@@ -917,6 +919,8 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SchoolBranchesId");
 
                     b.ToTable("Materials", (string)null);
                 });
@@ -2028,6 +2032,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
@@ -2035,6 +2042,8 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SchoolBranchesId");
 
                     b.HasIndex("Status");
 
@@ -6515,7 +6524,14 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("Books")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("BookGrade");
+
+                    b.Navigation("SchoolBranches");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Books.BookGrade", b =>
@@ -6759,6 +6775,15 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("AcademicSubSystem");
 
                     b.Navigation("LKSchoolStage");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Education.Material", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("Materials")
+                        .HasForeignKey("SchoolBranchesId");
+
+                    b.Navigation("SchoolBranches");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Education.MaterialGrade", b =>
@@ -7064,6 +7089,16 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Parent");
 
                     b.Navigation("SchoolBranche");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisement", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranches")
+                        .WithMany("RegistrationAdvertisements")
+                        .HasForeignKey("SchoolBranchesId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("SchoolBranches");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.RegistrationAdvertisements.RegistrationAdvertisementSchoolStage", b =>
@@ -9148,6 +9183,8 @@ namespace GradeX.Infrastructure.Migrations
                 {
                     b.Navigation("AcademicCalendars");
 
+                    b.Navigation("Books");
+
                     b.Navigation("Classrooms");
 
                     b.Navigation("Customers");
@@ -9160,6 +9197,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("Lessons");
 
+                    b.Navigation("Materials");
+
                     b.Navigation("Messages");
 
                     b.Navigation("MonthlyCalendar");
@@ -9171,6 +9210,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("ParentFavoriteSchools");
 
                     b.Navigation("Preparations");
+
+                    b.Navigation("RegistrationAdvertisements");
 
                     b.Navigation("RegistrationAnouncement");
 

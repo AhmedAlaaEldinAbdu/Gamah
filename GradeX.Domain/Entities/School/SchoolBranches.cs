@@ -1,5 +1,7 @@
-﻿using GradeX.Domain.Entities.Customers;
+﻿using GradeX.Domain.Entities.Books;
+using GradeX.Domain.Entities.Customers;
 using GradeX.Domain.Entities.Parents;
+using GradeX.Domain.Entities.RegistrationAdvertisements;
 using GradeX.Domain.Entities.School.Contracts;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
@@ -33,6 +35,12 @@ namespace GradeX.Domain.Entities.School
         public virtual School School { get; set; }
 
         public virtual ICollection<Lessons> Lessons { get; set; } = new HashSet<Lessons>();
+        public virtual ICollection<Book> Books { get; set; } = new HashSet<Book>();
+
+        public virtual ICollection<Material> Materials { get; set; } = new HashSet<Material>();
+
+        public virtual ICollection<RegistrationAdvertisement> RegistrationAdvertisements { get; set; } = new HashSet<RegistrationAdvertisement>();
+
         public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
         public virtual ICollection<ApplicationUser> Users { get; set; } = new List<ApplicationUser>();
         public virtual ICollection<Teacher> Teachers { get; set; } = new HashSet<Teacher>();

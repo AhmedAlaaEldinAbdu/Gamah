@@ -8,6 +8,8 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Queries.GetAll
 
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
+        public Guid SchoolBranchesId { get; set; }
+
 
 
     }

@@ -17,6 +17,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Update
                 
             entity.EndDate=request.Dto.EndDate;
             entity.StartDate=request.Dto.StartDate;
+            entity.SchoolBranchesId=request.Dto.SchoolBranchesId;
 
             await _unitOfWork.Repository<RegistrationAdvertisementSchoolStage>().DeleteRangeAsync(entity.RegistrationAdvertisementSchoolStages);
 

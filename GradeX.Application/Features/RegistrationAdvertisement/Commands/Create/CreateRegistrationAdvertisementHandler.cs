@@ -15,6 +15,7 @@ namespace GradeX.Application.Features.RegistrationAdvertisements.Commands.Create
             {
                 StartDate = request.Dto.StartDate,
                 EndDate = request.Dto.EndDate,
+                SchoolBranchesId = request.Dto.SchoolBranchesId,
             };
 
             foreach (var stageId in request.Dto.LKSchoolStageIds)
