@@ -62,6 +62,7 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                     .GetAllAsNoTracking(x => x.SchoolBrancheId == teacher.SchoolBrancheId && x.MaterialId == lesson.MaterialId && x.PreparationDate.Date == date)
                     .Select(p => new LessonPreparationDto()
                     {
+                        Id = p.Id,
                         BookId = p.BookId,
                         PreparationDate = p.PreparationDate,
                         Content = p.Content,
