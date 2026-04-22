@@ -31,6 +31,7 @@
                     OtherBranches = request.createSchoolDto.OtherBranches,
                     SchoolStatus = request.createSchoolDto.SchoolStatus,
                     SchoolGender = request.createSchoolDto.SchoolGender,
+                    TaxNumber = request.createSchoolDto.TaxNumber,
                     AcademicSystemSchools = request.createSchoolDto.AcademicSystemIds.Select(a => new AcademicSystemSchool
                     {
                         AcademicSystemId = a
