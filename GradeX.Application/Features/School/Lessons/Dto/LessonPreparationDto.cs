@@ -22,8 +22,12 @@ namespace GradeX.Application.Features.School.Lessons.Dto
         public int? FromPage { get; set; }
         public int? ToPage { get; set; }
 
+        public Guid? GradeId { get; set; }
+        public string? GradeName { get; set; }
 
         // الملفات (اختياري)
         public  List<PreparationAttachmentDto> Attachments { get; set; } = new List<PreparationAttachmentDto>();
+        public List<PreparationClassRoomMobileDto>? ClassRooms { get; set; } = new List<PreparationClassRoomMobileDto>();
+
     }
 }
