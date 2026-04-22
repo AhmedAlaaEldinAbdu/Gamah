@@ -86,7 +86,8 @@ namespace GradeX.Application.Features.School.Invoice.Query.GetInvoiceById
         public string? Region { get; set; }
         public string? Street { get; set; }
         public string? buildingNumber { get; set; }
-        public string? ZipCode { get; set; }
+        public string? TaxNumber { get; set; } //الرقم الضريبي
+
     }
 
 

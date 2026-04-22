@@ -8,6 +8,7 @@
         //   public virtual Education.AcademicSystem AcademicSystem { get; set; }
         public DateTime FoundingDate { get; set; }
         public string? Description { get; set; }
+        public string? TaxNumber { get; set; } //الرقم الضريبي
         public string Services { get; set; }
         public int? NumberOfStudents { get; set; }
         public int? NumberOfTeachers { get; set; }

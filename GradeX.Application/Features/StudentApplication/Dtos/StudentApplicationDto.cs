@@ -1,4 +1,3 @@
-
 public class StudentApplicationDto
 {
     public Guid Id { get; set; }

@@ -136,7 +136,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                     {
                         Description = c.Description,
                         CommercialRegister = c.CommercialRegister,
-                        TaxNumber = c.TaxNumber,
+                        TaxNumber = c.SchoolBranches.School.TaxNumber,
                         NationalAddress = c.NationalAddress,
                         RepresentativeName = c.RepresentativeName,
                         RepresentativePosition = c.RepresentativePosition,
@@ -239,10 +239,8 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                     }).ToList()
             };
 
-            // ── 5. ولّد الـ PDF ──────────────────────────────────
             var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
-            // ── 6. رجّع النتيجة ──────────────────────────────────
             return ResponseResult<ContractResultDto>.Success(
                 new ContractResultDto
                 {

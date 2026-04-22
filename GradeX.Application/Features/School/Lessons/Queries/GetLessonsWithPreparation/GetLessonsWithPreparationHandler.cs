@@ -1,5 +1,6 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.School.Lessons.Dto;
+using GradeX.Application.Features.School.Preparation.Dto;
 
 namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPreparation
 {
@@ -48,6 +49,14 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                 {
                     LessonId = x.Id,
                     MaterialId = x.MaterialId,
+                    GradeId = x.GradeId,
+                    GradeName = lang.Localize(
+                            x.Grade.NameAr,
+                            x.Grade.NameEn),
+                    ClassroomId = x.ClassroomId,
+                    ClassroomName = lang.Localize(
+                            x.Classroom.Name,
+                            x.Classroom.NameEn),
                     MaterialName = lang.Localize(
                             x.Material.Name,
                             x.Material.NameEn),
@@ -59,9 +68,10 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
             foreach (var lesson in lessons)
             {
                 var preparation = _unitOfWork.Repository<Domain.Entities.School.Preparation>()
-                    .GetAllAsNoTracking(x => x.SchoolBrancheId == teacher.SchoolBrancheId && x.MaterialId == lesson.MaterialId && x.PreparationDate.Date == date)
+                    .GetAllAsNoTracking(x => x.SchoolBrancheId == teacher.SchoolBrancheId && x.MaterialId == lesson.MaterialId && x.GradeId == lesson.GradeId  && x.PreparationDate.Date == date)
                     .Select(p => new LessonPreparationDto()
                     {
+                        Id = p.Id,
                         BookId = p.BookId,
                         PreparationDate = p.PreparationDate,
                         Content = p.Content,
@@ -70,10 +80,22 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetLessonsWithPrepa
                         Topic = p.Topic,
                         BookName = p.Book.Name ?? "",
                         PreparationNumber = p.PreparationNumber,
+                        GradeId = p.GradeId,
+                        GradeName = lang.Localize(
+                            p.Grade.NameAr,
+                            p.Grade.NameEn),
                         Attachments = p.Attachments.Select(x => new Preparation.Dto.PreparationAttachmentDto()
                         {
                             FileName = x.FileName,
                             FilePath = x.FilePath,
+                            Id = x.Id,
+                        }).ToList(),
+                        ClassRooms = p.PreparationClassRooms.Select(x => new PreparationClassRoomMobileDto()
+                        {
+                            ClassRoomId = x.ClassRoomId,
+                            Name = lang.Localize(
+                            x.ClassRoom.Name,
+                            x.ClassRoom.NameEn),
                             Id = x.Id,
                         }).ToList(),
                     })

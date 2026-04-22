@@ -2621,10 +2621,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid?>("StudentId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("TaxNumber")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<decimal?>("ValueAddedtax")
                         .HasColumnType("decimal(18,2)");
 
@@ -4016,6 +4012,10 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("Services")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("TaxNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("WebSite")
                         .HasMaxLength(200)

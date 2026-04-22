@@ -40,6 +40,9 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Schools
             builder.Property(s => s.Email)
                 .HasMaxLength(100);
 
+            builder.Property(x => x.TaxNumber)
+                   .HasMaxLength(100);
+
             builder.Property(s => s.WebSite)
                 .HasMaxLength(200);
 

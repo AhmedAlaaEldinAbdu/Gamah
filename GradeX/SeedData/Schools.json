@@ -1131,5 +1131,779 @@
         "schoolId": "c72ad333-bf21-41c2-a516-a3e75ae40c0e"
       }
     ]
+  },
+  {
+    "id": "da-001-3344-5566-7788-99aabbccddeeff",
+    "nameAr": "إبتدائية دار الاحفاد العالمية",
+    "nameEn": "Dar Al Ahfad International",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "International American - International British",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
+        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff"
+      },
+      {
+        "academicSubSystemId": "2a9f1c10-4c2b-4c8d-9a11-3f2d9a7c1b55",
+        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "24f3e809-cbd3-4dab-a841-f584cb05c3ed",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "نجران",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "نجران",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 17.565393,
+        "longitude": 44.2678927,
+        "address": "نجران,نجران",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": {
+          "id": 24635
+        },
+        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff"
+      }
+    ]
+  },
+  {
+    "id": "ds-001-5566-7788-99aa-bbccddeeff00",
+    "nameAr": "إبتدائية دار الصفوة",
+    "nameEn": "Dar Al Safwa Primary",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National - Special Education",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00"
+      },
+      {
+        "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
+        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "3fae9f6e-29f4-4039-b105-ea75eadc97e6",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.780223,
+        "longitude": 46.6171271,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00"
+      }
+    ]
+  },
+  {
+    "id": "ea5223bb-5b90-4e0c-894b-19527b875c12",
+    "nameAr": "إبتدائية رياض الإسلام الأهلية",
+    "nameEn": "Riyadh Al Islam Private Elementary",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National Saudi",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "ea5223bb-5b90-4e0c-894b-19527b875c12"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "ea5223bb-5b90-4e0c-894b-19527b875c12",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "b3c9a8f2-4d55-4b0a-9a77-1c2d3e4f5678",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الدمام",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "المنطقة الشرقية",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 26.40413537,
+        "longitude": 50.07243589,
+        "address": "الدمام,المنطقة الشرقية",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "ea5223bb-5b90-4e0c-894b-19527b875c12"
+      }
+    ]
+  },
+  {
+    "id": "sa-001-8899-aabb-ccdd-eeff00112233",
+    "nameAr": "إبتدائية سماء الإبداع الأهلية",
+    "nameEn": "Samaa Al Ibdaa Primary",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National Saudi",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "sa-001-8899-aabb-ccdd-eeff00112233"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "sa-001-8899-aabb-ccdd-eeff00112233",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "c1a2b3d4-e5f6-4789-9abc-112233445566",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "سكاكا",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الجوف",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 30.00093162,
+        "longitude": 40.20606504,
+        "address": "سكاكا,الجوف",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "sa-001-8899-aabb-ccdd-eeff00112233"
+      }
+    ]
+  },
+  {
+    "id": "e209fc91-a1a6-4a73-b494-97ece20f9abc",
+    "nameAr": "إبتدائية شروق المملكة العالمية",
+    "nameEn": "Shorouq Al Mamlakah International",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "International American",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
+        "schoolId": "e209fc91-a1a6-4a73-b494-97ece20f9abc"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "e209fc91-a1a6-4a73-b494-97ece20f9abc",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "8a7b6c5d-4e3f-4a2b-9c1d-223344556677",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الطائف",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الطائف",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 21.24770928,
+        "longitude": 40.41162615,
+        "address": "الطائف,الطائف",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "e209fc91-a1a6-4a73-b494-97ece20f9abc"
+      }
+    ]
+  },
+  {
+    "id": "tb-001-2233-4455-6677-8899ccddee11",
+    "nameAr": "أبتدائية طبرجل الأهلية",
+    "nameEn": "Tabarjal National Primary",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National Saudi",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "tb-001-2233-4455-6677-8899ccddee11"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "tb-001-2233-4455-6677-8899ccddee11",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "7c6d5e4f-3a2b-4c1d-9e8f-112233445599",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "طبرجل",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الجوف",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 30.49028483,
+        "longitude": 38.22318432,
+        "address": "طبرجل,الجوف",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "tb-001-2233-4455-6677-8899ccddee11"
+      }
+    ]
+  },
+  {
+    "id": "178fb4ca-b86b-46f2-9f6f-7d2dccc355b0",
+    "nameAr": "إبتدائية عالم صدارة",
+    "nameEn": "Sadarah World International",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "International British",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "2a9f1c10-4c2b-4c8d-9a11-3f2d9a7c1b55",
+        "schoolId": "178fb4ca-b86b-46f2-9f6f-7d2dccc355b0"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "178fb4ca-b86b-46f2-9f6f-7d2dccc355b0",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "2b4ad424-4f11-4886-90f7-0260a4511634",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الجبيل",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "المنطقة الشرقية",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 26.9266284,
+        "longitude": 49.7180715,
+        "address": "الجبيل,المنطقة الشرقية",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "178fb4ca-b86b-46f2-9f6f-7d2dccc355b0"
+      }
+    ]
+  },
+  {
+    "id": "gd-001-2233-4455-6677-8899aabbccdd",
+    "nameAr": "أبتدائية غدق التنمية",
+    "nameEn": "Ghadag Altanmia",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National - Special Education",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd"
+      },
+      {
+        "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
+        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "ff4286e5-608e-480d-8a56-6d122846711a",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "بريدة",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "القصيم",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 26.33391319,
+        "longitude": 43.95968075,
+        "address": "بريدة,القصيم",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd"
+      }
+    ]
+  },
+  {
+    "id": "qt-001-3344-5566-7788-99aabbccddff",
+    "nameAr": "إبتدائية قرطبة المتقدمة",
+    "nameEn": "Qurtuba Advanced Primary",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National Saudi",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "qt-001-3344-5566-7788-99aabbccddff"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "qt-001-3344-5566-7788-99aabbccddff",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "553c3bc3-42e8-48d6-a9b3-420099a9ea20",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.5259532,
+        "longitude": 46.6890085,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "qt-001-3344-5566-7788-99aabbccddff"
+      }
+    ]
+  },
+  {
+    "id": "18dc2e6d-6f59-44e4-917d-7a2d089882b2",
+    "nameAr": "إبتدائية كوكب البراعم الأهلية بالجبيلة",
+    "nameEn": "Kawkab Al Baraem",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National Saudi",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "18dc2e6d-6f59-44e4-917d-7a2d089882b2"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "18dc2e6d-6f59-44e4-917d-7a2d089882b2",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "fb54914d-42ba-41bf-aa38-dc6a98f15b11",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الدرعية",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.91239859,
+        "longitude": 46.43392415,
+        "address": "الدرعية,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "18dc2e6d-6f59-44e4-917d-7a2d089882b2"
+      }
+    ]
+  },
+  {
+    "id": "hs-001-2233-4455-6677-8899bbccdd22",
+    "nameAr": "إبتدائية مدارس الحصان الأهلية بالجبيل",
+    "nameEn": "Al Hussan Private School",
+    "schoolStatus": 1,
+    "schoolGender": 2,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National Saudi",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "hs-001-2233-4455-6677-8899bbccdd22"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "hs-001-2233-4455-6677-8899bbccdd22",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "76ff144f-e1cd-4317-b578-ff9cc83e6c4e",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الجبيل",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "المنطقة الشرقية",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 27.096769,
+        "longitude": 49.568575,
+        "address": "الجبيل,المنطقة الشرقية",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "hs-001-2233-4455-6677-8899bbccdd22"
+      }
+    ]
+  },
+  {
+    "id": "b79f6005-5a3c-497c-9c1a-451a7f1f09fb",
+    "nameAr": "إبتدائية مدرسة الجبيل العالمية",
+    "nameEn": "Jubail International School",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "International British",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "2a9f1c10-4c2b-4c8d-9a11-3f2d9a7c1b55",
+        "schoolId": "b79f6005-5a3c-497c-9c1a-451a7f1f09fb"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "b79f6005-5a3c-497c-9c1a-451a7f1f09fb",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "d58db6e8-ed74-44c0-8d04-a441cd9583d2",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الجبيل",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "المنطقة الشرقية",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 27.096769,
+        "longitude": 49.568575,
+        "address": "الجبيل,المنطقة الشرقية",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "b79f6005-5a3c-497c-9c1a-451a7f1f09fb"
+      }
+    ]
+  },
+  {
+    "id": "aac84abc-4d8c-43b3-8108-9c8d60ea4361",
+    "nameAr": "إبتدائية مواهب الخليج الأهلية",
+    "nameEn": "Gulf Talents Private Elementary",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "National Saudi - Special Education | Autism Spectrum Disorder - Intellectual Disabilities - ADHD",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "aac84abc-4d8c-43b3-8108-9c8d60ea4361"
+      },
+      {
+        "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
+        "schoolId": "aac84abc-4d8c-43b3-8108-9c8d60ea4361"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "aac84abc-4d8c-43b3-8108-9c8d60ea4361",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "103e08d7-cfe7-4bc7-95a9-0e58a7608a18",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "نجران",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "نجران",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 17.57022963,
+        "longitude": 44.2164921,
+        "address": "نجران,نجران",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "aac84abc-4d8c-43b3-8108-9c8d60ea4361"
+      }
+    ]
+  },
+  {
+    "id": "bh-001-1122-3344-5566-77889900aabb",
+    "nameAr": "إبتدائية منزل الفراشات العالمية",
+    "nameEn": "Butterflies House International",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "International American",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
+        "schoolId": "bh-001-1122-3344-5566-77889900aabb"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "bh-001-1122-3344-5566-77889900aabb",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "e50f7187-058d-4541-935d-85ea28bb00ef",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.6566999,
+        "longitude": 46.74066246,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "bh-001-1122-3344-5566-77889900aabb"
+      }
+    ]
   }
 ]

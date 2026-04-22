@@ -1,36 +1,35 @@
 ﻿using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
-using GradeX.Application.Helpers;
-using GradeX.Domain.Entities.UserManagement;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Localization;
+using Error = GradeX.Application.Common.Response.Error;
 using SystemException = GradeX.Application.Common.Response.Exceptions.SystemException;
 using ValidationException = GradeX.Application.Common.Response.Exceptions.ValidationException;
 
 namespace GradeX.Application.Features.Teachers.Command.Registration
 {
     public class RegistrationTeacherHandler(
-        UserManager<ApplicationUser> _userManager, IUnitOfWork _unitOfWork,
-        IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration, 
-        IOTPService _oTPService, IStringLocalizer<SharedResource> _localizer)
+        IUnitOfWork _unitOfWork,
+        IMapper _mapper,
+        IMediator _mediator,
+        IUserRegistration _userRegistration,
+        IOTPService _oTPService,
+        IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<RegistrationTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
-        public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(RegistrationTeacherCommand request, CancellationToken cancellationToken)
+        public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
+            RegistrationTeacherCommand request, CancellationToken cancellationToken)
         {
             await _unitOfWork.BeginTransactionAsync();
 
-            var UserDto = _mapper.Map<UserRegisterDto>(request);
-
-            Teacher Teacher = null;
+            Teacher teacher = null;
             ApplicationUser userValue = null;
 
             try
             {
                 var teacherMaterials = request.MaterialId
-                    .Select(materialId => new Domain.Entities.Teachers.TeacherMaterial { MaterialId = materialId })
+                    .Select(materialId => new TeacherMaterial { MaterialId = materialId })
                     .ToList();
 
-                Teacher = new Domain.Entities.Teachers.Teacher
+                teacher = new Teacher
                 {
                     NationalityId = request.NationalityId,
                     BerthDate = request.BirthDate,
@@ -38,22 +37,24 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                     TeacherMaterials = teacherMaterials
                 };
 
-                await _unitOfWork.Repository<Teacher>().AddAsync(Teacher);
+                await _unitOfWork.Repository<Teacher>().AddAsync(teacher);
                 await _unitOfWork.SaveChangesAsync();
 
-                var user = await _userRegistration.RegisterUserAsync(UserDto);
-                userValue = user.Value;
+                var userDto = _mapper.Map<UserRegisterDto>(request);
+                var user = await _userRegistration.RegisterUserAsync(userDto);
 
                 if (!user.IsSuccess)
                 {
+                    await _unitOfWork.RollbackAsync();
+
                     var errorDetails = user.Errors.Select(e => new details
                     {
-                        parameter = "Registeration",
+                        parameter = "Registration",
                         message = _localizer[e]
                     }).ToList();
 
                     throw new ValidationException(
-                        new GradeX.Application.Common.Response.Error(
+                        new Error(
                             message: _localizer["REGISTRATION_FAILED"],
                             code: "VALIDATION_ERROR",
                             type: "ValidationError",
@@ -62,24 +63,24 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                     );
                 }
 
-                Teacher.UserId = userValue.Id;
+                userValue = user.Value;
+                teacher.UserId = userValue.Id;
 
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
-
-                await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
-
-                var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
-
-                return TeacherResponseResult<GetTeacherByIdDto>.Success(response.Data, _localizer["ADDED_SUCCESSFULY"]);
             }
             catch (Exception ex)
             {
-            
-                await _unitOfWork.BeginTransactionAsync();
-
+                await _unitOfWork.RollbackAsync();
                 throw new SystemException(_localizer["AnErrorOccurred"], ex);
             }
+
+            await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
+
+            var response = await _mediator.Send(new GetTeacherByIdMobileQuery(teacher.Id), cancellationToken);
+
+            return TeacherResponseResult<GetTeacherByIdDto>.Success(
+                response.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

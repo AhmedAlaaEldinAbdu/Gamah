@@ -25,6 +25,8 @@
         public List<string>? OldFilePath { get; set; }
         public List<Guid>? SchoolStageIds { get; set; }
         public List<Guid>? subSystemIds { get; set; }
+        public string? TaxNumber { get; set; } //الرقم الضريبي
+
         public virtual IList<SchoolBranchesDto> SchoolBranches { get; set; } = new List<SchoolBranchesDto>();
         public virtual IList<FacilitiesDto> Facilities { get; set; } = new List<FacilitiesDto>();
         public virtual IList<LicensesAttachmentDto> LicensesAttachments { get; set; } = new List<LicensesAttachmentDto>();

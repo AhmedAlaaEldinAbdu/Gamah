@@ -1,32 +1,28 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
-using GradeX.Application.Helpers;
-using GradeX.Application.Helpers.Interface;
-using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
 {
     public class ConfirmOtpTeacherHandler(
+        IUnitOfWork _unitOfWork,
         ITokenService tokenService,
         IMediator mediator,
         IOTPService otpService, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<ConfirmOtpTeacherCommand, TeacherResponseResult<TokenDto>>
     {
-        public async Task<TeacherResponseResult<TokenDto>> Handle(
-            ConfirmOtpTeacherCommand request,
-            CancellationToken cancellationToken)
+        public async Task<TeacherResponseResult<TokenDto>> Handle(ConfirmOtpTeacherCommand request, CancellationToken cancellationToken)
         {
-            var user = await otpService.OtpConsumptionAsync(
+            var result = await otpService.OtpConsumptionAsync(
                 request.PhoneNumber,
                 request.CountryCode,
                 request.Otp);
 
-            if (!user.IsSuccess)
+            if (!result.IsSuccess)
             {
-                var error = user.Errors.First();
+                var error = result.Errors.First();
 
-                var details = new List<details>
+                var errorDetails = new List<details>
                 {
                     new()
                     {
@@ -34,16 +30,28 @@ namespace GradeX.Application.Features.Teachers.Command.ConfirmOtp
                         message = _localizer[error]
                     }
                 };
+
                 throw new UnauthenticatedException(
                     "OTP_FAILED",
                     _localizer,
-                    details
+                    errorDetails
                 );
             }
 
+            var user = result.Value;
+
+            var teacherId = await _unitOfWork.Repository<Teacher>()
+                .GetAllAsNoTracking(x => x.UserId == user.Id)
+                .Select(x => x.Id)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (teacherId == Guid.Empty)
+                throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
+
             var token = await tokenService.GenerateJwtTokenAsync(user);
 
-            var teacher = await mediator.Send(new GetTeacherByIdMobileQuery());
+            var teacher = await mediator.Send(
+                new GetTeacherByIdMobileQuery(teacherId), cancellationToken);
 
             var tokenDto = new TokenDto
             {

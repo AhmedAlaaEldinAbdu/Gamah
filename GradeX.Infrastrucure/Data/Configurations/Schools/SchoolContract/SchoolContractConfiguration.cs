@@ -33,9 +33,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations
             builder.Property(x => x.CommercialRegister)
                    .HasMaxLength(100);
 
-            builder.Property(x => x.TaxNumber)
-                   .HasMaxLength(100);
-
             builder.Property(x => x.AdministrativeFees)
                    .HasColumnType("decimal(18,2)");
 

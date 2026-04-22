@@ -1,5 +1,4 @@
-﻿using GradeX.Application.Common.Response;
-namespace GradeX.Application.Common.Behaviours
+﻿namespace GradeX.Application.Common.Behaviours
 {
 
     public class ValidationTeacherBehavior<TRequest, TResponse> : IPipelineBehavior<TRequest, TResponse>
