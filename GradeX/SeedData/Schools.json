@@ -1905,5 +1905,523 @@
         "schoolId": "bh-001-1122-3344-5566-77889900aabb"
       }
     ]
+  },
+  {
+    "id": "fw-001-1122-3344-5566-77889900aabb",
+    "nameAr": "إبتدائية نافذة المستقبل العالمية بنات",
+    "nameEn": "Future Window International Elementary",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "تربية خاصة - عالمي أمريكي",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
+        "schoolId": "fw-001-1122-3344-5566-77889900aabb"
+      },
+      {
+        "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
+        "schoolId": "fw-001-1122-3344-5566-77889900aabb"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "fw-001-1122-3344-5566-77889900aabb",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "b50f7187-058d-4541-935d-85ea28bb00aa",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.780223,
+        "longitude": 46.6171271,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "fw-001-1122-3344-5566-77889900aabb"
+      }
+    ]
+  },
+  {
+    "id": "e801cfd1-5df1-4289-9c47-edd4c136f6d9",
+    "nameAr": "إبتدائية نخبة الأجيال الأهلية",
+    "nameEn": "Nohkbit Al Ajyal Private",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "e801cfd1-5df1-4289-9c47-edd4c136f6d9"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "e801cfd1-5df1-4289-9c47-edd4c136f6d9",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "bf15e10a-d4bb-4546-bf07-d6e7f3d1aaaf",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الجبيل",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "المنطقة الشرقية",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 26.9307855,
+        "longitude": 49.7246951,
+        "address": "الجبيل,المنطقة الشرقية",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "e801cfd1-5df1-4289-9c47-edd4c136f6d9"
+      }
+    ]
+  },
+  {
+    "id": "d37938be-a473-475a-a65b-8a7151105627",
+    "nameAr": "أبتدائيه أجاد العالمية",
+    "nameEn": "Aajad Int. School",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "عالمي بريطاني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "2a9f1c10-4c2b-4c8d-9a11-3f2d9a7c1b55",
+        "schoolId": "d37938be-a473-475a-a65b-8a7151105627"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "d37938be-a473-475a-a65b-8a7151105627",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "cc24c036-cbb7-4d48-a67e-8adc8c24de82",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الدمام",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "المنطقة الشرقية",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 26.3881309,
+        "longitude": 50.03540321,
+        "address": "الدمام,المنطقة الشرقية",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "d37938be-a473-475a-a65b-8a7151105627"
+      }
+    ]
+  },
+  {
+    "id": "c6f29667-2510-4df5-99d9-08f24405b623",
+    "nameAr": "أبجد الابتدائية",
+    "nameEn": "Abjad Elementary",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني - تربية خاصة",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "c6f29667-2510-4df5-99d9-08f24405b623"
+      },
+      {
+        "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
+        "schoolId": "c6f29667-2510-4df5-99d9-08f24405b623"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "c6f29667-2510-4df5-99d9-08f24405b623",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "86252c19-bab1-4897-ba94-be5f364fb0cc",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.71920522,
+        "longitude": 46.63924277,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "c6f29667-2510-4df5-99d9-08f24405b623"
+      }
+    ]
+  },
+  {
+    "id": "6b6b7ed8-9f21-4061-9c6a-d77184be1968",
+    "nameAr": "إبداع حائل الأهلية",
+    "nameEn": "Ebdae Hail",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "6b6b7ed8-9f21-4061-9c6a-d77184be1968"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "6b6b7ed8-9f21-4061-9c6a-d77184be1968",
+        "lkSchoolStageId": "0188beab-ff29-42fc-a24b-70542668719d"
+      },
+      {
+        "schoolId": "6b6b7ed8-9f21-4061-9c6a-d77184be1968",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "83395e62-467f-447c-9093-c947e94032b9",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "حائل",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "حائل",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 27.50642657,
+        "longitude": 41.67942653,
+        "address": "حائل,حائل",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "6b6b7ed8-9f21-4061-9c6a-d77184be1968"
+      }
+    ]
+  },
+  {
+    "id": "c0edfc46-a3b4-433f-9cae-9d8a5bfc0b38",
+    "nameAr": "أبطال الغد الاهلية",
+    "nameEn": "madrasat abtal alghad al ahlia",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "c0edfc46-a3b4-433f-9cae-9d8a5bfc0b38"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "c0edfc46-a3b4-433f-9cae-9d8a5bfc0b38",
+        "lkSchoolStageId": "0188beab-ff29-42fc-a24b-70542668719d"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "b65d7a25-a494-4b1f-b9db-6822d7270cbb",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "ظهران الجنوب",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "عسير",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 17.67358042,
+        "longitude": 43.50562716,
+        "address": "ظهران الجنوب,عسير",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "c0edfc46-a3b4-433f-9cae-9d8a5bfc0b38"
+      }
+    ]
+  },
+  {
+    "id": "c348427d-5986-4c16-9251-3968039bc389",
+    "nameAr": "أبناء الأمة الأهلية",
+    "nameEn": "abna alommah national",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "c348427d-5986-4c16-9251-3968039bc389"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "c348427d-5986-4c16-9251-3968039bc389",
+        "lkSchoolStageId": "0188beab-ff29-42fc-a24b-70542668719d"
+      },
+      {
+        "schoolId": "c348427d-5986-4c16-9251-3968039bc389",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      },
+      {
+        "schoolId": "c348427d-5986-4c16-9251-3968039bc389",
+        "lkSchoolStageId": "a47fcfbf-dd96-4036-a32b-a3cc5fa31a37"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "e379a927-da84-4d2d-b6c1-fa3df503b3df",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.56696802,
+        "longitude": 46.78588575,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "c348427d-5986-4c16-9251-3968039bc389"
+      }
+    ]
+  },
+  {
+    "id": "6002f86d-ba3b-402d-98c4-1275a8cfcf30",
+    "nameAr": "أبناء الريادة الأهلية",
+    "nameEn": "Abna Alryada private",
+    "schoolStatus": 2,
+    "schoolGender": 3,
+    "isCurrentSystem": false,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني - تربية خاصة (مغلق)",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "6002f86d-ba3b-402d-98c4-1275a8cfcf30"
+      },
+      {
+        "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
+        "schoolId": "6002f86d-ba3b-402d-98c4-1275a8cfcf30"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "6002f86d-ba3b-402d-98c4-1275a8cfcf30",
+        "lkSchoolStageId": "0188beab-ff29-42fc-a24b-70542668719d"
+      },
+      {
+        "schoolId": "6002f86d-ba3b-402d-98c4-1275a8cfcf30",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "7035f4cc-fd41-42a1-ba3b-a2ad14e5e703",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "أبها",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "عسير",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 18.21023017,
+        "longitude": 42.56209474,
+        "address": "أبها,عسير",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "6002f86d-ba3b-402d-98c4-1275a8cfcf30"
+      }
+    ]
+  },
+  {
+    "id": "b3e58e63-88b5-4025-89ca-c4adbd17e119",
+    "nameAr": "أبناء العاصمة الأهلية",
+    "nameEn": "ABNAA ALASSEMA S",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "b3e58e63-88b5-4025-89ca-c4adbd17e119"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "b3e58e63-88b5-4025-89ca-c4adbd17e119",
+        "lkSchoolStageId": "0188beab-ff29-42fc-a24b-70542668719d"
+      },
+      {
+        "schoolId": "b3e58e63-88b5-4025-89ca-c4adbd17e119",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "b1464fde-fdce-475f-84a0-f2f1ca67341e",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.7710151,
+        "longitude": 46.80934152,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "b3e58e63-88b5-4025-89ca-c4adbd17e119"
+      }
+    ]
   }
 ]

@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                         !x.IsDeleted
                         && x.SchoolBrancheId == request.Request.SchoolBrancheId
                         && (request.Request.Status == null || x.Attendances.Where(x=> x.Date.Date == today.Date).FirstOrDefault().Status == request.Request.Status)
-                         && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any() )
+                       //  && (request.Request.Date == null || x.Attendances.Where(x => x.Date.Date == today.Date.Date).Any() )
                         && (request.Request.GradeId == null ||  x.TeacherAssignments.Where(x=> x.SchoolBranchesId == request.Request.SchoolBrancheId).Select(x=> x.GradeId).ToList().Contains(request.Request.GradeId ?? Guid.Empty))
                         && (request.Request.ClassroomId == null || x.TeacherAssignments.SelectMany(x => x.Classrooms).Select(x => x.ClassroomId).Contains(classRoomId))
                         && (string.IsNullOrEmpty(request.Request.Search) || x.User.FullName.Contains(request.Request.Search))
@@ -50,7 +50,16 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
 
 
             if (!list.Any())
-                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]); 
+                return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]);
+            var totalAttendance = list.Count(x => x.Status == (int)AttendanceStatus.Present);
+            var totalAbsence = list.Count(x => x.Status == (int)AttendanceStatus.Absent);
+            var totalDelay = list.Count(x => x.Status == (int)AttendanceStatus.Late);
+
+            var total = list.Count;
+
+            decimal attendancePercentage = total > 0
+                ? Math.Round((decimal)totalAttendance / total * 100, 2)
+                : 0;
 
             var user = _unitOfWork.Repository<Domain.Entities.Teachers.Teacher>().GetAllAsNoTracking(x => !x.IsDeleted && list.Select(c => c.CreatedBy.CreatedById.ToString()).ToList().Contains(x.UserId)).ToList();
 
@@ -69,6 +78,10 @@ namespace GradeX.Application.Features.Teachers.Attendance.Queries.GetBySchoolBra
                 TotalPages = pagination.TotalPages,
                 PageIndex = pagination.PageIndex,
                 PageSize = pagination.PageSize,
+                TotalAttendance = totalAttendance,
+                TotalAbsence = totalAbsence,
+                TotalDelay = totalDelay,
+                AttendancePercentage = attendancePercentage
             };
 
             return ResponseResult<GetAttendsBySchoolBranchIdDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
