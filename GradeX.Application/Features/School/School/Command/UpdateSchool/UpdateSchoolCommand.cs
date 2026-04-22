@@ -37,6 +37,7 @@
             school.OtherBranches = request.SchoolDto.OtherBranches;
             school.SchoolStatus = request.SchoolDto.SchoolStatus;
             school.SchoolGender = request.SchoolDto.SchoolGender;
+            school.TaxNumber = request.SchoolDto.TaxNumber;
 
             // School Stages
             if (request.SchoolDto.SchoolStageIds != null)
