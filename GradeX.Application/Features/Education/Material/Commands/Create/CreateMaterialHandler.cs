@@ -11,6 +11,7 @@ namespace GradeX.Application.Features.Materials.Commands.Create
             {
                 Name = request.Dto.Name,
                 NameEn = request.Dto.NameEn,
+                SchoolBranchesId=request.Dto.SchoolBranchesId,
                 MaterialLevel = request.Dto.MaterialLevel,
             };
 

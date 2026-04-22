@@ -19,6 +19,7 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
 
                     // بحث بشهر + سنة
                     (request.Month == null || x.InterviewDate.Month == request.Month) &&
+                      x.SchoolBranchesId==request.SchoolBranchesId &&
                     (request.Year == null || x.InterviewDate.Year == request.Year))
                       .Select(x => new InterviewDto
                       {

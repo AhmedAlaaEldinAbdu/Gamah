@@ -12,6 +12,7 @@ namespace GradeX.Application.Features.Books.Queries.GetAll
                 where: b =>
                     (string.IsNullOrEmpty(request.SearchName) || b.Books.Any(x => x.Name.Contains(request.SearchName))) &&
                     (!request.GradeId.HasValue || b.GradeId == request.GradeId.Value) &&
+                    (!request.SchoolBranchesId.HasValue || b.Books.Any(s => s.SchoolBranchesId == request.SchoolBranchesId.Value)) &&
                     (!request.MaterialId.HasValue || b.MaterialId == request.MaterialId.Value) &&
                     (!request.Status.HasValue ||
                         b.Books.Any(bo =>
@@ -38,6 +39,7 @@ namespace GradeX.Application.Features.Books.Queries.GetAll
                     PackageType = x.PackageType,
                     PriceView = x.priceView,
                     CreatedOn = x.Created,
+                    
                     BookDtos = x.Books
                     .Where(b => string.IsNullOrEmpty(request.SearchName) || b.Name.Contains(request.SearchName))
                     .Select(b => new BookDto
@@ -51,6 +53,7 @@ namespace GradeX.Application.Features.Books.Queries.GetAll
                         TotalQuantity = b.TotalQuantity,
                         SoldQuantity = b.SoldQuantity,
                         RemainingQuantity = b.RemainingQuantity,
+                        SchoolBranchesId=b.SchoolBranchesId,
                         Status = b.Status,
                     }).ToList()
                 }).ToList();

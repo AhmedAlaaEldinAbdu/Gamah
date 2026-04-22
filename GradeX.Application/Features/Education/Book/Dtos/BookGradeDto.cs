@@ -13,6 +13,7 @@ public class BookGradeDto
     public PackageType PackageType { get; set; }
     public PriceView PriceView { get; set; }
     public DateTime CreatedOn { get; set; }
+
     public virtual ICollection<BookDto> BookDtos { get; set; } = new List<BookDto>();
 }
 public class BookDto {
@@ -26,6 +27,8 @@ public class BookDto {
     public int SoldQuantity { get; set; }
     public int RemainingQuantity { get; set; }
     public BookStatus Status { get; set; }
+    public Guid? SchoolBranchesId { get; set; }
+
 }
 
 

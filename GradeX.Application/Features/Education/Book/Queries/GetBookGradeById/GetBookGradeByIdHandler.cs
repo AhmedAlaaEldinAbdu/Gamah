@@ -30,6 +30,7 @@ namespace GradeX.Application.Features.Books.Queries.GetBookGradeById
                                     Code = b.Code,
                                     Price = b.Price,
                                     FileName = b.FileName,
+                                    SchoolBranchesId=b.SchoolBranchesId,
                                     FilePath = b.FilePath,
                                     TotalQuantity = b.TotalQuantity,
                                     SoldQuantity = b.SoldQuantity,

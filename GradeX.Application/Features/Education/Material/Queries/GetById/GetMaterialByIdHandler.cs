@@ -16,6 +16,7 @@
                                 Id = x.Id,
                                 Name = x.Name,
                                 NameEn = x.NameEn,
+                                SchoolBranchesId=x.SchoolBranchesId,
                                 MaterialLevel = x.MaterialLevel,
                                 SchoolGrades = x.MaterialGrades.Select(sc => new SchoolGradesDto
                                 {

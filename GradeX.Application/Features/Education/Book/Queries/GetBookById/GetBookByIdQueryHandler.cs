@@ -20,6 +20,7 @@
                                 TotalQuantity = b.TotalQuantity,
                                 SoldQuantity = b.SoldQuantity,
                                 RemainingQuantity = b.RemainingQuantity,
+                                SchoolBranchesId=b.SchoolBranchesId,
                                 Status = b.Status
                             })
                             .FirstOrDefaultAsync(cancellationToken);

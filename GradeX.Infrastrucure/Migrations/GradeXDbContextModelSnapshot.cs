@@ -223,6 +223,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int>("SoldQuantity")
                         .HasColumnType("int");
 
@@ -909,6 +912,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<string>("NameEn")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("SchoolBranchesId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 

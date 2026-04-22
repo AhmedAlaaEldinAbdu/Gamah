@@ -8,6 +8,8 @@
         public Guid? MaterialId { get; set; }
         public Guid? GradeId { get; set; }
         public BookStatus? Status { get; set; }
+        public Guid? SchoolBranchesId { get; set; }
+
 
 
     }

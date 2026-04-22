@@ -10,6 +10,7 @@ namespace GradeX.Application.Features.Interviews.Queries.GetAll
         public int? Month { get; set; }
         public int? Year { get; set; }
         public DateTime? Date { get; set; }
+        public Guid SchoolBranchesId { get; set; }
 
 
     }

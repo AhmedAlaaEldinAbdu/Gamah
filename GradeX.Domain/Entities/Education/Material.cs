@@ -10,6 +10,8 @@ namespace GradeX.Domain.Entities.Education
     {
         public string Name { get; set; }
         public string? NameEn{ get; set; }
+        public Guid? SchoolBranchesId { get; set; }
+
         public MaterialLevel MaterialLevel { get; set; }
         public bool IsSeed { get; set; }
         public virtual ICollection<MaterialGrade> MaterialGrades { get; set; } = new HashSet<MaterialGrade>();

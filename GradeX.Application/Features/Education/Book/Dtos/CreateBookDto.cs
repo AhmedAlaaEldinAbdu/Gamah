@@ -8,6 +8,7 @@ public class CreateBookDto
     public string Code { get; set; }
     public double Price { get; set; }
     public string FileName { get; set; }
+    public Guid? SchoolBranchesId { get; set; }
     public IFormFile FilePath { get; set; }
     public int TotalQuantity { get; set; }
 

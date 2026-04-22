@@ -18,6 +18,17 @@ namespace GradeX.Application.Features.StudentApplication.Commands.UpdateStatus
 
             entity.Status = request.Status;
 
+            if(request.Status == StudentApplicationStatus.Accept)
+            {
+                var student = await _unitOfWork.Repository<Domain.Entities.Students.Student>().GetByIdAsync(entity.StudentId);
+                if(student != null)
+                {
+                    student.SchoolBrancheId = entity.SchoolBrancheId;
+                    await _unitOfWork.Repository<Domain.Entities.Students.Student>().UpdateAsync(student);
+                }
+
+            }
+
             await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
