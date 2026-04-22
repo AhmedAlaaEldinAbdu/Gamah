@@ -17,9 +17,9 @@ namespace GradeX.Application.Features.School.Preparation.Command.UpdateMobile
             var attchments = entity.Attachments.ToList();
             var classRooms = entity.PreparationClassRooms.ToList();
             if (attchments.Any())
-                _unitOfWork.Repository<Domain.Entities.School.PreparationAttachment>().DeleteRangeAsync(attchments);
+                await _unitOfWork.Repository<Domain.Entities.School.PreparationAttachment>().DeleteRangeAsync(attchments);
             if (classRooms.Any())
-                _unitOfWork.Repository<Domain.Entities.School.PreparationClassRoom>().DeleteRangeAsync(classRooms);
+                await _unitOfWork.Repository<Domain.Entities.School.PreparationClassRoom>().DeleteRangeAsync(classRooms);
             #endregion
 
             if (request.Request.Attachments != null)
@@ -48,8 +48,8 @@ namespace GradeX.Application.Features.School.Preparation.Command.UpdateMobile
                 }
             }
             await _unitOfWork.Repository<Domain.Entities.School.Preparation>().UpdateAsync(entity);
-            _unitOfWork.SaveChanges();
-            _unitOfWork.Commit();
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
 
             var result = await _mediator.Send(new GetPreparationByIdMobileQuery(entity.Id));
             return TeacherResponseResult<GetPreparationByIdMobileDto>.Success(result.Data, _localizer["UPDATED_SUCCESSFULLY"]);
