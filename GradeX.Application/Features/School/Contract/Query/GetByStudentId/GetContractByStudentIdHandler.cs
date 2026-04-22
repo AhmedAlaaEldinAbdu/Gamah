@@ -136,7 +136,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetByStudentId
                     {
                         Description = c.Description,
                         CommercialRegister = c.CommercialRegister,
-                        TaxNumber = c.TaxNumber,
+                        TaxNumber = c.SchoolBranches.School.TaxNumber,
                         NationalAddress = c.NationalAddress,
                         RepresentativeName = c.RepresentativeName,
                         RepresentativePosition = c.RepresentativePosition,

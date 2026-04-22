@@ -8,12 +8,15 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 {
     public class RegistrationTeacherHandler(
         IUnitOfWork _unitOfWork,
-        IMapper _mapper, IMediator _mediator, IUserRegistration _userRegistration,
-        IOTPService _oTPService, IStringLocalizer<SharedResource> _localizer)
+        IMapper _mapper,
+        IMediator _mediator,
+        IUserRegistration _userRegistration,
+        IOTPService _oTPService,
+        IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<RegistrationTeacherCommand, TeacherResponseResult<GetTeacherByIdDto>>
     {
         public async Task<TeacherResponseResult<GetTeacherByIdDto>> Handle(
-    RegistrationTeacherCommand request, CancellationToken cancellationToken)
+            RegistrationTeacherCommand request, CancellationToken cancellationToken)
         {
             await _unitOfWork.BeginTransactionAsync();
 
@@ -37,9 +40,8 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 await _unitOfWork.Repository<Teacher>().AddAsync(teacher);
                 await _unitOfWork.SaveChangesAsync();
 
-                var UserDto = _mapper.Map<UserRegisterDto>(request);
-                var user = await _userRegistration.RegisterUserAsync(UserDto);
-                userValue = user.Value;
+                var userDto = _mapper.Map<UserRegisterDto>(request);
+                var user = await _userRegistration.RegisterUserAsync(userDto);
 
                 if (!user.IsSuccess)
                 {
@@ -47,7 +49,7 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
 
                     var errorDetails = user.Errors.Select(e => new details
                     {
-                        parameter = "Registeration",
+                        parameter = "Registration",
                         message = _localizer[e]
                     }).ToList();
 
@@ -61,22 +63,24 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                     );
                 }
 
+                userValue = user.Value;
                 teacher.UserId = userValue.Id;
+
                 await _unitOfWork.SaveChangesAsync();
                 await _unitOfWork.CommitAsync();
-
-                await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
-
-                var response = await _mediator.Send(new GetTeacherByIdMobileQuery());
-
-                return TeacherResponseResult<GetTeacherByIdDto>.Success(
-                    response.Data, _localizer["ADDED_SUCCESSFULY"]);
             }
             catch (Exception ex)
             {
                 await _unitOfWork.RollbackAsync();
                 throw new SystemException(_localizer["AnErrorOccurred"], ex);
             }
+
+            await _oTPService.ResendOtpAsync(userValue.PhoneNumber, userValue.CountryCode);
+
+            var response = await _mediator.Send(new GetTeacherByIdMobileQuery(teacher.Id), cancellationToken);
+
+            return TeacherResponseResult<GetTeacherByIdDto>.Success(
+                response.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }

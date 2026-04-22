@@ -1,8 +1,6 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Helpers.Dto;
-using GradeX.Application.Helpers.Interface;
-using GradeX.Domain.Entities.UserManagement;
 using Microsoft.AspNetCore.Identity;
 
 namespace Services.SharedServices.Auth
@@ -15,7 +13,7 @@ namespace Services.SharedServices.Auth
         public LoginService(
             UserManager<ApplicationUser> userManager,
             ITokenService tokenService
-     
+
             )
         {
             _userManager = userManager;
@@ -48,8 +46,8 @@ namespace Services.SharedServices.Auth
             var response = new LoginResponsDto
             {
                 Token = await _tokenService.GenerateJwtTokenAsync(user),
-                UserId=user.Id,
-                PhoneNumberConfirmed=user.PhoneNumberConfirmed,
+                UserId = user.Id,
+                PhoneNumberConfirmed = user.PhoneNumberConfirmed,
             };
             return Result.Success(response, "LOGGED_IN_SECCUSSEFULY");
         }
