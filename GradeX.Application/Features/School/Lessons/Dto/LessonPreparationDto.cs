@@ -6,6 +6,7 @@ namespace GradeX.Application.Features.School.Lessons.Dto
 {
     public class LessonPreparationDto
     {
+        public Guid Id { get; set; }
         public int? PreparationNumber { get; set; }
         public DateTime PreparationDate { get; set; }
         public string Topic { get; set; }
