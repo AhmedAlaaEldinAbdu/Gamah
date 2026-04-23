@@ -42,32 +42,32 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                     {
                         TeacherId = x.Id,
                         UserId = x.UserId,
-                        FullName = x.User.FullName ?? string.Empty,
-                        CountryCode = x.User.CountryCode ?? "",
-                        PhoneNumber = x.User.PhoneNumber ?? "",
-                        Email = x.User.Email ?? "",
-                        SchoolBranchId = x.SchoolBrancheId ?? Guid.Empty,
-                        SchoolBranchName = x.SchoolBranches == null ? "" : lang.Localize(x.SchoolBranches.School.NameAr ?? "", x.SchoolBranches.School.NameEn ?? ""),
+                        FullName = x.User.FullName ?? null,
+                        CountryCode = x.User.CountryCode ?? null,
+                        PhoneNumber = x.User.PhoneNumber ?? null,
+                        Email = x.User.Email ?? null,
+                        SchoolBranchId = x.SchoolBrancheId ?? null,
+                        SchoolBranchName = x.SchoolBranches == null ? null : lang.Localize(x.SchoolBranches.School.NameAr ?? null, x.SchoolBranches.School.NameEn ?? null),
                         appLanguage = x.User.appLanguage,
                         UserType = x.User.userType,
                         BuildingNumber = x.User.BuildingNumber,
                         CityId = x.User.CityId,
-                        CityName = x.User.City == null ? "" : lang.Localize(x.User.City.ArabicName, x.User.City.EnglishName),
+                        CityName = x.User.City == null ? null : lang.Localize(x.User.City.ArabicName, x.User.City.EnglishName),
                         RegionId = x.User.RegionId,
-                        RegionName = x.User.Region == null ? "" : lang.Localize(x.User.Region.ArabicName, x.User.Region.EnglishName),
+                        RegionName = x.User.Region == null ? null : lang.Localize(x.User.Region.ArabicName, x.User.Region.EnglishName),
                         LKCountryId = x.User.LKCountryId,
-                        CountryName = x.User.lKCountries == null ? "" : lang.Localize(x.User.lKCountries.ArabicName, x.User.lKCountries.EnglishName),
-                        DistrictName = x.User.DistrictName ?? "",
+                        CountryName = x.User.lKCountries == null ? null : lang.Localize(x.User.lKCountries.ArabicName, x.User.lKCountries.EnglishName),
+                        DistrictName = x.User.DistrictName ?? null,
                         Latitude = x.User.Latitude,
                         Longitude = x.User.Longitude,
                         LocationUrl = x.User.LocationUrl ?? null,
                         StreetName = x.User.StreetName,
                         PhoneNumberConfirmed = x.User.PhoneNumberConfirmed,
-                        PictureProfilePath = _urlHelperService.ToFullUrl(x.PictureProfilePath),
+                        PictureProfilePath = _urlHelperService.ToFullUrl(x.PictureProfilePath) ?? null,
                         BerthDate = x.BerthDate,
                         Job = x.Job,
                         NationalityId = x.NationalityId,
-                        NationalityName = x.Nationality == null ? "" : lang.Localize(x.Nationality.ArabicName, x.Nationality.EnglishName),
+                        NationalityName = x.Nationality == null ? null : lang.Localize(x.Nationality.ArabicName, x.Nationality.EnglishName),
                         Indrodaction = x.Indrodaction,
                         SocialStatus = x.SocialStatus,
                         IdentityType = x.IdentityType,
@@ -76,23 +76,23 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         Materials = x.TeacherMaterials.Select(m => new GetTeacherMaterialDto
                         {
                             Materiald = m.MaterialId,
-                            MaterialName = m.Material == null ? "" : lang.Localize(m.Material.Name, m.Material.NameEn)
+                            MaterialName = m.Material == null ? null : lang.Localize(m.Material.Name, m.Material.NameEn)
                         }).ToList(),
                         // Qualifications
                         Qualifications = x.Qualifications.Select(q => new GetTeacherLkQualificationDto
                         {
                             Id = q.Id,
                             LKQualificationId = q.LKQualificationId,
-                            QualificationName = lang.Localize(q.LKQualification.ArabicName ?? "", q.LKQualification.EnglishName ?? ""),
+                            QualificationName = lang.Localize(q.LKQualification.ArabicName ?? null, q.LKQualification.EnglishName ?? null),
                             GraduationYear = q.GraduationYear,
                             CountryUniversityId = q.CountryUniversityId ?? Guid.Empty,
-                            CountryUniversityName = q.CountryUniversityId == null ? "" : lang.Localize(q.LKCountriesUniversity.ArabicName, q.LKCountriesUniversity.EnglishName),
+                            CountryUniversityName = q.CountryUniversityId == null ? null : lang.Localize(q.LKCountriesUniversity.ArabicName, q.LKCountriesUniversity.EnglishName),
                             LKUniversityId = q.LKUniversityId ?? Guid.Empty,
-                            UniversityName = q.LKUniversity == null ? "" : lang.Localize(q.LKUniversity.ArabicName, q.LKUniversity.EnglishName),
-                            College = q.College ?? "",
-                            Specialty = q.Specialty ?? "",
+                            UniversityName = q.LKUniversity == null ? null : lang.Localize(q.LKUniversity.ArabicName, q.LKUniversity.EnglishName),
+                            College = q.College ?? null,
+                            Specialty = q.Specialty ?? null,
                             QualificationStudyType = q.QualificationStudyType,
-                            certificateUrl = _urlHelperService.ToFullUrl(q.certificateUrl ?? "")
+                            certificateUrl = _urlHelperService.ToFullUrl(q.certificateUrl ?? null)
                         }).ToList(),
 
                         // Experience
@@ -100,10 +100,10 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         {
                             Id = e.Id,
                             LKTeacherLevelId = e.LKTeacherLevelId,
-                            TeacherLevelName = e.LKTeacherLevel == null ? "" : lang.Localize(e.LKTeacherLevel.ArabicName, e.LKTeacherLevel.EnglishName),
-                            SchoolName = e.SchoolName ?? "",
+                            TeacherLevelName = e.LKTeacherLevel == null ? null : lang.Localize(e.LKTeacherLevel.ArabicName, e.LKTeacherLevel.EnglishName),
+                            SchoolName = e.SchoolName ?? null,
                             AcademicSubSystemId = e.AcademicSubSystemId,
-                            AcademicSubSystemName = e.AcademicSubSystem == null ? "" : lang.Localize(e.AcademicSubSystem.NameAr, e.AcademicSubSystem.NameEn),
+                            AcademicSubSystemName = e.AcademicSubSystem == null ? null : lang.Localize(e.AcademicSubSystem.NameAr, e.AcademicSubSystem.NameEn),
                             StartDate = e.StartDate,
                             EndDate = e.IsPresent ? null : e.EndDate,
                             IsPresent = e.IsPresent,
@@ -111,12 +111,12 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                             {
                                 Id = s.Id,
                                 LKSchoolStageId = s.LKSchoolStageId,
-                                StageName = s.LKSchoolStage == null ? "" : lang.Localize(s.LKSchoolStage.ArabicName, s.LKSchoolStage.EnglishName)
+                                StageName = s.LKSchoolStage == null ? null : lang.Localize(s.LKSchoolStage.ArabicName, s.LKSchoolStage.EnglishName)
                             }).ToList(),
                             Attachments = e.ExperainceAttachments.Select(a => new GetTeacherExperienceAttachmentDto
                             {
                                 Id = a.Id,
-                                File = _urlHelperService.ToFullUrl(a.FilePath ?? "")
+                                File = _urlHelperService.ToFullUrl(a.FilePath ?? null)
                             }).ToList()
                         }).ToList(),
 
@@ -125,24 +125,24 @@ namespace GradeX.Application.Features.Teachers.Query.GetById
                         {
                             Id = l.Id,
                             LKLanguageId = l.LKLanguageId,
-                            LKLanguageName = l.LKLanguage == null ? "" : lang.Localize(l.LKLanguage.ArabicName, l.LKLanguage.EnglishName),
+                            LKLanguageName = l.LKLanguage == null ? null : lang.Localize(l.LKLanguage.ArabicName, l.LKLanguage.EnglishName),
                             LKLanguageLevelId = l.LKLanguageLevelId,
-                            LKLanguageLevelName = l.LKLanguageLevel == null ? "" : lang.Localize(l.LKLanguageLevel.ArabicName, l.LKLanguageLevel.EnglishName)
+                            LKLanguageLevelName = l.LKLanguageLevel == null ? null : lang.Localize(l.LKLanguageLevel.ArabicName, l.LKLanguageLevel.EnglishName)
                         }).ToList(),
 
                         // Courses
                         Courses = x.TrainingCourses.Select(c => new GetTeacherCourseDto
                         {
                             Id = c.Id,
-                            Name = c.Name ?? "",
-                            ProviderName = c.ProviderName ?? "",
+                            Name = c.Name ?? null,
+                            ProviderName = c.ProviderName ?? null,
                             StartDate = c.StartDate,
                             EndDate = c.EndDate,
-                            CertificateImage = c.CertificateImage ?? ""
+                            CertificateImage = c.CertificateImage ?? null
                         }).ToList(),
 
                         ResumeFile = _urlHelperService.ToFullUrl(x.ResumeFile),
-                        IntroVideo = _urlHelperService.ToFullUrl(x.IntroVideo ?? "")
+                        IntroVideo = _urlHelperService.ToFullUrl(x.IntroVideo ?? null)
                     })
                     .FirstOrDefault();
 
