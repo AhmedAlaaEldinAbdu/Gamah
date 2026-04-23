@@ -17,6 +17,7 @@ namespace GradeX.Application.Features.Classrooms.Commands.Create
             foreach (var dto in request.Dtos)
             {
                 var entity = _mapper.Map<Classroom>(dto);
+                entity.SchoolBrancheId=dto.schoolBranchId;
 
                 if (dto.Image != null)
                 {

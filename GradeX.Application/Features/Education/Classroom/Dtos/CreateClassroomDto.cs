@@ -5,8 +5,7 @@ using Microsoft.AspNetCore.Http.Metadata;
 public class CreateClassroomDto
 {
     public Guid AcademicSystemId { get; set; }
-    public Guid? SchoolBrancheId { get; set; }
-
+    public Guid? schoolBranchId { get; set; }
     public Guid GradeId { get; set; }
     public string Name { get; set; }
     public string? NameEn { get; set; }

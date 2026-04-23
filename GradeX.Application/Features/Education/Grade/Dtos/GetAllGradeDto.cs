@@ -5,7 +5,10 @@
         public Guid Id { get; set; }
         public string NameAr { get; set; }
         public string NameEn { get; set; }
+        
         public int? age { get; set; }
+        public int classroomCount { get; set; }
+
         public DateTime CreatedDate { get; set; }
         public Guid? LKSchoolStageId { get; set; }
         public Guid AcademicSubSystemGradeId { get; set; }

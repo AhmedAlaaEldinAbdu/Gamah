@@ -58,6 +58,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
          {
              Id = x.Id,
              age = x.age,
+             classroomCount= x.Classrooms.Count(),
              NameAr = x.NameAr,
              CreatedDate = x.Created,
              NameEn = x.NameEn,
