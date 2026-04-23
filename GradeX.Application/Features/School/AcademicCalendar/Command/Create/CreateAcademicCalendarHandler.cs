@@ -17,7 +17,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
             var grade = _unitOfWork.Repository<Domain.Entities.Education.Grade>().GetAllAsNoTracking(x => x.Id == request.Request.GradeId).FirstOrDefault();
             if (grade == null)
             {
-                return ResponseResult<AcademicCalendarDto>.Error(_localizer[$"LKSchoolStageNotFound{request.Request.GradeId}"]);
+                return ResponseResult<AcademicCalendarDto>.Error(_localizer[$"GRADE_NOT_FOUND{request.Request.GradeId}"]);
             }
 
 
