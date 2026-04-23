@@ -14,6 +14,7 @@ public class MaterialDto
 public class SchoolGradesDto
 {
     public Guid? Id { set; get;}
+    public Guid? GradeId { set; get; }
     public string? NameAr { get; set; }
     public string? NameEn { get; set; }
 }

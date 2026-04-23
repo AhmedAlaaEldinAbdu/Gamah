@@ -13,7 +13,7 @@
                 .GetAllAsTracking(x =>
                 (string.IsNullOrEmpty(request.Name) || x.Name.Contains(request.Name)) &&
                 (!request.AcademicSystemId.HasValue || x.AcademicSystemId == request.AcademicSystemId.Value) &&
-                (!request.SchoolBranchId.HasValue || x.SchoolBrancheId == request.SchoolBranchId.Value) &&
+                ( x.SchoolBrancheId == request.SchoolBranchId) &&
                 (!request.GradeId.HasValue || x.GradeId == request.GradeId.Value), request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new ClassroomDto
                       {
