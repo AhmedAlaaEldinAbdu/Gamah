@@ -32,5 +32,7 @@
         public string? LastEducationCertificatePath { get; set; }
         public string? EditRequest { get; set;  }
 
+        public bool IsSigned { get; set; } = false;
+        public DateTime? SignedAt { get; set; }
     }
 }

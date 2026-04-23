@@ -1,4 +1,6 @@
-﻿using GradeX.Application.Features.School.Contract.Command.Create;
+﻿using GradeX.Application.Features.School.Contract.Command.ConfirmContractSign;
+using GradeX.Application.Features.School.Contract.Command.Create;
+using GradeX.Application.Features.School.Contract.Command.RequestContractSign;
 using GradeX.Application.Features.School.Contract.Query.GetByStudentId;
 using MediatR;
 
@@ -25,5 +27,15 @@ namespace GradeX.Controllers.Contracts
 
             return Ok(result);
         }
+
+        [HttpPost("request-sign")]
+        public async Task<IActionResult> RequestSign(
+            [FromBody] RequestContractSignCommand command)
+            => Ok(await _mediator.Send(command));
+
+        [HttpPost("confirm-sign")]
+        public async Task<IActionResult> ConfirmSign(
+            [FromBody] ConfirmContractSignCommand command)
+            => Ok(await _mediator.Send(command));
     }
 }

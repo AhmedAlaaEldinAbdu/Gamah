@@ -9,7 +9,7 @@
         public string? WebSite { get; set; }
         public string PhoneNumber { get; set; }
         public string LandlineNumber { get; set; }
-        public DateTime Date {  get; set; }
+        public DateTime? ContractDate {  get; set; }
 
         public string CountryCode { get; set; }
         public AppLanguage Language { get; set; }
@@ -29,6 +29,8 @@
         public SchoolStudentDataDto SchoolStudentData { get; set; }
         public FinancialDataAndPaymentMethodDto FinancialDataAndPaymentMethod { get; set; }
         public PaymentDetailsAndDueDateDto PaymentDetailsAndDueDate { get; set; }
+        public SignatureDto? Signature { get; set; }
+        public bool IsAlreadySigned { get; set; }
         public virtual ICollection<WithdrawalPeriodDto> WithdrawalPeriods { get; set; } = new HashSet<WithdrawalPeriodDto>();
     }
     public class ContractDataAcademicSubSystemDto
@@ -124,5 +126,11 @@
         public decimal AdminFeeDiscountPercentage { get; set; } // نسبة خصم الرسوم الإدارية
         public decimal TotalFees { get; set; }// إجمالي الرسوم
         public WithdrawalTime WithdrawalTime { get; set; } //فترة العدول قبل او بعد بداية الفصل الدراسي
+    }
+    public class SignatureDto
+    {
+        public string SignerName { get; set; } = string.Empty;
+        public DateTime SignedAt { get; set; }
+        public bool IsSigned { get; set; }
     }
 }
