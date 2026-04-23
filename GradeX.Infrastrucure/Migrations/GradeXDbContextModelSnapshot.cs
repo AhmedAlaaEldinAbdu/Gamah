@@ -4599,6 +4599,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsSigned")
+                        .HasColumnType("bit");
+
                     b.Property<string>("LastEducationCertificatePath")
                         .HasColumnType("nvarchar(max)");
 
@@ -4616,6 +4619,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("SchoolBrancheId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("SignedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");

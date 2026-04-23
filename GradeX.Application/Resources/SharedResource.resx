@@ -1095,4 +1095,7 @@
   <data name="NO_VALID_REGISTRATION_ANNOUNCEMENT" xml:space="preserve">
     <value />
   </data>
+  <data name="CONTRACT_ALREADY_SIGNED" xml:space="preserve">
+    <value />
+  </data>
 </root>

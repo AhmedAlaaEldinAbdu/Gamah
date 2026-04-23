@@ -1,0 +1,129 @@
+﻿using GradeX.Application.Features.School.Contract.Contract.Dto;
+using GradeX.Application.Features.School.Contract.Dto;
+using GradeX.Application.Helpers.Services;
+
+namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSign
+{
+    public class ConfirmContractSignHandler(
+    IUnitOfWork _unitOfWork,
+    IStringLocalizer<SharedResource> _localizer,
+    ICurrentLanguage _currentLanguage,
+    IOTPService _otpService,
+    IPdfService _pdfService)
+    : IRequestHandler<ConfirmContractSignCommand, ResponseResult<ContractResultDto>>
+    {
+        public async Task<ResponseResult<ContractResultDto>> Handle(ConfirmContractSignCommand request, CancellationToken cancellationToken)
+        {
+            // ──  جيب بيانات الطالب ───────────────────────────
+            var data = await _unitOfWork
+                .Repository<Domain.Entities.Students.StudentApplication>()
+                .GetAllAsTracking(s =>
+                    s.StudentId == request.StudentId &&
+                    s.Status == StudentApplicationStatus.Accept)
+                .Include(x => x.SchoolBranche).ThenInclude(b => b.LKCountry)
+                .Include(x => x.SchoolBranche).ThenInclude(b => b.School)
+                    .ThenInclude(s => s.AcademicSubSystemSchools)
+                        .ThenInclude(a => a.AcademicSubSystem)
+                .Include(x => x.SchoolBranche).ThenInclude(b => b.SchoolContracts)
+                    .ThenInclude(c => c.WithdrawalPeriods)
+                .Include(x => x.Grade)
+                .Include(x => x.Student).ThenInclude(s => s.Parent)
+                    .ThenInclude(p => p.User).ThenInclude(u => u.lKCountries)
+                .Include(x => x.Student).ThenInclude(s => s.Classroom)
+                .Include(x => x.Student).ThenInclude(s => s.Nationality)
+                .Include(x => x.TuitionFees)
+                .Include(x => x.lKPaymentMethod)
+                .Include(x => x.StudentAspplicationPaidService)
+                    .ThenInclude(p => p.TuitionFeesPaidService)
+                .Include(x => x.InstallmentPlan).ThenInclude(i => i.Installments)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (data == null)
+                return ResponseResult<ContractResultDto>.Error(_localizer["NOT_FOUND"]);
+
+            if (data.IsSigned)
+                return ResponseResult<ContractResultDto>.Error(_localizer["CONTRACT_ALREADY_SIGNED"]);
+
+            // ── Verify OTP ───────────────────────────────────
+            var parent = data.Student.Parent.User;
+
+            var otpResult = await _otpService.OtpConsumptionAsync(
+                parent.PhoneNumber,
+                parent.CountryCode,
+                request.Otp);
+
+            if (!otpResult.IsSuccess)
+                return ResponseResult<ContractResultDto>.Error(
+                    _localizer[otpResult.Errors.First()]);
+
+            var lang = _currentLanguage.Language;
+
+            var country = await _unitOfWork
+                .LKRepository<LKCountries>()
+                .GetAllAsNoTracking(c => c.Id == data.SchoolBranche.LKCountryId)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            if (country == null)
+                return ResponseResult<ContractResultDto>.Error(_localizer["COUNTRY_NOT_FOUND"]);
+
+            var countryCode = country.CountryCode?.ToUpper() ?? "XX";
+            var year = DateTime.Now.Year;
+            var shortStudentId = data.StudentId.ToString("N")[..8].ToUpper();
+            var contractNumber = $"CTR-{countryCode}-{year}-{shortStudentId}";
+
+            var (currencyAr, currencyEn) = countryCode.Trim().ToUpper() switch
+            {
+                "EGY" => ("جنيه مصري", "Egyptian Pound"),
+                "KSA" => ("ريال سعودي", "Saudi Riyal"),
+                _ => ("عملة", "Currency")
+            };
+
+            var nationality = await _unitOfWork
+                .LKRepository<LKCountries>()
+                .GetAllAsNoTracking(n => n.Id == data.Student.NationalityId)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            var contract = data.SchoolBranche.SchoolContracts.FirstOrDefault();
+            var baseTotal = data.Total ?? 0;
+            var adminFees = contract?.AdministrativeFees ?? 0;
+            var vatRate = contract?.ValueAddedtax ?? 0;
+            var adminAndBase = baseTotal + adminFees;
+            var vatAmount = Math.Round(adminAndBase * (vatRate / 100m), 2);
+            var total = adminAndBase + vatAmount;
+
+            // ── بيانات التوقيع ───────────────────────────────
+            var signedAt = DateTime.Now;
+            var signatureData = new SignatureDto
+            {
+                SignerName = parent.FullName,
+                SignedAt = signedAt,
+                IsSigned = true
+            };
+
+            // ── DTO مع التوقيع ──────────────────────
+            var contractData = ContractDataBuilder.Build(
+                data, lang, country, countryCode, contractNumber,
+                currencyAr, currencyEn, nationality, contract,
+                adminFees, vatRate, vatAmount, total, signatureData, contractDate: signedAt);
+
+            contractData.IsAlreadySigned = false;
+
+            data.SignedAt = signedAt;
+            data.IsSigned = true;
+
+            await _unitOfWork.SaveChangesAsync();
+            await _unitOfWork.CommitAsync();
+
+            // ── Generate PDF ──────────────────────
+            var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
+
+            return ResponseResult<ContractResultDto>.Success(
+                new ContractResultDto
+                {
+                    ContractData = contractData,
+                    PdfUrl = pdfPath
+                },
+                _localizer["CONTRACT_SIGNED_SUCCESSFULLY"]);
+        }
+    }
+}
