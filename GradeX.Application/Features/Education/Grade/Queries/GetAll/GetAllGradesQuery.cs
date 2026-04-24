@@ -11,7 +11,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
         public string? NameEn { get; set; }
         public Guid? AcdemicSubsystemId { get; set; }
         public Guid? AcdemicsystemId { get; set; }
-        public Guid? SchoolBranchId { get; set; }
+        public Guid SchoolBranchId { get; set; }
     }
 
     public class GetAllGradesQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
@@ -22,11 +22,10 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
             var pagination = new PaginationResultDto();
             var academicsubSystemIds = new List<Guid>();
 
-            if (request.SchoolBranchId.HasValue)
-            {
+          
                 academicsubSystemIds = _unitOfWork
                     .Repository<SchoolBranches>()
-                    .GetAllAsNoTracking(x => x.Id == request.SchoolBranchId.Value)
+                    .GetAllAsNoTracking(x => x.Id == request.SchoolBranchId)
                     .SelectMany(x => x.School.AcademicSubSystemSchools)
                     .Select(x => x.AcademicSubSystemId)
                     .Distinct()
@@ -35,7 +34,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
                 // ✅ لو مفيش IDs يبقى الفرع مش موجود/مش مرتبط (حسب تصميمك)
                 if (!academicsubSystemIds.Any())
                     return Result<GetlAllGradeResponse>.Error(_localizer["SCHOOL_BRANCH_NOT_FOUND"]);
-            }
+            
 
 
             var grades = _unitOfWork.Repository<Domain.Entities.Education.Grade>()
@@ -58,6 +57,7 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetAllGrades
          {
              Id = x.Id,
              age = x.age,
+             classroomCount= x.Classrooms.Count(),
              NameAr = x.NameAr,
              CreatedDate = x.Created,
              NameEn = x.NameEn,

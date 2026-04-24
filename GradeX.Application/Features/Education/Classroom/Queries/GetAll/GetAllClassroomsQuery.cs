@@ -8,7 +8,7 @@ namespace GradeX.Application.Features.Classrooms.Queries.GetAll
         public string? Name { get; set; }
         public Guid? AcademicSystemId { get; set; }
         public Guid? GradeId { get; set; }
-        public Guid? SchoolBranchId { get; set; }
+        public Guid SchoolBranchId { get; set; }
 
     }
 }

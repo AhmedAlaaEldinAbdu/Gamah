@@ -15,7 +15,9 @@ namespace GradeX.Application.Features.Classrooms.Commands.Update
                 return ResponseResult<ClassroomDto>.Error(_localizer["NOT_FOUND"]);
 
             _mapper.Map(request.Dto, entity);
+
             entity.ImagePath = request.ImagePath;
+            entity.SchoolBrancheId=request.Dto.schoolBranchId;
             if (request.Dto.Image != null)
             {
                 entity.ImagePath = await _uploadService.UploadImageAsync(

@@ -10,5 +10,7 @@ namespace GradeX.Application.Features.Materials.Queries.GetAll
         public string? SearchName { get; set; }
         public MaterialLevel? Level { get; set; }
         public Guid SchoolBranchId { get; set; }
+
+        public Guid? GradeId { get; set; }
     }
 }

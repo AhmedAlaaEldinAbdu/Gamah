@@ -12,7 +12,8 @@
                 where : m =>
                 ( m.SchoolBranchesId == request.SchoolBranchId)&&
                 (string.IsNullOrEmpty(request.SearchName) || m.Name.Contains(request.SearchName)) &&
-                (!request.Level.HasValue || m.MaterialLevel == request.Level.Value),
+                (!request.Level.HasValue || m.MaterialLevel == request.Level.Value) &&
+                (!request.GradeId.HasValue || m.MaterialGrades.Any(g => g.GradeId == request.GradeId.Value)),
                 pageNumber: request.PageIndex, pageSize: request.PageSize, ref pagination,
                 orderBy: g => g.Created,
                 descending: false)
@@ -25,6 +26,7 @@
                           SchoolGrades = x.MaterialGrades.Select(sc => new SchoolGradesDto
                           {
                               Id = sc.Id,
+                              GradeId=sc.GradeId,
                               NameAr = sc.Grade.NameAr,
                               NameEn = sc.Grade.NameEn,
                           }).ToList(),
