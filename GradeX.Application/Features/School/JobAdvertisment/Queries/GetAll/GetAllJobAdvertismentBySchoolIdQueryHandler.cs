@@ -18,9 +18,22 @@ namespace GradeX.Application.Features.School.JobAdvertisment.Queries.GetAll
                         j.SchoolBranchesId == request.SchoolBranchId &&
                         (string.IsNullOrEmpty(request.SearchName) || j.Name.Contains(request.SearchName)) &&
                         (!request.MaterialId.HasValue || j.MaterialId == request.MaterialId.Value) &&
-                        (!request.LKCountryId.HasValue || j.JobAdvertisementCountries.Any(c => c.LKCountryId == request.LKCountryId)) &&
+
+                        (!request.LKCountryId.HasValue ||
+                            j.Nationality == Nationality.All ||  
+                            j.JobAdvertisementCountries.Any(c => c.LKCountryId == request.LKCountryId)) &&
+
                         (!request.LKSchoolStageId.HasValue || j.JobAdvertisementSchoolStage.Any(c => c.LKSchoolStageId == request.LKSchoolStageId)) &&
-                        (!request.WorkShedule.HasValue || j.WorkShedule == request.WorkShedule.Value),
+                        (!request.WorkShedule.HasValue || j.WorkShedule == request.WorkShedule.Value) &&
+
+                        (!request.IsActive.HasValue ||
+                        (request.IsActive.Value == true &&
+                            j.AdvertisementStartDate <= DateTime.UtcNow &&
+                            j.AdvertisementEndDate >= DateTime.UtcNow) ||
+                        (request.IsActive.Value == false &&
+                            (j.AdvertisementStartDate > DateTime.UtcNow ||
+                              j.AdvertisementEndDate < DateTime.UtcNow))),
+
                     pageIndex: request.PageIndex,
                     pageSize: request.PageSize,
                     ref pagination)
