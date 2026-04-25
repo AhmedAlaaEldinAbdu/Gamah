@@ -2423,5 +2423,59 @@
         "schoolId": "b3e58e63-88b5-4025-89ca-c4adbd17e119"
       }
     ]
+  },
+  {
+    "id": "e9b71f65-6e89-4679-acd6-866899c85d8e",
+    "nameAr": "إثراء الإبداع النموذجية الأهلية",
+    "nameEn": "mdars athra al abdaa alahlyh",
+    "schoolStatus": 1,
+    "schoolGender": 1,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "e9b71f65-6e89-4679-acd6-866899c85d8e"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "e9b71f65-6e89-4679-acd6-866899c85d8e",
+        "lkSchoolStageId": "a47fcfbf-dd96-4036-a32b-a3cc5fa31a37"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "baa58b01-b559-4ebc-bb36-54ec5a44c63c",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "القريات",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الجوف",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 31.30935665,
+        "longitude": 37.34481425,
+        "address": "القريات,الجوف",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "e9b71f65-6e89-4679-acd6-866899c85d8e"
+      }
+    ]
   }
 ]
