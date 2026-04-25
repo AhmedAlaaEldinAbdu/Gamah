@@ -85,7 +85,9 @@
         public double SchoolSpace { get; set; }
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
-        public string? Address { get; set; } 
+        public string? Address { get; set; }
+        public string? Logo { get; set; }
+
         public virtual ICollection<GetAllSchoolImageAttachmentDto> SchoolImageAttachments { get; set; } = new List<GetAllSchoolImageAttachmentDto>();
     }
     public class GetAllSchoolImageAttachmentDto

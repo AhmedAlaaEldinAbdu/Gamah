@@ -80,6 +80,7 @@
                     buildingNumber = sb.buildingNumber,
                     ClassCount = sb.ClassCount,
                     SchoolSpace = sb.SchoolSpace,
+                    Logo = sb.Logo,
                     SchoolImageAttachments = sb.SchoolAttacments.Select(laf => new Dtos.GetAllSchoolImageAttachmentDto
                     {
                         Id = laf.Id,
