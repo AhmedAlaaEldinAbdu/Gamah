@@ -1098,4 +1098,25 @@
   <data name="CONTRACT_ALREADY_SIGNED" xml:space="preserve">
     <value>تم توقيع العقد بالفعل</value>
   </data>
+  <data name="TheNetInvoiceIsIncorrect" xml:space="preserve">
+    <value>صافي الفاتورة غير صحيح (بعد الخصم والضريبة)</value>
+  </data>
+  <data name="TheTotalAmountMustEqualTheSumOfTheItems" xml:space="preserve">
+    <value>إجمالي المبلغ لازم يساوي مجموع البنود</value>
+  </data>
+  <data name="InvoiceMustContainatLeastOneItem" xml:space="preserve">
+    <value>يجب أن تحتوي الفاتورة على بند واحد على الأقل.</value>
+  </data>
+  <data name="DuplicateArabicitemnamesarenotallowed" xml:space="preserve">
+    <value>لا يُسمح بتكرار أسماء البنود العربية</value>
+  </data>
+  <data name="DuplicateEnglishitemnamesarenotallowed" xml:space="preserve">
+    <value>لا يُسمح بتكرار أسماء العناصر الانجليزية</value>
+  </data>
+  <data name="ArabicnamemustcontainonlyArabiclettersandnumbers" xml:space="preserve">
+    <value>يجب أن يحتوي الاسم العربي على حروف وأرقام عربية فقط.</value>
+  </data>
+  <data name="EnglishnamemustcontainonlyEnglishlettersandnumbers" xml:space="preserve">
+    <value>يجب أن يحتوي الاسم الإنجليزي على حروف وأرقام إنجليزية فقط.</value>
+  </data>
 </root>
