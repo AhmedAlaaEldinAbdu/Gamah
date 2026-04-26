@@ -36,6 +36,9 @@ public class StudentApplicationDto
     public DateTime CreatedDate { get; set; }
     public Guid? NationalityId { get; set; }
     public string? NationalityName { get; set; }
+    public DateTime? InterviewDate { get; set; }
+    public DateTime? StartTime { get; set; }
+    public DateTime? EndTime { get; set; }
 
     public StudentParentDto ParentInfo { get; set; }
 

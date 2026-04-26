@@ -13,6 +13,8 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
         public Guid? SubsystemId { get; set; }
         public Guid? CountryId { get; set; }
 
+        public Guid? SchoolBranchId { get; set; }
+
 
     }
 
@@ -26,7 +28,7 @@ namespace GradeX.Application.Features.Education.AcademicSystem.Queries.GetAllAca
 
             var items = _unitOfWork.Repository<Domain.Entities.Education.AcademicSystem>()
             .GetAll(
-                x =>
+                x =>(!request.SchoolBranchId.HasValue || x.AcademicSystemSchools.Any(s => s.School.SchoolBranches.Any(x=>x.Id == request.SchoolBranchId)))&&
                     (string.IsNullOrEmpty(request.NameAr) && string.IsNullOrEmpty(request.NameEn)
                         || (!string.IsNullOrEmpty(request.NameAr) && x.NameAr.Contains(request.NameAr))
                         || (!string.IsNullOrEmpty(request.NameEn) && x.NameEn.Contains(request.NameEn))

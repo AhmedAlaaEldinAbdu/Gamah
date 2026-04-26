@@ -14,7 +14,7 @@
                     StartDate = r.StartDate,
                     EndDate = r.EndDate,
                     SchoolBranchId = r.schoolBranchId,
-                    GradeIds = r.RegistrationAnouncementGrade.Select(g => g.Id).ToList(),
+                    GradeIds = r.RegistrationAnouncementGrade.Select(g => g.GradeId).ToList(),
                     RegistrationAnouncementStatus = r.RegistrationAnouncementStatus
                 }).FirstOrDefaultAsync(cancellationToken);
 

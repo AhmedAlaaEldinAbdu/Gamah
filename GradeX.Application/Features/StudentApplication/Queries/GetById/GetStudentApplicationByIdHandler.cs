@@ -45,6 +45,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
                               lKPaymentMethodId = x.lKPaymentMethodId,
                               EducationalCustodyPath = x.EducationalCustodyPath,
                               Total = x.Total,
+                              
                               EditRequest= x.EditRequest,
                               TuitionFeesId = x.TuitionFeesId,
                               TuitionAmount = x.TuitionFees.TuitionAmount,
@@ -89,13 +90,31 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
 
 
 
+                var today = DateTime.Today;
 
+                var interview = await _unitOfWork.Repository<Domain.Entities.Students.StudentInterview>()
+                    .GetAllAsTracking(x =>
+                        x.StudentId == entity.StudentId &&
+                        x.SchoolBranchesId == entity.SchoolBrancheId)
+                    .OrderBy(i => i.InterviewDate)          // 👈 الأقرب تاريخ
+                    .Select(i => new
+                    {
+                        i.InterviewDate,
+                        i.StartTime,
+                        i.EndTime
+                    })
+                    .FirstOrDefaultAsync(cancellationToken);
 
 
                 if (entity == null)
                     return ResponseResult<StudentApplicationDto>.Error(_localizer["NOT_FOUND"]);
 
-
+                if(interview != null)
+                {
+                    entity.InterviewDate = interview?.InterviewDate;
+                    entity.StartTime = interview?.StartTime;
+                    entity.EndTime = interview?.EndTime;
+                }
                 return ResponseResult<StudentApplicationDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
             catch (Exception ex)
