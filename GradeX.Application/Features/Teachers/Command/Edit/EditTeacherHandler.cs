@@ -1,6 +1,7 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Dto;
 using GradeX.Application.Features.Teachers.Query.GetById;
+using System.Globalization;
 
 namespace GradeX.Application.Features.Teachers.Command.Edit
 {
@@ -38,9 +39,21 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                 teacher.User.DistrictName = request.DistrictName;
                 teacher.User.StreetName = request.StreetName;
                 teacher.User.BuildingNumber = request.BuildingNumber;
-                teacher.User.Latitude = double.Parse(request.Latitude);
-                teacher.User.Longitude = double.Parse(request.Longitude); 
                 teacher.User.LocationUrl = request.LocationUrl;
+
+                double? lat = null;
+                double? lng = null;
+
+                if (!string.IsNullOrEmpty(request.Latitude))
+                {
+                    lat = double.Parse(request.Latitude, CultureInfo.InvariantCulture);
+                }
+
+                if (!string.IsNullOrEmpty(request.Longitude))
+                {
+                    lng = double.Parse(request.Longitude, CultureInfo.InvariantCulture);
+                }
+                
 
                 #endregion
 
