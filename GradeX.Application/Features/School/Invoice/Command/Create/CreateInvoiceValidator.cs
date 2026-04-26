@@ -12,6 +12,7 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
         {
             _unitOfWork = unitOfWork;
             _localizer = localizer;
+
             RuleFor(s => s)
            .Must(s =>
            {
@@ -54,6 +55,68 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
               return entity != null;
 
           }).WithMessage(_localizer["PAYMENT_METHOD_NOT_FOUND"]);
+
+            RuleFor(x => x.Request.TotalAmount)
+            .Must((request, totalAmount) =>
+            {
+                var sum = request.Request.InvoiceItemDtos.Sum(i => i.Amount);
+                return totalAmount == sum;
+            })
+            .WithMessage(_localizer["TheTotalAmountMustEqualTheSumOfTheItems"]);
+            RuleFor(x => x)
+           .Must(request =>
+           {
+               var total = request.Request.InvoiceItemDtos.Sum(i => i.Amount);
+               var discount = request.Request.TotalDiscount ?? 0;
+
+               var afterDiscount = total - discount;
+
+               var tax = request.Request.TaxPercentage.HasValue
+                   ? afterDiscount * (request.Request.TaxPercentage.Value / 100)
+                   : 0;
+
+               var expectedNet = afterDiscount + tax;
+
+               return request.Request.NetAmount == expectedNet;
+           })
+           .WithMessage(_localizer["TheNetInvoiceIsIncorrect"]);
+            RuleFor(x => x.Request.InvoiceItemDtos)
+           .NotEmpty().WithMessage(_localizer["InvoiceMustContainatLeastOneItem"]);
+
+            // 🔹 منع التكرار (Arabic Name)
+            RuleFor(x => x.Request.InvoiceItemDtos)
+                .Must(items =>
+                    items.Select(i => i.Name.Trim().ToLower())
+                         .Distinct()
+                         .Count() == items.Count)
+                .WithMessage(_localizer["DuplicateArabicitemnamesarenotallowed"]);
+
+            // 🔹 منع التكرار (English Name)
+            RuleFor(x => x.Request.InvoiceItemDtos)
+                .Must(items =>
+                    items.Where(i => !string.IsNullOrWhiteSpace(i.NameEn))
+                         .Select(i => i.NameEn.Trim().ToLower())
+                         .Distinct()
+                         .Count()
+                    ==
+                    items.Count(i => !string.IsNullOrWhiteSpace(i.NameEn)))
+                .WithMessage(_localizer["DuplicateEnglishitemnamesarenotallowed"]);
+
+            // 🔹 Validation لكل Item
+            RuleForEach(x => x.Request.InvoiceItemDtos).ChildRules(item =>
+            {
+                // Arabic Name
+                item.RuleFor(i => i.Name)
+                    .NotEmpty().WithMessage("Arabic name is required.")
+                    .Matches(@"^[\u0600-\u06FF0-9\s]+$")
+                    .WithMessage(_localizer["ArabicnamemustcontainonlyArabiclettersandnumbers"]);
+
+                // English Name
+                item.RuleFor(i => i.NameEn)
+                    .Matches(@"^[A-Za-z0-9\s]+$")
+                    .When(i => !string.IsNullOrWhiteSpace(i.NameEn))
+                    .WithMessage(_localizer["EnglishnamemustcontainonlyEnglishlettersandnumbers"]);
+            });
         }
     }
 }

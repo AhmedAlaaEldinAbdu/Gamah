@@ -2423,5 +2423,237 @@
         "schoolId": "b3e58e63-88b5-4025-89ca-c4adbd17e119"
       }
     ]
-  }
+  },
+  {
+    "id": "e9b71f65-6e89-4679-acd6-866899c85d8e",
+    "nameAr": "إثراء الإبداع النموذجية الأهلية",
+    "nameEn": "mdars athra al abdaa alahlyh",
+    "schoolStatus": 1,
+    "schoolGender": 2,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "e9b71f65-6e89-4679-acd6-866899c85d8e"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "e9b71f65-6e89-4679-acd6-866899c85d8e",
+        "lkSchoolStageId": "a47fcfbf-dd96-4036-a32b-a3cc5fa31a37"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "baa58b01-b559-4ebc-bb36-54ec5a44c63c",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "القريات",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الجوف",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 31.30935665,
+        "longitude": 37.34481425,
+        "address": "القريات,الجوف",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "e9b71f65-6e89-4679-acd6-866899c85d8e"
+      }
+    ]
+  },
+  {
+    "id": "37e25cec-eb36-41cf-8a7a-102b633d049c",
+    "nameAr": "إثراء النموذجية العالمية",
+    "nameEn": "Ithra International Model s",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني - عالمي أمريكي",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "37e25cec-eb36-41cf-8a7a-102b633d049c"
+      },
+      {
+        "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
+        "schoolId": "37e25cec-eb36-41cf-8a7a-102b633d049c"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "37e25cec-eb36-41cf-8a7a-102b633d049c",
+        "lkSchoolStageId": "0188beab-ff29-42fc-a24b-70542668719d"
+      },
+      {
+        "schoolId": "37e25cec-eb36-41cf-8a7a-102b633d049c",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "efe79391-4da5-4fb4-a813-645578f473e9",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الخرج",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.16106468,
+        "longitude": 47.3462491,
+        "address": "الخرج,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "37e25cec-eb36-41cf-8a7a-102b633d049c"
+      }
+    ]
+  },
+  {
+    "id": "2b49b06e-5f45-4c0c-b953-0d46fbfaf098",
+    "nameAr": "أجمل بداياتنا الأهلية",
+    "nameEn": "Ajmal bdayatna",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي وطني",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "2b49b06e-5f45-4c0c-b953-0d46fbfaf098"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "2b49b06e-5f45-4c0c-b953-0d46fbfaf098",
+        "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "2b49b06e-5f45-4c0c-b953-0d46fbfaf098",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "الرياض",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "الرياض",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 24.60125544,
+        "longitude": 46.58841782,
+        "address": "الرياض,الرياض",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "2b49b06e-5f45-4c0c-b953-0d46fbfaf098"
+      }
+    ]
+  },
+  {
+    "id": "f2f6adee-29a9-43e5-8c56-32412e28b753",
+    "nameAr": "أجياد التميز الأهلية",
+    "nameEn": "Ajyad Al Tamayoz Private s",
+    "schoolStatus": 1,
+    "schoolGender": 3,
+    "isCurrentSystem": true,
+    "otherBranches": false,
+    "email": "",
+    "phoneNumber": "",
+    "landlineNumber": "",
+    "communicationOfficer": "",
+    "services": "",
+    "description": "أهلي عام - تربية خاصة",
+    "webSite": null,
+    "rejectionReason": null,
+    "foundingDate": "2000-01-01T00:00:00",
+    "financialData": null,
+    "academicSubSystemSchools": [
+      {
+        "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
+        "schoolId": "f2f6adee-29a9-43e5-8c56-32412e28b753"
+      },
+      {
+        "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
+        "schoolId": "f2f6adee-29a9-43e5-8c56-32412e28b753"
+      }
+    ],
+    "schoolStages": [
+      {
+        "schoolId": "f2f6adee-29a9-43e5-8c56-32412e28b753",
+        "lkSchoolStageId": "0188beab-ff29-42fc-a24b-70542668719d"
+      },
+      {
+        "schoolId": "f2f6adee-29a9-43e5-8c56-32412e28b753",
+        "lkSchoolStageId": "5e4ac7b1-dc40-407e-b30c-88689ab76bf4"
+      }
+    ],
+    "schoolBranches": [
+      {
+        "id": "df0b8b4a-0e4c-458b-b56e-b23e9de7b687",
+        "lkCountryId": "d6778899-aabb-4667-e777-aaabbbccc007",
+        "city": "أبو عريش",
+        "codeSchoolCity": null,
+        "neighborhood": "",
+        "region": "جازان",
+        "street": "",
+        "buildingNumber": "",
+        "zipCode": "",
+        "buildingCount": 0,
+        "classCount": 0,
+        "schoolSpace": 0.0,
+        "latitude": 16.98212166,
+        "longitude": 42.82372096,
+        "address": "أبو عريش,جازان",
+        "workingHoursFrom": "07:00:00",
+        "workingHoursTo": "15:00:00",
+        "logo": null,
+        "schoolId": "f2f6adee-29a9-43e5-8c56-32412e28b753"
+      }
+    ]
+  },
 ]

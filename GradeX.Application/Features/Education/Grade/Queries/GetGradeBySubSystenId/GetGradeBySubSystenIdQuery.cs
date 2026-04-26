@@ -27,6 +27,8 @@ namespace GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSyste
                  NameEn = x.NameEn,
                  AcademicSubSystemGradeId = x.AcademicSubSystemId,
                  LKSchoolStageId = x.LKSchoolStageId,
+                 LKSchoolStageNameAr = x.LKSchoolStage.ArabicName,
+                 LKSchoolStageNameEn = x.LKSchoolStage.EnglishName,
                  AcademicSubSystemGradeDto = x.AcademicSubSystem == null
         ? null
         : new AcademicSubSystemGradeDto

@@ -45,5 +45,6 @@ namespace GradeX.Infrastructure.Repostories
         IQueryable<T> GetAllAsNoTracking(Expression<Func<T, bool>> where);
         IQueryable<T> GetAllAsNoTracking(Expression<Func<T, bool>> where, int pageIndex, int pageSize, ref PaginationResultDto PaginationResultDto);
         IQueryable<T> GetAllAsNoTracking(int pageNumber, int pageSize, ref PaginationResultDto PaginationResultDto);
+        IQueryable<T> GetAllAsNoTracking(Expression<Func<T, bool>> where, int pageNumber, int pageSize, ref PaginationResultDto responseDto, Expression<Func<T, object>> order, bool orderDesc);
     }
 }

@@ -2,7 +2,6 @@
 using GradeX.Infrastructure.Data;
 using GradeX.Infrastructure.Data.Interceptors;
 using GradeX.Infrastructure.Repostories;
-using GradeX.Infrastructure.Services;
 using GradeX.Infrastructure.UnitOfWorks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -30,12 +29,8 @@ public static class DependencyInjection
             options.UseLazyLoadingProxies();
         });
 
-
         builder.Services.AddScoped<IGradeXDbContext>(provider => provider.GetRequiredService<GradeXDbContext>());
 
-        //builder.Services.AddScoped<IPdfService, Services.PdfService>();
-
-        builder.Services.AddScoped<IQRCodeService, QRCodeService>();
         builder.Services.AddScoped(typeof(IUnitOfWork), typeof(UnitOfWork));
         builder.Services.AddScoped(typeof(IGRepository<>), typeof(GRepository<>));
     }

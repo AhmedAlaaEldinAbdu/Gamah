@@ -1098,4 +1098,25 @@
   <data name="CONTRACT_ALREADY_SIGNED" xml:space="preserve">
     <value />
   </data>
+  <data name="TheNetInvoiceIsIncorrect" xml:space="preserve">
+    <value />
+  </data>
+  <data name="TheTotalAmountMustEqualTheSumOfTheItems" xml:space="preserve">
+    <value />
+  </data>
+  <data name="InvoiceMustContainatLeastOneItem" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DuplicateArabicitemnamesarenotallowed" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DuplicateEnglishitemnamesarenotallowed" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ArabicnamemustcontainonlyArabiclettersandnumbers" xml:space="preserve">
+    <value />
+  </data>
+  <data name="EnglishnamemustcontainonlyEnglishlettersandnumbers" xml:space="preserve">
+    <value />
+  </data>
 </root>

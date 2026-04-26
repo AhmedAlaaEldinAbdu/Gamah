@@ -11,6 +11,8 @@
 
         public DateTime CreatedDate { get; set; }
         public Guid? LKSchoolStageId { get; set; }
+        public string? LKSchoolStageNameAr { get; set; }
+        public string? LKSchoolStageNameEn { get; set; }
         public Guid AcademicSubSystemGradeId { get; set; }
         public AcademicSubSystemGradeDto AcademicSubSystemGradeDto { get; set; }
         public virtual ICollection<AcademicSystemsGradeDto> AcademicSystemsDto { get; set; } = new HashSet<AcademicSystemsGradeDto>();

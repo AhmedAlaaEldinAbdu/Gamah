@@ -38,8 +38,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
                 teacher.User.DistrictName = request.DistrictName;
                 teacher.User.StreetName = request.StreetName;
                 teacher.User.BuildingNumber = request.BuildingNumber;
-                teacher.User.Latitude = request.Latitude;
-                teacher.User.Longitude = request.Longitude;
+                teacher.User.Latitude = double.Parse(request.Latitude);
+                teacher.User.Longitude = double.Parse(request.Longitude); 
                 teacher.User.LocationUrl = request.LocationUrl;
 
                 #endregion
