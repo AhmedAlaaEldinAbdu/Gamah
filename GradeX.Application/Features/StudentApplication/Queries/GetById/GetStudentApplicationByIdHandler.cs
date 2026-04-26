@@ -111,9 +111,14 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
 
                 if(interview != null)
                 {
-                    entity.InterviewDate = interview?.InterviewDate;
-                    entity.StartTime = interview?.StartTime;
-                    entity.EndTime = interview?.EndTime;
+                    entity.InterviewDto = new StudentApplicationInterviewDto
+                    {
+                        InterviewDate=interview.InterviewDate,
+                        StartTime=interview.StartTime,
+                        EndTime=interview.EndTime
+
+                    };
+
                 }
                 return ResponseResult<StudentApplicationDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }

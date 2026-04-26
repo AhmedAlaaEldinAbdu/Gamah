@@ -13,59 +13,80 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
             var UserId = _currentUser.Id;
             var lang = _currentLanguage.Language;
 
-            var items = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
-                       .GetAllAsTracking(x => x.CreatedById == UserId, request.PageIndex, request.PageSize, ref pagination)
-                       .Select(x => new StudentApplicationDto
-                       {
-                           Id = x.Id,
-                           StudentId = x.StudentId,
-                           SchoolBrancheId = x.SchoolBrancheId,
-                           SchoolName = lang.Localize(x.SchoolBranche.School.NameAr ?? "", x.SchoolBranche.School.NameEn ?? ""),
-                           SecondName = x.Student.SecondName,
-                           FirstName = x.Student.FirstName,
-                           ThirdName = x.Student.ThirdName,
-                           FourthName = x.Student.FourthName,
-                           GradeId = x.GradeId,
-                           GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
-                           GuardianName = x.GuardianName,
-                           Status = x.Status,
-                           StudentPhotoPath = x.StudentPhotoPath,
-                           HasPreviousSchool = x.HasPreviousSchool,
-                           PreviousSchoolName = x.PreviousSchoolName,
-                           GuardianIdentityPath = x.GuardianIdentityPath,
-                           lKPaymentMethodId = x.lKPaymentMethodId,
-                           EducationalCustodyPath = x.EducationalCustodyPath,
-                           Total = x.Total,
-                           EditRequest = x.EditRequest,
-                           CreatedDate = x.Created,
-                           TuitionFeesId = x.TuitionFeesId,
-                           TuitionAmount = x.TuitionFees.TuitionAmount,
-                           PaymentMethod = lang.Localize(x.lKPaymentMethod.ArabicName ?? "", x.lKPaymentMethod.EnglishName ?? ""),
-                           VaccinationCertificatePath = x.VaccinationCertificatePath,
-                           RelationshipType = x.RelationshipType,
-                           LastEducationCertificatePath = x.LastEducationCertificatePath,
-                           Services = x.TuitionFees.Services.Select(x => lang.Localize(x.NameAr ?? "", x.NameEn ?? "")).ToList(),
-                           Offers = x.StudentApplicationOffers.Select(o => new StudentOffer
-                           {
-                               Id = o.OfferId,
-                               OfferType = o.Offer.OfferType,
-                               Amount = o.Offer.Amount,
-                               Name = lang.Localize(o.Offer.NameAr ?? "", o.Offer.NameEn ?? ""),
-                               Percentage = o.Offer.Percentage,
+          
+            var apps = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
+         .GetAllAsTracking(x => x.CreatedById == UserId, request.PageIndex, request.PageSize, ref pagination)
+         .ToList();
+
+            var studentIds = apps.Select(a => a.StudentId).ToList();
+
+            var interviews = _unitOfWork.Repository<StudentInterview>()
+                .GetAllAsTracking(i => studentIds.Contains(i.StudentId))
+                .ToList();
+
+            var items = apps.Select(x => new StudentApplicationDto
+            {
+
+                Id = x.Id,
+                StudentId = x.StudentId,
+                InterviewDto = _unitOfWork.Repository<StudentInterview>()
+                            .GetAllAsTracking(i =>
+                                i.StudentId == x.StudentId &&
+                                i.SchoolBranchesId == x.SchoolBrancheId)
+                            .OrderBy(i => i.InterviewDate)
+                            .Select(i => new StudentApplicationInterviewDto
+                            {
+                                InterviewDate = i.InterviewDate,
+                                StartTime = i.StartTime,
+                                EndTime = i.EndTime,
+                            })
+                            .FirstOrDefault(),
+                SchoolBrancheId = x.SchoolBrancheId,
+                SchoolName = lang.Localize(x.SchoolBranche.School.NameAr ?? "", x.SchoolBranche.School.NameEn ?? ""),
+                SecondName = x.Student.SecondName,
+                FirstName = x.Student.FirstName,
+                ThirdName = x.Student.ThirdName,
+                FourthName = x.Student.FourthName,
+                GradeId = x.GradeId,
+                GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
+                GuardianName = x.GuardianName,
+                Status = x.Status,
+                StudentPhotoPath = x.StudentPhotoPath,
+                HasPreviousSchool = x.HasPreviousSchool,
+                PreviousSchoolName = x.PreviousSchoolName,
+                GuardianIdentityPath = x.GuardianIdentityPath,
+                lKPaymentMethodId = x.lKPaymentMethodId,
+                EducationalCustodyPath = x.EducationalCustodyPath,
+                Total = x.Total,
+                EditRequest = x.EditRequest,
+                CreatedDate = x.Created,
+                TuitionFeesId = x.TuitionFeesId,
+                TuitionAmount = x.TuitionFees.TuitionAmount,
+                PaymentMethod = lang.Localize(x.lKPaymentMethod.ArabicName ?? "", x.lKPaymentMethod.EnglishName ?? ""),
+                VaccinationCertificatePath = x.VaccinationCertificatePath,
+                RelationshipType = x.RelationshipType,
+                LastEducationCertificatePath = x.LastEducationCertificatePath,
+                Services = x.TuitionFees.Services.Select(x => lang.Localize(x.NameAr ?? "", x.NameEn ?? "")).ToList(),
+                Offers = x.StudentApplicationOffers.Select(o => new StudentOffer
+                {
+                    Id = o.OfferId,
+                    OfferType = o.Offer.OfferType,
+                    Amount = o.Offer.Amount,
+                    Name = lang.Localize(o.Offer.NameAr ?? "", o.Offer.NameEn ?? ""),
+                    Percentage = o.Offer.Percentage,
 
 
-                           }).ToList(),
-                           PaidServices = x.StudentAspplicationPaidService.Select(s => new StudentPaidService
-                           {
-                               Id = s.TuitionFeesPaidServiceId,
-                               Name = lang.Localize(s.TuitionFeesPaidService.NameAr ?? "", s.TuitionFeesPaidService.NameEn ?? ""),
-                               Amount = s.TuitionFeesPaidService.Amount,
+                }).ToList(),
+                PaidServices = x.StudentAspplicationPaidService.Select(s => new StudentPaidService
+                {
+                    Id = s.TuitionFeesPaidServiceId,
+                    Name = lang.Localize(s.TuitionFeesPaidService.NameAr ?? "", s.TuitionFeesPaidService.NameEn ?? ""),
+                    Amount = s.TuitionFeesPaidService.Amount,
 
-                           }).ToList(),
+                }).ToList(),
 
-                       })
-                        .ToList();
-
+            })
+        .ToList();
 
 
             var response = new GetMyStudentApplicationsDto
