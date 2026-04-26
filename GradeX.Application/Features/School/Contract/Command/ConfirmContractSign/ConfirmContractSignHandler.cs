@@ -92,7 +92,7 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
             var total = adminAndBase + vatAmount;
 
             // ── بيانات التوقيع ───────────────────────────────
-            var signedAt = DateTime.Now;
+            var signedAt = DateTime.UtcNow;
             var signatureData = new SignatureDto
             {
                 SignerName = parent.FullName,
@@ -108,14 +108,16 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
 
             contractData.IsAlreadySigned = false;
 
+            // ── Generate PDF ──────────────────────
+            var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
+
             data.SignedAt = signedAt;
             data.IsSigned = true;
+            data.ContractPdfUrl = pdfPath;
+            data.ContractNumber = contractNumber;
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
-
-            // ── Generate PDF ──────────────────────
-            var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
             return ResponseResult<ContractResultDto>.Success(
                 new ContractResultDto

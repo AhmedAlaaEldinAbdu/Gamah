@@ -20,7 +20,7 @@
         public virtual InstallmentPlan? InstallmentPlan { get; set; }
         public decimal? Total {  get; set; }
 
-        // ✅ بيانات ولي الأمر
+        //بيانات ولي الأمر
         public string? GuardianName { get; set; }
         public RelationshipType? RelationshipType { get; set; }
         public string? EducationalCustodyPath { get; set; }
@@ -32,7 +32,9 @@
         public string? LastEducationCertificatePath { get; set; }
         public string? EditRequest { get; set;  }
 
-        public bool IsSigned { get; set; } = false;
-        public DateTime? SignedAt { get; set; }
+        public bool IsSigned { get; set; } = false; //هل تم توقيع العقد
+        public DateTime? SignedAt { get; set; } //تاريخ توقيع العقد
+        public string? ContractPdfUrl { get; set; }  //رابط ملف العقد بعد التوقيع
+        public string? ContractNumber { get; set; }  //رقم العقد بعد التوقيع
     }
 }
