@@ -186,6 +186,59 @@ namespace GradeX.Infrastructure.Repostories
 
             return items;
         }
+        public virtual IQueryable<T> GetAllAsNoTracking(Expression<Func<T, bool>> where, int pageNumber, int pageSize, ref PaginationResultDto responseDto, Expression<Func<T, object>> order, bool orderDesc)
+        {
+            if (pageNumber <= 0)
+            {
+                pageNumber = 1;
+            }
+
+            if (pageSize <= 0)
+            {
+                pageSize = 10;
+            }
+
+            int count = 0;
+
+            if (orderDesc)
+            {
+                var data = _dbContext.Set<T>()
+                    .AsNoTracking()
+                    .Where(where)
+                    .OrderByDescending(order)
+                    .AsQueryable();
+
+                var items = data.Skip((pageNumber - 1) * pageSize).Take(pageSize).AsQueryable();
+
+                count = data.Count();
+
+                responseDto.PageIndex = pageNumber;
+                responseDto.PageSize = pageSize;
+                responseDto.TotalItems = count;
+                responseDto.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+
+                return items;
+            }
+            else
+            {
+                var data = _dbContext.Set<T>()
+                    .AsNoTracking()
+                    .Where(where)
+                    .OrderBy(order)
+                    .AsQueryable();
+
+                var items = data.Skip((pageNumber - 1) * pageSize).Take(pageSize).AsQueryable();
+
+                count = data.Count();
+
+                responseDto.PageIndex = pageNumber;
+                responseDto.PageSize = pageSize;
+                responseDto.TotalItems = count;
+                responseDto.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+
+                return items;
+            }
+        }
         public virtual IQueryable<T> GetAllAsTracking(Expression<Func<T, bool>> where)
         {
             return _dbContext.Set<T>().Where(where).AsQueryable();

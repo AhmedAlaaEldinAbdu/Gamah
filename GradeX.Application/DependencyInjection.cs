@@ -1,6 +1,4 @@
-﻿using DinkToPdf;
-using DinkToPdf.Contracts;
-using GradeX.Application.Common.Behaviours;
+﻿using GradeX.Application.Common.Behaviours;
 using GradeX.Application.Features.TermsAndConditions.TermsProviderHelper;
 using GradeX.Application.Helpers.Notifications;
 using GradeX.Application.Helpers.Services;
@@ -49,6 +47,7 @@ namespace GradeX.Application
             builder.Services.AddScoped<ICurrentLanguage, CurrentLanguage>();
 
             builder.Services.AddScoped<IPdfService, PdfService>();
+            builder.Services.AddScoped<IQRCodeService, QRCodeService>();
 
             builder.Services.AddScoped<IFCMNotificationService, FCMNotificationService>();
             builder.Services.AddScoped<IDeviceTokenService, DeviceTokenService>();
