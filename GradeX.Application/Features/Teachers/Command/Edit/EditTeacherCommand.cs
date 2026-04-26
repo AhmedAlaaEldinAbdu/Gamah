@@ -1,5 +1,4 @@
 ﻿using GradeX.Application.Features.Teachers.Dto;
-using Microsoft.AspNetCore.Http;
 
 namespace GradeX.Application.Features.Teachers.Command.Edit
 {
@@ -19,8 +18,8 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
         public string? DistrictName { get; set; }
         public string? StreetName { get; set; }
         public string? BuildingNumber { get; set; }
-        public double? Latitude { get; set; }
-        public double? Longitude { get; set; }
+        public string? Latitude { get; set; }
+        public string? Longitude { get; set; }
         public string? LocationUrl { get; set; }
         public IFormFile? PictureProfilePath { get; set; }
         public QualificationType Job { get; set; }
@@ -64,7 +63,7 @@ namespace GradeX.Application.Features.Teachers.Command.Edit
     }
     public class EditTeacherMaterialDto
     {
-        public Guid MaterialId {  get; set; }
+        public Guid MaterialId { get; set; }
     }
     public class EditTeacherExperienceStageDto
     {
