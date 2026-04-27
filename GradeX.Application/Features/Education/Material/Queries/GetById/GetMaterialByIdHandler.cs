@@ -3,8 +3,6 @@
     public class GetAcademicSystemByIdQueryHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetMaterialByIdQuery, ResponseResult<MaterialDto>>
     {
-
-
         public async Task<ResponseResult<MaterialDto>> Handle(GetMaterialByIdQuery request, CancellationToken cancellationToken)
         {
             try
@@ -21,16 +19,12 @@
                                 SchoolGrades = x.MaterialGrades.Select(sc => new SchoolGradesDto
                                 {
                                     Id = sc.Id,
+                                    GradeId = sc.GradeId, 
                                     NameAr = sc.Grade.NameAr,
                                     NameEn = sc.Grade.NameEn,
                                 }).ToList(),
                             })
                             .FirstOrDefaultAsync(cancellationToken);
-
-
-
-
-
 
                 if (entity == null)
                     return ResponseResult<MaterialDto>.Error(_localizer["NOT_FOUND"]);
@@ -38,11 +32,10 @@
 
                 return ResponseResult<MaterialDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
         }
     }
-
 }
