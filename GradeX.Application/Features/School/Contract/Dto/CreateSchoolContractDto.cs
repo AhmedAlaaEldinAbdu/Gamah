@@ -11,7 +11,7 @@
 
         public string RepresentativeName { get; set; } //اسم الممثل
         public string RepresentativePosition { get; set; } //صفة الممثل
-        public string RepresentativeDocument { get; set; } //مستند الصفة
+        public IFormFile? RepresentativeDocument { get; set; } //مستند الصفة
 
         public IdentityType IdentityType { get; set; } //نوع الهوية
         public string MobileNumber { get; set; } //رقم الهاتف
