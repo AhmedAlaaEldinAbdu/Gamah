@@ -18,9 +18,9 @@
                 .Matches(@"^[A-Za-z\s]+$")
                 .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
 
-            RuleFor(x => x)
-                .Must(IsUniqueNameCombination)
-                .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
+            //RuleFor(x => x)
+            //    .Must(IsUniqueNameCombination)
+            //    .WithMessage(_localizer["THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE"]);
         }
         private bool IsUniqueNameCombination(UpdateMaterialCommand command)
         {
