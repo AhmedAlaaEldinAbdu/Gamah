@@ -30,6 +30,8 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetByTeacher
                 {
                     StudyEndDate = x.StudyEndDate,
                     StudyStartDate = x.StudyStartDate,
+                    WeeksCount = x.WeeksCount,
+                     
                     Days = x.DaySchedules
                         .Where(d => !d.IsDeleted)
                         .SelectMany(ds => ds.Days)
