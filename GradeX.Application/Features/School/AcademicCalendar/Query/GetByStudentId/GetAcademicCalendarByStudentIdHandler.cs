@@ -22,6 +22,7 @@
                           {
                               StudyEndDate = x.StudyEndDate,
                               StudyStartDate = x.StudyStartDate,
+                              WeeksCount = x.WeeksCount,
                               Days = x.DaySchedules.Where(x => !x.IsDeleted)
                                     .SelectMany(ds => ds.Days)
                                     .Select(d => d.Day)
