@@ -11,8 +11,11 @@ namespace GradeX.Application.Features.Student.AssignToClassroom
 
             if (entity == null)
                 return ResponseResult<string>.Error("NOT_FOUND");
+            var Classroom = _unitOfWork.Repository<Domain.Entities.Education.Classroom>().GetAllAsNoTracking(x => x.Id == request.Classrommid).FirstOrDefault();
+
 
             entity.ClassroomId = request.Classrommid;
+            entity.GradeId = Classroom?.GradeId;
 
 
             await _unitOfWork.Repository<Domain.Entities.Students.Student>().UpdateAsync(entity);
