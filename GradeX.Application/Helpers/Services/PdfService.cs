@@ -245,7 +245,6 @@ namespace GradeX.Application.Helpers.Services
               <div style="text-align:center;">
                   <img src="data:image/png;base64,{d.QrCodeBase64}" 
                        style="width:80px;height:80px;" alt="QR"/>
-                  <div style="font-size:9px;color:#888;margin-top:2px;">امسح للتحقق من العقد</div>
               </div>
               """
             : "";
