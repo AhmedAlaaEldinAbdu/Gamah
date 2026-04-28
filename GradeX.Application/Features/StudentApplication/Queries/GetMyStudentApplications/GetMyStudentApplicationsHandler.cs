@@ -60,6 +60,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
                 Total = x.Total,
                 EditRequest = x.EditRequest,
                 CreatedDate = x.Created,
+                Classroomid = x.Student.ClassroomId,
                 TuitionFeesId = x.TuitionFeesId,
                 TuitionAmount = x.TuitionFees.TuitionAmount,
                 PaymentMethod = lang.Localize(x.lKPaymentMethod.ArabicName ?? "", x.lKPaymentMethod.EnglishName ?? ""),
