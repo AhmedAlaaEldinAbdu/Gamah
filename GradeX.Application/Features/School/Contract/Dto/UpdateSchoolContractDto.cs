@@ -6,7 +6,6 @@
         public Guid SchoolBranchId { get; set; }
         public Description Description { get; set; }
         public string CommercialRegister { get; set; }
-        public string TaxNumber { get; set; }
         public string NationalAddress { get; set; }
         public string RepresentativeName { get; set; }
         public string RepresentativePosition { get; set; }
