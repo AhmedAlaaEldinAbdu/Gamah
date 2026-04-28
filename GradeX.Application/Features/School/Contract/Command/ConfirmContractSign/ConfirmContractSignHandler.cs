@@ -9,7 +9,7 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
     IStringLocalizer<SharedResource> _localizer,
     ICurrentLanguage _currentLanguage,
     IOTPService _otpService,
-    IPdfService _pdfService)
+    IPdfService _pdfService, UrlHelperService _urlHelper)
     : IRequestHandler<ConfirmContractSignCommand, ResponseResult<ContractResultDto>>
     {
         public async Task<ResponseResult<ContractResultDto>> Handle(ConfirmContractSignCommand request, CancellationToken cancellationToken)
@@ -100,15 +100,25 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
                 IsSigned = true
             };
 
-            // ── DTO مع التوقيع ──────────────────────
+            // ── QR Base64 ────────────────────────────────────
+            var studentFirstName = data.Student.FirstName ?? "Student";
+            var safeName = string.Concat(
+                studentFirstName.Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
+
+            var contractRelativePath = $"PdfFolder/SchoolBranch/{data.SchoolBrancheId}/{contractNumber}_{safeName}.pdf";
+            var verificationUrl = _urlHelper.ToFullUrl(contractRelativePath);
+            var qrBase64 = PdfService.GenerateQrBase64(verificationUrl);
+
+            // ── DTO مع التوقيع ────────────────────────────────
             var contractData = ContractDataBuilder.Build(
                 data, lang, country, countryCode, contractNumber,
                 currencyAr, currencyEn, nationality, contract,
                 adminFees, vatRate, vatAmount, total, signatureData, contractDate: signedAt);
 
             contractData.IsAlreadySigned = false;
+            contractData.QrCodeBase64 = qrBase64;  // ← هنا
 
-            // ── Generate PDF ──────────────────────
+            // ── Generate PDF ──────────────────────────────────
             var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
             data.SignedAt = signedAt;

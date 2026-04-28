@@ -33,11 +33,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="PdfFolder\" />
-    <Folder Include="PdfFolder\SchoolBranch\e45f71f1-aeed-4765-2db0-08de255d5ebd\" />
+    <Folder Include="wwwroot\PdfFolder\" />
     <Folder Include="wwwroot\logs\" />
     <Folder Include="wwwroot\Uploads\" />
     <Folder Include="wwwroot\Uploads\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\PdfFolder\SchoolBranch\471d89c1-61a8-4b13-d682-08de1657abad\CTR-EGY-2026-ABEC6D52_أحمد.pdf" />
+    <None Include="wwwroot\PdfFolder\SchoolBranch\e45f71f1-aeed-4765-2db0-08de255d5ebd\CTR-KSA-2026-0BCC77AB_khalid.pdf" />
   </ItemGroup>
 
   <ItemGroup>
