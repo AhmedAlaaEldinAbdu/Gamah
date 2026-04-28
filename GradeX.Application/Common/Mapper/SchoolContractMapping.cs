@@ -16,6 +16,19 @@ namespace GradeX.Application.Common.Mapper
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
                 .ForMember(dest => dest.SchoolBranchesId, opt => opt.MapFrom(src => src.SchoolBranchId))
                 .ForMember(dest => dest.WithdrawalPeriods, opt => opt.MapFrom(src => src.WithdrawalPeriods))
+                .ForMember(dest => dest.RepresentativeDocument, opt => opt.Ignore())
+                .ReverseMap();
+
+            CreateMap<UpdateSchoolContractWithdrawalPeriodsDto, WithdrawalPeriod>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.SchoolContractId, opt => opt.Ignore())
+                .ReverseMap();
+
+            CreateMap<UpdateSchoolContractDto, SchoolContract>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.SchoolBranchesId, opt => opt.MapFrom(src => src.SchoolBranchId))
+                .ForMember(dest => dest.WithdrawalPeriods, opt => opt.MapFrom(src => src.WithdrawalPeriods))
+                .ForMember(dest => dest.RepresentativeDocument, opt => opt.Ignore())
                 .ReverseMap();
         }
     }

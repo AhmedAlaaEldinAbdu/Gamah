@@ -5,6 +5,9 @@
         public void MaterialMapping()
         {
             CreateMap<CreateMaterialDto, Material>().ReverseMap();
+
+            CreateMap<MaterialDto, Material>()
+                .ForAllMembers(opts => opts.Condition((src, dest, srcMember) => srcMember != null));
         }
     }
 }

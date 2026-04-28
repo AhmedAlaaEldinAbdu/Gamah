@@ -1,6 +1,3 @@
-
-using GradeX.Domain.Enums;
-
 public class MaterialDto
 {
     public Guid Id { get; set; }
@@ -13,7 +10,7 @@ public class MaterialDto
 }
 public class SchoolGradesDto
 {
-    public Guid? Id { set; get;}
+    public Guid? Id { set; get; }
     public Guid? GradeId { set; get; }
     public string? NameAr { get; set; }
     public string? NameEn { get; set; }

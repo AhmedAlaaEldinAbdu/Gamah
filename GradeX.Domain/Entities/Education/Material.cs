@@ -1,15 +1,11 @@
 ﻿using GradeX.Domain.Entities.Books;
-using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.Students.StudentHomework;
-using GradeX.Domain.Entities.Tasks;
-using GradeX.Domain.Entities.Teachers;
 
 namespace GradeX.Domain.Entities.Education
 {
     public class Material : BaseAuditableEntity
     {
         public string Name { get; set; }
-        public string? NameEn{ get; set; }
+        public string? NameEn { get; set; }
         public Guid? SchoolBranchesId { get; set; }
         public virtual SchoolBranches? SchoolBranches { get; set; }
         public MaterialLevel MaterialLevel { get; set; }
