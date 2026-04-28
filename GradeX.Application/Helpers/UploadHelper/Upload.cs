@@ -78,9 +78,7 @@ namespace GradeX.Infrastructure.Services
             return await SaveFileAsync(file, folderName, extension);
         }
 
-        public async Task<string> UploadImageAsync(
-            IFormFile file,
-            string folderName)
+        public async Task<string> UploadImageAsync(IFormFile file, string folderName)
         {
             var allowedExtensions = new HashSet<string>
             { ".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp" };
@@ -99,7 +97,6 @@ namespace GradeX.Infrastructure.Services
 
             return await SaveFileAsync(file, folderName, extension);
         }
-
         public void DeleteFile(string filePath)
         {
             var fullPath = Path.Combine(_hosting.WebRootPath, filePath);
@@ -112,10 +109,7 @@ namespace GradeX.Infrastructure.Services
 
         #region Private Helpers
 
-        private async Task<string> SaveFileAsync(
-            IFormFile file,
-            string folderName,
-            string extension)
+        private async Task<string> SaveFileAsync(IFormFile file, string folderName, string extension)
         {
             var uploadPath = Path.Combine(
                 _hosting.WebRootPath,
@@ -125,7 +119,12 @@ namespace GradeX.Infrastructure.Services
             if (!Directory.Exists(uploadPath))
                 Directory.CreateDirectory(uploadPath);
 
-            var fileName = $"{Guid.NewGuid()}{extension}";
+            var originalName = Path.GetFileNameWithoutExtension(file.FileName);
+            var safeName = string.Concat(originalName.Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
+            if (string.IsNullOrWhiteSpace(safeName))
+                safeName = Guid.NewGuid().ToString();
+
+            var fileName = $"{safeName}{extension}";
             var fullPath = Path.Combine(uploadPath, fileName);
 
             using var stream = new FileStream(fullPath, FileMode.Create);
@@ -134,7 +133,6 @@ namespace GradeX.Infrastructure.Services
             return Path.Combine("Uploads", folderName, fileName)
                 .Replace("\\", "/");
         }
-
         private void ThrowUploadValidation(string message)
         {
             var errorDetails = new List<details>

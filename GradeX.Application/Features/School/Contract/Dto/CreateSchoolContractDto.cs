@@ -6,7 +6,6 @@
 
         public Description Description { get; set; } //الوصف
         public string CommercialRegister { get; set; } //السجل التجاري
-        public string TaxNumber { get; set; } //الرقم الضريبي
         public string NationalAddress { get; set; } //العنوان الوطني المختصر
 
         public string RepresentativeName { get; set; } //اسم الممثل
