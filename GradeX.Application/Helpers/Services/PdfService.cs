@@ -1,6 +1,7 @@
 ﻿using GradeX.Application.Features.School.Contract.Dto;
 using PuppeteerSharp;
 using PuppeteerSharp.Media;
+using QRCoder;
 using System.Text;
 
 namespace GradeX.Application.Helpers.Services
@@ -12,7 +13,7 @@ namespace GradeX.Application.Helpers.Services
 
         public async Task<string> GenerateContractPdfAsync(ContractDataDto data)
         {
-            var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "PdfFolder");
+            var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "PdfFolder");
             if (!Directory.Exists(folderPath))
                 Directory.CreateDirectory(folderPath);
 
@@ -98,7 +99,16 @@ namespace GradeX.Application.Helpers.Services
                 """
             });
 
-            return $"/PdfFolder/{Path.GetFileName(filePath)}";
+            return $"/PdfFolder/SchoolBranch/{data.SchoolBranchId}/{Path.GetFileName(filePath)}";
+        }
+
+        public static string GenerateQrBase64(string text)
+        {
+            using var qrGenerator = new QRCodeGenerator();
+            using var qrData = qrGenerator.CreateQrCode(text, QRCodeGenerator.ECCLevel.Q);
+            using var qrCode = new PngByteQRCode(qrData);
+            var bytes = qrCode.GetGraphic(10);
+            return Convert.ToBase64String(bytes);
         }
         // ═══════════════════════════════════════════════════════
         //  HTML BUILDER
@@ -229,6 +239,17 @@ namespace GradeX.Application.Helpers.Services
                 "</td></tr></table></div>";
             }
 
+            // ── QR Code ──────────────────────────────────
+            var qrImg = !string.IsNullOrWhiteSpace(d.QrCodeBase64)
+            ? $"""
+              <div style="text-align:center;">
+                  <img src="data:image/png;base64,{d.QrCodeBase64}" 
+                       style="width:80px;height:80px;" alt="QR"/>
+                  <div style="font-size:9px;color:#888;margin-top:2px;">امسح للتحقق من العقد</div>
+              </div>
+              """
+            : "";
+
             // ── pre-format باقي المتغيرات ────────────────────────
             var schoolName = d.SchoolName ?? "";
             var place = d.Place ?? "";
@@ -250,7 +271,9 @@ namespace GradeX.Application.Helpers.Services
             var fpAddr = fp?.NationalAddress ?? "";
             var fpRepName = fp?.RepresentativeName ?? "";
             var fpRepPos = fp?.RepresentativePosition ?? "";
-            var fpRepDoc = fp?.RepresentativeDocument ?? "";
+            var fpRepDoc = string.IsNullOrWhiteSpace(fp?.RepresentativeDocument)
+                ? ""
+                : Path.GetFileName(fp.RepresentativeDocument);
             var fpMobile = fp?.MobileNumber ?? "";
             var fpPhone = fp?.PhoneNumber ?? "";
             var fpEmail = fp?.Email ?? "";
@@ -617,11 +640,13 @@ namespace GradeX.Application.Helpers.Services
 
             [[SIGNATURE_BLOCK]]
 
-            <div style="padding:16px 24px 20px;display:flex;justify-content:flex-end;">
-              <div style="text-align:left;direction:ltr;font-size:11px;color:#555;line-height:1.8;">
-                رقم العقد: [[CONTRACT_NUMBER]]<br/>
-                تاريخ الإصدار: [[TODAY]]
-              </div>
+            <div style="padding:16px 24px 20px; display:flex; 
+                        justify-content:space-between; align-items:flex-end;">
+                <div>[[QR_IMG]]</div>
+                <div style="text-align:left;direction:ltr;font-size:11px;color:#555;line-height:1.8;">
+                    رقم العقد: [[CONTRACT_NUMBER]]<br/>
+                    تاريخ الإصدار: [[TODAY]]
+                </div>
             </div>
 
             </body>
@@ -672,7 +697,9 @@ namespace GradeX.Application.Helpers.Services
                 .Replace("[[INSTALLMENT_ROWS]]", installmentRows.ToString())
                 .Replace("[[WD_BEFORE]]", wdBeforeContent)
                 .Replace("[[WD_AFTER]]", wdAfterContent)
-                .Replace("[[SIGNATURE_BLOCK]]", signatureBlock);
+                .Replace("[[SIGNATURE_BLOCK]]", signatureBlock)
+                .Replace("[[QR_IMG]]", qrImg);
+
         }
 
         // ═══════════════════════════════════════════════════════

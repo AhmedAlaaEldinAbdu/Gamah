@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-
-namespace GradeX.Application.Helpers.UploadHelper
+﻿namespace GradeX.Application.Helpers.UploadHelper
 {
     public class UrlHelperService
     {

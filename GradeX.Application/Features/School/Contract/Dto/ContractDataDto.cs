@@ -31,6 +31,7 @@
         public PaymentDetailsAndDueDateDto PaymentDetailsAndDueDate { get; set; }
         public SignatureDto? Signature { get; set; }
         public bool IsAlreadySigned { get; set; }
+        public string? QrCodeBase64 { get; set; }
         public virtual ICollection<WithdrawalPeriodDto> WithdrawalPeriods { get; set; } = new HashSet<WithdrawalPeriodDto>();
     }
     public class ContractDataAcademicSubSystemDto

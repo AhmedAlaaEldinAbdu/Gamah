@@ -7,7 +7,8 @@ public class GetContractByStudentIdHandler(
     IUnitOfWork _unitOfWork,
     IStringLocalizer<SharedResource> _localizer,
     ICurrentLanguage _currentLanguage,
-    IPdfService _pdfService)
+    IPdfService _pdfService,
+    UrlHelperService _urlHelper)
     : IRequestHandler<GetContractByStudentIdQuery, ResponseResult<ContractResultDto>>
 {
     public async Task<ResponseResult<ContractResultDto>> Handle(
@@ -76,6 +77,15 @@ public class GetContractByStudentIdHandler(
         var vatAmount = Math.Round(adminAndBase * (vatRate / 100m), 2);
         var total = adminAndBase + vatAmount;
 
+        // ── اسم الطالب الأول عشان اسم الملف ──────────────
+        var studentFirstName = data.Student.FirstName ?? "Student";
+        var safeName = string.Concat(
+            studentFirstName.Where(c => !Path.GetInvalidFileNameChars().Contains(c)));
+
+        var contractRelativePath = $"PdfFolder/SchoolBranch/{data.SchoolBrancheId}/{contractNumber}_{safeName}.pdf";
+        var verificationUrl = _urlHelper.ToFullUrl(contractRelativePath);
+        var qrBase64 = PdfService.GenerateQrBase64(verificationUrl);
+
         // ── لو العقد اتوقع قبل كده ──────────────────────
         if (data.IsSigned && data.SignedAt.HasValue)
         {
@@ -94,6 +104,7 @@ public class GetContractByStudentIdHandler(
                 contractDate: data.SignedAt.Value);
 
             signedContractData.IsAlreadySigned = true;
+            signedContractData.QrCodeBase64 = qrBase64;  
 
             var signedPdfPath = await _pdfService.GenerateContractPdfAsync(signedContractData);
 
@@ -112,6 +123,8 @@ public class GetContractByStudentIdHandler(
             currencyAr, currencyEn, nationality, contract,
             adminFees, vatRate, vatAmount, total,
             contractDate: null);
+
+        contractData.QrCodeBase64 = qrBase64; 
 
         var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
