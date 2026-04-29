@@ -116,7 +116,7 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
                 adminFees, vatRate, vatAmount, total, signatureData, contractDate: signedAt);
 
             contractData.IsAlreadySigned = false;
-            contractData.QrCodeBase64 = qrBase64;  // ← هنا
+            contractData.QrCodeBase64 = qrBase64; 
 
             // ── Generate PDF ──────────────────────────────────
             var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
