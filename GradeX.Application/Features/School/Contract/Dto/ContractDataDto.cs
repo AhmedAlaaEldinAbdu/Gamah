@@ -1,4 +1,6 @@
-﻿namespace GradeX.Application.Features.School.Contract.Dto
+﻿using System.Text.Json.Serialization;
+
+namespace GradeX.Application.Features.School.Contract.Dto
 {
     public class ContractDataDto
     {
@@ -31,6 +33,9 @@
         public PaymentDetailsAndDueDateDto PaymentDetailsAndDueDate { get; set; }
         public SignatureDto? Signature { get; set; }
         public bool IsAlreadySigned { get; set; }
+
+        [JsonIgnore]
+        public string? QrCodeBase64 { get; set; }
         public virtual ICollection<WithdrawalPeriodDto> WithdrawalPeriods { get; set; } = new HashSet<WithdrawalPeriodDto>();
     }
     public class ContractDataAcademicSubSystemDto

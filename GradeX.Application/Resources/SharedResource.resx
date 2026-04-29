@@ -1119,4 +1119,7 @@
   <data name="EnglishnamemustcontainonlyEnglishlettersandnumbers" xml:space="preserve">
     <value />
   </data>
+  <data name="CONTRACT_SIGNED_SUCCESSFULLY" xml:space="preserve">
+    <value />
+  </data>
 </root>

@@ -1119,4 +1119,7 @@
   <data name="EnglishnamemustcontainonlyEnglishlettersandnumbers" xml:space="preserve">
     <value>يجب أن يحتوي الاسم الإنجليزي على حروف وأرقام إنجليزية فقط.</value>
   </data>
+  <data name="CONTRACT_SIGNED_SUCCESSFULLY" xml:space="preserve">
+    <value>تم توقيع العقد بنجاح</value>
+  </data>
 </root>
