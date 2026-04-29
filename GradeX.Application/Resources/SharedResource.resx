@@ -1161,4 +1161,19 @@
   <data name="SCHOOL_CONTRACT_DATA_MISSING" xml:space="preserve">
     <value />
   </data>
+  <data name="CheckInTimeexceedsSQLtimelimit" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Delayexceedsschooldayduration" xml:space="preserve">
+    <value />
+  </data>
+  <data name="DelayTimeRequired" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NoScheduleForThisDay" xml:space="preserve">
+    <value />
+  </data>
+  <data name="AcademicCalendarNotFound" xml:space="preserve">
+    <value />
+  </data>
 </root>

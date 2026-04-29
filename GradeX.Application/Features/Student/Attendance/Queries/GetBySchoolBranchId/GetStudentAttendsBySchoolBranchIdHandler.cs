@@ -4,7 +4,7 @@ using GradeX.Application.Features.Student.Attendance.Dto;
 
 namespace GradeX.Application.Features.Student.Attendance.Queries.GetBySchoolBranchId
 {
-    public class GetStudentAttendsBySchoolBranchIdHandler(IUnitOfWork _unitOfWork) : IRequestHandler<GetStudentAttendsBySchoolBranchIdQuery, ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>>
+    public class GetStudentAttendsBySchoolBranchIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<GetStudentAttendsBySchoolBranchIdQuery, ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>>
     {
         public async Task<ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>> Handle(GetStudentAttendsBySchoolBranchIdQuery request, CancellationToken cancellationToken)
         {
@@ -48,7 +48,7 @@ namespace GradeX.Application.Features.Student.Attendance.Queries.GetBySchoolBran
 
 
             if (!list.Any())
-                return ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>.Success(null, "RETRIEVED_SUCCESSFULLY");
+                return ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]);
             var totalAttendance = list.Count(x => x.Status == (int)AttendanceStatus.Present);
             var totalAbsence = list.Count(x => x.Status == (int)AttendanceStatus.Absent);
             var totalDelay = list.Count(x => x.Status == (int)AttendanceStatus.Late);
@@ -82,7 +82,7 @@ namespace GradeX.Application.Features.Student.Attendance.Queries.GetBySchoolBran
                 AttendancePercentage = attendancePercentage
             };
 
-            return ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>.Success(response, "RETRIEVED_SUCCESSFULLY");
+            return ResponseResult<GetStudentAttendanceBySchoolBranchIdDto>.Success(response, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
     }
 }

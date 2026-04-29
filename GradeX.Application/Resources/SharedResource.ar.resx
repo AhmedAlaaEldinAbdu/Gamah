@@ -1161,4 +1161,20 @@
   <data name="SCHOOL_CONTRACT_DATA_MISSING" xml:space="preserve">
     <value>لم يتم إعداد بيانات عقد المدرسة بعد، يرجى التواصل مع إدارة المدرسة لإتمام الإعداد أولاً</value>
   </data>
+  <data name="CheckInTimeexceedsSQLtimelimit" xml:space="preserve">
+    <value>وقت الدخول أكبر من الحد المسموح في قاعدة البيانات أو إعداد النظام
+</value>
+  </data>
+  <data name="Delayexceedsschooldayduration" xml:space="preserve">
+    <value>التأخير أكبر من مدة اليوم الدراسي</value>
+  </data>
+  <data name="DelayTimeRequired" xml:space="preserve">
+    <value>وقت التأخير مطلوب</value>
+  </data>
+  <data name="NoScheduleForThisDay" xml:space="preserve">
+    <value>مفيش جدول لهذا اليوم</value>
+  </data>
+  <data name="AcademicCalendarNotFound" xml:space="preserve">
+    <value>التقويم الدراسي غير موجود</value>
+  </data>
 </root>

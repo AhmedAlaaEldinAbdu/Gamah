@@ -1,6 +1,6 @@
 ﻿namespace GradeX.Application.Features.Student.Attendance.Queries.GetStatusByStudentId
 {
-    public class GetAttendanceStatusByStudentIdHandler(IUnitOfWork _unitOfWork)
+    public class GetAttendanceStatusByStudentIdHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAttendanceStatusByStudentIdQuery, ResponseResult<GetAttendanceStatusByStudentIdResponse>>
     {
         public async Task<ResponseResult<GetAttendanceStatusByStudentIdResponse>> Handle(GetAttendanceStatusByStudentIdQuery request, CancellationToken cancellationToken)
@@ -9,7 +9,7 @@
                 .GetAllAsNoTracking(x => !x.IsDeleted && x.Id == request.dto.StudentId).FirstOrDefault();
             if(student == null)
             {
-                return ResponseResult<GetAttendanceStatusByStudentIdResponse>.Error("STUDENT_NOT_FOUND");
+                return ResponseResult<GetAttendanceStatusByStudentIdResponse>.Error(_localizer["STUDENT_NOT_FOUND"]);
             }
 
             var date = request.dto.Date ?? DateTime.Now;
@@ -27,7 +27,7 @@
                 if (attendace != null)
                     response.Status = attendace.Status;
             }
-            return ResponseResult<GetAttendanceStatusByStudentIdResponse>.Success(response ,"RETRIVED_SUCCESSFULLY");
+            return ResponseResult<GetAttendanceStatusByStudentIdResponse>.Success(response ,_localizer["RETRIVED_SUCCESSFULLY"]);
         }
     }
 }
