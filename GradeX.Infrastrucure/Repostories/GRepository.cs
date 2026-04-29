@@ -1,5 +1,4 @@
-﻿using GradeX.Domain.Entities.UserManagement;
-using GradeX.Infrastructure.Data;
+﻿using GradeX.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 using System.Linq.Expressions;
@@ -13,7 +12,7 @@ namespace GradeX.Infrastructure.Repostories
         protected readonly GradeXDbContext _dbContext;
 
         #endregion
-
+        
         #region Constructor(s)
         public GRepository(GradeXDbContext dbContext)
         {
@@ -28,10 +27,7 @@ namespace GradeX.Infrastructure.Repostories
         {
             return await _dbContext.Set<T>().FindAsync(id);
         }
-        public async Task<List<TValue>> GetListOfValuesAsync<TValue>(
-    Expression<Func<T, bool>> predicate,
-    Expression<Func<T, TValue>> selector,
-    bool isDistinct = false)
+        public async Task<List<TValue>> GetListOfValuesAsync<TValue>(Expression<Func<T, bool>> predicate,  Expression<Func<T, TValue>> selector, bool isDistinct = false)
         {
             var query = _dbContext.Set<T>()
                 .Where(predicate)
@@ -42,9 +38,7 @@ namespace GradeX.Infrastructure.Repostories
 
             return await query.ToListAsync();
         }
-        public async Task<TId?> GetSelrctorAsync<TId>(
-    Expression<Func<T, bool>> predicate,
-    Expression<Func<T, TId>> selector)
+        public async Task<TId?> GetSelrctorAsync<TId>(Expression<Func<T, bool>> predicate, Expression<Func<T, TId>> selector)
         {
             return await _dbContext.Set<T>()
                 .Where(predicate)
@@ -57,17 +51,13 @@ namespace GradeX.Infrastructure.Repostories
                 .Set<T>()
                 .CountAsync(predicate, cancellationToken);
         }
-        public async Task<int> UpdateAsync(
-    Expression<Func<T, bool>> predicate,
-    Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls)
+        public async Task<int> UpdateAsync(Expression<Func<T, bool>> predicate, Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls)
         {
             return await _dbContext.Set<T>()
                 .Where(predicate)
                 .ExecuteUpdateAsync(setPropertyCalls);
         }
-        public async Task<int> UpdateRangeAsync(
-    Expression<Func<T, bool>> predicate,
-    Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls)
+        public async Task<int> UpdateRangeAsync(Expression<Func<T, bool>> predicate, Expression<Func<SetPropertyCalls<T>, SetPropertyCalls<T>>> setPropertyCalls)
         {
             return await _dbContext.Set<T>()
                 .Where(predicate)
@@ -89,7 +79,6 @@ namespace GradeX.Infrastructure.Repostories
         {
             return await _dbContext.Set<T>().AnyAsync(predicate);
         }
-        // ✅ (Optional) check by Id directly
         public virtual async Task<bool> ExistsAsync(Guid id)
         {
             // this assumes your entity has a property named "Id"
@@ -188,56 +177,25 @@ namespace GradeX.Infrastructure.Repostories
         }
         public virtual IQueryable<T> GetAllAsNoTracking(Expression<Func<T, bool>> where, int pageNumber, int pageSize, ref PaginationResultDto responseDto, Expression<Func<T, object>> order, bool orderDesc)
         {
-            if (pageNumber <= 0)
-            {
-                pageNumber = 1;
-            }
+            if (pageNumber <= 0) pageNumber = 1;
+            if (pageSize <= 0) pageSize = 10;
 
-            if (pageSize <= 0)
-            {
-                pageSize = 10;
-            }
+            var data = _dbContext.Set<T>()
+                .AsNoTracking()
+                .Where(where);
 
-            int count = 0;
+            var count = data.Count(); 
 
-            if (orderDesc)
-            {
-                var data = _dbContext.Set<T>()
-                    .AsNoTracking()
-                    .Where(where)
-                    .OrderByDescending(order)
-                    .AsQueryable();
+            var items = orderDesc
+                ? data.OrderByDescending(order).Skip((pageNumber - 1) * pageSize).Take(pageSize)
+                : data.OrderBy(order).Skip((pageNumber - 1) * pageSize).Take(pageSize);
 
-                var items = data.Skip((pageNumber - 1) * pageSize).Take(pageSize).AsQueryable();
+            responseDto.PageIndex = pageNumber;
+            responseDto.PageSize = pageSize;
+            responseDto.TotalItems = count;
+            responseDto.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
 
-                count = data.Count();
-
-                responseDto.PageIndex = pageNumber;
-                responseDto.PageSize = pageSize;
-                responseDto.TotalItems = count;
-                responseDto.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
-
-                return items;
-            }
-            else
-            {
-                var data = _dbContext.Set<T>()
-                    .AsNoTracking()
-                    .Where(where)
-                    .OrderBy(order)
-                    .AsQueryable();
-
-                var items = data.Skip((pageNumber - 1) * pageSize).Take(pageSize).AsQueryable();
-
-                count = data.Count();
-
-                responseDto.PageIndex = pageNumber;
-                responseDto.PageSize = pageSize;
-                responseDto.TotalItems = count;
-                responseDto.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
-
-                return items;
-            }
+            return items.AsQueryable();
         }
         public virtual IQueryable<T> GetAllAsTracking(Expression<Func<T, bool>> where)
         {
@@ -266,27 +224,18 @@ namespace GradeX.Infrastructure.Repostories
 
             return items;
         }
-        public virtual IQueryable<T> GetAllAsTracking<TKey>(
-        Expression<Func<T, bool>> where,
-        int pageNumber,
-        int pageSize,
-        ref PaginationResultDto responseDto,
-        Expression<Func<T, TKey>>? orderBy = null,
-        bool descending = false)
+        public virtual IQueryable<T> GetAllAsTracking<TKey>(Expression<Func<T, bool>> where, int pageNumber, int pageSize, ref PaginationResultDto responseDto, Expression<Func<T, TKey>>? orderBy = null, bool descending = false)
         {
-            // ✅ تأكيد القيم الافتراضية للصفحات
             if (pageNumber <= 0)
                 pageNumber = 1;
 
             if (pageSize <= 0)
                 pageSize = 10;
 
-            // ✅ إنشاء الاستعلام الأساسي
             var query = _dbContext.Set<T>()
                 .Where(where)
                 .AsQueryable();
 
-            // ✅ الترتيب (لو اتبعت OrderBy)
             if (orderBy != null)
             {
                 query = descending
@@ -295,20 +244,16 @@ namespace GradeX.Infrastructure.Repostories
             }
             else
             {
-                // ترتيب افتراضي لتثبيت النتائج بين الصفحات
-                query = query.OrderBy(e => e.GetHashCode());
+                query = query.OrderBy(e => EF.Property<object>(e, "Id"));
             }
 
-            // ✅ حساب عدد العناصر الكلي
             var count = query.Count();
 
-            // ✅ تطبيق Pagination
             var items = query
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .AsQueryable();
 
-            // ✅ تعبئة بيانات الـ Pagination
             responseDto.PageIndex = pageNumber;
             responseDto.PageSize = pageSize;
             responseDto.TotalItems = count;
@@ -316,14 +261,7 @@ namespace GradeX.Infrastructure.Repostories
 
             return items;
         }
-
-        public virtual IQueryable<T> GetAll<TKey>(
-        Expression<Func<T, bool>> where,
-        int pageNumber,
-        int pageSize,
-        ref PaginationResultDto responseDto,
-        Expression<Func<T, TKey>>? orderBy = null,
-        bool descending = false)
+        public virtual IQueryable<T> GetAll<TKey>(Expression<Func<T, bool>> where, int pageNumber, int pageSize, ref PaginationResultDto responseDto, Expression<Func<T, TKey>>? orderBy = null, bool descending = false)
         {
             if (pageNumber <= 0)
                 pageNumber = 1;
@@ -335,7 +273,6 @@ namespace GradeX.Infrastructure.Repostories
                 .Where(where)
                 .AsQueryable();
 
-            // ✅ Apply ordering if provided
             if (orderBy != null)
             {
                 query = descending

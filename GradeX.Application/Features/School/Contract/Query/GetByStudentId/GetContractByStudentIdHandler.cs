@@ -44,6 +44,12 @@ public class GetContractByStudentIdHandler(
         if (data == null)
             return ResponseResult<ContractResultDto>.Error(_localizer["NOT_FOUND"]);
 
+        var contract = data.SchoolBranche.SchoolContracts.FirstOrDefault();
+
+        if (contract == null)
+            return ResponseResult<ContractResultDto>.Error(
+                _localizer["SCHOOL_CONTRACT_DATA_MISSING"]);
+
         // ── جيب بيانات الدولة ───────────────────────────
         var country = await _unitOfWork
             .LKRepository<GradeX.Domain.Entities.LookUps.LKCountries>()
@@ -69,7 +75,6 @@ public class GetContractByStudentIdHandler(
             .GetAllAsNoTracking(n => n.Id == data.Student.NationalityId)
             .FirstOrDefaultAsync(cancellationToken);
 
-        var contract = data.SchoolBranche.SchoolContracts.FirstOrDefault();
         var baseTotal = data.Total ?? 0;
         var adminFees = contract?.AdministrativeFees ?? 0;
         var vatRate = contract?.ValueAddedtax ?? 0;

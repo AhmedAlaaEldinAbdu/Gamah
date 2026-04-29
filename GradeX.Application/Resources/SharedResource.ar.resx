@@ -1021,10 +1021,10 @@
     <value>يجب أن يحتوي رقم الحساب على أرقام فقط (طولها من 6 إلى 20 رقمًا)</value>
   </data>
   <data name="InvalidEmailFormat" xml:space="preserve">
-    <value>تنسيق البريد الإلكتروني غير صالح</value>
+    <value>صيغة البريد الإلكتروني غير صحيحة</value>
   </data>
   <data name="PHONE_NUMBER_INVALID_FORMAT" xml:space="preserve">
-    <value>تنسيق رقم الهاتف غير صالح</value>
+    <value>صيغة رقم الهاتف غير صحيحة</value>
   </data>
   <data name="WebsiteMustStartWith(http:// or https://)" xml:space="preserve">
     <value>يجب أن يبدأ اسم الموقع الإلكتروني بـ http:// أو https://</value>
@@ -1121,5 +1121,44 @@
   </data>
   <data name="CONTRACT_SIGNED_SUCCESSFULLY" xml:space="preserve">
     <value>تم توقيع العقد بنجاح</value>
+  </data>
+  <data name="REPRESENTATIVE_NAME_REQUIRED" xml:space="preserve">
+    <value>اسم الممثل مطلوب</value>
+  </data>
+  <data name="REPRESENTATIVE_PPOSITION_REQUIRED" xml:space="preserve">
+    <value>صفة الممثل مطلوبة</value>
+  </data>
+  <data name="COMMERCIAL_REGISTER_REQUIRED" xml:space="preserve">
+    <value>السجل التجاري مطلوب</value>
+  </data>
+  <data name="NATIONAL_ADDRESS_REQUIRED" xml:space="preserve">
+    <value>العنوان الوطني مطلوب</value>
+  </data>
+  <data name="WITHDRAWAL_PERIODS_REQUIRED" xml:space="preserve">
+    <value>فترات العدول مطلوبة</value>
+  </data>
+  <data name="WITHDRAWAL_PERIOD_TEXT_REQUIRED" xml:space="preserve">
+    <value>نص فترة العدول مطلوب</value>
+  </data>
+  <data name="INVALID_DISCOUNT_PERCENTAGE" xml:space="preserve">
+    <value>نسبة الخصم يجب أن تكون بين 0 و 100</value>
+  </data>
+  <data name="INVALID_TOTAL_FEES" xml:space="preserve">
+    <value>إجمالي الرسوم يجب أن يكون أكبر من أو يساوي صفر</value>
+  </data>
+  <data name="CONTRACT_REQUIRED" xml:space="preserve">
+    <value>العقد مطلوب</value>
+  </data>
+  <data name="CONTRACT_NOT_FOUND" xml:space="preserve">
+    <value>العقد غير موجود</value>
+  </data>
+  <data name="WITHDRAWAL_PERIOD_REQUIRED" xml:space="preserve">
+    <value>فترة العدول مطلوبة</value>
+  </data>
+  <data name="WITHDRAWAL_PERIOD_NOT_FOUND" xml:space="preserve">
+    <value>فترة العدول غير موجودة</value>
+  </data>
+  <data name="SCHOOL_CONTRACT_DATA_MISSING" xml:space="preserve">
+    <value>لم يتم إعداد بيانات عقد المدرسة بعد، يرجى التواصل مع إدارة المدرسة لإتمام الإعداد أولاً</value>
   </data>
 </root>
