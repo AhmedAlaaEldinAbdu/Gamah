@@ -1161,4 +1161,19 @@
   <data name="SCHOOL_CONTRACT_DATA_MISSING" xml:space="preserve">
     <value>School contract data has not been set up yet, please contact the school administration to complete the setup first</value>
   </data>
+  <data name="CheckInTimeexceedsSQLtimelimit" xml:space="preserve">
+    <value>CheckIn Time exceeds SQL time limit</value>
+  </data>
+  <data name="Delayexceedsschooldayduration" xml:space="preserve">
+    <value>Delay exceeds school day duration</value>
+  </data>
+  <data name="DelayTimeRequired" xml:space="preserve">
+    <value>Delay Time Required</value>
+  </data>
+  <data name="NoScheduleForThisDay" xml:space="preserve">
+    <value>No Schedule For This Day</value>
+  </data>
+  <data name="AcademicCalendarNotFound" xml:space="preserve">
+    <value>Academic Calendar Not Found</value>
+  </data>
 </root>
