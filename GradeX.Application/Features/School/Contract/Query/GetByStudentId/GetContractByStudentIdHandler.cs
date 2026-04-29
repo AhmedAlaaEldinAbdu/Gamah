@@ -103,7 +103,7 @@ public class GetContractByStudentIdHandler(
                 signatureData,
                 contractDate: data.SignedAt.Value);
 
-            signedContractData.IsAlreadySigned = false;
+            signedContractData.IsAlreadySigned = true;
             signedContractData.QrCodeBase64 = qrBase64;  
 
             var signedPdfPath = await _pdfService.GenerateContractPdfAsync(signedContractData);
