@@ -2,7 +2,7 @@
 
 namespace GradeX.Application.Features.Student.Attendance.Command.CreateList
 {
-    public class CreateStudentAttendanceListHandler(IUnitOfWork _unitOfWork) : IRequestHandler<CreateStudentAttendanceListCommand, ResponseResult<CreateStudentAttendanceListResponse>>
+    public class CreateStudentAttendanceListHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) : IRequestHandler<CreateStudentAttendanceListCommand, ResponseResult<CreateStudentAttendanceListResponse>>
     {
         public async Task<ResponseResult<CreateStudentAttendanceListResponse>> Handle(CreateStudentAttendanceListCommand request, CancellationToken cancellationToken)
         {
@@ -14,7 +14,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.CreateList
 
                 if(student == null)
                 {
-                    return ResponseResult<CreateStudentAttendanceListResponse>.Error($"SrudentNotFound{item.StudentId}");
+                    return ResponseResult<CreateStudentAttendanceListResponse>.Error(_localizer[$"SrudentNotFound{item.StudentId}"]);
                 }
                 var attend =  new Domain.Entities.Attendance.Attendance()
                 {
@@ -48,7 +48,7 @@ namespace GradeX.Application.Features.Student.Attendance.Command.CreateList
                 await _unitOfWork.CommitAsync();
             }
 
-            return ResponseResult<CreateStudentAttendanceListResponse>.Success(new CreateStudentAttendanceListResponse() , "ADDED_SUCCESSFULY");
+            return ResponseResult<CreateStudentAttendanceListResponse>.Success(new CreateStudentAttendanceListResponse() , _localizer["ADDED_SUCCESSFULY"]);
         }
     }
 }
