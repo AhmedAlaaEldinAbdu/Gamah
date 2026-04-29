@@ -1122,4 +1122,43 @@
   <data name="CONTRACT_SIGNED_SUCCESSFULLY" xml:space="preserve">
     <value />
   </data>
+  <data name="REPRESENTATIVE_NAME_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="REPRESENTATIVE_PPOSITION_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="COMMERCIAL_REGISTER_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NATIONAL_ADDRESS_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="WITHDRAWAL_PERIODS_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="WITHDRAWAL_PERIOD_TEXT_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="INVALID_DISCOUNT_PERCENTAGE" xml:space="preserve">
+    <value />
+  </data>
+  <data name="INVALID_TOTAL_FEES" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CONTRACT_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="CONTRACT_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="WITHDRAWAL_PERIOD_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="WITHDRAWAL_PERIOD_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SCHOOL_CONTRACT_DATA_MISSING" xml:space="preserve">
+    <value />
+  </data>
 </root>
