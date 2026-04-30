@@ -1,7 +1,7 @@
 ﻿namespace GradeX.Application.Features.Classrooms.Queries.GetAll
 {
     public class GetAllClassroomHandler(
-        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer) 
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer)
         : IRequestHandler<GetAllClassroomsQuery, ResponseResult<GetAllClassroomDto>>
     {
         public async Task<ResponseResult<GetAllClassroomDto>> Handle(GetAllClassroomsQuery request, CancellationToken cancellationToken)
@@ -13,7 +13,7 @@
                 .GetAllAsTracking(x =>
                 (string.IsNullOrEmpty(request.Name) || x.Name.Contains(request.Name)) &&
                 (!request.AcademicSystemId.HasValue || x.AcademicSystemId == request.AcademicSystemId.Value) &&
-                ( x.SchoolBrancheId == request.SchoolBranchId) &&
+                (x.SchoolBrancheId == request.SchoolBranchId) &&
                 (!request.GradeId.HasValue || x.GradeId == request.GradeId.Value), request.PageIndex, request.PageSize, ref pagination)
                       .Select(x => new ClassroomDto
                       {
@@ -35,27 +35,10 @@
                       })
                         .ToList();
 
-            //if (!items.Any())
-            //    return ResponseResult<GetAllClassroomDto>.Error(_localizer["NOT_FOUND"]);
-            var studentCounts = _unitOfWork.Repository<Domain.Entities.Students.Student>()
-                .GetAllAsNoTracking(x => x.SchoolBrancheId == request.SchoolBranchId)
-                .GroupBy(x => x.ClassroomId)
-                .Select(g => new
-                {
-                    ClassroomId = g.Key,
-                    Count = g.Count()
-                })
-                .ToDictionary(x => x.ClassroomId, x => x.Count);
-            foreach (var item in items)
-            {
-                var students = studentCounts.ContainsKey(item.Id)
-                    ? studentCounts[item.Id]
-                    : 0;
+            if (!items.Any())
+                return ResponseResult<GetAllClassroomDto>.Error(_localizer["NOT_FOUND"]);
 
-                item.Percentage = item.StudentNumber > 0
-                    ? ((decimal)students / item.StudentNumber) * 100
-                    : 0;
-            }
+
             var response = new GetAllClassroomDto
             {
                 ClassroomDto = items,
