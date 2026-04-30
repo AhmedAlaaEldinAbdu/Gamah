@@ -18,6 +18,7 @@ public class ClassroomDto
     public string? ImagePath { get; set; }
 
     public DateTime CreationDate { get; set; }
+    public decimal? Percentage { get; set; }
 
 }
 
