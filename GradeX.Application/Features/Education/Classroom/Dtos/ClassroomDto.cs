@@ -9,15 +9,12 @@ public class ClassroomDto
     public string? NameEn { get; set; }
     public string? Alias { get; set; }
     public string? AliasEn { get; set; }
-    public int StudentPercentage { get; set; } = 0;
     public int StudentNumber { get; set; }
     public string? Note { get; set; }
     public string? NoteEn { get; set; }
     public string? ImagePath { get; set; }
-
     public DateTime CreationDate { get; set; }
-    public decimal? Percentage { get; set; }
-
+    public int StudentPercentage { get; set; } = 0;
 }
 
 
