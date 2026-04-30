@@ -19,6 +19,8 @@ public class ApplicationUser : IdentityUser
     public virtual Region? Region { get; set; }
     public Guid? CityId { get; set; }
     public virtual City? City { get; set; }
+    public Guid? LKAttachmentId { get; set; }
+    public virtual LKAttachment? LKAttachment { get; set; }
 
     public string? DistrictName { get; set; } 
     public string? StreetName { get; set; }  

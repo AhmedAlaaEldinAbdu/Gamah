@@ -35,8 +35,6 @@
   <ItemGroup>
     <Folder Include="wwwroot\PdfFolder\" />
     <Folder Include="wwwroot\logs\" />
-    <Folder Include="wwwroot\Uploads\" />
-    <Folder Include="wwwroot\Uploads\" />
   </ItemGroup>
 
   <ItemGroup>

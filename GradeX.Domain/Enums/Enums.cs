@@ -99,6 +99,8 @@ public enum UserType
     Admin = 1,
     Teacher = 2,
     Parent = 3,
+    SchoolAdmin=4,
+    SchoolOwner = 5,
 
 }
 public enum NoteType
@@ -380,12 +382,7 @@ public enum OfferApplyOn
     Both = 3
 }
 
-public enum Role
-{
-    SchoolAdmin = 1,
-    SchoolOwner = 2,
-    Parent = 3
-}
+
 public enum OfferField
 {
     // ===============================

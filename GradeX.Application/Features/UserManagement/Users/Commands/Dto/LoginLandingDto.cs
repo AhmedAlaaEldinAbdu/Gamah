@@ -2,6 +2,9 @@
 {
     public class LoginLandingDto
     {
-        public string Token { get; set; }   
+        public string Token { get; set; }
+        public Guid? AttachmentId { get; set; }
+        public string? Url { get; set; }
+
     }
 }

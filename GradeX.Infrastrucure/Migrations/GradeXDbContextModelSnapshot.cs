@@ -1143,6 +1143,43 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("LKApplicationFeatures", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Background")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Url");
+
+                    b.ToTable("LKAttachments", (string)null);
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKCountries", b =>
                 {
                     b.Property<Guid>("Id")
@@ -4448,6 +4485,39 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("TuitionFeesServices", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.SchoolOwners.SchoolOwner", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("SchoolOwners", (string)null);
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Students.Student", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6138,6 +6208,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<Guid?>("LKAttachmentId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("LKCountryId")
                         .HasColumnType("uniqueidentifier");
 
@@ -6208,6 +6281,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CityId");
+
+                    b.HasIndex("LKAttachmentId");
 
                     b.HasIndex("LKCountryId");
 
@@ -7984,6 +8059,17 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("TuitionFees");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.SchoolOwners.SchoolOwner", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.UserManagement.ApplicationUser", "User")
+                        .WithOne()
+                        .HasForeignKey("GradeX.Domain.Entities.SchoolOwners.SchoolOwner", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Students.Student", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Education.Classroom", "Classroom")
@@ -8667,6 +8753,11 @@ namespace GradeX.Infrastructure.Migrations
                         .WithMany("Users")
                         .HasForeignKey("CityId");
 
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKAttachment", "LKAttachment")
+                        .WithMany("ApplicationUsers")
+                        .HasForeignKey("LKAttachmentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "lKCountries")
                         .WithMany("Users")
                         .HasForeignKey("LKCountryId")
@@ -8683,6 +8774,8 @@ namespace GradeX.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("City");
+
+                    b.Navigation("LKAttachment");
 
                     b.Navigation("Region");
 
@@ -8933,6 +9026,11 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKApplicationFeatures", b =>
                 {
                     b.Navigation("SchoolApplicationFeatures");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKAttachment", b =>
+                {
+                    b.Navigation("ApplicationUsers");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.LookUps.LKCountries", b =>

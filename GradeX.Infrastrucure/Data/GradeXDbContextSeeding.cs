@@ -22,6 +22,7 @@ public class GradeXDbContextSeeding
             await SeedAcademicSystemsAsync(_GradeXDbContext);
             await SeedApplicationFeatures(_GradeXDbContext);
             await SeedFacalities(_GradeXDbContext);
+            await SeedLKAttachment(_GradeXDbContext);
             await SeedSchoolStages(_GradeXDbContext);
             await SeedLanguages(_GradeXDbContext);
             await SeedLanguageLevels(_GradeXDbContext);
@@ -168,6 +169,37 @@ public class GradeXDbContextSeeding
                 await _GradeXDbContext.Database.CloseConnectionAsync();
             }
             
+        }
+    }
+
+    private static async Task SeedLKAttachment(GradeXDbContext _GradeXDbContext)
+    {
+        string LKAttachmentsDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "LKAttachmentSeedData.json")
+        );
+
+        var LKAttachments = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKAttachment>>(LKAttachmentsDataAsJson);
+        if (LKAttachments != null && LKAttachments.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                if (!_GradeXDbContext.LKAttachments.Any())
+                {
+                    _GradeXDbContext.AddRange(LKAttachments);
+                    await _GradeXDbContext.SaveChangesAsync();
+                }
+
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+
         }
     }
     private static async Task SeedSchoolStages(GradeXDbContext _GradeXDbContext)

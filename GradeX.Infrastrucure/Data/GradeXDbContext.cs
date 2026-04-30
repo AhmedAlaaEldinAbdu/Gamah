@@ -13,6 +13,7 @@ using GradeX.Domain.Entities.School.Contracts;
 using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
+using GradeX.Domain.Entities.SchoolOwners;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
 using GradeX.Infrastructure.Data.Configurations.Education;
@@ -217,6 +218,9 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
 
 
     #endregion
+
+    public DbSet<LKAttachment> LKAttachments { get; set; }
+    public DbSet<SchoolOwner> SchoolOwners { get; set; }
 
     public DbSet<SystemSetting> SystemSettings { get; set; }
     public DbSet<RegistrationAdvertisement> RegistrationAdvertisements { get; set; }

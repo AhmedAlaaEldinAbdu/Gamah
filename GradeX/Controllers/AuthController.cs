@@ -1,4 +1,6 @@
 ﻿using GradeX.Api.Controllers;
+using GradeX.Application.Features.Parent.Command.ConfiremOtp;
+using GradeX.Application.Features.UserManagement.Users.Commands.CreateSchoolOwner;
 using GradeX.Application.Features.UserManagement.Users.EventHandlers.ChangePassword;
 using GradeX.Application.Features.UserManagement.Users.EventHandlers.Login;
 using GradeX.Application.Features.UserManagement.Users.EventHandlers.Logout;
@@ -31,6 +33,24 @@ namespace GradeX.Controllers
 
             return Ok(result);
         }
+        [AllowAnonymous]
+
+        [HttpPost("LoginLanding")]
+        public async Task<IActionResult> LoginLanding(LoginLandingCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+        [AllowAnonymous]
+
+        [HttpPost("CreateSchoolOwner")]
+        public async Task<IActionResult> CreateSchoolOwner(CreateSchoolOwnerCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+
         [HttpPost("Logout")]
         public async Task<IActionResult> Logout()
         {
