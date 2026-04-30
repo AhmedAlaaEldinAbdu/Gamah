@@ -1,7 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Http;
-
-namespace GradeX.Application.Features.TaskCorrections.Commands.Create
+﻿namespace GradeX.Application.Features.TaskCorrections.Commands.Create
 {
     public class CreateTaskCorrectionTeacherCommand : IRequest<TeacherResponseResult<TaskCorrectionDto>>
     {

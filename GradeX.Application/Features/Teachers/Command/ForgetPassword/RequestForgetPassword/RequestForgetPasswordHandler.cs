@@ -1,7 +1,5 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword;
-using GradeX.Application.Helpers;
-using Microsoft.Extensions.Localization;
 
 public class RequestForgetPasswordHandler(
     IOTPService _oTPService,

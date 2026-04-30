@@ -1,17 +1,12 @@
 ﻿using Ardalis.Result;
-using GradeX.Domain.Entities.UserManagement;
-using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
-using System.Security.Claims;
 
 namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.ChangePassword
 {
     public class ChangePasswordCommand : IRequest<Result<string>>
     {
-
         public string? CurrentPassword { get; set; }
-
         public string NewPassword { get; set; } = null!;
         public string ConfirmPassword { get; set; } = null!;
 

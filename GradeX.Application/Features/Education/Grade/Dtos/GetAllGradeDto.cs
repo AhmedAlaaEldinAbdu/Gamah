@@ -8,7 +8,7 @@
         
         public int? age { get; set; }
         public int classroomCount { get; set; }
-
+        public int ClassroomPrecentage { get; set; } = 0;
         public DateTime CreatedDate { get; set; }
         public Guid? LKSchoolStageId { get; set; }
         public string? LKSchoolStageNameAr { get; set; }

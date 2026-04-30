@@ -1,8 +1,9 @@
 ﻿using GradeX.Application.Features.Teachers.Command.ForgetPassword.ResetPassword;
+using GradeX.Application.Features.UserManagement.Users.EventHandlers.ForgetPassword.ResetPassword;
 
 namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.RequestForgetPassword
 {
-    public class RequestForgetPasswordValidation : AbstractValidator<ResetPasswordTeacherCommand>
+    public class RequestForgetPasswordValidation : AbstractValidator<ResetPasswordLandingCommand>
     {
         public RequestForgetPasswordValidation()
         {

@@ -1,7 +1,5 @@
 ﻿using GradeX.Application.Common.Response.Exceptions;
 using GradeX.Application.Helpers.Dto;
-using GradeX.Application.Helpers.Interface;
-using Microsoft.Extensions.Localization;
 
 namespace GradeX.Application.Features.Teachers.Command.ForgetPassword.VerifyForgetPassword
 {

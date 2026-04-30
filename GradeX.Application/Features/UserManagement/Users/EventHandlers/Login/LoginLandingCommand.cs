@@ -1,7 +1,6 @@
 ﻿using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
 using GradeX.Application.Helpers.Dto;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Options;
 
 namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.Login
 {
@@ -37,7 +36,7 @@ namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.Login
                 PhoneNumber = request.PhoneNumber,
                 Password = request.Password,
                 CountryCode = request.CountryCode,
-                UserType=request.UserType,
+                UserType = request.UserType,
             });
 
             if (!result.IsSuccess)
@@ -72,7 +71,7 @@ namespace GradeX.Application.Features.UserManagement.Users.EventHandlers.Login
             {
                 Token = result.Value.Token,
                 AttachmentId = user?.LKAttachmentId,
-                Url = _urlHelperService.ToFullUrl(user?.LKAttachment?.Url ?? null) ,
+                Url = _urlHelperService.ToFullUrl(user?.LKAttachment?.Url ?? null),
             };
 
             return ResponseResult<LoginLandingDto>.Success(response, "Login successfully");
