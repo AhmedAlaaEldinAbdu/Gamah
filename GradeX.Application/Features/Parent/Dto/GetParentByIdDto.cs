@@ -1,17 +1,11 @@
-﻿using GradeX.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GradeX.Application.Features.Parent.Dto
+﻿namespace GradeX.Application.Features.Parent.Dto
 {
     public class GetParentByIdDto
     {
         public string Id { get; set; }
         public Guid? ParentId { get; set; }
         public string FullName { get; set; }
+        public string? NationalId { get; set; }  
         public Guid LKCountryId { get; set; }
         public string CountryName { get; set; }
         public AppLanguage appLanguage { get; set; }
@@ -29,7 +23,7 @@ namespace GradeX.Application.Features.Parent.Dto
         public double? Latitude { get; set; }
         public double? Longitude { get; set; }
         public string? LocationUrl { get; set; }
-        public string? Token {  get; set; }
+        public string? Token { get; set; }
 
         public bool PhoneNumberConfirmed { get; set; }
         public RelationshipType? RelationshipType { get; set; }

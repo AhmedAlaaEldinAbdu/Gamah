@@ -12,10 +12,10 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Dto
         public int? WeeksCount { get; set; }
         public int? LessonDuration { get; set; }
 
-        public  List<CreateAcademicDayScheduleDto> DaySchedules { get; set; }   // الايام الدراسيه
+        public List<CreateAcademicDayScheduleDto> DaySchedules { get; set; } = new();  // الايام الدراسيه
 
-        public  List<CreateAcademicTimePeriodDto> Breaks { get; set; }  // الراحه
-        public  List<CreateAcademicTimePeriodDto> Assemblies { get; set; }  // الطابور
-        public  List<CreateAcademicTimePeriodDto> Breakfasts { get; set; } // الفطار
+        public  List<CreateAcademicTimePeriodDto> Breaks { get; set; } = new(); // الراحه
+        public  List<CreateAcademicTimePeriodDto> Assemblies { get; set; } = new();  // الطابور
+        public  List<CreateAcademicTimePeriodDto> Breakfasts { get; set; } = new();// الفطار
     }
 }

@@ -13,31 +13,22 @@ namespace GradeX.Application.Features.School.Contract.Query.GetAll
             {
                 var pagination = new PaginationResultDto();
 
-                var items = await _unitOfWork.Repository<GradeX.Domain.Entities.Students.StudentApplication>()
-                .GetAll(
-                    where: s =>
-                        s.SchoolBrancheId == request.SchoolBranchId &&
-                        s.IsSigned == true,
-                    pageNumber: request.PageNumber,
-                    pageSize: request.PageSize,
-                    responseDto: ref pagination,
-                    orderBy: x => x.SignedAt,
-                    descending: true)
-                .Select(data => new ContractItemDto
-                {
-                    StudentName = string.Join(" ", new[]
+                var items = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
+                    .GetAllAsNoTracking(
+                        where: s => s.SchoolBrancheId == request.SchoolBranchId && s.IsSigned == true,
+                        pageNumber: request.PageNumber,
+                        pageSize: request.PageSize,
+                        responseDto: ref pagination,
+                        order: x => x.SignedAt!,
+                        orderDesc: true)
+                    .Select(data => new ContractItemDto
                     {
-                    data.Student.FirstName,
-                    data.Student.SecondName,
-                    data.Student.ThirdName,
-                    data.Student.FourthName
-                    }.Where(n => !string.IsNullOrWhiteSpace(n))),
-
-                    ContractNumber = data.ContractNumber ?? "",
-                    SignedAt = data.SignedAt!.Value,
-                    PdfUrl = data.ContractPdfUrl ?? ""
-                })
-                .ToListAsync(cancellationToken);
+                        StudentName = $"{data.Student.FirstName} {data.Student.SecondName} {data.Student.ThirdName} {data.Student.FourthName}".Trim(),
+                        ContractNumber = data.ContractNumber ?? "",
+                        SignedAt = data.SignedAt!.Value,
+                        PdfUrl = data.ContractPdfUrl ?? ""
+                    })
+                    .ToListAsync(cancellationToken);
 
                 if (!items.Any())
                     return ResponseResult<ContractListItemDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]);

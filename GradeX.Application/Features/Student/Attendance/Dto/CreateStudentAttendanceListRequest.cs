@@ -11,5 +11,6 @@ namespace GradeX.Application.Features.Student.Attendance.Dto
 
         // ⭐ وقت التأخير
         public TimeSpan? DelayTime { get; set; }
+
     }
 }
