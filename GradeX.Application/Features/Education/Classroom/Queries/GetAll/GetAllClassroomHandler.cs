@@ -34,10 +34,27 @@
                       })
                         .ToList();
 
-            if (!items.Any())
-                return ResponseResult<GetAllClassroomDto>.Error(_localizer["NOT_FOUND"]);
+            //if (!items.Any())
+            //    return ResponseResult<GetAllClassroomDto>.Error(_localizer["NOT_FOUND"]);
+            var studentCounts = _unitOfWork.Repository<Domain.Entities.Students.Student>()
+                .GetAllAsNoTracking(x => x.SchoolBrancheId == request.SchoolBranchId)
+                .GroupBy(x => x.ClassroomId)
+                .Select(g => new
+                {
+                    ClassroomId = g.Key,
+                    Count = g.Count()
+                })
+                .ToDictionary(x => x.ClassroomId, x => x.Count);
+            foreach (var item in items)
+            {
+                var students = studentCounts.ContainsKey(item.Id)
+                    ? studentCounts[item.Id]
+                    : 0;
 
-
+                item.Percentage = item.StudentNumber > 0
+                    ? ((decimal)students / item.StudentNumber) * 100
+                    : 0;
+            }
             var response = new GetAllClassroomDto
             {
                 ClassroomDto = items,
