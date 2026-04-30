@@ -29,6 +29,9 @@ namespace Services.SharedServices.Auth
             if (user == null)
                 return Result.Error("PHONE_NUMBER_NOT_REGISTER");
 
+            if (dto.Role != null && !await _userManager.IsInRoleAsync(user, dto.Role.Value.ToString()))
+                return Result.Error("ROLE_NOT_MATCHED");
+
 
             var valid = await _userManager.CheckPasswordAsync(user, dto.Password);
             if (!valid)

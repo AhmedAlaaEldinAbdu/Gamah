@@ -380,6 +380,12 @@ public enum OfferApplyOn
     Both = 3
 }
 
+public enum Role
+{
+    SchoolAdmin = 1,
+    SchoolOwner = 2,
+    Parent = 3
+}
 public enum OfferField
 {
     // ===============================
