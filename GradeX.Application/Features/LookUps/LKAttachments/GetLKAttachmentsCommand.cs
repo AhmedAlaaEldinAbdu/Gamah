@@ -1,6 +1,7 @@
 ﻿using Ardalis.Result;
 using GradeX.Application.Features.UserManagement.Users.Commands.CreateSchoolOwner;
 using GradeX.Application.Features.UserManagement.Users.Commands.Dto;
+using static GradeX.Domain.Constants.PermissionConstants;
 
 namespace GradeX.Application.Features.LookUps.LKAttachments
 {
@@ -35,7 +36,7 @@ namespace GradeX.Application.Features.LookUps.LKAttachments
                 .Select(x=> new LKAttachmentDto
                 {
                     Id = x.Id,
-                    Url =  x.Url
+                    Url = _urlHelperService.ToFullUrl(x.Url ?? null)
                 }).ToListAsync(cancellationToken);
             
 
