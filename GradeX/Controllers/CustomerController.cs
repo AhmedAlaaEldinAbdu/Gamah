@@ -1,11 +1,8 @@
-
-using GradeX.Api.Controllers;
 using GradeX.Application.Features.Customers.Commands.Create;
 using GradeX.Application.Features.Customers.Commands.Delete;
 using GradeX.Application.Features.Customers.Commands.Update;
 using GradeX.Application.Features.Customers.Queries.GetAll;
 using GradeX.Application.Features.Customers.Queries.GetById;
-using Microsoft.AspNetCore.Mvc;
 
 
 public class CustomerController : BaseController

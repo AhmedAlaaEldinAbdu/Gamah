@@ -22,6 +22,7 @@
                           NameEn = x.NameEn,
                           AcademicSystemId = x.AcademicSystemId,
                           AcademicSystemName = x.AcademicSystem.NameAr,
+                          StudentPercentage = x.Students.Any() ? (int)((double)x.Students.Count / x.StudentNumber * 100) : 0,
                           Alias = x.Alias,
                           AliasEn = x.AliasEn,
                           CreationDate = x.Created,

@@ -1,5 +1,4 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Student.Attendance.Command.Create;
+﻿using GradeX.Application.Features.Student.Attendance.Command.Create;
 using GradeX.Application.Features.Student.Attendance.Command.CreateList;
 using GradeX.Application.Features.Student.Attendance.Command.CreateListMobile;
 using GradeX.Application.Features.Student.Attendance.Command.Edit;
@@ -10,12 +9,10 @@ using GradeX.Application.Features.Student.Attendance.Queries.GetAllByClassRoomId
 using GradeX.Application.Features.Student.Attendance.Queries.GetById;
 using GradeX.Application.Features.Student.Attendance.Queries.GetBySchoolBranchId;
 using GradeX.Application.Features.Student.Attendance.Queries.GetStatusByStudentId;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Students
 {
-   
+
     public class StudentAttendanceController : BaseController
     {
         [HttpPost]
@@ -78,13 +75,13 @@ namespace GradeX.Controllers.Students
 
 
         [HttpGet("Status/{studentId:guid}")]
-        public async Task<IActionResult> GetAttendanceStatus(Guid studentId , DateTime? date = null)
+        public async Task<IActionResult> GetAttendanceStatus(Guid studentId, DateTime? date = null)
         {
-            var result = await _mediator.Send(new GetAttendanceStatusByStudentIdQuery(new GetAttendanceStatusByStudentIdRequest() { StudentId = studentId , Date = date}));
+            var result = await _mediator.Send(new GetAttendanceStatusByStudentIdQuery(new GetAttendanceStatusByStudentIdRequest() { StudentId = studentId, Date = date }));
             return Ok(result.Data);
         }
         [HttpGet("by-classRoom/{schoolBrancheId:guid}/{classRoomId:guid}")]
-        public async Task<IActionResult> GetAttendanceByclassRoom(Guid schoolBrancheId , Guid classRoomId, [FromQuery] GetAllAttendanceByClassRoomIdRequest request)
+        public async Task<IActionResult> GetAttendanceByclassRoom(Guid schoolBrancheId, Guid classRoomId, [FromQuery] GetAllAttendanceByClassRoomIdRequest request)
         {
             var result = await _mediator.Send(new GetAllAttendanceByClassRoomIdQuery(classRoomId, schoolBrancheId, request));
             return Ok(result.Data);

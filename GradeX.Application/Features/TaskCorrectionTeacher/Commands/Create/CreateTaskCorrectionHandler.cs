@@ -1,7 +1,6 @@
 ﻿using GradeX.Application.Features.TaskCorrections.Queries.GetById;
 
 namespace GradeX.Application.Features.TaskCorrections.Commands.Create
-
 {
     public class CreateTaskCorrectionTeacherHandler(
         IUploadService _uploadService, IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)

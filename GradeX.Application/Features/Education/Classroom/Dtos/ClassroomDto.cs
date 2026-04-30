@@ -1,4 +1,3 @@
-
 public class ClassroomDto
 {
     public Guid Id { get; set; }
@@ -8,10 +7,9 @@ public class ClassroomDto
     public string GradeName { get; set; }
     public string Name { get; set; }
     public string? NameEn { get; set; }
-
     public string? Alias { get; set; }
     public string? AliasEn { get; set; }
-
+    public int StudentPercentage { get; set; } = 0;
     public int StudentNumber { get; set; }
     public string? Note { get; set; }
     public string? NoteEn { get; set; }
