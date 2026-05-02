@@ -76,7 +76,8 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
             var books = await _unitOfWork
                     .Repository<Domain.Entities.Books.Book>()
                     .GetAllAsNoTracking(x =>
-                        (x.TotalQuantity - x.SoldQuantity) > 0 &&
+                     x.SchoolBranchesId == request.Dto.SchoolBrancheId &&
+                      //  (x.TotalQuantity - x.SoldQuantity) > 0 &&
                         tuitionFeesList.Select(t => t.GradeId).Contains(x.BookGrade.GradeId)
                     )
                     .Select(x => new
@@ -88,7 +89,8 @@ namespace GradeX.Application.Features.School.TuitionFees.Queries.GetGradesWithTu
                             Code = x.Code,
                             FileName = x.FileName,
                             FilePath = x.FilePath,
-                            Price = x.Price
+                            Price = x.Price,
+                            Status = x.Status,
                         }
                     })
                     .ToListAsync(cancellationToken);
