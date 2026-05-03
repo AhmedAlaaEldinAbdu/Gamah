@@ -12,6 +12,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Query.GetAll
             var pagination = new PaginationResultDto();
             var list = _unitOfWork.Repository<Domain.Entities.School.AcademicCalendar>().GetAllAsNoTracking(x => 
                     x.SchoolBrancheId == request.SchoolBranchId 
+                    &&(request.Request.GradeId == null || x.GradeId == request.Request.GradeId)
                     &&(request.Request.StartDate == null || x.StudyStartDate.Date == request.Request.StartDate.Value.Date)
                     &&(request.Request.EndDate == null || x.StudyEndDate.Date == request.Request.EndDate.Value.Date)
                     &&(string.IsNullOrEmpty(request.Request.Search)  || x.Grade.NameAr.Contains(request.Request.Search) || x.Grade.NameEn.Contains(request.Request.Search))
