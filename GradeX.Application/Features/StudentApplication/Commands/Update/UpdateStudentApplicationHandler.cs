@@ -2,7 +2,10 @@
 
 namespace GradeX.Application.Features.StudentApplications.Commands.Update
 {
-    public class UpdateStudentApplicationHandler(IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator) : IRequestHandler<UpdateStudentApplicationCommand, ResponseResult<StudentApplicationDto>>
+    public class UpdateStudentApplicationHandler(
+        IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, 
+        IMediator _mediator, IUploadService _uploadService)
+        : IRequestHandler<UpdateStudentApplicationCommand, ResponseResult<StudentApplicationDto>>
     {
         public async Task<ResponseResult<StudentApplicationDto>> Handle(UpdateStudentApplicationCommand request, CancellationToken cancellationToken)
         {
@@ -19,10 +22,34 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             entity.Total = request.Dto.Total;
             entity.Status = request.Status;
 
-           await _unitOfWork.Repository<StudentApplicationPaidService>()
-                              .DeleteRangeAsync(entity.StudentAspplicationPaidService);
+            if (request.Dto.StudentPhoto != null)
+                entity.StudentPhotoPath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.StudentPhoto, "StudentApplication/Images");
 
-          await  _unitOfWork.Repository<StudentApplicationOffer>()
+            if (request.Dto.EducationalCustody != null)
+                entity.EducationalCustodyPath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.EducationalCustody, "StudentApplication/Files");
+
+            if (request.Dto.GuardianIdentity != null)
+                entity.GuardianIdentityPath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.GuardianIdentity, "StudentApplication/Files");
+
+            if (request.Dto.VaccinationCertificate != null)
+                entity.VaccinationCertificatePath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.VaccinationCertificate, "StudentApplication/Files");
+
+            if (request.Dto.LastEducationCertificate != null)
+                entity.LastEducationCertificatePath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.LastEducationCertificate, "StudentApplication/Files");
+
+            if (request.Dto.FamilyCardPath != null)
+                entity.FamilyCardPath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.FamilyCardPath, "StudentApplication/Files");
+            
+            await _unitOfWork.Repository<StudentApplicationPaidService>()
+                              .DeleteRangeAsync(entity.StudentAspplicationPaidService);
+            
+            await  _unitOfWork.Repository<StudentApplicationOffer>()
                 .DeleteRangeAsync(entity.StudentApplicationOffers);
 
             entity.StudentAspplicationPaidService =
@@ -45,7 +72,6 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             {
                 entity.Status = StudentApplicationStatus.Edited;
             }
-
 
             await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().UpdateAsync(entity);
             await _unitOfWork.SaveChangesAsync();

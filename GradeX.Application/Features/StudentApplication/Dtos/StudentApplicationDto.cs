@@ -32,24 +32,20 @@ public class StudentApplicationDto
     public string? GuardianIdentityPath { get; set; }
     public string? VaccinationCertificatePath { get; set; }
     public string? LastEducationCertificatePath { get; set; }
+    public string? FamilyCardPath { get; set; } //كارت العائلة للمواطنين فقط
     public string? EditRequest {  get; set; }
     public DateTime CreatedDate { get; set; }
     public Guid? NationalityId { get; set; }
     public string? NationalityName { get; set; }
     public Guid? Classroomid { get; set; }
     public StudentApplicationInterviewDto InterviewDto { get; set; }
-
-
     public StudentParentDto ParentInfo { get; set; }
-
-
 }
 public class StudentApplicationInterviewDto
 {
     public DateTime? InterviewDate { get; set; }
     public DateTime? StartTime { get; set; }
     public DateTime? EndTime { get; set; }
-
 }
 public class StudentParentDto
 {
@@ -60,32 +56,24 @@ public class StudentParentDto
     public string? LKCountryName { get; set; }
     public Guid? CityId { get; set; }
     public string? CityName { get; set; }
-
     public string? DistrictName { get; set; }
     public string? StreetName { get; set; }
     public string? BuildingNumber { get; set; }
 
 }
-
 public class StudentOffer
 {
     public Guid Id { get; set; }
     public string Name { get; set; }
-
     public OfferType OfferType { get; set; }
-
     public decimal? Amount { get; set; }
-
     public decimal? Percentage { get; set; }
 }
 public class StudentPaidService
 {
     public Guid Id { get; set; }
-
     public string Name { get; set; }
-
     public decimal Amount { get; set; }
-
 }
 
 

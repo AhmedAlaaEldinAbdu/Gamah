@@ -15,11 +15,18 @@ namespace GradeX.Infrastructure.Data.Configurations.Parents
             builder.Property(e => e.UserId)
                 .IsRequired();
 
+            builder.Property(t => t.IdentityType)
+                .HasConversion<int>();
+
             builder.HasOne(p => p.User)
                 .WithOne()
                 .HasForeignKey<Parent>(p => p.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            builder.HasOne(t => t.Nationality)
+                .WithMany(t => t.Parents)
+                .HasForeignKey(t => t.NationalityId)
+                .OnDelete(DeleteBehavior.NoAction);
         }
     }
 }

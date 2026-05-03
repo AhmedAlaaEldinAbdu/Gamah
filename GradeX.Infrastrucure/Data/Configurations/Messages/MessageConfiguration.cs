@@ -57,8 +57,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Messages
                    .WithOne(ma => ma.Message)
                    .HasForeignKey(ma => ma.MessageId)
                      .OnDelete(DeleteBehavior.NoAction);
-
-
         }
     }
 }

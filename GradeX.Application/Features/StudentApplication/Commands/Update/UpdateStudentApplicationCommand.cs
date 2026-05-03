@@ -1,5 +1,4 @@
-﻿
-namespace GradeX.Application.Features.StudentApplications.Commands.Update
+﻿namespace GradeX.Application.Features.StudentApplications.Commands.Update
 {
     public class UpdateStudentApplicationCommand : IRequest<ResponseResult<StudentApplicationDto>>
     {
@@ -8,6 +7,5 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
         public StudentApplicationStatus Status { get; set; }
 
         public CreateStudentApplicationDto Dto { get; set; }
-
     }
 }

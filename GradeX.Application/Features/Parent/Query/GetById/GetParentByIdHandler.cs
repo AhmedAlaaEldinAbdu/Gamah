@@ -34,6 +34,10 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                         RegionName = lang.Localize(x.User.Region.ArabicName ?? "", x.User.Region.EnglishName ?? ""),
                         LKCountryId = x.User.LKCountryId,
                         CountryName = lang.Localize(x.User.lKCountries.ArabicName ?? "", x.User.lKCountries.EnglishName ?? ""),
+                        NationalityId = x.NationalityId ?? null,
+                        NationalityName = x.NationalityId != null ? lang.Localize(x.Nationality.ArabicName ?? "", x.Nationality.EnglishName ?? "") : null,  
+                        PostalCode = x.PostalCode,
+                        IdentityType = x.IdentityType,
                         DistrictName = x.User.DistrictName,
                         Latitude = x.User.Latitude,
                         LocationUrl = x.User.LocationUrl,
@@ -44,6 +48,7 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                         Token = "",
                         PictureProfilePath = x.PictureProfilePath,
                         EducationalCustodyPath = x.EducationalCustodyPath,
+                        ContractPdfUrl = x.ContractPdfUrl ?? "",
                         RelationshipType = x.RelationshipType,
                         NationalId = x.Students
                         .Where(s => s.ParentNationalId != null)

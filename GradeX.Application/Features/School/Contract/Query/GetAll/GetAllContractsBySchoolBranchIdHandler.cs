@@ -13,9 +13,9 @@ namespace GradeX.Application.Features.School.Contract.Query.GetAll
             {
                 var pagination = new PaginationResultDto();
 
-                var items = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
+                var items = await _unitOfWork.Repository<Domain.Entities.Parents.Parent>()
                     .GetAllAsNoTracking(
-                        where: s => s.SchoolBrancheId == request.SchoolBranchId && s.IsSigned == true,
+                        where: s => s.Students.Any(st => st.SchoolBrancheId == request.SchoolBranchId) && s.IsSigned == true,
                         pageNumber: request.PageNumber,
                         pageSize: request.PageSize,
                         responseDto: ref pagination,
@@ -23,7 +23,10 @@ namespace GradeX.Application.Features.School.Contract.Query.GetAll
                         orderDesc: true)
                     .Select(data => new ContractItemDto
                     {
-                        StudentName = $"{data.Student.FirstName} {data.Student.SecondName} {data.Student.ThirdName} {data.Student.FourthName}".Trim(),
+                        StudentName = data.Students
+                        .Where(st => st.SchoolBrancheId == request.SchoolBranchId)
+                        .Select(st => $"{st.FirstName} {st.SecondName} {st.ThirdName} {st.FourthName}".Trim())
+                        .FirstOrDefault() ?? "",
                         ContractNumber = data.ContractNumber ?? "",
                         SignedAt = data.SignedAt!.Value,
                         PdfUrl = data.ContractPdfUrl ?? ""

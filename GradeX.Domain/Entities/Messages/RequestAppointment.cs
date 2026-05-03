@@ -1,5 +1,4 @@
 ﻿using GradeX.Domain.Entities.Parents;
-using GradeX.Domain.Entities.Students;
 
 namespace GradeX.Domain.Entities.Messages
 {
@@ -13,8 +12,7 @@ namespace GradeX.Domain.Entities.Messages
         public virtual Parent? Parent { get; set; }
         public AppointmentReciver AppointmentReciver { get; set; }
         public AppointmentSender AppointmentSender { get; set; }
-        public DateTime Date {  get; set; }
+        public DateTime Date { get; set; }
         public string Reason { get; set; }
-
     }
 }
