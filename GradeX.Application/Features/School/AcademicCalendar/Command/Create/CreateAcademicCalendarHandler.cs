@@ -35,7 +35,7 @@ namespace GradeX.Application.Features.School.AcademicCalendar.Command.Create
                 foreach (var daySchedule in request.Request.DaySchedules)
                 {
                     if (daySchedule.DayStartTime >= daySchedule.DayEndTime)
-                        ResponseResult<AcademicCalendarDto>.Error(_localizer["DayStartTimemustbeDayEndTime"]);
+                        ResponseResult<AcademicCalendarDto>.Error(_localizer["DayStartTimeMustBeBeforeEndTime"]);
                     var entity = new Domain.Entities.School.AcademicDaySchedule()
                     {
 

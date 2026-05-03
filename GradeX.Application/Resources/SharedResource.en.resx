@@ -1176,4 +1176,7 @@
   <data name="AcademicCalendarNotFound" xml:space="preserve">
     <value>Academic Calendar Not Found</value>
   </data>
+  <data name="&quot;DayStartTimeMustBeBeforeEndTime&quot;" xml:space="preserve">
+    <value>Day start time must be before day end time</value>
+  </data>
 </root>

@@ -1177,4 +1177,7 @@
   <data name="AcademicCalendarNotFound" xml:space="preserve">
     <value>التقويم الدراسي غير موجود</value>
   </data>
+  <data name="&quot;DayStartTimeMustBeBeforeEndTime&quot;" xml:space="preserve">
+    <value>وقت بداية اليوم يجب أن يكون قبل وقت النهاية</value>
+  </data>
 </root>
