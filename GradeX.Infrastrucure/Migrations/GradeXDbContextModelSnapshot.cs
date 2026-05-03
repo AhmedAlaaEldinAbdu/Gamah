@@ -1973,6 +1973,12 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("ContractNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContractPdfUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -1982,7 +1988,13 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("EducationalCustodyPath")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("IdentityType")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSigned")
                         .HasColumnType("bit");
 
                     b.Property<DateTime?>("LastModified")
@@ -1991,17 +2003,28 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("NationalityId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("PictureProfilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PostalCode")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("RelationshipType")
                         .HasColumnType("int");
+
+                    b.Property<DateTime?>("SignedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("NationalityId");
 
                     b.HasIndex("UserId")
                         .IsUnique();
@@ -4567,6 +4590,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("HasDisability")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("IdentityType")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -4639,12 +4665,6 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("ContractNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ContractPdfUrl")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -4655,6 +4675,9 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("EducationalCustodyPath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FamilyCardPath")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("GradeId")
@@ -4675,9 +4698,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<bool>("IsSigned")
-                        .HasColumnType("bit");
-
                     b.Property<string>("LastEducationCertificatePath")
                         .HasColumnType("nvarchar(max)");
 
@@ -4695,9 +4715,6 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("SchoolBrancheId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("SignedAt")
-                        .HasColumnType("datetime2");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");
@@ -7150,11 +7167,18 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.Parent", b =>
                 {
+                    b.HasOne("GradeX.Domain.Entities.LookUps.LKCountries", "Nationality")
+                        .WithMany("Parents")
+                        .HasForeignKey("NationalityId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("GradeX.Domain.Entities.UserManagement.ApplicationUser", "User")
                         .WithOne()
                         .HasForeignKey("GradeX.Domain.Entities.Parents.Parent", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Nationality");
 
                     b.Navigation("User");
                 });
@@ -9044,6 +9068,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("LKUniversity");
 
                     b.Navigation("Leaves");
+
+                    b.Navigation("Parents");
 
                     b.Navigation("Regions");
 

@@ -32,9 +32,6 @@
         public string? LastEducationCertificatePath { get; set; }
         public string? EditRequest { get; set;  }
 
-        public bool IsSigned { get; set; } = false; //هل تم توقيع العقد
-        public DateTime? SignedAt { get; set; } //تاريخ توقيع العقد
-        public string? ContractPdfUrl { get; set; }  //رابط ملف العقد بعد التوقيع
-        public string? ContractNumber { get; set; }  //رقم العقد بعد التوقيع
+        public string? FamilyCardPath { get; set; } //كارت العائلة للمواطنين فقط
     }
 }

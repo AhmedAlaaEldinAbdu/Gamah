@@ -30,6 +30,8 @@ namespace GradeX.Application.Features.Parent.Command.Update
             }
             parent.User.FullName = request.FullName;
             parent.User.LKCountryId = request.LKCountryId;
+            parent.PostalCode = request.PostalCode;
+            parent.NationalityId = request.NationalityId;
             parent.User.appLanguage = request.appLanguage;
             parent.User.userType = request.UserType;
             parent.User.RegionId = request.RegionId;
@@ -41,6 +43,8 @@ namespace GradeX.Application.Features.Parent.Command.Update
             parent.User.Longitude = lng;
             parent.User.LocationUrl = request.LocationUrl;
             parent.RelationshipType = request.RelationshipType;
+            parent.IdentityType = request.IdentityType;
+            
             if (request.PictureProfile != null)
             {
                 parent.PictureProfilePath = await _uploadService.UploadImageAsync(
@@ -48,11 +52,19 @@ namespace GradeX.Application.Features.Parent.Command.Update
                     $"Parent/{request.PictureProfile.Name}/Files"
                );
             }
+
             if (request.EducationalCustody != null)
             {
                 parent.EducationalCustodyPath = await _uploadService.UploadImageAsync(
                     request.EducationalCustody,
                     $"Parent/{request.EducationalCustody.Name}/Files"
+               );
+            }
+
+            if (request.ContractPdfUrl != null)
+            {
+                parent.ContractPdfUrl = await _uploadService.UploadFileSmartAsync(
+                    request.ContractPdfUrl, $"Parent/Files"
                );
             }
 
@@ -66,5 +78,4 @@ namespace GradeX.Application.Features.Parent.Command.Update
             return ResponseResult<GetParentByIdDto>.Success(response.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
-
 }

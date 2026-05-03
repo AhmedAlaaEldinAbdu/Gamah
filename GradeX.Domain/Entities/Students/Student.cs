@@ -21,19 +21,25 @@ namespace GradeX.Domain.Entities.Students
         public string? EmergencyNumber { get; set; }
         public string? EmergencyCountryCode { get; set; }
         public string? ProfilePicture { get; set; }
+
         public string? ParentNationalId { get; set; }   // رقم هوية الأب
         public string? StudentNationalId { get; set; }  // رقم هوية الطالب
         public Guid? NationalityId { get; set; }
         public virtual LKCountries? Nationality { get; set; }
+        public IdentityType? IdentityType { get; set; } //نوع الهوية
+
         public bool? HasAnotherNationality { get; set; } // هل يمتلك جنسية أخرى
+                                                         
         public Guid? SchoolBrancheId { get; set; }
         public virtual Domain.Entities.School.SchoolBranches? SchoolBranches { get; set; }
         public Guid? GradeId { get; set; }
         public virtual Grade? Grade { get; set; }
         public Guid? ClassroomId { get; set; }
         public virtual Classroom? Classroom { get; set; }
+
         public Guid ParentId { get; set; }
         public virtual Parent Parent { get; set; }
+
         public virtual ICollection<StudentInterview> StudentInterviews { get; set; } = new HashSet<StudentInterview>();
 
         public virtual ICollection<StudentApplication>? StudentApplications { get; set; } = new HashSet<StudentApplication>(); // النسب والتواريخ لكل دفعه

@@ -8,6 +8,10 @@
         public string? NationalId { get; set; }  
         public Guid LKCountryId { get; set; }
         public string CountryName { get; set; }
+        public Guid? NationalityId { get; set; }
+        public string? NationalityName { get; set; }
+        public IdentityType? IdentityType { get; set; } //نوع الهوية
+        public string? PostalCode { get; set; } //الرمز البريدي
         public AppLanguage appLanguage { get; set; }
         public UserType UserType { get; set; }
         public string Email { get; set; }
@@ -29,5 +33,6 @@
         public RelationshipType? RelationshipType { get; set; }
         public string? PictureProfilePath { get; set; }
         public string? EducationalCustodyPath { get; set; }
+        public string? ContractPdfUrl { get; set; }  //رابط ملف العقد بعد التوقيع
     }
 }

@@ -41,7 +41,9 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
             if (data == null)
                 return ResponseResult<ContractResultDto>.Error(_localizer["NOT_FOUND"]);
 
-            if (data.IsSigned)
+            var parentEntity = data.Student.Parent;
+
+            if (parentEntity.IsSigned)
                 return ResponseResult<ContractResultDto>.Error(_localizer["CONTRACT_ALREADY_SIGNED"]);
 
             // ── Verify OTP ───────────────────────────────────
@@ -121,10 +123,10 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
             // ── Generate PDF ──────────────────────────────────
             var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
-            data.SignedAt = signedAt;
-            data.IsSigned = true;
-            data.ContractPdfUrl = pdfPath;
-            data.ContractNumber = contractNumber;
+            parentEntity.SignedAt = signedAt;
+            parentEntity.IsSigned = true;
+            parentEntity.ContractPdfUrl = pdfPath;
+            parentEntity.ContractNumber = contractNumber;
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

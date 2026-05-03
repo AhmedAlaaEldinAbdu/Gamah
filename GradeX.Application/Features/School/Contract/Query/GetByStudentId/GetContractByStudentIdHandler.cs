@@ -92,12 +92,12 @@ public class GetContractByStudentIdHandler(
         var qrBase64 = PdfService.GenerateQrBase64(verificationUrl);
 
         // ── لو العقد اتوقع قبل كده ──────────────────────
-        if (data.IsSigned && data.SignedAt.HasValue)
+        if (data.Student.Parent.IsSigned && data.Student.Parent.SignedAt.HasValue)  
         {
             var signatureData = new SignatureDto
             {
                 SignerName = data.Student.Parent.User.FullName,
-                SignedAt = data.SignedAt.Value,
+                SignedAt = data.Student.Parent.SignedAt.Value,  
                 IsSigned = true
             };
 
@@ -106,7 +106,7 @@ public class GetContractByStudentIdHandler(
                 currencyAr, currencyEn, nationality, contract,
                 adminFees, vatRate, vatAmount, total,
                 signatureData,
-                contractDate: data.SignedAt.Value);
+                contractDate: data.Student.Parent.SignedAt.Value);  
 
             signedContractData.IsAlreadySigned = true;
             signedContractData.QrCodeBase64 = qrBase64;  

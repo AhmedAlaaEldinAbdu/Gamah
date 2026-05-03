@@ -52,6 +52,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
                               TuitionAmount = x.TuitionFees.TuitionAmount,
                               PaymentMethod = lang.Localize(x.lKPaymentMethod.ArabicName ?? "", x.lKPaymentMethod.EnglishName ?? ""),
                               VaccinationCertificatePath = x.VaccinationCertificatePath,
+                              FamilyCardPath = x.FamilyCardPath,
                               RelationshipType = x.RelationshipType,
                               LastEducationCertificatePath = x.LastEducationCertificatePath,
                               Services = x.TuitionFees.Services.Select(x => lang.Localize(x.NameAr ?? "", x.NameEn ?? "")).ToList(),

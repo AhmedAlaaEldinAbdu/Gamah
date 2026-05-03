@@ -1,9 +1,7 @@
-﻿using GradeX.Application.Common.Exceptions;
-using GradeX.Application.Features.StudentApplications.Queries.GetById;
+﻿using GradeX.Application.Features.StudentApplications.Queries.GetById;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
 
 namespace GradeX.Application.Features.StudentApplications.Commands.Create
-
 {
     public class CreateStudentApplicationHandler(
         IUploadService _uploadService, IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, IMediator _mediator)
@@ -11,16 +9,14 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
     {
         public async Task<ResponseResult<StudentApplicationDto>> Handle(CreateStudentApplicationCommand request, CancellationToken cancellationToken)
         {
-            var RegistrationAnouncement =  _unitOfWork.Repository<RegistrationAnouncementGrade>()
-                .GetAllAsTracking(x=>x.RegistrationAnouncement.schoolBranchId == request.Dto.SchoolBrancheId
+            var RegistrationAnouncement = _unitOfWork.Repository<RegistrationAnouncementGrade>()
+                .GetAllAsTracking(x => x.RegistrationAnouncement.schoolBranchId == request.Dto.SchoolBrancheId
             && x.RegistrationAnouncement.RegistrationAnouncementStatus == RegistrationAnouncementStatus.Valid).FirstOrDefault();
 
             if (RegistrationAnouncement == null)
             {
-                return ResponseResult<StudentApplicationDto>.Error( _localizer["NO_VALID_REGISTRATION_ANNOUNCEMENT"]);
-
+                return ResponseResult<StudentApplicationDto>.Error(_localizer["NO_VALID_REGISTRATION_ANNOUNCEMENT"]);
             }
-
 
             var entity = new Domain.Entities.Students.StudentApplication
             {
@@ -39,9 +35,6 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 StudentAspplicationPaidService = request.Dto.PaidServiceIds
                 .Select(id => new StudentApplicationPaidService { TuitionFeesPaidServiceId = id })
                 .ToList(),
-
-
-
             };
 
             if (request.Dto.StudentPhoto != null)
@@ -66,6 +59,12 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 entity.LastEducationCertificatePath = await _uploadService.UploadImageAsync(request.Dto.LastEducationCertificate, "StudentApplication/Images");
             }
 
+            if (request.Dto.FamilyCardPath != null)
+            {
+                entity.FamilyCardPath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.FamilyCardPath, "StudentApplication/Files");
+            }
+
             await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
@@ -75,5 +74,4 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
             return ResponseResult<StudentApplicationDto>.Success(dto.Data, _localizer["ADDED_SUCCESSFULY"]);
         }
     }
-
 }

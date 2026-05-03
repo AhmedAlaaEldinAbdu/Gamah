@@ -20,7 +20,5 @@ namespace GradeX.Domain.Entities.Messages
 
         public string message { get; set; }
         public SendType? SendType { get; set; }
-
-
     }
 }

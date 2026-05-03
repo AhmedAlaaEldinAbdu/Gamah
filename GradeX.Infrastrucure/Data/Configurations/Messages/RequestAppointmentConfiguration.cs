@@ -55,8 +55,6 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Messages
             builder.HasIndex(x => x.StudentId);
             builder.HasIndex(x => x.ParentId);
             builder.HasIndex(x => x.Date);
-
-      
         }
     }
 }
