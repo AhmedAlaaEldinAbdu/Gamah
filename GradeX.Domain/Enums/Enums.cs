@@ -224,11 +224,8 @@ public enum Days
 
 public enum IdentityType
 {
-    NationalId = 1,      // الرقم القومي
-    Passport = 2,        // جواز السفر
-    DrivingLicense = 3,  // رخصة القيادة
-    MilitaryId = 4,      // الهوية العسكرية
-    ResidenceId = 5      // إقامة للأجانب
+    National = 1,      // هوية وطنية
+    ResidenceID = 2    //اقامة
 }
 
 public enum TransferDuration

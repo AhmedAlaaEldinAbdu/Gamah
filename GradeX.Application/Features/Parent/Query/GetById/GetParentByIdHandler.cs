@@ -4,7 +4,7 @@ namespace GradeX.Application.Features.Parent.Query.GetById
 {
     public class GetParentByIdHandler(
         IStringLocalizer<SharedResource> _localizer, IUnitOfWork _unitOfWork, ICurrentUser _currentUser,
-        ICurrentLanguage _currentLanguage)
+        ICurrentLanguage _currentLanguage, UrlHelperService _urlHelperService)
         : IRequestHandler<GetParentByIdQuery, ResponseResult<GetParentByIdDto>>
     {
         public async Task<ResponseResult<GetParentByIdDto>> Handle(GetParentByIdQuery request, CancellationToken cancellationToken)
@@ -48,7 +48,7 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                         Token = "",
                         PictureProfilePath = x.PictureProfilePath,
                         EducationalCustodyPath = x.EducationalCustodyPath,
-                        ContractPdfUrl = x.ContractPdfUrl ?? "",
+                        ContractPdfUrl = _urlHelperService.ToFullUrl(x.ContractPdfUrl) ?? null,
                         RelationshipType = x.RelationshipType,
                         NationalId = x.Students
                         .Where(s => s.ParentNationalId != null)

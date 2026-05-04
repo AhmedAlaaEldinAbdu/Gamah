@@ -114,12 +114,12 @@ public class GetContractByStudentIdHandler(
             var signedPdfPath = await _pdfService.GenerateContractPdfAsync(signedContractData);
 
             return ResponseResult<ContractResultDto>.Success(
-                new ContractResultDto
-                {
-                    ContractData = signedContractData,
-                    PdfUrl = signedPdfPath
-                },
-                _localizer["RETRIEVED_SUCCESSFULLY"]);
+             new ContractResultDto
+             {
+                 ContractData = signedContractData,
+                 PdfUrl = _urlHelper.ToFullUrl(signedPdfPath) 
+             }, _localizer["RETRIEVED_SUCCESSFULLY"]);
+
         }
 
         // ── عقد لسه مش متوقع ────────────────────────────
@@ -134,11 +134,10 @@ public class GetContractByStudentIdHandler(
         var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
         return ResponseResult<ContractResultDto>.Success(
-            new ContractResultDto
-            {
-                ContractData = contractData,
-                PdfUrl = pdfPath
-            },
-            _localizer["RETRIEVED_SUCCESSFULLY"]);
+         new ContractResultDto
+         {
+             ContractData = contractData,
+             PdfUrl = _urlHelper.ToFullUrl(pdfPath) 
+         }, _localizer["RETRIEVED_SUCCESSFULLY"]);
     }
 }
