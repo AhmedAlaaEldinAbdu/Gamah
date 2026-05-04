@@ -2,7 +2,7 @@ public class StudentApplicationDto
 {
     public Guid Id { get; set; }
     public Guid StudentId { get; set; }
-    public IdentityType IdentityType { get; set; }
+    public IdentityType? IdentityType { get; set; }
     public string FirstName { get; set; }
     public string SecondName { get; set; }
     public string ThirdName { get; set; }
