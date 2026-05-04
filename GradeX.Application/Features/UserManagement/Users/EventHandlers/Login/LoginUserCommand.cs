@@ -84,6 +84,7 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
             new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
             new Claim(ClaimTypes.MobilePhone, user.PhoneNumber ?? string.Empty),
             new Claim("FullName", user.FullName ?? string.Empty),
+            new Claim("SchoolBrancheId", user.SchoolBrancheId?.ToString() ?? string.Empty),
             new Claim(ClaimTypes.Email, user.Email ?? string.Empty)
 
         };
