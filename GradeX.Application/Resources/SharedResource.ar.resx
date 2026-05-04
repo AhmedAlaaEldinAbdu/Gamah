@@ -1180,4 +1180,7 @@
   <data name="&quot;DayStartTimeMustBeBeforeEndTime&quot;" xml:space="preserve">
     <value>وقت بداية اليوم يجب أن يكون قبل وقت النهاية</value>
   </data>
+  <data name="InvalidIdentityNumberForNationality" xml:space="preserve">
+    <value>صيغة رقم الهوية غير صحيحة بناءً على جنسية الطالب</value>
+  </data>
 </root>
