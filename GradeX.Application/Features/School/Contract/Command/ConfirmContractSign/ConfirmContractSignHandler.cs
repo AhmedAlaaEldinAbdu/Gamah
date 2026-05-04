@@ -132,12 +132,11 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
             await _unitOfWork.CommitAsync();
 
             return ResponseResult<ContractResultDto>.Success(
-                new ContractResultDto
-                {
-                    ContractData = contractData,
-                    PdfUrl = pdfPath
-                },
-                _localizer["CONTRACT_SIGNED_SUCCESSFULLY"]);
+            new ContractResultDto
+            {
+                ContractData = contractData,
+                PdfUrl = _urlHelper.ToFullUrl(pdfPath)  
+            }, _localizer["CONTRACT_SIGNED_SUCCESSFULLY"]);
         }
     }
 }

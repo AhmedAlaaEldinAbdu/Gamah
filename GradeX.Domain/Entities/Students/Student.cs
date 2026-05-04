@@ -26,8 +26,7 @@ namespace GradeX.Domain.Entities.Students
         public string? StudentNationalId { get; set; }  // رقم هوية الطالب
         public Guid? NationalityId { get; set; }
         public virtual LKCountries? Nationality { get; set; }
-        public IdentityType? IdentityType { get; set; } //نوع الهوية
-
+        
         public bool? HasAnotherNationality { get; set; } // هل يمتلك جنسية أخرى
                                                          
         public Guid? SchoolBrancheId { get; set; }

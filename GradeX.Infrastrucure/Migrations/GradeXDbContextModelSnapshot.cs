@@ -4590,9 +4590,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<bool>("HasDisability")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("IdentityType")
-                        .HasColumnType("int");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -4691,6 +4688,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<bool>("HasPreviousSchool")
                         .HasColumnType("bit");
+
+                    b.Property<int?>("IdentityType")
+                        .HasColumnType("int");
 
                     b.Property<Guid?>("InstallmentPlanId")
                         .HasColumnType("uniqueidentifier");

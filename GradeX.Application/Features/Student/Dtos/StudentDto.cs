@@ -25,7 +25,6 @@ public class StudentDto
     public string? StudentNationalId { get; set; }  // رقم هوية الطالب
     public Guid? NationalityId { get; set; }
     public string? Nationality { get; set; }
-    public IdentityType? IdentityType { get; set; } //نوع الهوية
     public bool IsAssignToClassroom { get; set; } = false;
     public bool? HasAnotherNationality { get; set; } // هل يمتلك جنسية أخرى
 

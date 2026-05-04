@@ -5,6 +5,7 @@
         public StudentApplicationStatus Status { get; set; }
         public Guid StudentId { get; set; }
         public virtual Student Student { get; set; }
+        public IdentityType? IdentityType { get; set; } //نوع الهوية
         public Guid GradeId { get; set; }
         public virtual Grade Grade { get; set; }
         public Guid TuitionFeesId { get; set; }

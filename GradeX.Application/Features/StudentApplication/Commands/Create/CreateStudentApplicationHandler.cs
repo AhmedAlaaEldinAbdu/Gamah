@@ -22,6 +22,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
             {
                 SchoolBrancheId = request.Dto.SchoolBrancheId,
                 StudentId = request.Dto.StudentId,
+                IdentityType = request.Dto.IdentityType,
                 GradeId = request.Dto.GradeId,
                 TuitionFeesId = request.Dto.TuitionFeesId,
                 lKPaymentMethodId = request.Dto.lKPaymentMethodId,

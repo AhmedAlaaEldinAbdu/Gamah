@@ -1,5 +1,4 @@
-﻿
-namespace GradeX.Application.Features.StudentApplications.Queries.GetById
+﻿namespace GradeX.Application.Features.StudentApplications.Queries.GetById
 {
     public class GetStudentApplicationByIdHandler(
         IUnitOfWork _unitOfWork, IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage)
@@ -17,6 +16,7 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetById
                           {
                               Id = x.Id,
                               StudentId = x.StudentId,
+                              IdentityType = x.IdentityType.Value,
                               DateOfBirth = x.Student.DateOfBirth,
                               InstallmentPlanId = x.InstallmentPlanId,
                               Classroomid = x.Student.ClassroomId,

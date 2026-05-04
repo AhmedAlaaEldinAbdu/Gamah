@@ -20,7 +20,6 @@ namespace GradeX.Application.Features.Students.Queries.GetById
                                 SecondName = x.SecondName,
                                 ThirdName = x.ThirdName,
                                 FourthName = x.FourthName,
-                                IdentityType = x.IdentityType,
                                 ClassName = lang == "en" ? x.Classroom.NameEn : x.Classroom.Name,
                                 LKCountryId = x.LKCountryId,
                                 lKCountries = lang == "en" ? x.lKCountries.EnglishName : x.lKCountries.ArabicName,

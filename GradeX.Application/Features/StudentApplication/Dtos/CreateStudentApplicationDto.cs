@@ -1,6 +1,7 @@
 public class CreateStudentApplicationDto
 {
     public Guid StudentId { get; set; }
+    public IdentityType? IdentityType { get; set; } //نوع الهوية
     public Guid GradeId { get; set; }
     public Guid TuitionFeesId { get; set; }
     public Guid SchoolBrancheId { get; set; }

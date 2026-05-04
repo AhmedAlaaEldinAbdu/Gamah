@@ -20,7 +20,6 @@ public class CreateStudentDto
     public string? ParentNationalId { get; set; }   // رقم هوية الأب
     public string? StudentNationalId { get; set; }  // رقم هوية الطالب
     public Guid? NationalityId { get; set; }
-    public IdentityType? IdentityType { get; set; } //نوع الهوية
     public bool? HasAnotherNationality { get; set; } // هل يمتلك جنسية أخرى
 }
 

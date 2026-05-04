@@ -21,6 +21,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             entity.lKPaymentMethodId = request.Dto.lKPaymentMethodId;
             entity.Total = request.Dto.Total;
             entity.Status = request.Status;
+            entity.IdentityType = request.Dto.IdentityType;
 
             if (request.Dto.StudentPhoto != null)
                 entity.StudentPhotoPath = await _uploadService.UploadFileSmartAsync(

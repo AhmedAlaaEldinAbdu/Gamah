@@ -18,11 +18,8 @@
         {
             return identityType switch
             {
-                IdentityType.NationalId => lang == AppLanguage.Arabic ? "الرقم القومي" : "National ID",
-                IdentityType.Passport => lang == AppLanguage.Arabic ? "جواز السفر" : "Passport",
-                IdentityType.DrivingLicense => lang == AppLanguage.Arabic ? "رخصة القيادة" : "Driving License",
-                IdentityType.MilitaryId => lang == AppLanguage.Arabic ? "الهوية العسكرية" : "Military ID",
-                IdentityType.ResidenceId => lang == AppLanguage.Arabic ? "إقامة للأجانب" : "Residence ID",
+                IdentityType.National => lang == AppLanguage.Arabic ? "الهوية الوطنية" : "National identity",
+                IdentityType.ResidenceID => lang == AppLanguage.Arabic ? "إقامة" : "Residence ID",
                 _ => identityType.ToString()
             };
         }
