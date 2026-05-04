@@ -58,10 +58,10 @@ namespace GradeX.Application.Features.StudentDelegation.Command.Create
                     return countryCode switch
                     {
                         //السعودية: 10 أرقام يبدأ بـ 1 (مواطن) أو 2 (مقيم)
-                        "SA" => Regex.IsMatch(identityNumber, @"^[12]\d{9}$"),
+                        "KSA" => Regex.IsMatch(identityNumber, @"^[12]\d{9}$"),
 
                         //مصر: 14 رقم
-                        "EG" => Regex.IsMatch(identityNumber, @"^\d{14}$"),
+                        "EGY" => Regex.IsMatch(identityNumber, @"^\d{14}$"),
 
                         //باقي الدول: 5 لـ 20 خانة أرقام وحروف
                         _ => Regex.IsMatch(identityNumber, @"^[a-zA-Z0-9]{5,20}$")

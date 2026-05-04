@@ -1176,4 +1176,10 @@
   <data name="AcademicCalendarNotFound" xml:space="preserve">
     <value>Academic Calendar Not Found</value>
   </data>
+  <data name="&quot;DayStartTimeMustBeBeforeEndTime&quot;" xml:space="preserve">
+    <value>Day start time must be before day end time</value>
+  </data>
+  <data name="InvalidIdentityNumberForNationality" xml:space="preserve">
+    <value>Invalid identity number format for the student's nationality</value>
+  </data>
 </root>
