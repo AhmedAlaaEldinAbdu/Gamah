@@ -33,6 +33,17 @@
         public RelationshipType? RelationshipType { get; set; }
         public string? PictureProfilePath { get; set; }
         public string? EducationalCustodyPath { get; set; }
-        public string? ContractPdfUrl { get; set; }  //رابط ملف العقد بعد التوقيع
+        public string? ElectronicSignature { get; set; } //الإمضاء الإلكتروني
+        public List<ParentContractDto>? Contracts { get; set; } = new List<ParentContractDto>();
+    }
+    public class ParentContractDto
+    {
+        public Guid Id { get; set; }
+        public Guid StudentId { get; set; }
+        public string? StudentName { get; set; }
+        public bool IsSigned { get; set; }
+        public DateTime? SignedAt { get; set; }
+        public string? ContractNumber { get; set; }
+        public string? ContractPdfUrl { get; set; }
     }
 }

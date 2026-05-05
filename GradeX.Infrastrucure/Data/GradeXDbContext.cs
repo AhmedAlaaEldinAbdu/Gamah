@@ -45,6 +45,7 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<OtpEntry> OtpEntry { get; set; }
     public DbSet<Parent> Parents { get; set; }
     public DbSet<ParentFavoriteSchool> ParentFavoriteSchools { get; set; }
+    public DbSet<ParentContract> ParentContracts { get; set; }
 
 
 
