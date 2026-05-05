@@ -32,6 +32,8 @@ public class GetContractByStudentIdHandler(
             .Include(x => x.Grade)
             .Include(x => x.Student).ThenInclude(s => s.Parent)
                 .ThenInclude(p => p.User).ThenInclude(u => u.lKCountries)
+            .Include(x => x.Student).ThenInclude(s => s.Parent)
+                .ThenInclude(p => p.ParentContracts) 
             .Include(x => x.Student).ThenInclude(s => s.Classroom)
             .Include(x => x.Student).ThenInclude(s => s.Nationality)
             .Include(x => x.TuitionFees)
@@ -91,13 +93,16 @@ public class GetContractByStudentIdHandler(
         var verificationUrl = _urlHelper.ToFullUrl(contractRelativePath);
         var qrBase64 = PdfService.GenerateQrBase64(verificationUrl);
 
+        var parentContract = data.Student.Parent.ParentContracts
+            .FirstOrDefault(c => c.StudentId == request.StudentId);
+
         // ── لو العقد اتوقع قبل كده ──────────────────────
-        if (data.Student.Parent.IsSigned && data.Student.Parent.SignedAt.HasValue)  
+        if (parentContract?.IsSigned == true && parentContract.SignedAt.HasValue)
         {
             var signatureData = new SignatureDto
             {
                 SignerName = data.Student.Parent.User.FullName,
-                SignedAt = data.Student.Parent.SignedAt.Value,  
+                SignedAt = parentContract.SignedAt.Value,        
                 IsSigned = true
             };
 
@@ -106,20 +111,19 @@ public class GetContractByStudentIdHandler(
                 currencyAr, currencyEn, nationality, contract,
                 adminFees, vatRate, vatAmount, total,
                 signatureData,
-                contractDate: data.Student.Parent.SignedAt.Value);  
+                contractDate: parentContract.SignedAt.Value);     
 
             signedContractData.IsAlreadySigned = true;
-            signedContractData.QrCodeBase64 = qrBase64;  
+            signedContractData.QrCodeBase64 = qrBase64;
 
             var signedPdfPath = await _pdfService.GenerateContractPdfAsync(signedContractData);
 
             return ResponseResult<ContractResultDto>.Success(
-             new ContractResultDto
-             {
-                 ContractData = signedContractData,
-                 PdfUrl = _urlHelper.ToFullUrl(signedPdfPath) 
-             }, _localizer["RETRIEVED_SUCCESSFULLY"]);
-
+                new ContractResultDto
+                {
+                    ContractData = signedContractData,
+                    PdfUrl = _urlHelper.ToFullUrl(signedPdfPath)
+                }, _localizer["RETRIEVED_SUCCESSFULLY"]);
         }
 
         // ── عقد لسه مش متوقع ────────────────────────────
@@ -129,15 +133,15 @@ public class GetContractByStudentIdHandler(
             adminFees, vatRate, vatAmount, total,
             contractDate: null);
 
-        contractData.QrCodeBase64 = qrBase64; 
+        contractData.QrCodeBase64 = qrBase64;
 
         var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
         return ResponseResult<ContractResultDto>.Success(
-         new ContractResultDto
-         {
-             ContractData = contractData,
-             PdfUrl = _urlHelper.ToFullUrl(pdfPath) 
-         }, _localizer["RETRIEVED_SUCCESSFULLY"]);
+            new ContractResultDto
+            {
+                ContractData = contractData,
+                PdfUrl = _urlHelper.ToFullUrl(pdfPath)
+            }, _localizer["RETRIEVED_SUCCESSFULLY"]);
     }
 }

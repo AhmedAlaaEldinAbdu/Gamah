@@ -61,10 +61,10 @@ namespace GradeX.Application.Features.Parent.Command.Update
                );
             }
 
-            if (request.ContractPdfUrl != null)
+            if (request.ElectronicSignature != null)
             {
-                parent.ContractPdfUrl = await _uploadService.UploadFileSmartAsync(
-                    request.ContractPdfUrl, $"Parent/Files"
+                parent.ElectronicSignature = await _uploadService.UploadFileSmartAsync(
+                    request.ElectronicSignature, $"Parent/Files"
                );
             }
 
