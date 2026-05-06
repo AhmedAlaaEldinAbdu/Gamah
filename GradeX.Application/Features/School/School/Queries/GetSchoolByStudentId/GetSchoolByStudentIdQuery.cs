@@ -1,22 +1,22 @@
-﻿namespace GradeX.Application.Features.School.School.Queries.GetSchoolByStudentId
+﻿using Microsoft.AspNetCore.Identity;
+using Rega.Rega.GradeX.Application.Common.Interfaces;
+
+namespace GradeX.Application.Features.School.School.Queries.GetSchoolByStudentId
 {
     public class GetSchoolByStudentIdQuery : IRequest<ResponseResult<GetSchoolByStudentIdDto>>
     {
         public Guid StudentId { get; set; }
     }
-    public class GetSchoolByStudentIdQueryHandler : IRequestHandler<GetSchoolByStudentIdQuery, ResponseResult<GetSchoolByStudentIdDto>>
+    public class GetSchoolByStudentIdQueryHandler(IUnitOfWork _unitOfWork,
+            ICurrentUser _currentUser,
+            UserManager<Domain.Entities.UserManagement.ApplicationUser> _userManager,
+            IStringLocalizer<SharedResource> _localizer, ICurrentLanguage _currentLanguage) : IRequestHandler<GetSchoolByStudentIdQuery, ResponseResult<GetSchoolByStudentIdDto>>
     {
-        private readonly IUnitOfWork _unitOfWork;
-        private readonly IMapper _mapper;
-        public GetSchoolByStudentIdQueryHandler(IUnitOfWork unitOfWork, IMapper mapper)
-        {
-            _unitOfWork = unitOfWork;
-            _mapper = mapper;
-        }
+     
         public async Task<ResponseResult<GetSchoolByStudentIdDto>> Handle(GetSchoolByStudentIdQuery request, CancellationToken cancellationToken)
         {
             var schoolBranch = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
-                .GetAllAsTracking( x=>x.StudentId == request.StudentId  )
+                .GetAllAsTracking( x=>x.StudentId == request.StudentId&&x.Status== StudentApplicationStatus.Accept)
                 .Select(x=> new GetSchoolByStudentIdDto
                 {
                     SchoolBrancheId=x.SchoolBrancheId,
@@ -44,7 +44,9 @@
                     StudentName=x.Student.FirstName + " " + x.Student.SecondName,
                     ZipCode=x.SchoolBranche.ZipCode,
                     Total=x.Total,
-                    TuitionAmount=x.TuitionFees.TuitionAmount,
+                    Latitude=x.SchoolBranche.Latitude,
+                    Longitude=x.SchoolBranche.Longitude,
+                    TuitionAmount =x.TuitionFees.TuitionAmount,
                     Teachers=x.SchoolBranche.Teachers.Select(t=> new GetSchoolTeacherByStudentIdDto
                     {
                         TeacherId=t.Id,
@@ -81,6 +83,9 @@
                          SubSystemId=s.Id,
                          SubSystemName=s.AcademicSubSystem.NameAr
                       }).ToList(),
+                     contract=x.Student.ParentContracts.Select(c=>c.ContractPdfUrl).FirstOrDefault(),
+                     
+
                      
              
 
@@ -88,7 +93,28 @@
 
                 })
                 .FirstOrDefaultAsync();
-          
+            if(schoolBranch == null)
+            {
+                return ResponseResult<GetSchoolByStudentIdDto>.Error(_localizer["NOT_FOUND"]);
+            }
+            var user = await _userManager.Users
+              .AsNoTracking()
+              .FirstOrDefaultAsync(x => x.Id == _currentUser.Id.ToString(), cancellationToken);
+
+            if (user != null || user.Latitude != null || user.Longitude != null)
+            {
+                double userLat, userLng;
+
+
+                userLat = user.Latitude.Value;
+                userLng = user.Longitude.Value;
+                schoolBranch.SchoolDistance = DistanceHelpers.CalculateDistance(
+                             userLat,
+                             userLng,
+                             schoolBranch.Latitude.Value,
+                             schoolBranch.Longitude.Value);
+
+            }
             return ResponseResult<GetSchoolByStudentIdDto>.Success(schoolBranch);
         }
     }

@@ -10,6 +10,7 @@ using GradeX.Application.Features.School.School.Queries.GetAllSchoolBranch;
 using GradeX.Application.Features.School.School.Queries.GetById;
 using GradeX.Application.Features.School.School.Queries.GetByIdMobile;
 using GradeX.Application.Features.School.School.Queries.GetFilter;
+using GradeX.Application.Features.School.School.Queries.GetSchoolByStudentId;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -40,7 +41,13 @@ namespace GradeX.Controllers.School
 
             return Ok(result);
         }
+        [HttpGet("GetSchoolByStudentId")]
+        public async Task<IActionResult> GetSchoolByStudentId([FromQuery] GetSchoolByStudentIdQuery Query)
+        {
+            var result = await _mediator.Send(Query);
 
+            return Ok(result);
+        }
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid Id, [FromForm] SchoolDto Dto)
         {

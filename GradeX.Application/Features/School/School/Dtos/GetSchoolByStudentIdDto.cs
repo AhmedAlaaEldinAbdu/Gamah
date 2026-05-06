@@ -4,7 +4,8 @@
     {
         public Guid SchoolBrancheId { get; set; }
         public string SchoolTitle { get; set; }
-
+        public double? Latitude { get; set; }
+        public double? Longitude { get; set; }
         public Guid StudentId { get; set; }
         public List<GetSchoolAttachmetByStudentIdDto> Attachments { get; set; } = new List<GetSchoolAttachmetByStudentIdDto>();
         public string StudentName { get; set; }
@@ -12,7 +13,7 @@
         public string GradeName { get; set; }
         public Guid? ClassroomId { get; set; }
         public string ClassroomName { get; set; }
-        public double SchoolDistance { get; set; }
+        public double? SchoolDistance { get; set; }
         public string City { get; set; }
         public string Neighborhood { get; set; }
         public string Region { get; set; }
