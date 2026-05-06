@@ -1,6 +1,7 @@
 ﻿using GradeX.Application.Features.School.Contract.Contract.Dto;
 using GradeX.Application.Features.School.Contract.Dto;
 using GradeX.Application.Helpers.Services;
+using GradeX.Domain.Entities.Parents;
 
 namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSign
 {
@@ -9,12 +10,13 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
     IStringLocalizer<SharedResource> _localizer,
     ICurrentLanguage _currentLanguage,
     IOTPService _otpService,
-    IPdfService _pdfService, UrlHelperService _urlHelper)
+    IPdfService _pdfService,
+    UrlHelperService _urlHelper)
     : IRequestHandler<ConfirmContractSignCommand, ResponseResult<ContractResultDto>>
     {
         public async Task<ResponseResult<ContractResultDto>> Handle(ConfirmContractSignCommand request, CancellationToken cancellationToken)
         {
-            // ──  جيب بيانات الطالب ───────────────────────────
+            // ── جيب بيانات الطالب ───────────────────────────
             var data = await _unitOfWork
                 .Repository<Domain.Entities.Students.StudentApplication>()
                 .GetAllAsTracking(s =>
@@ -29,6 +31,8 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
                 .Include(x => x.Grade)
                 .Include(x => x.Student).ThenInclude(s => s.Parent)
                     .ThenInclude(p => p.User).ThenInclude(u => u.lKCountries)
+                .Include(x => x.Student).ThenInclude(s => s.Parent)
+                    .ThenInclude(p => p.ParentContracts) 
                 .Include(x => x.Student).ThenInclude(s => s.Classroom)
                 .Include(x => x.Student).ThenInclude(s => s.Nationality)
                 .Include(x => x.TuitionFees)
@@ -43,7 +47,10 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
 
             var parentEntity = data.Student.Parent;
 
-            if (parentEntity.IsSigned)
+            var existingContract = parentEntity.ParentContracts
+                .FirstOrDefault(c => c.StudentId == request.StudentId);
+
+            if (existingContract?.IsSigned == true)
                 return ResponseResult<ContractResultDto>.Error(_localizer["CONTRACT_ALREADY_SIGNED"]);
 
             // ── Verify OTP ───────────────────────────────────
@@ -118,25 +125,35 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
                 adminFees, vatRate, vatAmount, total, signatureData, contractDate: signedAt);
 
             contractData.IsAlreadySigned = false;
-            contractData.QrCodeBase64 = qrBase64; 
+            contractData.QrCodeBase64 = qrBase64;
 
             // ── Generate PDF ──────────────────────────────────
             var pdfPath = await _pdfService.GenerateContractPdfAsync(contractData);
 
-            parentEntity.SignedAt = signedAt;
-            parentEntity.IsSigned = true;
-            parentEntity.ContractPdfUrl = pdfPath;
-            parentEntity.ContractNumber = contractNumber;
+            if (existingContract == null)
+            {
+                existingContract = new ParentContract
+                {
+                    ParentId = parentEntity.Id,
+                    StudentId = request.StudentId
+                };
+                parentEntity.ParentContracts.Add(existingContract);
+            }
+
+            existingContract.IsSigned = true;
+            existingContract.SignedAt = signedAt;
+            existingContract.ContractPdfUrl = pdfPath;
+            existingContract.ContractNumber = contractNumber;
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();
 
             return ResponseResult<ContractResultDto>.Success(
-            new ContractResultDto
-            {
-                ContractData = contractData,
-                PdfUrl = _urlHelper.ToFullUrl(pdfPath)  
-            }, _localizer["CONTRACT_SIGNED_SUCCESSFULLY"]);
+                new ContractResultDto
+                {
+                    ContractData = contractData,
+                    PdfUrl = _urlHelper.ToFullUrl(pdfPath)
+                }, _localizer["CONTRACT_SIGNED_SUCCESSFULLY"]);
         }
     }
 }

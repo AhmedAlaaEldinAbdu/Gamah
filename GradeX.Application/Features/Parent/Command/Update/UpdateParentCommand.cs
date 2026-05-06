@@ -24,6 +24,6 @@ namespace GradeX.Application.Features.Parent.Command.Update
         public RelationshipType? RelationshipType { get; set; }
         public IFormFile? PictureProfile { get; set; }
         public IFormFile? EducationalCustody { get; set; }
-        public IFormFile? ContractPdfUrl { get; set; }  //رابط ملف العقد بعد التوقيع
+        public IFormFile? ElectronicSignature { get; set; } //الإمضاء الإلكتروني
     }
 }

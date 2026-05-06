@@ -21,10 +21,7 @@ namespace GradeX.Domain.Entities.Parents
         public IdentityType? IdentityType { get; set; } //نوع الهوية
 
         public string? PostalCode  { get; set; } //الرمز البريدي
-
-        public bool IsSigned { get; set; } = false; //هل تم توقيع العقد
-        public DateTime? SignedAt { get; set; } //تاريخ توقيع العقد
-        public string? ContractPdfUrl { get; set; }  //رابط ملف العقد بعد التوقيع
-        public string? ContractNumber { get; set; }  //رقم العقد بعد التوقيع
+        public string? ElectronicSignature { get; set; } //الإمضاء الإلكتروني
+        public virtual ICollection<ParentContract> ParentContracts { get; set; } = new HashSet<ParentContract>();
     }
 }

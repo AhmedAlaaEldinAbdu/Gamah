@@ -17,7 +17,7 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                     ? _currentUser.Id.ToString()
                     : request.Id;
 
-                var entity = _unitOfWork.Repository<Domain.Entities.Parents.Parent>().GetAllAsTracking(x => x.UserId == userId)
+                var entity = await _unitOfWork.Repository<Domain.Entities.Parents.Parent>().GetAllAsTracking(x => x.UserId == userId)
                     .Select(x => new GetParentByIdDto
                     {
                         Id = x.User.Id,
@@ -48,17 +48,35 @@ namespace GradeX.Application.Features.Parent.Query.GetById
                         Token = "",
                         PictureProfilePath = x.PictureProfilePath,
                         EducationalCustodyPath = x.EducationalCustodyPath,
-                        ContractPdfUrl = _urlHelperService.ToFullUrl(x.ContractPdfUrl) ?? null,
+                        ElectronicSignature = x.ElectronicSignature,
                         RelationshipType = x.RelationshipType,
                         NationalId = x.Students
                         .Where(s => s.ParentNationalId != null)
                         .Select(s => s.ParentNationalId)
-                        .FirstOrDefault()
-
-                    }).FirstOrDefault();
+                        .FirstOrDefault(),
+                        Contracts = x.ParentContracts.Select(c => new ParentContractDto
+                        {
+                            Id = c.Id,
+                            StudentId = c.StudentId,
+                            StudentName = $"{c.Student.FirstName} {c.Student.SecondName} {c.Student.ThirdName} {c.Student.FourthName}".Trim(),
+                            IsSigned = c.IsSigned,
+                            SignedAt = c.SignedAt,
+                            ContractNumber = c.ContractNumber,
+                            ContractPdfUrl = c.ContractPdfUrl
+                        }).ToList() ?? new List<ParentContractDto>()
+                    }).FirstOrDefaultAsync();
 
                 if (entity == null)
                     return ResponseResult<GetParentByIdDto>.Error(_localizer["NOT_FOUND"]);
+
+                entity.PictureProfilePath = _urlHelperService.ToFullUrl(entity.PictureProfilePath);
+                entity.EducationalCustodyPath = _urlHelperService.ToFullUrl(entity.EducationalCustodyPath);
+                entity.ElectronicSignature = _urlHelperService.ToFullUrl(entity.ElectronicSignature);
+
+                entity.Contracts.ForEach(c =>
+                {
+                    c.ContractPdfUrl = _urlHelperService.ToFullUrl(c.ContractPdfUrl);
+                });
 
                 return ResponseResult<GetParentByIdDto>.Success(entity, _localizer["RETRIEVED_SUCCESSFULLY"]);
             }

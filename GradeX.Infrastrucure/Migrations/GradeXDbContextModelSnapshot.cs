@@ -1973,12 +1973,6 @@ namespace GradeX.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("ContractNumber")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ContractPdfUrl")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<DateTime>("Created")
                         .HasColumnType("datetime2");
 
@@ -1988,13 +1982,13 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("EducationalCustodyPath")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("ElectronicSignature")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("IdentityType")
                         .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsSigned")
                         .HasColumnType("bit");
 
                     b.Property<DateTime?>("LastModified")
@@ -2015,9 +2009,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int?>("RelationshipType")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("SignedAt")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
@@ -2030,6 +2021,62 @@ namespace GradeX.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Parents", (string)null);
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Parents.ParentContract", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContractNumber")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ContractPdfUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSigned")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ParentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("SignedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContractNumber")
+                        .IsUnique()
+                        .HasFilter("[ContractNumber] IS NOT NULL");
+
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("ParentContracts", (string)null);
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.ParentFavoriteSchool", b =>
@@ -7183,6 +7230,25 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Parents.ParentContract", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Parents.Parent", "Parent")
+                        .WithMany("ParentContracts")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("ParentContracts")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Parent");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.ParentFavoriteSchool", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Parents.Parent", "Parent")
@@ -9172,6 +9238,8 @@ namespace GradeX.Infrastructure.Migrations
 
             modelBuilder.Entity("GradeX.Domain.Entities.Parents.Parent", b =>
                 {
+                    b.Navigation("ParentContracts");
+
                     b.Navigation("ParentFavoriteSchools");
 
                     b.Navigation("RequestAppointments");
@@ -9417,6 +9485,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("NoteStudents");
 
                     b.Navigation("Notes");
+
+                    b.Navigation("ParentContracts");
 
                     b.Navigation("RequestAppointments");
 

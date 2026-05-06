@@ -61,5 +61,7 @@ namespace GradeX.Domain.Entities.Students
 
         public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
         public virtual ICollection<Customers.Customer> Customers { get; set; } = new HashSet<Customers.Customer>();
+
+        public virtual ICollection<ParentContract> ParentContracts { get; set; } = new HashSet<ParentContract>();
     }
 }
