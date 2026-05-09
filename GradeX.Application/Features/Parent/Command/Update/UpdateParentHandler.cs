@@ -31,7 +31,7 @@ namespace GradeX.Application.Features.Parent.Command.Update
             parent.User.FullName = request.FullName;
             parent.User.LKCountryId = request.LKCountryId;
             parent.PostalCode = request.PostalCode;
-            parent.NationalityId = request.NationalityId;
+        //    parent.NationalityId = request.NationalityId;
             parent.User.appLanguage = request.appLanguage;
             parent.User.userType = request.UserType;
             parent.User.RegionId = request.RegionId;

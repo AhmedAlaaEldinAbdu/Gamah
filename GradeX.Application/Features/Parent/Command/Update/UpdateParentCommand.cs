@@ -7,7 +7,7 @@ namespace GradeX.Application.Features.Parent.Command.Update
         public string Id { get; set; }
         public string FullName { get; set; }
         public Guid LKCountryId { get; set; }
-        public Guid NationalityId { get; set; }
+        public Guid? NationalityId { get; set; }
         public IdentityType? IdentityType { get; set; } //نوع الهوية
 
         public string? PostalCode { get; set; } //الرمز البريدي
