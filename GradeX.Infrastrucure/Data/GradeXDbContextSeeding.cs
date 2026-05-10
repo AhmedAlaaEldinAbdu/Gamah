@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-
 using Newtonsoft.Json;
+using System.Text.RegularExpressions;
 
 namespace GradeX.Infrastructure.Data;
 
@@ -36,6 +36,7 @@ public class GradeXDbContextSeeding
             await SeedEGYRegionsAndCitiesAsync(_GradeXDbContext);
             await SeedKSAUniversitiesAsync(_GradeXDbContext);
             await SeedEGYUniversitiesAsync(_GradeXDbContext);
+            await SeedOtherCountriesUniversitiesAsync(_GradeXDbContext);
             await SeedSchool(_GradeXDbContext);
 
         }
@@ -432,11 +433,14 @@ public class GradeXDbContextSeeding
     }
     private static async Task SeedLKQualifications(GradeXDbContext _GradeXDbContext)
     {
-        string entityDataAsJson = File.ReadAllText(
+        var entityDataAsJson = await File.ReadAllTextAsync(
             Path.Combine("SeedData", "LKQualificationSeedData.json")
         );
 
-        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKQualification>>(entityDataAsJson);
+        // شيل الـ comments عشان JSON مش بيدعمها
+        var cleanJson = Regex.Replace(entityDataAsJson, @"//.*", "");
+
+        var entities = JsonConvert.DeserializeObject<List<Domain.Entities.LookUps.LKQualification>>(cleanJson);
 
         if (entities != null && entities.Any())
         {
@@ -449,17 +453,13 @@ public class GradeXDbContextSeeding
                         .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
 
                     if (existingEntity == null)
-                    {
-                        // لو مش موجود ضيفه
                         _GradeXDbContext.LKQualifications.Add(entity);
-                    }
                     else
                     {
                         existingEntity.ArabicName = entity.ArabicName;
                         existingEntity.EnglishName = entity.EnglishName;
                     }
                 }
-
                 await _GradeXDbContext.SaveChangesAsync();
             }
             finally
@@ -825,40 +825,30 @@ public class GradeXDbContextSeeding
     }
     private static async Task SeedEGYUniversitiesAsync(GradeXDbContext context)
     {
-        // -------------------------
-        // 1️⃣ تأكد وجود الدولة EGY
-        // -------------------------
         var country = await context.LKCountries
             .FirstOrDefaultAsync(c => c.CountryCode == "EGY");
 
         if (country == null)
             return;
 
-        // -------------------------
-        // 2️⃣ Read Universities JSON
-        // -------------------------
         var jsonPath = Path.Combine("SeedData", "LKUniversityEGYSeedData.json");
         if (!File.Exists(jsonPath))
-        {
-            Console.WriteLine("EGY Universities JSON not found!");
             return;
-        }
 
         var json = await File.ReadAllTextAsync(jsonPath);
+
+        // ظبط الاختلاف في اسم الـ property
+        json = json.Replace("\"CountryCode\"", "\"CoutryCode\"");
+
         var universities = JsonConvert.DeserializeObject<List<LKUniversity>>(json);
 
         if (universities == null || !universities.Any())
             return;
 
-        // -------------------------
-        // 3️⃣ Seed Universities
-        // -------------------------
         foreach (var uni in universities)
         {
-
             var existingUni = await context.LKUniversities
-                        .FirstOrDefaultAsync(u => u.Id == uni.Id);
-
+                .FirstOrDefaultAsync(u => u.Id == uni.Id);
 
             if (existingUni == null)
             {
@@ -872,8 +862,6 @@ public class GradeXDbContextSeeding
                     UniversityType = uni.UniversityType,
                     IsSeed = true
                 });
-
-                Console.WriteLine($"Added EGY University: {uni.EnglishName}");
             }
             else
             {
@@ -883,13 +871,69 @@ public class GradeXDbContextSeeding
                 existingUni.CoutryCode = country.CountryCode;
                 existingUni.UniversityType = uni.UniversityType;
                 existingUni.IsSeed = true;
-
-                Console.WriteLine($"Updated EGY University: {uni.EnglishName}");
             }
         }
 
         await context.SaveChangesAsync();
         Console.WriteLine("EGY Universities Seeding Finished");
+    }
+    private static async Task SeedOtherCountriesUniversitiesAsync(GradeXDbContext context)
+    {
+        var jsonPath = Path.Combine("SeedData", "LKUniversitySeedData.json");
+        if (!File.Exists(jsonPath))
+        {
+            Console.WriteLine("Other Universities JSON not found!");
+            return;
+        }
+
+        var json = await File.ReadAllTextAsync(jsonPath);
+        var universities = JsonConvert.DeserializeObject<List<LKUniversity>>(json);
+
+        if (universities == null || !universities.Any())
+            return;
+
+        foreach (var uni in universities)
+        {
+            var country = await context.LKCountries
+                .FirstOrDefaultAsync(c => c.CountryCode == uni.CoutryCode);
+
+            if (country == null)
+            {
+                Console.WriteLine($"Country not found: {uni.CoutryCode}, skipping {uni.EnglishName}");
+                continue;
+            }
+
+            var existingUni = await context.LKUniversities
+                .FirstOrDefaultAsync(u => u.Id == uni.Id);
+
+            if (existingUni == null)
+            {
+                context.LKUniversities.Add(new LKUniversity
+                {
+                    Id = uni.Id,
+                    ArabicName = uni.ArabicName,
+                    EnglishName = uni.EnglishName,
+                    CountryId = country.Id,
+                    CoutryCode = country.CountryCode,
+                    UniversityType = uni.UniversityType,
+                    IsSeed = true
+                });
+                Console.WriteLine($"Added University: {uni.EnglishName}");
+            }
+            else
+            {
+                existingUni.ArabicName = uni.ArabicName;
+                existingUni.EnglishName = uni.EnglishName;
+                existingUni.CountryId = country.Id;
+                existingUni.CoutryCode = country.CountryCode;
+                existingUni.UniversityType = uni.UniversityType;
+                existingUni.IsSeed = true;
+                Console.WriteLine($"Updated University: {uni.EnglishName}");
+            }
+        }
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("Other Countries Universities Seeding Finished");
     }
     public static async Task SeedSuperAdminAsync(GradeXDbContext context)
     {
