@@ -53,6 +53,17 @@ namespace GradeX.Application.Features.Parent.Command.Registration
                 .NotEmpty().WithMessage(_localizer["COUNTRY_ID_REQUIRED"])
                 .MustAsync(IsValidCountry).WithMessage(_localizer["COUNTRY_NOT_FOUND"]);
 
+            RuleFor(x => x.UserRegisterDto.NationalityId)
+               .NotEmpty().WithMessage(_localizer["NATIONALITY_REQUIRED"])
+               .MustAsync(IsValidNationality).WithMessage(_localizer["NATIONALITY_NOT_FOUND"]);
+
+            RuleFor(x => x)
+            .MustAsync(IsCountryCodeMatchCountry)
+            .WithMessage(_localizer["COUNTRY_CODE_NOT_MATCH_COUNTRY"]);
+
+            RuleFor(x => x.UserRegisterDto.IdentityType)
+            .IsInEnum().WithMessage(_localizer["IDENTITY_TYPE_INVALID"]);
+
             RuleFor(x => x.UserRegisterDto.RegionId)
                 .MustAsync(IsValidRegion)
                 .When(x => x.UserRegisterDto.RegionId.HasValue)
@@ -114,6 +125,25 @@ namespace GradeX.Application.Features.Parent.Command.Registration
             if (id == null) return true;
             var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.City.City>();
             return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync();
+        }
+        private async Task<bool> IsValidNationality(Guid id, CancellationToken ct)
+        {
+            var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
+            return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync(ct);
+        }
+        private async Task<bool> IsCountryCodeMatchCountry(RegistrationParentCommand command, CancellationToken ct)
+        {
+            var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
+
+            var country = await repo
+                .GetAllAsNoTracking(c => c.Id == command.UserRegisterDto.LKCountryId)
+                .Select(c => new { c.AreaCode })
+                .FirstOrDefaultAsync(ct);
+
+            if (country == null)
+                return false;
+
+            return country.AreaCode == command.UserRegisterDto.CountryCode;
         }
     }
 }
