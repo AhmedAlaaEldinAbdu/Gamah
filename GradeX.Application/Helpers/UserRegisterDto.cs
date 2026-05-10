@@ -4,6 +4,8 @@
     {
         public string FullName { get; set; }
         public Guid LKCountryId { get; set; }
+        public Guid NationalityId { get; set; }
+        public IdentityType IdentityType { get; set; }
         public AppLanguage appLanguage { get; set; }
         public UserType UserType { get; set; }
         public string Email { get; set; }

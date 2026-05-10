@@ -37,10 +37,11 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 .MustAsync(async (command, phone, ct) =>
                     await BeUniquePhone(phone, command.CountryCode, ct))
                 .WithMessage(_localizer["PHONE_NUMBER_ALREADY_EXISTS"]);
+
             RuleFor(x => x.MaterialId)
-    .NotNull().WithMessage(_localizer["MATERIAL_REQUIRED"])
-    .Must(x => x.Any()).WithMessage(_localizer["MATERIAL_REQUIRED"])
-    .MustAsync(AreValidMaterials).WithMessage(_localizer["INVALID_MATERIAL"]);
+            .NotNull().WithMessage(_localizer["MATERIAL_REQUIRED"])
+            .Must(x => x.Any()).WithMessage(_localizer["MATERIAL_REQUIRED"])
+            .MustAsync(AreValidMaterials).WithMessage(_localizer["INVALID_MATERIAL"]);
 
             RuleFor(x => x.Password)
                 .NotEmpty().WithMessage(_localizer["PASSWORD_REQUIRED"])
@@ -89,16 +90,13 @@ namespace GradeX.Application.Features.Teachers.Command.Registration
                 .AnyAsync(u => u.Email.ToLower() == email.ToLower(), ct);
             return !exists;
         }
-
         private async Task<bool> BeUniquePhone(string phone, string countryCode, CancellationToken ct)
         {
             var exists = await _userManager.Users
                 .AnyAsync(u => u.PhoneNumber == phone && u.CountryCode == countryCode, ct);
             return !exists;
         }
-        private async Task<bool> AreValidMaterials(
-List<Guid> materialIds,
-CancellationToken ct)
+        private async Task<bool> AreValidMaterials(List<Guid> materialIds, CancellationToken ct)
         {
             if (materialIds == null || !materialIds.Any())
                 return false;
@@ -112,21 +110,17 @@ CancellationToken ct)
             // لازم كل الـ Ids تكون موجودة
             return count == materialIds.Distinct().Count();
         }
-
         private async Task<bool> IsValidCountry(Guid id, CancellationToken ct)
         {
             var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
             return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync(ct);
         }
-
         private async Task<bool> IsValidNationality(Guid id, CancellationToken ct)
         {
             var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
             return await repo.GetAllAsNoTracking(c => c.Id == id).AnyAsync(ct);
         }
-        private async Task<bool> IsCountryCodeMatchCountry(
-    RegistrationTeacherCommand command,
-    CancellationToken ct)
+        private async Task<bool> IsCountryCodeMatchCountry(RegistrationTeacherCommand command, CancellationToken ct)
         {
             var repo = _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>();
 

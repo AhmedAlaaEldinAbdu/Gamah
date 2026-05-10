@@ -1183,4 +1183,7 @@
   <data name="InvalidIdentityNumberForNationality" xml:space="preserve">
     <value>صيغة رقم الهوية غير صحيحة بناءً على جنسية الطالب</value>
   </data>
+  <data name="IDENTITY_TYPE_INVALID" xml:space="preserve">
+    <value>نوع الهوية غير صالح</value>
+  </data>
 </root>
