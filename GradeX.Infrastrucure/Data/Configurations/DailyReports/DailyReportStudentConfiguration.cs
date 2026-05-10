@@ -22,13 +22,13 @@ namespace GradeX.Infrastructure.Data.Configurations.DailyReports
             builder.HasOne(x => x.DailyReport)
                    .WithMany(x => x.DailyReportStudents)
                    .HasForeignKey(x => x.DailyReportId)
-                   .OnDelete(DeleteBehavior.Cascade);
+                   .OnDelete(DeleteBehavior.Restrict);
 
             // Relation with Student
             builder.HasOne(x => x.Student)
                    .WithMany(x => x.DailyReportStudents)
                    .HasForeignKey(x => x.StudentId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
 
             // Prevent duplicate student in same report
             builder.HasIndex(x => new { x.DailyReportId, x.StudentId })

@@ -25,7 +25,9 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
             // ✅ الاسم الكامل
             RuleFor(x => x.FullName)
                 .NotEmpty().WithMessage("Full name is required.")
-                .MaximumLength(100).WithMessage("Full name cannot exceed 100 characters.");
+                .MaximumLength(100).WithMessage("Full name cannot exceed 100 characters.")
+                 .Must(BeAtLeastThreeNames)
+                 .WithMessage("Full name must contain at least three names.");
 
             // ✅ البريد الإلكتروني
             RuleFor(x => x.Email)
@@ -98,6 +100,17 @@ namespace GradeX.Application.Features.UserManagement.Users.Commands.CreateUser
         {
             return await _unitOfWork.LKRepository<Domain.Entities.LookUps.LKCountries>().GetAllNoTracking()
                 .AnyAsync(c => c.Id == countryId, cancellationToken);
+        }
+        private bool BeAtLeastThreeNames(string fullName)
+        {
+            if (string.IsNullOrWhiteSpace(fullName))
+                return false;
+
+            var names = fullName
+                .Trim()
+                .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            return names.Length >= 3;
         }
     }
 }

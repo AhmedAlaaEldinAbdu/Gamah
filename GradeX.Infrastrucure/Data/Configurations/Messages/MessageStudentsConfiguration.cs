@@ -20,7 +20,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Messages
             builder.HasOne(ms => ms.Student)
                    .WithMany(s => s.MessageStudents)
                    .HasForeignKey(ms => ms.StudentId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

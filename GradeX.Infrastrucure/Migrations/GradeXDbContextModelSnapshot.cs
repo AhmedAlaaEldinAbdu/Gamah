@@ -2989,9 +2989,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
-                    b.Property<Guid?>("StudentId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<decimal?>("TaxPercentage")
                         .HasColumnType("decimal(18,2)");
 
@@ -3014,8 +3011,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasIndex("PaymentMethodId");
 
                     b.HasIndex("SchoolBranchId");
-
-                    b.HasIndex("StudentId");
 
                     b.ToTable("Invoices", (string)null);
                 });
@@ -6832,13 +6827,13 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.DailyReports.DailyReport", "DailyReport")
                         .WithMany("DailyReportStudents")
                         .HasForeignKey("DailyReportId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
                         .WithMany("DailyReportStudents")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("DailyReport");
@@ -7070,7 +7065,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
                         .WithMany("MessageStudents")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Message");
@@ -7183,7 +7178,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
                         .WithMany("NoteStudents")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Note");
@@ -7566,10 +7561,6 @@ namespace GradeX.Infrastructure.Migrations
                         .HasForeignKey("SchoolBranchId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("GradeX.Domain.Entities.Students.Student", null)
-                        .WithMany("Invoices")
-                        .HasForeignKey("StudentId");
 
                     b.Navigation("Customer");
 
@@ -8354,7 +8345,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
                         .WithMany("StudentInterviews")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("GradeX.Domain.Entities.Teachers.Teacher", "Supervisor")
@@ -8476,7 +8467,7 @@ namespace GradeX.Infrastructure.Migrations
                     b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
                         .WithMany("TaskStudents")
                         .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("SchoolTask");
@@ -9473,8 +9464,6 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Customers");
 
                     b.Navigation("DailyReportStudents");
-
-                    b.Navigation("Invoices");
 
                     b.Navigation("LessonsStudent");
 
