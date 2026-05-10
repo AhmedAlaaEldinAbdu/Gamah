@@ -16,7 +16,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Messages
             builder.HasOne(x => x.Student)
                    .WithMany(s => s.NoteStudents)
                    .HasForeignKey(x => x.StudentId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
 
             builder.HasOne(x => x.Note)
                    .WithMany(n => n.NoteStudents)

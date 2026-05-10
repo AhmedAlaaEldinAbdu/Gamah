@@ -38,7 +38,7 @@ namespace GradeX.Infrastructure.Persistence.Configurations.Tasks
             builder.HasOne(ts => ts.Student)
                    .WithMany(ts=>ts.TaskStudents) // لو عندك Navigation في Student غيرها
                    .HasForeignKey(ts => ts.StudentId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
 
             // 🔹 TaskStudent → TaskCorrection (One-to-One Optional)
             builder.HasOne(ts => ts.TaskCorrection)

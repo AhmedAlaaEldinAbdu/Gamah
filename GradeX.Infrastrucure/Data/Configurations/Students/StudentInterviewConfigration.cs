@@ -36,7 +36,7 @@ namespace GradeX.Infrastructure.Data.Configurations.Students
             builder.HasOne(x => x.Student)
                    .WithMany(x => x.StudentInterviews) 
                    .HasForeignKey(x => x.StudentId)
-                   .OnDelete(DeleteBehavior.Restrict);
+                   .OnDelete(DeleteBehavior.Cascade);
 
             // علاقة المشرف (Teacher)
             builder.HasOne(x => x.Supervisor)

@@ -57,7 +57,7 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<MessageStudents> MessageStudents { get; set; } = new HashSet<MessageStudents>();
         public virtual ICollection<NoteStudents> NoteStudents { get; set; } = new HashSet<NoteStudents>();
         public virtual ICollection<DailyReportStudent> DailyReportStudents { get; set; } = new List<DailyReportStudent>();
-        public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();  // الفاوتير
+        //public virtual ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();  // الفاوتير
 
         public virtual ICollection<SchoolContract> SchoolContracts { get; set; } = new HashSet<SchoolContract>();
         public virtual ICollection<Customers.Customer> Customers { get; set; } = new HashSet<Customers.Customer>();
