@@ -1,0 +1,210 @@
+﻿[
+  {
+    "Id": "ae000001-0000-4000-a000-000000000001",
+    "ArabicName": "جامعة الإمارات العربية المتحدة",
+    "EnglishName": "United Arab Emirates University (UAEU)",
+    "UniversityType": 1,
+    "CoutryCode": "UAE",
+    "IsSeed": true
+  },
+  {
+    "Id": "ae000002-0000-4000-a000-000000000002",
+    "ArabicName": "جامعة العين",
+    "EnglishName": "Al Ain University",
+    "UniversityType": 1,
+    "CoutryCode": "UAE",
+    "IsSeed": true
+  },
+  {
+    "Id": "ae000003-0000-4000-a000-000000000003",
+    "ArabicName": "جامعة زايد",
+    "EnglishName": "Zayed University",
+    "UniversityType": 1,
+    "CoutryCode": "UAE",
+    "IsSeed": true
+  },
+  {
+    "Id": "ae000004-0000-4000-a000-000000000004",
+    "ArabicName": "الجامعة الأمريكية في الإمارات",
+    "EnglishName": "American University in the Emirates (AUE)",
+    "UniversityType": 2,
+    "CoutryCode": "UAE",
+    "IsSeed": true
+  },
+  {
+    "Id": "ae000005-0000-4000-a000-000000000005",
+    "ArabicName": "الجامعة البريطانية في دبي",
+    "EnglishName": "British University in Dubai (BUiD)",
+    "UniversityType": 2,
+    "CoutryCode": "UAE",
+    "IsSeed": true
+  },
+  {
+    "Id": "ae000006-0000-4000-a000-000000000006",
+    "ArabicName": "كلية الإمارات للتطوير التربوي",
+    "EnglishName": "Emirates College for Advanced Education (ECAE)",
+    "UniversityType": 1,
+    "CoutryCode": "UAE",
+    "IsSeed": true
+  },
+  {
+    "Id": "qa000001-0000-4000-a000-000000000001",
+    "ArabicName": "جامعة قطر",
+    "EnglishName": "Qatar University (QU)",
+    "UniversityType": 1,
+    "CoutryCode": "QAT",
+    "IsSeed": true
+  },
+  {
+    "Id": "qa000002-0000-4000-a000-000000000002",
+    "ArabicName": "جامعة قطر للعلوم والتكنولوجيا",
+    "EnglishName": "University of Doha for Science and Technology (UDST)",
+    "UniversityType": 1,
+    "CoutryCode": "QAT",
+    "IsSeed": true
+  },
+  {
+    "Id": "kw000001-0000-4000-a000-000000000001",
+    "ArabicName": "جامعة الكويت",
+    "EnglishName": "Kuwait University (KU)",
+    "UniversityType": 1,
+    "CoutryCode": "KWT",
+    "IsSeed": true
+  },
+  {
+    "Id": "kw000002-0000-4000-a000-000000000002",
+    "ArabicName": "الهيئة العامة للتعليم التطبيقي والتدريب - كلية التربية الأساسية",
+    "EnglishName": "Public Authority for Applied Education and Training - College of Basic Education (PAAET)",
+    "UniversityType": 1,
+    "CoutryCode": "KWT",
+    "IsSeed": true
+  },
+  {
+    "Id": "jo000001-0000-4000-a000-000000000001",
+    "ArabicName": "الجامعة الأردنية",
+    "EnglishName": "University of Jordan (UJ)",
+    "UniversityType": 1,
+    "CoutryCode": "JOR",
+    "IsSeed": true
+  },
+  {
+    "Id": "jo000002-0000-4000-a000-000000000002",
+    "ArabicName": "جامعة اليرموك",
+    "EnglishName": "Yarmouk University (YU)",
+    "UniversityType": 1,
+    "CoutryCode": "JOR",
+    "IsSeed": true
+  },
+  {
+    "Id": "jo000003-0000-4000-a000-000000000003",
+    "ArabicName": "جامعة العلوم الإسلامية العالمية",
+    "EnglishName": "World Islamic Sciences and Education University (WISE)",
+    "UniversityType": 1,
+    "CoutryCode": "JOR",
+    "IsSeed": true
+  },
+  {
+    "Id": "jo000004-0000-4000-a000-000000000004",
+    "ArabicName": "الجامعة الهاشمية",
+    "EnglishName": "Hashemite University (HU)",
+    "UniversityType": 1,
+    "CoutryCode": "JOR",
+    "IsSeed": true
+  },
+  {
+    "Id": "jo000005-0000-4000-a000-000000000005",
+    "ArabicName": "جامعة مؤتة",
+    "EnglishName": "Mutah University",
+    "UniversityType": 1,
+    "CoutryCode": "JOR",
+    "IsSeed": true
+  },
+  {
+    "Id": "jo000006-0000-4000-a000-000000000006",
+    "ArabicName": "الجامعة العربية المفتوحة",
+    "EnglishName": "Arab Open University (AOU)",
+    "UniversityType": 1,
+    "CoutryCode": "JOR",
+    "IsSeed": true
+  },
+  {
+    "Id": "sy000001-0000-4000-a000-000000000001",
+    "ArabicName": "جامعة دمشق",
+    "EnglishName": "University of Damascus",
+    "UniversityType": 1,
+    "CoutryCode": "SYR",
+    "IsSeed": true
+  },
+  {
+    "Id": "sy000002-0000-4000-a000-000000000002",
+    "ArabicName": "جامعة حلب",
+    "EnglishName": "University of Aleppo",
+    "UniversityType": 1,
+    "CoutryCode": "SYR",
+    "IsSeed": true
+  },
+  {
+    "Id": "sy000003-0000-4000-a000-000000000003",
+    "ArabicName": "جامعة تشرين",
+    "EnglishName": "Tishreen University",
+    "UniversityType": 1,
+    "CoutryCode": "SYR",
+    "IsSeed": true
+  },
+  {
+    "Id": "sy000004-0000-4000-a000-000000000004",
+    "ArabicName": "جامعة البعث",
+    "EnglishName": "Al-Baath University",
+    "UniversityType": 1,
+    "CoutryCode": "SYR",
+    "IsSeed": true
+  },
+  {
+    "Id": "sy000005-0000-4000-a000-000000000005",
+    "ArabicName": "جامعة الفرات",
+    "EnglishName": "Al-Furat University",
+    "UniversityType": 1,
+    "CoutryCode": "SYR",
+    "IsSeed": true
+  },
+  {
+    "Id": "lb000001-0000-4000-a000-000000000001",
+    "ArabicName": "الجامعة اللبنانية",
+    "EnglishName": "Lebanese University (LU)",
+    "UniversityType": 1,
+    "CoutryCode": "LBN",
+    "IsSeed": true
+  },
+  {
+    "Id": "lb000002-0000-4000-a000-000000000002",
+    "ArabicName": "الجامعة الأمريكية في بيروت",
+    "EnglishName": "American University of Beirut (AUB)",
+    "UniversityType": 2,
+    "CoutryCode": "LBN",
+    "IsSeed": true
+  },
+  {
+    "Id": "lb000003-0000-4000-a000-000000000003",
+    "ArabicName": "الجامعة اليسوعية",
+    "EnglishName": "Saint Joseph University (USJ)",
+    "UniversityType": 2,
+    "CoutryCode": "LBN",
+    "IsSeed": true
+  },
+  {
+    "Id": "lb000004-0000-4000-a000-000000000004",
+    "ArabicName": "جامعة القديس يوسف",
+    "EnglishName": "University of Saint Joseph",
+    "UniversityType": 2,
+    "CoutryCode": "LBN",
+    "IsSeed": true
+  },
+  {
+    "Id": "lb000005-0000-4000-a000-000000000005",
+    "ArabicName": "الجامعة العربية في بيروت",
+    "EnglishName": "Arab University of Beirut (BAU)",
+    "UniversityType": 2,
+    "CoutryCode": "LBN",
+    "IsSeed": true
+  }
+]

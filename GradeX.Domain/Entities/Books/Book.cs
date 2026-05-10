@@ -1,7 +1,4 @@
-﻿using GradeX.Domain.Entities.School.Lesson;
-using GradeX.Domain.Entities.Teachers;
-
-namespace GradeX.Domain.Entities.Books
+﻿namespace GradeX.Domain.Entities.Books
 {
     public class Book : BaseAuditableEntity
     {
