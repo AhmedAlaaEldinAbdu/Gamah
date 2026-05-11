@@ -17,6 +17,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                 throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
             string? resumeFilePath = null;
+            string? professionalLicenseAttachment = null;
 
             var dto = request.Dto;
 
@@ -30,6 +31,12 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                     dto.ResumeFile,
                     "Teachers/Resumes");
             }
+            if (dto.ProfessionalLicenseFile != null)
+            {
+                professionalLicenseAttachment = await _uploadService.UploadFileSmartAsync(
+                    dto.ProfessionalLicenseFile,
+                    "Teachers/ProfessionalLicenseAttachment");
+            }
 
             var repo = _unitOfWork.Repository<ApplicationsJobAdvertisement>();
 
@@ -41,6 +48,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
                 NoticePeriodDate = dto.NoticePeriodDate,
                 UseProfileResume = dto.UseProfileResume,
                 ResumeFile = resumeFilePath,
+                ProfessionalLicenseFile =professionalLicenseAttachment,
                 Note = dto.Note ?? "",
                 ApplicationStatus = ApplicationStatus.Pending
             };

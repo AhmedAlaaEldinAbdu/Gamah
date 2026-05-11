@@ -14,6 +14,8 @@ namespace GradeX.Domain.Entities.School
         public DateTime? NoticePeriodDate { get; set; }
 
         public bool UseProfileResume { get; set; }
+        public string? ProfessionalLicenseFile { get; set; }  //
+
         public string? ResumeFile { get; set; }
         public string? Note { get; set; }
         public ApplicationStatus ApplicationStatus { get; set; }

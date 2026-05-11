@@ -36,6 +36,9 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Dto
 
         public bool UseProfileResume { get; set; }
         public string? ResumeFile { get; set; }
+        public string? ProfessionalLicenseFile { get; set; }
+
+
 
         public ApplicationStatus? ApplicationStatus { get; set; }
 

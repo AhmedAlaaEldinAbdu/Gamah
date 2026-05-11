@@ -48,6 +48,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
 
                     JobAdvertisementId = x.JobAdvertisementId,
                     ResumeFile = x.UseProfileResume ? x.Teacher.ResumeFile : x.ResumeFile,
+                    ProfessionalLicenseFile = x.ProfessionalLicenseFile,
                     WorkShedule = x.JobAdvertisement.WorkShedule,
                     TeacherId = x.TeacherId,
                     UseProfileResume = x.UseProfileResume,

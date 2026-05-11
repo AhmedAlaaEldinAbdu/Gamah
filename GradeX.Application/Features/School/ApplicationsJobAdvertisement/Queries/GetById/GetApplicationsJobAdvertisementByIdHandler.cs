@@ -20,6 +20,7 @@ namespace GradeX.Application.Features.School.ApplicationsJobAdvertisement.Querie
                      ApplicationStatus = x.ApplicationStatus,
                     // ExperienceYears = x.ExperienceYears,
                      JobAdvertisementId = x.JobAdvertisementId,
+                     ProfessionalLicenseFile = x.ProfessionalLicenseFile,
                      ResumeFile = x.UseProfileResume ? x.Teacher.ResumeFile : x.ResumeFile,
                     WorkShedule = x.JobAdvertisement.WorkShedule,
                      TeacherId = x.TeacherId,
