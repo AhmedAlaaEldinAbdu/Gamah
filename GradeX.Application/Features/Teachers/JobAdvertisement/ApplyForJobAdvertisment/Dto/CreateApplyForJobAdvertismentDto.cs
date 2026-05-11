@@ -9,6 +9,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
         public DateTime? NoticePeriodDate { get; set; }
         public bool UseProfileResume { get; set; }
         public IFormFile? ResumeFile { get; set; }
+        public IFormFile? ProfessionalLicenseFile { get; set; }
         public string? Note { get; set; }
     }
 }
