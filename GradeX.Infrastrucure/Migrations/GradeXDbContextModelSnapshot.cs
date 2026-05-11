@@ -2644,6 +2644,9 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<DateTime?>("NoticePeriodDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("ProfessionalLicenseFile")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ResumeFile")
                         .HasColumnType("nvarchar(max)");
 
