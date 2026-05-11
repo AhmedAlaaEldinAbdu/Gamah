@@ -54,6 +54,7 @@ namespace GradeX.Application.Features.SchoolTasks.Queries.GetAll
                                 TeatcherName = userManager.Users.FirstOrDefault(u => u.Id == x.SchoolTask.CreatedById.ToString()).FullName ?? "",
                                 StudentId=x.StudentId,
                                 SubmissionStatus = x.SubmissionStatus,
+                                EvaluationGrade = x.TaskCorrection.EvaluationGrade,
                                 TaskStudentId=x.Id,
                                 StudentName= x.Student.FirstName + " " + x.Student.SecondName + " " + x.Student.ThirdName + " " + x.Student.FourthName,
                                 
