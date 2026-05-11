@@ -12,6 +12,8 @@ public class GetTaskByStudentIdDto
     public Guid TaskStudentId { get; set; }
     public string StudentName { get; set; }
     public SubmissionStatus SubmissionStatus { get; set; }
+    public EvaluationGrade? EvaluationGrade { get; set; }
+
     public Guid? GradeId { get; set; }
     public string? GradeName { get; set; }
     public Guid ClassroomId { get; set; }

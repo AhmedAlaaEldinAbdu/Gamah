@@ -35,6 +35,7 @@ namespace GradeX.Application.Features.SchoolTask.Queries.GetByStudentId
                             StartPageNumber = ts.SchoolTask.StartPageNumber,
                             EndPageNumber = ts.SchoolTask.EndPageNumber,
                             SubmissionStatus = ts.SubmissionStatus,
+                            EvaluationGrade = ts.TaskCorrection.EvaluationGrade,
                             Description = lang.Localize(ts.SchoolTask.DescriptionAr ?? "", ts.SchoolTask.DescriptionEn ?? ""),
                             Date = ts.SchoolTask.Date,
                             TaskAttachments = ts.SchoolTask.Attachments
