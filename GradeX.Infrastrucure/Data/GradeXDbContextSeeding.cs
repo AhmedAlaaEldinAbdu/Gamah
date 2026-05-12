@@ -450,7 +450,7 @@ public class GradeXDbContextSeeding
                 foreach (var entity in entities)
                 {
                     var existingEntity = await _GradeXDbContext.LKQualifications
-                        .FirstOrDefaultAsync(f => f.ArabicName == entity.ArabicName);
+                          .FirstOrDefaultAsync(f => f.Id == entity.Id);
 
                     if (existingEntity == null)
                         _GradeXDbContext.LKQualifications.Add(entity);

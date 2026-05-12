@@ -15,13 +15,13 @@
     "IsSeed": true
   },
   {
-    "Id": "f1a2b3c4-aaaa-4aaa-aaaa-aaaaaaaaaaа1",
+    "Id": "401785f7-a54e-4ad6-aa44-a8fdc8a657cf",
     "ArabicName": "بكالوريوس تربية خاصة",
     "EnglishName": "Bachelor of Special Education",
     "IsSeed": true
   },
   {
-    "Id": "f1a2b3c4-bbbb-4bbb-bbbb-bbbbbbbbbb02",
+    "Id": "c82146c3-323d-40bb-8552-cc992f3a8280",
     "ArabicName": "بكالوريوس مناهج وطرق تدريس",
     "EnglishName": "Bachelor of Curriculum and Teaching Methods",
     "IsSeed": true
@@ -41,7 +41,7 @@
     "IsSeed": true
   },
   {
-    "Id": "ee000001-0000-4000-a000-000000000001",
+    "Id": "59eb26d9-0754-4aff-91dd-bda2a3675b6a",
     "ArabicName": "بكالوريوس ترجمة إنجليزي + دبلوم تربوي",
     "EnglishName": "Bachelor of English Translation + Educational Diploma",
     "IsSeed": true
@@ -53,7 +53,7 @@
     "IsSeed": true
   },
   {
-    "Id": "ee000002-0000-4000-a000-000000000002",
+    "Id": "f3cc5150-eb14-4c4b-9bd1-9feb50708e8e",
     "ArabicName": "بكالوريوس إحصاء + دبلوم تربوي",
     "EnglishName": "Bachelor of Statistics + Educational Diploma",
     "IsSeed": true
@@ -65,43 +65,43 @@
     "IsSeed": true
   },
   {
-    "Id": "ee000003-0000-4000-a000-000000000003",
+    "Id": "eb521d2b-b77d-4890-a709-8fef946bc394",
     "ArabicName": "بكالوريوس فيزياء + دبلوم تربوي",
     "EnglishName": "Bachelor of Physics + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "ee000004-0000-4000-a000-000000000004",
+    "Id": "6e04900a-25c3-4931-a26c-befef5e78b64",
     "ArabicName": "بكالوريوس كيمياء + دبلوم تربوي",
     "EnglishName": "Bachelor of Chemistry + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "ee000005-0000-4000-a000-000000000005",
+    "Id": "c251d5ab-06a5-4807-a8c3-e7dc0658f710",
     "ArabicName": "بكالوريوس أحياء + دبلوم تربوي",
     "EnglishName": "Bachelor of Biology + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "ee000006-0000-4000-a000-000000000006",
+    "Id": "ce35ea5b-d8bd-4ff3-bc02-08b8acc8fcee",
     "ArabicName": "بكالوريوس دراسات إسلامية + دبلوم تربوي",
     "EnglishName": "Bachelor of Islamic Studies + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "ee000007-0000-4000-a000-000000000007",
+    "Id": "57213636-1104-41a5-a339-49733ec73449",
     "ArabicName": "بكالوريوس شريعة + دبلوم تربوي",
     "EnglishName": "Bachelor of Islamic Law + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "ee000008-0000-4000-a000-000000000008",
+    "Id": "3f7e8d86-e06d-4c7b-90fb-d22fc2b85d0e",
     "ArabicName": "بكالوريوس قرآن وعلومه + دبلوم تربوي",
     "EnglishName": "Bachelor of Quran and Islamic Sciences + Educational Diploma",
     "IsSeed": true
   },
   {
-    "Id": "ee000009-0000-4000-a000-000000000009",
+    "Id": "45e7a0b0-326c-4317-a041-82763e78bb27",
     "ArabicName": "بكالوريوس تاريخ / جغرافيا + دبلوم تربوي",
     "EnglishName": "Bachelor of History / Geography + Educational Diploma",
     "IsSeed": true
@@ -139,7 +139,7 @@
     "IsSeed": true
   },
   {
-    "Id": "f1a2b3c4-cccc-4ccc-cccc-cccccccccc03",
+    "Id": "efe216e0-039a-4c10-9965-eaa32d1e6f4b",
     "ArabicName": "دبلوم إعداد معلم",
     "EnglishName": "Teacher Preparation Diploma",
     "IsSeed": true
@@ -147,13 +147,13 @@
 
   // دراسات عليا
   {
-    "Id": "f1a2b3c4-dddd-4ddd-dddd-dddddddddd04",
+    "Id": "4c06997b-0a18-43bf-88ac-fba275fe835e",
     "ArabicName": "ماجستير تربية",
     "EnglishName": "Master of Education",
     "IsSeed": true
   },
   {
-    "Id": "f1a2b3c4-eeee-4eee-eeee-eeeeeeeeee05",
+    "Id": "49138ce7-0c90-4967-b4a2-78f291fbdbb0",
     "ArabicName": "دكتوراه تربية",
     "EnglishName": "Doctorate of Education",
     "IsSeed": true
