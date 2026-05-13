@@ -1,6 +1,7 @@
 ﻿using GradeX.Application.Features.StudentApplication.Dtos;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
+namespace GradeX.Application.Features.StudentApplications.Queries.GetMyStudentApplications
 {
     public class GetMyStudentApplicationsHandler(
         IUnitOfWork _unitOfWork, ICurrentUser _currentUser, IStringLocalizer<SharedResource> _localizer,
@@ -14,10 +15,23 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetAll
             var lang = _currentLanguage.Language;
 
           
-            var apps = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
-         .GetAllAsTracking(x => x.CreatedById == UserId, request.PageIndex, request.PageSize, ref pagination)
+            var query = _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
+         .GetAllAsTracking(x => x.CreatedById == UserId 
+         && (request.Request.Status == null || x.Status == request.Request.Status) )
+          .FilterByDate(request.Request.DateFilterType, request.Request.CustomDate)
          .ToList();
 
+            #region pagination
+            var apps = query
+                .Skip((request.Request.PageIndex - 1) * request.Request.PageSize)
+                .Take(request.Request.PageSize)
+                .ToList();
+            pagination.PageIndex = request.Request.PageIndex;
+            pagination.PageSize = request.Request.PageSize;
+            pagination.TotalItems = query.Count;
+            pagination.TotalPages = (int)Math.Ceiling(
+                pagination.TotalItems / (double)pagination.PageSize);
+            #endregion
             var studentIds = apps.Select(a => a.StudentId).ToList();
 
             var interviews = _unitOfWork.Repository<StudentInterview>()

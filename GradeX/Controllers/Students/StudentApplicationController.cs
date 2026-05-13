@@ -7,6 +7,7 @@ using GradeX.Application.Features.StudentApplications.Commands.Delete;
 using GradeX.Application.Features.StudentApplications.Commands.EditRequest;
 using GradeX.Application.Features.StudentApplications.Commands.Update;
 using GradeX.Application.Features.StudentApplications.Queries.GetAll;
+using GradeX.Application.Features.StudentApplications.Queries.GetMyStudentApplications;
 using GradeX.Application.Features.StudentApplications.Queries.GetById;
 using GradeX.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
@@ -20,14 +21,14 @@ public class StudentApplicationController : BaseController
     [HttpGet]
     public async Task<IActionResult> GetAll([FromQuery] GetAllStudentApplicationsRequest request)
     {
-        var result = await _mediator.Send(new GetAllStudentApplicationsQuery (request));
+        var result = await _mediator.Send(new GetAllStudentApplicationsQuery(request));
 
         return Ok(result);
     }
     [HttpGet("GetMyStudentApplications")]
-    public async Task<IActionResult> GetMyStudentApplications([FromQuery] GetMyStudentApplicationsQuery Query)
+    public async Task<IActionResult> GetMyStudentApplications([FromQuery] GetMyStudentApplicationsRequest request)
     {
-        var result = await _mediator.Send(Query);
+        var result = await _mediator.Send(new GetMyStudentApplicationsQuery { Request = request });
 
         return Ok(result);
     }
