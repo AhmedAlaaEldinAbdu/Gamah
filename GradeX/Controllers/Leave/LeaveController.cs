@@ -20,6 +20,13 @@ public class LeaveController : BaseController
 
         return Ok(result);
     }
+    [HttpGet("GetLeaveBySchoolBranchId")]
+    public async Task<IActionResult> GetLeaveBySchoolBranchId([FromQuery] GetLeaveBySchoolBranchIdQuery Query)
+    {
+        var result = await _mediator.Send(Query);
+
+        return Ok(result);
+    }
 
     /// <summary>
     /// ?? Get  by ID
