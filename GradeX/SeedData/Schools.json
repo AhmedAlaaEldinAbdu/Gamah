@@ -1013,9 +1013,7 @@
         "address": "الرياض,الرياض",
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
-        "logo": {
-          "id": 295361
-        },
+        "logo": null,
         "schoolId": "1a5547bd-5c24-4587-8841-822355682def"
       }
     ]
@@ -1185,10 +1183,8 @@
         "address": "نجران,نجران",
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
-        "logo": {
-          "id": 24635
-        },
-        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff"
+        "logo": null,
+        "schoolId": "3b808418-ee54-4410-80bf-4391d61a3bd8"
       }
     ]
   },
