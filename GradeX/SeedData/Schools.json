@@ -1013,9 +1013,7 @@
         "address": "الرياض,الرياض",
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
-        "logo": {
-          "id": 295361
-        },
+        "logo": null,
         "schoolId": "1a5547bd-5c24-4587-8841-822355682def"
       }
     ]
@@ -1133,7 +1131,7 @@
     ]
   },
   {
-    "id": "da-001-3344-5566-7788-99aabbccddeeff",
+    "id": "fe00d684-08bd-40ec-926a-6a4459142699",
     "nameAr": "إبتدائية دار الاحفاد العالمية",
     "nameEn": "Dar Al Ahfad International",
     "schoolStatus": 1,
@@ -1153,16 +1151,16 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
-        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff"
+        "schoolId": "fe00d684-08bd-40ec-926a-6a4459142699"
       },
       {
         "academicSubSystemId": "2a9f1c10-4c2b-4c8d-9a11-3f2d9a7c1b55",
-        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff"
+        "schoolId": "fe00d684-08bd-40ec-926a-6a4459142699"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff",
+        "schoolId": "fe00d684-08bd-40ec-926a-6a4459142699",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1185,15 +1183,13 @@
         "address": "نجران,نجران",
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
-        "logo": {
-          "id": 24635
-        },
-        "schoolId": "da-001-3344-5566-7788-99aabbccddeeff"
+        "logo": null,
+        "schoolId": "fe00d684-08bd-40ec-926a-6a4459142699"
       }
     ]
   },
   {
-    "id": "ds-001-5566-7788-99aa-bbccddeeff00",
+    "id": "3948f4a2-a3c4-46c9-b976-93ced5174ad9",
     "nameAr": "إبتدائية دار الصفوة",
     "nameEn": "Dar Al Safwa Primary",
     "schoolStatus": 1,
@@ -1213,16 +1209,16 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
-        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00"
+        "schoolId": "3948f4a2-a3c4-46c9-b976-93ced5174ad9"
       },
       {
         "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
-        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00"
+        "schoolId": "3948f4a2-a3c4-46c9-b976-93ced5174ad9"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00",
+        "schoolId": "3948f4a2-a3c4-46c9-b976-93ced5174ad9",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1246,7 +1242,7 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "ds-001-5566-7788-99aa-bbccddeeff00"
+        "schoolId": "3948f4a2-a3c4-46c9-b976-93ced5174ad9"
       }
     ]
   },
@@ -1305,7 +1301,7 @@
     ]
   },
   {
-    "id": "sa-001-8899-aabb-ccdd-eeff00112233",
+    "id": "0715747a-bb81-4260-9dd8-8c47f9a5b5ae",
     "nameAr": "إبتدائية سماء الإبداع الأهلية",
     "nameEn": "Samaa Al Ibdaa Primary",
     "schoolStatus": 1,
@@ -1325,12 +1321,12 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
-        "schoolId": "sa-001-8899-aabb-ccdd-eeff00112233"
+        "schoolId": "0715747a-bb81-4260-9dd8-8c47f9a5b5ae"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "sa-001-8899-aabb-ccdd-eeff00112233",
+        "schoolId": "0715747a-bb81-4260-9dd8-8c47f9a5b5ae",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1354,7 +1350,7 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "sa-001-8899-aabb-ccdd-eeff00112233"
+        "schoolId": "0715747a-bb81-4260-9dd8-8c47f9a5b5ae"
       }
     ]
   },
@@ -1413,7 +1409,7 @@
     ]
   },
   {
-    "id": "tb-001-2233-4455-6677-8899ccddee11",
+    "id": "93d8181e-a4d4-4995-bf40-c91797de0797",
     "nameAr": "أبتدائية طبرجل الأهلية",
     "nameEn": "Tabarjal National Primary",
     "schoolStatus": 1,
@@ -1433,12 +1429,12 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
-        "schoolId": "tb-001-2233-4455-6677-8899ccddee11"
+        "schoolId": "93d8181e-a4d4-4995-bf40-c91797de0797"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "tb-001-2233-4455-6677-8899ccddee11",
+        "schoolId": "93d8181e-a4d4-4995-bf40-c91797de0797",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1462,7 +1458,7 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "tb-001-2233-4455-6677-8899ccddee11"
+        "schoolId": "93d8181e-a4d4-4995-bf40-c91797de0797"
       }
     ]
   },
@@ -1521,7 +1517,7 @@
     ]
   },
   {
-    "id": "gd-001-2233-4455-6677-8899aabbccdd",
+    "id": "fd3cbbd5-7c59-44ea-b7b5-c4cd659a417c",
     "nameAr": "أبتدائية غدق التنمية",
     "nameEn": "Ghadag Altanmia",
     "schoolStatus": 1,
@@ -1541,16 +1537,16 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
-        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd"
+        "schoolId": "fd3cbbd5-7c59-44ea-b7b5-c4cd659a417c"
       },
       {
         "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
-        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd"
+        "schoolId": "fd3cbbd5-7c59-44ea-b7b5-c4cd659a417c"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd",
+        "schoolId": "fd3cbbd5-7c59-44ea-b7b5-c4cd659a417c",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1574,12 +1570,12 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "gd-001-2233-4455-6677-8899aabbccdd"
+        "schoolId": "fd3cbbd5-7c59-44ea-b7b5-c4cd659a417c"
       }
     ]
   },
   {
-    "id": "qt-001-3344-5566-7788-99aabbccddff",
+    "id": "6bd093f6-454b-47ce-8299-b2afd2c7b8ec",
     "nameAr": "إبتدائية قرطبة المتقدمة",
     "nameEn": "Qurtuba Advanced Primary",
     "schoolStatus": 1,
@@ -1599,12 +1595,12 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
-        "schoolId": "qt-001-3344-5566-7788-99aabbccddff"
+        "schoolId": "6bd093f6-454b-47ce-8299-b2afd2c7b8ec"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "qt-001-3344-5566-7788-99aabbccddff",
+        "schoolId": "6bd093f6-454b-47ce-8299-b2afd2c7b8ec",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1628,7 +1624,7 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "qt-001-3344-5566-7788-99aabbccddff"
+        "schoolId": "6bd093f6-454b-47ce-8299-b2afd2c7b8ec"
       }
     ]
   },
@@ -1687,7 +1683,7 @@
     ]
   },
   {
-    "id": "hs-001-2233-4455-6677-8899bbccdd22",
+    "id": "16cbdc9c-1a0a-4dea-a7a5-cc6b77520063",
     "nameAr": "إبتدائية مدارس الحصان الأهلية بالجبيل",
     "nameEn": "Al Hussan Private School",
     "schoolStatus": 1,
@@ -1707,12 +1703,12 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "6d3f8a21-1c44-4b88-9a77-7c2b5d9e8f10",
-        "schoolId": "hs-001-2233-4455-6677-8899bbccdd22"
+        "schoolId": "16cbdc9c-1a0a-4dea-a7a5-cc6b77520063"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "hs-001-2233-4455-6677-8899bbccdd22",
+        "schoolId": "16cbdc9c-1a0a-4dea-a7a5-cc6b77520063",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1736,7 +1732,7 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "hs-001-2233-4455-6677-8899bbccdd22"
+        "schoolId": "16cbdc9c-1a0a-4dea-a7a5-cc6b77520063"
       }
     ]
   },
@@ -1853,7 +1849,7 @@
     ]
   },
   {
-    "id": "bh-001-1122-3344-5566-77889900aabb",
+    "id": "44c33d06-e754-4205-a656-e78cf4d2f109",
     "nameAr": "إبتدائية منزل الفراشات العالمية",
     "nameEn": "Butterflies House International",
     "schoolStatus": 1,
@@ -1873,12 +1869,12 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
-        "schoolId": "bh-001-1122-3344-5566-77889900aabb"
+        "schoolId": "44c33d06-e754-4205-a656-e78cf4d2f109"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "bh-001-1122-3344-5566-77889900aabb",
+        "schoolId": "44c33d06-e754-4205-a656-e78cf4d2f109",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1902,12 +1898,12 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "bh-001-1122-3344-5566-77889900aabb"
+        "schoolId": "44c33d06-e754-4205-a656-e78cf4d2f109"
       }
     ]
   },
   {
-    "id": "fw-001-1122-3344-5566-77889900aabb",
+    "id": "346519c1-46ac-42b7-9053-5accee361f9b",
     "nameAr": "إبتدائية نافذة المستقبل العالمية بنات",
     "nameEn": "Future Window International Elementary",
     "schoolStatus": 1,
@@ -1927,16 +1923,16 @@
     "academicSubSystemSchools": [
       {
         "academicSubSystemId": "7f3c2d11-8a6b-4c2d-9f5a-1b9d3c7e8a01",
-        "schoolId": "fw-001-1122-3344-5566-77889900aabb"
+        "schoolId": "346519c1-46ac-42b7-9053-5accee361f9b"
       },
       {
         "academicSubSystemId": "9c1a7f10-6d21-4a9b-8c11-5f2e7a9d1c33",
-        "schoolId": "fw-001-1122-3344-5566-77889900aabb"
+        "schoolId": "346519c1-46ac-42b7-9053-5accee361f9b"
       }
     ],
     "schoolStages": [
       {
-        "schoolId": "fw-001-1122-3344-5566-77889900aabb",
+        "schoolId": "346519c1-46ac-42b7-9053-5accee361f9b",
         "lkSchoolStageId": "eeb506f3-d51b-45fd-971c-3a720d938908"
       }
     ],
@@ -1960,7 +1956,7 @@
         "workingHoursFrom": "07:00:00",
         "workingHoursTo": "15:00:00",
         "logo": null,
-        "schoolId": "fw-001-1122-3344-5566-77889900aabb"
+        "schoolId": "346519c1-46ac-42b7-9053-5accee361f9b"
       }
     ]
   },
