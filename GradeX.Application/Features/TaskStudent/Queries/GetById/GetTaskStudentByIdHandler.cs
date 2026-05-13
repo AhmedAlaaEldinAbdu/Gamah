@@ -15,6 +15,7 @@ namespace GradeX.Application.Features.TaskStudents.Queries.GetById
                             .Select(x => new TaskStudentDto
                             {
                                 Id = x.Id,
+                                SubmissionStatus = x.SubmissionStatus,
                                 AttachmentUrl=x.Attachments.Select(x => x.FileUrl).ToList(),
 
                             })
