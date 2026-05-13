@@ -5,7 +5,7 @@ using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.Dto;
 namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetById
 {
     public class GetRequestEarlyLeaveByIdHandler(
-        IUnitOfWork _unitOfWork, ICurrentUser _currentUser, ICurrentLanguage _currentLanguage,
+        IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage,
         IStringLocalizer<SharedResource> _localizer) :
         IRequestHandler<GetRequestEarlyLeaveByIdQuery, TeacherResponseResult<RequestEarlyLeaveDto>>
     {
