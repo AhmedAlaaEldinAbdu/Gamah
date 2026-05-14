@@ -7,6 +7,7 @@ using GradeX.Application.Features.Parent.Command.ResetPassword;
 using GradeX.Application.Features.Parent.Command.Update;
 using GradeX.Application.Features.Parent.ParentFavoriteSchool.Command.Create;
 using GradeX.Application.Features.Parent.ParentFavoriteSchool.Command.Delete;
+using GradeX.Application.Features.Parent.Query.GetAllBySchoolBranchId;
 using GradeX.Application.Features.Parent.Query.GetById;
 using GradeX.Application.Helpers;
 
@@ -89,6 +90,13 @@ namespace GradeX.Controllers.Parent
         public async Task<IActionResult> FavoriteSchoolBranch([FromForm] DeleteParentFavoriteSchoolCommand command)
         {
             var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+        [HttpGet("by-branchId/{schoolBranchId}")]
+        public async Task<IActionResult> GetParentBySchoolBranchId(Guid schoolBranchId, int pageSize, int pageIndex)
+        {
+            var result = await _mediator.Send(new GetAllParentBySchoolBranchIdQuery() { PageNumber = pageIndex , PageSize = pageSize , SchoolBranchId = schoolBranchId});
+
             return Ok(result);
         }
     }
