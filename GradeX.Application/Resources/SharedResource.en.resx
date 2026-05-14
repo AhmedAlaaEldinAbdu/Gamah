@@ -1185,4 +1185,7 @@
   <data name="IDENTITY_TYPE_INVALID" xml:space="preserve">
     <value>Invalid identity type</value>
   </data>
+  <data name="ACTION_ALREADY_TAKEN" xml:space="preserve">
+    <value>Action has already been taken on this application</value>
+  </data>
 </root>

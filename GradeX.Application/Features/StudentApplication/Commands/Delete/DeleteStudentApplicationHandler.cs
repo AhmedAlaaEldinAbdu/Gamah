@@ -8,10 +8,15 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Delete
 
         public async Task<ResponseResult<Guid>> Handle(DeleteStudentApplicationCommand request, CancellationToken cancellationToken)
         {
-            var entity = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().GetByIdAsync(request.Id);
+            var entity = await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>()
+                .GetAllAsTracking(x=> x.Id == request.Id)
+                .FirstOrDefaultAsync();
 
             if (entity == null)
                 return ResponseResult<Guid>.Error(_localizer["NOT_FOUND"]);
+
+            if (entity.Status != StudentApplicationStatus.Pending)
+                return ResponseResult<Guid>.Error(_localizer["ACTION_ALREADY_TAKEN"]);
             await _unitOfWork.Repository<StudentApplicationPaidService>()
                         .DeleteRangeAsync(entity.StudentAspplicationPaidService);
 

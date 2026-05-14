@@ -1186,4 +1186,7 @@
   <data name="IDENTITY_TYPE_INVALID" xml:space="preserve">
     <value>نوع الهوية غير صالح</value>
   </data>
+  <data name="ACTION_ALREADY_TAKEN" xml:space="preserve">
+    <value>تم اتخاذ إجراء على هذا الطلب بالفعل</value>
+  </data>
 </root>
