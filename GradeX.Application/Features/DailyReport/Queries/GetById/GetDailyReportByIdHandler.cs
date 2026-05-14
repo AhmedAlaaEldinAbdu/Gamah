@@ -17,6 +17,7 @@ namespace GradeX.Application.Features.DailyReports.Queries.GetById
                             {
                                 Id = x.Id,
                                 TeacherId = x.TeacherId,
+                                ReportNumber = x.ReportNumber,
                                 AcademicLevel = x.AcademicLevel,
                                 BehaviorLevel = x.BehaviorLevel,
                                 ClassroomId = x.ClassroomId,

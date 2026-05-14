@@ -22,9 +22,17 @@ namespace GradeX.Application.Features.DailyReports.Commands.Create
             {
                 studentIds = request.StudentIds;
             }
+            // Generate Report Number => #00001
+            var reportsCount = await _unitOfWork
+                .Repository<Domain.Entities.DailyReports.DailyReport>()
+                .GetAllAsNoTracking(x=> !x.IsDeleted)
+                .CountAsync(cancellationToken);
+
+            var reportNumber = $"#{(reportsCount + 1):D5}";
 
             var entity = new Domain.Entities.DailyReports.DailyReport
             {
+                ReportNumber = reportNumber,
                 ClassroomId = request.ClassroomId,
                 GradeId = request.GradeId,
                 TeacherId = request.TeacherId,

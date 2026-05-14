@@ -5,6 +5,7 @@ public class DailyReportDto
     public Guid TeacherId { get; set; }
     public Guid ClassroomId { get; set; }
     public string ClassroomName { get; set; }
+    public string? ReportNumber { get; set; }
     public AssignmentType AssignmentType { get; set; }
     public Guid GradeId { get; set; }
     public string GradeName { get; set; }
