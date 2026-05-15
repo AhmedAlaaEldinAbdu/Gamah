@@ -1,5 +1,7 @@
 
 using GradeX.Api.Controllers;
+using GradeX.Application.Features.SchoolTask.Queries.GetAllExamsByStudentId;
+using GradeX.Application.Features.SchoolTask.Queries.GetAllHomeWorksByStudentId;
 using GradeX.Application.Features.SchoolTask.Queries.GetByStudentId;
 using GradeX.Application.Features.TaskStudents.Commands.Delete;
 using GradeX.Application.Features.TaskStudents.Commands.Update;
@@ -25,7 +27,7 @@ public class TaskStudentController : BaseController
     }
 
     /// <summary>
-    /// ?? Get  by ID
+    /// ?? Get  student-material-tasks
     /// </summary>
     [HttpGet("student-material-tasks/{studentId:guid}")]
     public async Task<IActionResult> Get(Guid studentId , [FromQuery] DateTime taskDate)
@@ -58,5 +60,26 @@ public class TaskStudentController : BaseController
         var result = await _mediator.Send(new DeleteTaskStudentCommand { Id = id });
         return Ok(result);
     }
+
+    /// <summary>
+    /// ?? Get  Exams
+    /// </summary>
+    [HttpGet("Exams/{studentId:guid}")]
+    public async Task<IActionResult> GetExams(Guid studentId, [FromQuery] GetAllExamsByStudentIdRequest dto)
+    {
+        var result = await _mediator.Send(new GetAllExamsByStudentIdQuery(studentId ,dto));
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// ?? Get  HomeWork
+    /// </summary>
+    [HttpGet("HomeWork/{studentId:guid}")]
+    public async Task<IActionResult> GetHomeWork(Guid studentId, [FromQuery] GetAllHomeWorksByStudentIdRequest dto)
+    {
+        var result = await _mediator.Send(new GetAllHomeWorksByStudentIdQuery(studentId, dto));
+        return Ok(result);
+    }
+
 }
 
