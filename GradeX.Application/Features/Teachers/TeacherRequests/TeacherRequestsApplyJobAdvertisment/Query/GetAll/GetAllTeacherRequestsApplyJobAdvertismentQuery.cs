@@ -1,6 +1,6 @@
 ﻿using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestsApplyJobAdvertisment.Dto;
 
-namespace GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestsApplyJobAdvertisment.Query
+namespace GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestsApplyJobAdvertisment.Query.GetAll
 {
     public class GetAllTeacherRequestsApplyJobAdvertismentQuery
         : IRequest<ResponseResult<GetAllTeacherRequestsApplyJobAdvertismentDto>>
