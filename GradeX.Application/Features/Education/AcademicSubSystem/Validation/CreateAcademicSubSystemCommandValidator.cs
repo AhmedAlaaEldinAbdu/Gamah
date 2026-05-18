@@ -11,14 +11,12 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Validation
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.NameAr)
-                .NotEmpty().WithMessage(_localizer[_localizer["NAME_AR_REQUIRED"]])
-                .Matches(_localizer[@"^[\u0600-\u06FF\s]+$"]).WithMessage(_localizer["NAME_AR_INVALID_FORMAT"])
+                .NotEmpty().WithMessage(_localizer[_localizer["NAME_IS_REQUIRED"]])
                 .MustAsync(async (nameAr, cancellation) => !await IsArabicNameDuplicate(nameAr))
                 .WithMessage(_localizer["NAME_AR_ALREADY_EXISTS"]);
 
             RuleFor(x => x.NameEn)
                 .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
-                .Matches(_localizer[@"^[A-Za-z\s]+$"]).WithMessage(_localizer["NAME_EN_INVALID_FORMAT"])
                 .MustAsync(async (nameEn, cancellation) => !await IsEnglishNameDuplicate(nameEn))
                 .WithMessage(_localizer["NAME_EN_ALREADY_EXISTS"]);
         }
