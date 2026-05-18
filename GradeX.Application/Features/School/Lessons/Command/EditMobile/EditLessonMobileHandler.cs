@@ -74,24 +74,12 @@ namespace GradeX.Application.Features.School.Lessons.Command.EditMobile
             #region UpdateAttachments
             var existingAttachments = entity.Attachments.ToList();
 
-            var oldFiles = request.Request.AttachmentDtos?
-                .Where(a => !string.IsNullOrEmpty(a.OldFile))
-                .Select(a => a.OldFile)
-                .ToList() ?? new List<string>();
-
+            
             
 
-            foreach (var attachment in request.Request.AttachmentDtos ?? Enumerable.Empty<EditLessonsAttachmentDto>())
+            foreach (var attachment in request.Request.AttachmentDtos ?? Enumerable.Empty<EditLessonAttachmentMobileDto>())
             {
-                var attachmentsToDelete = existingAttachments
-                .Where(e => !oldFiles.Contains(e.FileUrl))
-                .ToList();
-
-                if (attachmentsToDelete.Any())
-                {
-                    await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsAttachment>()
-                        .DeleteRangeAsync(attachmentsToDelete);
-                }
+               
                 if (attachment.FileUrl == null)
                     continue;
 
