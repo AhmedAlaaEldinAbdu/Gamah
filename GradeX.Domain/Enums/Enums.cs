@@ -88,6 +88,16 @@ public enum PermissionType
     Users = 1,
     Roles = 2,
     Permissions = 3,
+    Dashboard=4,
+    AcademicAffairs=5,
+    LMS=6,
+    Calendar=7,
+    FinancialManagement=8,
+    Settings=9,
+    StudentMangment=10,
+    SchoolTransportation=11,
+    Staff=12
+
 }
 public enum AppLanguage
 {

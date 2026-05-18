@@ -17,6 +17,7 @@ public class GradeXDbContextSeeding
         int retryForAvaiability = retry.Value;
         try
         {
+            await SeedPermissionAsync(_GradeXDbContext);
             await SeedCountriesAsync(_GradeXDbContext);
             await SeedSuperAdminAsync(_GradeXDbContext);
             await SeedAcademicSystemsAsync(_GradeXDbContext);
@@ -66,6 +67,31 @@ public class GradeXDbContextSeeding
             try
             {
                 if (!_GradeXDbContext.LKCountries.Any())
+                {
+                    _GradeXDbContext.AddRange(countries);
+                    await _GradeXDbContext.SaveChangesAsync();
+                }
+            }
+            finally
+            {
+                await _GradeXDbContext.Database.CloseConnectionAsync();
+            }
+        }
+    }
+    private static async Task SeedPermissionAsync(GradeXDbContext _GradeXDbContext)
+    {
+        string countriesSeedDataAsJson = File.ReadAllText(
+            Path.Combine("SeedData", "PermissionSeedData.json")
+        );
+
+        var countries = JsonConvert.DeserializeObject<List<Domain.Entities.UserManagement.Permission>>(countriesSeedDataAsJson);
+
+        if (countries != null && countries.Any())
+        {
+            await _GradeXDbContext.Database.OpenConnectionAsync();
+            try
+            {
+                if (!_GradeXDbContext.Permissions.Any())
                 {
                     _GradeXDbContext.AddRange(countries);
                     await _GradeXDbContext.SaveChangesAsync();
