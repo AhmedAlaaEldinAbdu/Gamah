@@ -9,150 +9,185 @@ namespace GradeX.Application.Features.ControlPanel.Query.GetAttendanceStatistics
     public class GetAttendanceStatisticsHandler(IUnitOfWork _unitOfWork)
         : IRequestHandler<GetAttendanceStatisticsQuery, ResponseResult<List<AttendanceStatisticsDto>>>
     {
-        public async Task<ResponseResult<List<AttendanceStatisticsDto>>> Handle(
-    GetAttendanceStatisticsQuery request,
-    CancellationToken cancellationToken)
-        {
-            DateTime startDate;
-            DateTime endDate;
-
-            var today = DateTime.Today;
-
-            switch (request.FilterType)
+       
+            public async Task<ResponseResult<List<AttendanceStatisticsDto>>> Handle(
+                GetAttendanceStatisticsQuery request,
+                CancellationToken cancellationToken)
             {
-                case AttendanceFilterType.Day:
+                DateTime startDate;
+                DateTime endDate;
 
-                    startDate = today;
+                DateTime previousStartDate;
+                DateTime previousEndDate;
 
-                    endDate = today.AddDays(1);
+                var today = DateTime.Today;
 
-                    break;
-
-                case AttendanceFilterType.Week:
-
-                    int diff = (7 + (today.DayOfWeek - DayOfWeek.Saturday)) % 7;
-
-                    startDate = today.AddDays(-diff).Date;
-
-                    endDate = today.AddDays(1);
-
-                    break;
-
-                case AttendanceFilterType.Month:
-
-                    startDate = new DateTime(today.Year, today.Month, 1);
-
-                    endDate = today.AddDays(1);
-
-                    break;
-
-                //case AttendanceFilterType.Term:
-
-                //    var currentCalendar = await _unitOfWork
-                //        .Repository<AcademicCalendar>()
-                //        .GetAllAsTracking(x =>
-                //            x.SchoolBrancheId == request.SchoolBranchId &&
-                //            today >= x.StudyStartDate.Date &&
-                //            today <= x.StudyEndDate.Date)
-                //        .OrderBy(x => x.StudyStartDate)
-                //        .FirstOrDefaultAsync(cancellationToken);
-
-                //    if (currentCalendar == null)
-                //    {
-                //        return ResponseResult<List<AttendanceStatisticsDto>>
-                //            .Success(new List<AttendanceStatisticsDto>());
-                //    }
-
-                //    startDate = currentCalendar.StudyStartDate.Date;
-
-                //    endDate = today.AddDays(1);
-
-                //    break;
-
-                default:
-
-                    startDate = today;
-
-                    endDate = today.AddDays(1);
-
-                    break;
-            }
-
-            // كل طلاب المدرسة
-            var students = await _unitOfWork
-                .Repository<Domain.Entities.Students.Student>()
-                .GetAllAsTracking(x =>
-                    x.SchoolBrancheId == request.SchoolBranchId &&
-                    x.Grade != null &&
-                    x.Grade.LKSchoolStageId != null)
-                .Select(x => new
+                switch (request.FilterType)
                 {
-                    StudentId = x.Id,
+                    case AttendanceFilterType.Day:
 
-                    StageId = x.Grade.LKSchoolStageId.Value,
+                        startDate = today;
+                        endDate = today.AddDays(1);
 
-                    StageNameAr = x.Grade.LKSchoolStage.ArabicName,
-                    StageNameEn = x.Grade.LKSchoolStage.EnglishName,
-                })
-                .ToListAsync(cancellationToken);
+                        previousStartDate = startDate.AddDays(-1);
+                        previousEndDate = startDate;
 
-            // الطلاب الحاضرين فى الفترة
-            var presentStudentIds = await _unitOfWork
-                .Repository<Domain.Entities.Attendance.Attendance>()
-                .GetAllAsTracking(x =>
-                    x.StudentId != null &&
-                    x.Student != null &&
-                    x.Student.SchoolBrancheId == request.SchoolBranchId &&
-                    x.Student.Grade != null &&
-                    x.Student.Grade.LKSchoolStageId != null &&
-                    x.Date >= startDate &&
-                    x.Date < endDate &&
-                    x.Status != AttendanceStatus.Absent)
-                .Select(x => x.StudentId.Value)
-                .Distinct()
-                .ToHashSetAsync(cancellationToken);
+                        break;
 
-            // الإحصائيات
-            var result = students
-                .GroupBy(x => new
-                {
-                    x.StageId,
-                    x.StageNameAr,
-                    x.StageNameEn
-                })
-                .Select(g =>
-                {
-                    var totalStudents = g.Count();
+                    case AttendanceFilterType.Week:
 
-                    var presentStudentsCount = g
-                        .Count(x => presentStudentIds.Contains(x.StudentId));
+                        int diff = (7 + (today.DayOfWeek - DayOfWeek.Saturday)) % 7;
 
-                    return new AttendanceStatisticsDto
+                        startDate = today.AddDays(-diff).Date;
+
+                        endDate = today.AddDays(1);
+
+                        previousStartDate = startDate.AddDays(-7);
+
+                        previousEndDate = startDate;
+
+                        break;
+
+                    case AttendanceFilterType.Month:
+
+                        startDate = new DateTime(today.Year, today.Month, 1);
+
+                        endDate = today.AddDays(1);
+
+                        previousStartDate = startDate.AddMonths(-1);
+
+                        previousEndDate = startDate;
+
+                        break;
+
+                    default:
+
+                        startDate = today;
+
+                        endDate = today.AddDays(1);
+
+                        previousStartDate = startDate.AddDays(-1);
+
+                        previousEndDate = startDate;
+
+                        break;
+                }
+
+                // كل الطلاب فى المدرسة
+                var students = await _unitOfWork
+                    .Repository<Domain.Entities.Students.Student>()
+                    .GetAllAsTracking(x =>
+                        x.SchoolBrancheId == request.SchoolBranchId &&
+                        x.Grade != null &&
+                        x.Grade.LKSchoolStageId != null)
+                    .Select(x => new
                     {
-                        StageId = g.Key.StageId,
+                        StudentId = x.Id,
 
+                        StageId = x.Grade.LKSchoolStageId.Value,
 
-                        StageNameEn = g.Key.StageNameEn,
-                        StageNameAr = g.Key.StageNameAr,
+                        StageNameAr = x.Grade.LKSchoolStage.ArabicName,
 
+                        StageNameEn = x.Grade.LKSchoolStage.EnglishName
+                    })
+                    .ToListAsync(cancellationToken);
 
-                        TotalCount = totalStudents,
+                // الطلاب الحاضرين فى الفترة الحالية
+                var presentStudentIds = await _unitOfWork
+                    .Repository<Domain.Entities.Attendance.Attendance>()
+                    .GetAllAsTracking(x =>
+                        x.StudentId != null &&
+                        x.Student != null &&
+                        x.Student.SchoolBrancheId == request.SchoolBranchId &&
+                        x.Student.Grade != null &&
+                        x.Student.Grade.LKSchoolStageId != null &&
+                        x.Date >= startDate &&
+                        x.Date < endDate &&
+                        x.Status != AttendanceStatus.Absent)
+                    .Select(x => x.StudentId.Value)
+                    .Distinct()
+                    .ToHashSetAsync(cancellationToken);
 
-                        PresentCount = presentStudentsCount,
+                // الطلاب الحاضرين فى الفترة السابقة
+                var previousPresentStudentIds = await _unitOfWork
+                    .Repository<Domain.Entities.Attendance.Attendance>()
+                    .GetAllAsTracking(x =>
+                        x.StudentId != null &&
+                        x.Student != null &&
+                        x.Student.SchoolBrancheId == request.SchoolBranchId &&
+                        x.Student.Grade != null &&
+                        x.Student.Grade.LKSchoolStageId != null &&
+                        x.Date >= previousStartDate &&
+                        x.Date < previousEndDate &&
+                        x.Status != AttendanceStatus.Absent)
+                    .Select(x => x.StudentId.Value)
+                    .Distinct()
+                    .ToHashSetAsync(cancellationToken);
 
-                        AttendancePercentage =
+                // الإحصائيات
+                var result = students
+                    .GroupBy(x => new
+                    {
+                        x.StageId,
+                        x.StageNameAr,
+                        x.StageNameEn
+                    })
+                    .Select(g =>
+                    {
+                        var totalStudents = g.Count();
+
+                        // النسبة الحالية
+                        var presentStudentsCount = g
+                            .Count(x => presentStudentIds.Contains(x.StudentId));
+
+                        var currentPercentage =
                             totalStudents == 0
                                 ? 0
                                 : Math.Round(
                                     ((double)presentStudentsCount / totalStudents) * 100,
-                                    2)
-                    };
-                })
-                .OrderBy(x => x.StageNameAr)
-                .ToList();
+                                    2);
 
-            return ResponseResult<List<AttendanceStatisticsDto>>
-                .Success(result);
+                        // النسبة السابقة
+                        var previousPresentStudentsCount = g
+                            .Count(x => previousPresentStudentIds.Contains(x.StudentId));
+
+                        var previousPercentage =
+                            totalStudents == 0
+                                ? 0
+                                : Math.Round(
+                                    ((double)previousPresentStudentsCount / totalStudents) * 100,
+                                    2);
+
+                        // الفرق
+                        var difference = Math.Round(
+                            currentPercentage - previousPercentage,
+                            2);
+
+                        return new AttendanceStatisticsDto
+                        {
+                            StageId = g.Key.StageId,
+
+                            StageNameAr = g.Key.StageNameAr,
+
+                            StageNameEn = g.Key.StageNameEn,
+
+                            TotalCount = totalStudents,
+
+                            PresentCount = presentStudentsCount,
+
+                            AttendancePercentage = currentPercentage,
+
+                            ChangePercentage = Math.Abs(difference),
+
+                            IsIncrease = difference >= 0
+                        };
+                    })
+                    .OrderBy(x => x.StageNameAr)
+                    .ToList();
+
+                return ResponseResult<List<AttendanceStatisticsDto>>
+                    .Success(result);
+            }
         }
     }
-}
+
