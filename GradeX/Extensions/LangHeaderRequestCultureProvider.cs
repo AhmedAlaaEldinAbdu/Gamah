@@ -18,8 +18,9 @@ namespace GradeX.Extensions
                     );
                 }
             }
-
-            return Task.FromResult<ProviderCultureResult?>(null);
+            return Task.FromResult<ProviderCultureResult?>(
+                new ProviderCultureResult("en", "en")
+            );
         }
     }
 }

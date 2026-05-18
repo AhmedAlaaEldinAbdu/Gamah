@@ -24,14 +24,10 @@ namespace GradeX.Application.Features.School.School.Validations
                 .WithMessage(x => _localizer["SchoolWithNameAlreadyExists"]);
 
             RuleFor(x => x.createSchoolDto.NameAr)
-                .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
-                .Matches(@"^[\u0600-\u06FF\s]+$") 
-                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.createSchoolDto.NameEn)
-                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
-                .Matches(@"^[A-Za-z\s]+$") 
-                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             //التحقق من وجود AcademicSystemId
             RuleFor(x => x.createSchoolDto.AcademicSystemIds)

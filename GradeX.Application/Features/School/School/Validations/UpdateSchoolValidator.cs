@@ -28,14 +28,10 @@ namespace GradeX.Application.Features.School.School.Validations
                 .WithMessage(x => _localizer["SchoolWithNameAlreadyExists"]);
 
             RuleFor(x => x.SchoolDto.NameAr)
-                .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
-                .Matches(@"^[\u0600-\u06FF\s]+$")
-                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.SchoolDto.NameEn)
-                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage(_localizer[_localizer["NAME_MUST_BE_ENGLISH"]]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
             //التحقق من وجود AcademicSystemId
             RuleFor(x => x.SchoolDto.AcademicSystemIds)
       .NotNull()
@@ -64,14 +60,6 @@ namespace GradeX.Application.Features.School.School.Validations
                  facility.RuleFor(f => f.Id)
                       .MustAsync(async (id, cancellation) => id == null || await LkFacalitiesExists(id.Value, cancellation))
                       .WithMessage(f => "FacilitiesNOT_FOUND");
-
-                 facility.RuleFor(f => f.ArabicName)
-                     .Matches(@"^[\u0600-\u06FF\s]+$")
-                     .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
-
-                 facility.RuleFor(f => f.EnglishName)
-                     .Matches(@"^[A-Za-z\s]+$")
-                     .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
              });
 
             RuleFor(x => x.SchoolDto.FoundingDate)

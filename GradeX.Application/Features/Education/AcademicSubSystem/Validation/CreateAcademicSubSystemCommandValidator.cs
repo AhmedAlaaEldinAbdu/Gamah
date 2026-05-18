@@ -16,7 +16,7 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Validation
                 .WithMessage(_localizer["NAME_AR_ALREADY_EXISTS"]);
 
             RuleFor(x => x.NameEn)
-                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .MustAsync(async (nameEn, cancellation) => !await IsEnglishNameDuplicate(nameEn))
                 .WithMessage(_localizer["NAME_EN_ALREADY_EXISTS"]);
         }

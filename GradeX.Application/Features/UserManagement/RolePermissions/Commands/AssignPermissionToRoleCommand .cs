@@ -1,7 +1,4 @@
 ﻿using Ardalis.Result;
-using GradeX.Domain.Entities.UserManagement;
-using MediatR;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 
 namespace GradeX.Application.Features.UserManagement.RolePermissions.Commands;
@@ -34,6 +31,6 @@ public class AssignPermissionToRoleCommandHandler(
         context.RolePermissions.Add(rolePermission);
         await context.SaveChangesAsync(cancellationToken);
 
-        return Result.Success(request,"PERMISSION_ASSIGN_SUCCESSFULLY");
+        return Result.Success(request, "PERMISSION_ASSIGN_SUCCESSFULLY");
     }
 }
