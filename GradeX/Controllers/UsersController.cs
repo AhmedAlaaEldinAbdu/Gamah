@@ -5,10 +5,9 @@ using GradeX.Application.Features.UserManagement.Users.Commands.DeleteUser;
 using GradeX.Application.Features.UserManagement.Users.Commands.UpdateUser;
 using GradeX.Application.Features.UserManagement.Users.Queries;
 using GradeX.Domain.Constants;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Api.Controllers;
+
 [Route("api/users")]
 [ApiController]
 [Authorize(AuthenticationSchemes = "Bearer")]
@@ -21,12 +20,14 @@ public class UsersController : BaseController
         return Ok(await _mediator.Send(command));
     }
 
+    [HasPermission(PermissionConstants.Users.Create)]
     [HttpPost("create")]
     public async Task<IActionResult> CreateUser([FromBody] CreateUserCommand command)
     {
-       
-        return Ok(new {id =await _mediator.Send(command) });
+
+        return Ok(new { id = await _mediator.Send(command) });
     }
+    [HasPermission(PermissionConstants.Users.Create)]
     [HttpPut("update")]
     public async Task<IActionResult> UpdateUser([FromBody] UpdateUserCommand command)
     {
@@ -43,6 +44,15 @@ public class UsersController : BaseController
     {
         return Ok(await _mediator.Send(command));
     }
+
+    [HasPermission(PermissionConstants.Users.AssignRole)]
+    [HttpPost("assignSchoolRole")]
+    public async Task<IActionResult> AssignRoleToSchoolUser([FromBody] AssignRoleToSchoolUserCommand command)
+    {
+        return Ok(await _mediator.Send(command));
+    }
+
+    [HasPermission(PermissionConstants.Users.AssignRole)]
     [HttpDelete("UnassignRole")]
     public async Task<IActionResult> UnassignRoleToUser([FromBody] UnassignRoleFromUserCommand command)
     {
@@ -70,5 +80,5 @@ public class UsersController : BaseController
         return Ok(permissions);
     }
 
-    
+
 }

@@ -27,12 +27,10 @@ namespace GradeX.Application.Features.Education.Grade.Validation
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.NameAr)
-                .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
-                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage(_localizer["NAME_AR_INVALID_FORMAT"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.NameEn)
-                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
-                .Matches(@"^[A-Za-z\s]+$").WithMessage(_localizer["NAME_EN_INVALID_FORMAT"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.age)
                 .NotNull().WithMessage(_localizer["AGE_REQUIRED"]);

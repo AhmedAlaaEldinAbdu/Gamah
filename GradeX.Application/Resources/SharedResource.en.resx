@@ -517,34 +517,10 @@
     <value>Grade Id required</value>
   </data>
   <data name="THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE" xml:space="preserve">
-    <value>The combination of NameAr and NameEn must be unique</value>
+    <value>The combination of the first language name and the second language name must be unique</value>
   </data>
   <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
     <value>This material is linked to one or more books. Are you sure you want to delete it?</value>
-  </data>
-  <data name="ARABIC_NAME_REQUIRED" xml:space="preserve">
-    <value>Arabic name required</value>
-  </data>
-  <data name="ARABIC_NAME_MAX_LENGTH_100" xml:space="preserve">
-    <value>Arabic name max length 100</value>
-  </data>
-  <data name="ARABIC_NAME_MUST_BE_IN_ARABIC" xml:space="preserve">
-    <value>Arabic name must be in Arabic</value>
-  </data>
-  <data name="ARABIC_NAME_ALREADY_EXISTS" xml:space="preserve">
-    <value>Arabic name already exist </value>
-  </data>
-  <data name="ENGLISH_NAME_REQUIRED" xml:space="preserve">
-    <value>English name required</value>
-  </data>
-  <data name="ENGLISH_NAME_MAX_LENGTH_100" xml:space="preserve">
-    <value>English name max length 100</value>
-  </data>
-  <data name="ENGLISH_NAME_MUST_BE_IN_ENGLISH" xml:space="preserve">
-    <value>English name must be in English</value>
-  </data>
-  <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
-    <value>English name already exist  </value>
   </data>
   <data name="MessageRequired" xml:space="preserve">
     <value>Message required</value>
@@ -904,34 +880,10 @@
     <value>Invalid school branch</value>
   </data>
   <data name="JobNameRequired" xml:space="preserve">
-    <value>Job name required</value>
+    <value>Job name is required</value>
   </data>
   <data name="CreateJobAdvertismentDtoRequired" xml:space="preserve">
     <value>Create job advertisement dto required</value>
-  </data>
-  <data name="JobResponsibilitiesEn_MUST_BE_ENGLISH" xml:space="preserve">
-    <value>Job responsibilities EN must be English</value>
-  </data>
-  <data name="JobResponsibilitiesEn_REQUIRED" xml:space="preserve">
-    <value>Job responsibilities EN required </value>
-  </data>
-  <data name="JobResponsibilities_MUST_BE_ARABIC" xml:space="preserve">
-    <value>Job responsibilities must be Arabic</value>
-  </data>
-  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
-    <value>Job responsibilities AR required</value>
-  </data>
-  <data name="JobDescriptionEn_MUST_BE_ENGLISH" xml:space="preserve">
-    <value>Job description EN must be English</value>
-  </data>
-  <data name="JobDescriptionEn_REQUIRED" xml:space="preserve">
-    <value>Job description EN required</value>
-  </data>
-  <data name="JobDescription_MUST_BE_ARABIC" xml:space="preserve">
-    <value>Job description must be Arabic</value>
-  </data>
-  <data name="JobDescription_REQUIRED" xml:space="preserve">
-    <value>Job description required</value>
   </data>
   <data name="NoticePeriodDateCannotBeInThePast" xml:space="preserve">
     <value>Notice period date cannot be in the past</value>
@@ -1187,5 +1139,33 @@
   </data>
   <data name="ACTION_ALREADY_TAKEN" xml:space="preserve">
     <value>Action has already been taken on this application</value>
+  </data>
+  <data name="NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>Name must not exceed 100 characters</value>
+  </data>
+  <data name="NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>
+This name already exists, please choose a different name</value>
+  </data>
+  <data name="JobDescription_REQUIRED" xml:space="preserve">
+    <value>Job description is required</value>
+  </data>
+  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
+    <value>Job responsibilities is required</value>
+  </data>
+  <data name="ROLE_NOT_FOUND" xml:space="preserve">
+    <value>Role not found</value>
+  </data>
+  <data name="FAILED_TO_ASSIGN_ROLE" xml:space="preserve">
+    <value>Failed to assign role</value>
+  </data>
+  <data name="ROLES_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
+    <value>Roles assigned successfully</value>
+  </data>
+  <data name="PERMISSION_NOT_FOUND" xml:space="preserve">
+    <value>Permission not found</value>
+  </data>
+  <data name="PERMISSIONS_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
+    <value>Permissions assigned successfully</value>
   </data>
 </root>

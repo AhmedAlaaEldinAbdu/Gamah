@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using GradeX.Application.Features.UserManagement.RolePermissions.Commands;
+﻿using GradeX.Application.Features.UserManagement.RolePermissions.Commands;
 using GradeX.Application.Features.UserManagement.RolePermissions.Queries;
 using GradeX.Application.Features.UserManagement.Roles.Commands.CreateRole;
 using GradeX.Application.Features.UserManagement.Roles.Commands.DeleteRole;
@@ -20,8 +18,10 @@ public class RolesController : BaseController
     {
         return Ok(await _mediator.Send(new GetAllRolesQuery()));
     }
+
+    [HasPermission(PermissionConstants.Roles.View)]
     [HttpGet("getAllList")]
-    public async Task<IActionResult> GetAllRolesList([FromQuery]GetAllRolesListQuery command)
+    public async Task<IActionResult> GetAllRolesList([FromQuery] GetAllRolesListQuery command)
     {
         return Ok(await _mediator.Send(command));
     }
@@ -32,7 +32,7 @@ public class RolesController : BaseController
     }
 
     [HttpPut("update")]
-    public async Task<IActionResult> UpdateRole( [FromBody] UpdateRoleCommand command)
+    public async Task<IActionResult> UpdateRole([FromBody] UpdateRoleCommand command)
     {
         return Ok(await _mediator.Send(command));
     }
@@ -49,6 +49,14 @@ public class RolesController : BaseController
         return Ok(await _mediator.Send(command));
     }
 
+    [HasPermission(PermissionConstants.Roles.AssignPermission)]
+    [HttpPost("assignSchoolPermission")]
+    public async Task<IActionResult> AssignPermissionToSchoolRole([FromBody] AssignPermissionToSchoolRoleCommand command)
+    {
+        return Ok(await _mediator.Send(command));
+    }
+
+    [HasPermission(PermissionConstants.Roles.RemovePermission)]
     [HttpDelete("removePermission")]
     public async Task<IActionResult> RemovePermissionFromRole([FromBody] RemovePermissionFromRoleCommand command)
     {

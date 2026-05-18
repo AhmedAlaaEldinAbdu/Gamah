@@ -522,30 +522,6 @@
   <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
     <value />
   </data>
-  <data name="ARABIC_NAME_REQUIRED" xml:space="preserve">
-    <value />
-  </data>
-  <data name="ARABIC_NAME_MAX_LENGTH_100" xml:space="preserve">
-    <value />
-  </data>
-  <data name="ARABIC_NAME_MUST_BE_IN_ARABIC" xml:space="preserve">
-    <value />
-  </data>
-  <data name="ARABIC_NAME_ALREADY_EXISTS" xml:space="preserve">
-    <value />
-  </data>
-  <data name="ENGLISH_NAME_REQUIRED" xml:space="preserve">
-    <value />
-  </data>
-  <data name="ENGLISH_NAME_MAX_LENGTH_100" xml:space="preserve">
-    <value />
-  </data>
-  <data name="ENGLISH_NAME_MUST_BE_IN_ENGLISH" xml:space="preserve">
-    <value />
-  </data>
-  <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
-    <value />
-  </data>
   <data name="MessageRequired" xml:space="preserve">
     <value />
   </data>
@@ -909,30 +885,6 @@
   <data name="CreateJobAdvertismentDtoRequired" xml:space="preserve">
     <value />
   </data>
-  <data name="JobResponsibilitiesEn_MUST_BE_ENGLISH" xml:space="preserve">
-    <value />
-  </data>
-  <data name="JobResponsibilitiesEn_REQUIRED" xml:space="preserve">
-    <value />
-  </data>
-  <data name="JobResponsibilities_MUST_BE_ARABIC" xml:space="preserve">
-    <value />
-  </data>
-  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
-    <value />
-  </data>
-  <data name="JobDescriptionEn_MUST_BE_ENGLISH" xml:space="preserve">
-    <value />
-  </data>
-  <data name="JobDescriptionEn_REQUIRED" xml:space="preserve">
-    <value />
-  </data>
-  <data name="JobDescription_MUST_BE_ARABIC" xml:space="preserve">
-    <value />
-  </data>
-  <data name="JobDescription_REQUIRED" xml:space="preserve">
-    <value />
-  </data>
   <data name="NoticePeriodDateCannotBeInThePast" xml:space="preserve">
     <value />
   </data>
@@ -1186,6 +1138,33 @@
     <value />
   </data>
   <data name="ACTION_ALREADY_TAKEN" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value />
+  </data>
+  <data name="NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value />
+  </data>
+  <data name="JobDescription_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ROLE_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="FAILED_TO_ASSIGN_ROLE" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ROLES_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PERMISSION_NOT_FOUND" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PERMISSIONS_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
     <value />
   </data>
 </root>
