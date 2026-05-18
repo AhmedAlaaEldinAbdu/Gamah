@@ -4,6 +4,7 @@ namespace GradeX.Domain.Entities.DailyReports
 {
     public class DailyReport : BaseAuditableEntity
     {
+        public string? ReportNumber { get; set; }
         public virtual Teacher Teacher { get; set; }
         public Guid TeacherId { get; set; }
 

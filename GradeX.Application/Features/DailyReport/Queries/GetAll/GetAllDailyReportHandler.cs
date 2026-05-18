@@ -11,6 +11,8 @@
 
             var items = _unitOfWork.Repository<Domain.Entities.DailyReports.DailyReport>()
                 .GetAllAsTracking(x =>
+                (string.IsNullOrEmpty( request.Search)|| x.ReportNumber.Contains( request.Search)) &&
+                (request.TeacherId == null || x.TeacherId == request.TeacherId) &&
                 (request.StudentId == null || x.DailyReportStudents.Any(s => s.StudentId == request.StudentId)) &&
                 (request.ClassroomId == null || x.ClassroomId == request.ClassroomId) &&
                 (request.GradeId == null || x.GradeId == request.GradeId) &&
@@ -23,6 +25,7 @@
                 {
                     Id = x.Id,
                     TeacherId = x.TeacherId,
+                    ReportNumber= x.ReportNumber,
                     AcademicLevel = x.AcademicLevel,
                     BehaviorLevel = x.BehaviorLevel,
                     ClassroomId = x.ClassroomId,

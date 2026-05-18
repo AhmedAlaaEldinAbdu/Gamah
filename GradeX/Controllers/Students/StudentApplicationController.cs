@@ -79,11 +79,11 @@ public class StudentApplicationController : BaseController
     /// <summary>
     /// ?? Delete  by ID
     /// </summary>
-    //[HttpDelete("{id:guid}")]
-    //public async SchoolTask<IActionResult> Delete(Guid id)
-    //{
-    //    var result = await _mediator.Send(new DeleteStudentApplicationCommand { Id = id });
-    //    return Ok(result);
-    //}
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id)
+    {
+        var result = await _mediator.Send(new DeleteStudentApplicationCommand { Id = id });
+        return Ok(result);
+    }
 }
 

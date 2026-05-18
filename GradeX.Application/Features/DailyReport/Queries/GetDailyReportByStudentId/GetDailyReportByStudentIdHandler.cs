@@ -27,6 +27,7 @@ namespace GradeX.Application.Features.DailyReport.Queries.GetDailyReportByStuden
                 .Select(x => new DailyReportByStudentIdDto
                 {
                     DailyReportId = x.DailyReportId,
+                    ReportNumber = x.DailyReport.ReportNumber,
                     AcademicLevel = x.DailyReport.AcademicLevel,
                     BehaviorLevel = x.DailyReport.BehaviorLevel,
                     HealthLevel = x.DailyReport.HealthLevel,
