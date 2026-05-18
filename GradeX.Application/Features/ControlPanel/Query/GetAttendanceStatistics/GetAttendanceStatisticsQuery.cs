@@ -13,7 +13,7 @@ namespace GradeX.Application.Features.ControlPanel.Query.GetAttendanceStatistics
         Day = 1,
         Week = 2,
         Month = 3,
-        Term = 4
+       
     }
 
 

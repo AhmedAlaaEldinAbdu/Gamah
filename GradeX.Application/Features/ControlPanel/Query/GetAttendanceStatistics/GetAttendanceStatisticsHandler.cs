@@ -46,28 +46,28 @@ namespace GradeX.Application.Features.ControlPanel.Query.GetAttendanceStatistics
 
                     break;
 
-                case AttendanceFilterType.Term:
+                //case AttendanceFilterType.Term:
 
-                    var currentCalendar = await _unitOfWork
-                        .Repository<AcademicCalendar>()
-                        .GetAllAsTracking(x =>
-                            x.SchoolBrancheId == request.SchoolBranchId &&
-                            today >= x.StudyStartDate.Date &&
-                            today <= x.StudyEndDate.Date)
-                        .OrderBy(x => x.StudyStartDate)
-                        .FirstOrDefaultAsync(cancellationToken);
+                //    var currentCalendar = await _unitOfWork
+                //        .Repository<AcademicCalendar>()
+                //        .GetAllAsTracking(x =>
+                //            x.SchoolBrancheId == request.SchoolBranchId &&
+                //            today >= x.StudyStartDate.Date &&
+                //            today <= x.StudyEndDate.Date)
+                //        .OrderBy(x => x.StudyStartDate)
+                //        .FirstOrDefaultAsync(cancellationToken);
 
-                    if (currentCalendar == null)
-                    {
-                        return ResponseResult<List<AttendanceStatisticsDto>>
-                            .Success(new List<AttendanceStatisticsDto>());
-                    }
+                //    if (currentCalendar == null)
+                //    {
+                //        return ResponseResult<List<AttendanceStatisticsDto>>
+                //            .Success(new List<AttendanceStatisticsDto>());
+                //    }
 
-                    startDate = currentCalendar.StudyStartDate.Date;
+                //    startDate = currentCalendar.StudyStartDate.Date;
 
-                    endDate = today.AddDays(1);
+                //    endDate = today.AddDays(1);
 
-                    break;
+                //    break;
 
                 default:
 
