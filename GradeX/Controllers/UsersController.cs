@@ -20,14 +20,14 @@ public class UsersController : BaseController
         return Ok(await _mediator.Send(command));
     }
 
-    [HasPermission(PermissionConstants.User.Create)]
+    [HasPermission(PermissionConstants.Users.Create)]
     [HttpPost("create")]
     public async Task<IActionResult> CreateUser([FromBody] CreateUserCommand command)
     {
 
         return Ok(new { id = await _mediator.Send(command) });
     }
-    [HasPermission(PermissionConstants.User.Create)]
+    [HasPermission(PermissionConstants.Users.Create)]
     [HttpPut("update")]
     public async Task<IActionResult> UpdateUser([FromBody] UpdateUserCommand command)
     {
@@ -45,14 +45,14 @@ public class UsersController : BaseController
         return Ok(await _mediator.Send(command));
     }
 
-    [HasPermission(PermissionConstants.User.AssignRole)]
+    [HasPermission(PermissionConstants.Users.AssignRole)]
     [HttpPost("assignSchoolRole")]
     public async Task<IActionResult> AssignRoleToSchoolUser([FromBody] AssignRoleToSchoolUserCommand command)
     {
         return Ok(await _mediator.Send(command));
     }
 
-    [HasPermission(PermissionConstants.User.AssignRole)]
+    [HasPermission(PermissionConstants.Users.AssignRole)]
     [HttpDelete("UnassignRole")]
     public async Task<IActionResult> UnassignRoleToUser([FromBody] UnassignRoleFromUserCommand command)
     {

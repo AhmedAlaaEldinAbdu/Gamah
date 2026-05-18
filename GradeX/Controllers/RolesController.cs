@@ -18,9 +18,9 @@ public class RolesController : BaseController
     {
         return Ok(await _mediator.Send(new GetAllRolesQuery()));
     }
+
+    [HasPermission(PermissionConstants.Roles.View)]
     [HttpGet("getAllList")]
-    public async Task<IActionResult> GetAllRolesList([FromQuery]GetAllRolesListQuery command)
-    [HasPermission(PermissionConstants.Role.View)]
     public async Task<IActionResult> GetAllRolesList([FromQuery] GetAllRolesListQuery command)
     {
         return Ok(await _mediator.Send(command));
@@ -49,14 +49,14 @@ public class RolesController : BaseController
         return Ok(await _mediator.Send(command));
     }
 
-    [HasPermission(PermissionConstants.Role.AssignPermission)]
+    [HasPermission(PermissionConstants.Roles.AssignPermission)]
     [HttpPost("assignSchoolPermission")]
     public async Task<IActionResult> AssignPermissionToSchoolRole([FromBody] AssignPermissionToSchoolRoleCommand command)
     {
         return Ok(await _mediator.Send(command));
     }
 
-    [HasPermission(PermissionConstants.Role.RemovePermission)]
+    [HasPermission(PermissionConstants.Roles.RemovePermission)]
     [HttpDelete("removePermission")]
     public async Task<IActionResult> RemovePermissionFromRole([FromBody] RemovePermissionFromRoleCommand command)
     {
