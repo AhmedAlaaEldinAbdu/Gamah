@@ -24,7 +24,13 @@ namespace GradeX.Application.Features.School.Lessons.Command.EditMobile
         public bool IsHomeworkForAllStudents { get; set; }
 
         public virtual ICollection<Guid>? LessonsStudents { get; set; } = new HashSet<Guid>();
-       public virtual ICollection<Lessons.Dto.EditLessonsAttachmentDto>? AttachmentDtos { get; set; } = new HashSet<EditLessonsAttachmentDto>();
+       public virtual ICollection<EditLessonAttachmentMobileDto>? AttachmentDtos { get; set; } = new HashSet<EditLessonAttachmentMobileDto>();
+    }
+
+     public class EditLessonAttachmentMobileDto
+    {
+        public string? FileName { get; set; }
+        public IFormFile? FileUrl { get; set; }
     }
 }
 
