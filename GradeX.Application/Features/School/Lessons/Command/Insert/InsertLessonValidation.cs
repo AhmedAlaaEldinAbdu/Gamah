@@ -16,8 +16,7 @@
                 .MustAsync(MaterialExists)
                 .WithMessage(x => _localizer["MATERIAL_NOT_FOUND"]);
 
-            RuleFor(x => x.LessonDto.BookId)
-                .NotNull()
+            RuleFor(x => x.LessonDto.BookId)          
                 .MustAsync(BookExists)
                 .WithMessage(x => _localizer["BOOK_NOT_FOUND"]);
 
@@ -44,7 +43,7 @@
         private async Task<bool> BookExists(Guid? id, CancellationToken cancellationToken)
         {
             if (!id.HasValue)
-                return false;
+                return true;
 
             return await _unitOfWork
                 .Repository<Domain.Entities.Books.Book>()
