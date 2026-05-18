@@ -14,5 +14,8 @@ namespace GradeX.Application.Features.ControlPanel.Query.GetAttendanceStatistics
         public int PresentCount { get; set; }
 
         public int TotalCount { get; set; }
+        public double ChangePercentage { get; set; }
+
+        public bool IsIncrease { get; set; }
     }
 }

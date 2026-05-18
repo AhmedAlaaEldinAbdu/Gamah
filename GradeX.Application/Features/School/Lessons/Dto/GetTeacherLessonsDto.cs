@@ -21,6 +21,7 @@ namespace GradeX.Application.Features.School.Lessons.Dto
         public int? HomeworkToPage { get; set; }
         public Guid? GradeId { get; set; }
         public string? GradeName { get; set; }
+        public bool IsEdited { get; set; }
 
     }
 }

@@ -14,7 +14,6 @@ namespace GradeX.Api.Controllers;
 public class UsersController : BaseController
 {
 
-    [HasPermission(PermissionConstants.User.View)]
     [HttpGet("getAllUsers")]
     public async Task<IActionResult> GetAllUsers([FromQuery] GetAllUsersQuery command)
     {
@@ -34,14 +33,12 @@ public class UsersController : BaseController
     {
         return Ok(await _mediator.Send(command));
     }
-    [HasPermission(PermissionConstants.User.Delete)]
     [HttpDelete("Delete")]
     public async Task<IActionResult> DeleteUser([FromBody] DeleteUserCommand command)
     {
         return Ok(await _mediator.Send(command));
     }
 
-    [HasPermission(PermissionConstants.User.AssignRole)]
     [HttpPost("assignRole")]
     public async Task<IActionResult> AssignRoleToUser([FromBody] AssignRoleToUserCommand command)
     {
@@ -62,7 +59,6 @@ public class UsersController : BaseController
         return Ok(await _mediator.Send(command));
     }
 
-    [HasPermission(PermissionConstants.User.View)]
     [HttpGet("{id}")]
     public async Task<IActionResult> GetUserById(string id)
     {
