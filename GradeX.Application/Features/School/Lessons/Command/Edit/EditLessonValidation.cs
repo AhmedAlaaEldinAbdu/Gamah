@@ -57,7 +57,7 @@
         private async Task<bool> BookExists(Guid? id, CancellationToken cancellationToken)
         {
             if (!id.HasValue)
-                return false;
+                return true;
 
             return await _unitOfWork
                 .Repository<Domain.Entities.Books.Book>()

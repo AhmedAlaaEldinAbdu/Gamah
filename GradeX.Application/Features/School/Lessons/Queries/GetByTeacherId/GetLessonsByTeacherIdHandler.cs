@@ -43,28 +43,63 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                 );
             }
             var lessons = lessonsQuery
-                .Select(x => new GetTeacherLessonsDto
-                {
-                    LessonId = x.Id,
-                    MaterialId = x.MaterialId,
-                    MaterialName = lang.Localize(x.Material.Name, x.Material.NameEn),
-                    ClassroomId = x.ClassroomId ?? Guid.Empty,
-                    ClassroomName = lang.Localize(x.Classroom.Name ?? "", x.Classroom.NameEn ?? ""),
-                    GradeId = x.GradeId ?? Guid.Empty,
-                    GradeName = lang.Localize(x.Grade.NameAr ?? "", x.Grade.NameEn ?? ""),
-                    StartTime = x.StartTime,
-                    EndTime = x.EndTime,
-                    Date = x.Date,
-                    ClassworkFromPage = x.ClassworkFromPage,
-                    ClassworkToPage =x.ClassworkToPage,
-                    HomeworkFromPage = x.HomeworkFromPage,
-                    BookId = x.BookId,
-                    BookName = x.Book.Name,
-                    HomeworkToPage = x.HomeworkToPage,
-                    
-                })
-                .ToList();
+            .Select(x => new GetTeacherLessonsDto
+            {
+                LessonId = x.Id,
 
+                MaterialId = x.MaterialId,
+                MaterialName = lang.Localize(x.Material.Name, x.Material.NameEn),
+
+                ClassroomId = x.ClassroomId ?? Guid.Empty,
+                ClassroomName = lang.Localize(
+                    x.Classroom.Name ?? "",
+                    x.Classroom.NameEn ?? ""
+                ),
+
+                GradeId = x.GradeId ?? Guid.Empty,
+                GradeName = lang.Localize(
+                    x.Grade.NameAr ?? "",
+                    x.Grade.NameEn ?? ""
+                ),
+
+                StartTime = x.StartTime,
+                EndTime = x.EndTime,
+                Date = x.Date,
+
+                // الكتاب
+                BookId = x.BookId,
+                BookName = x.Book != null ? x.Book.Name : null,
+
+                // عمل الصف
+                ClassworkFromPage = x.ClassworkFromPage,
+                ClassworkToPage = x.ClassworkToPage,
+
+                // الواجب
+                HomeworkFromPage = x.HomeworkFromPage,
+                HomeworkToPage = x.HomeworkToPage,
+
+                // هل تم التعديل
+                IsEdited =
+
+                    // الكتاب
+                    x.BookId != null ||
+                    !string.IsNullOrWhiteSpace(x.BookNote) ||
+
+                    // عمل الصف
+                    x.ClassworkFromPage != null ||
+                    x.ClassworkToPage != null ||
+                    !string.IsNullOrWhiteSpace(x.ClassworkNote) ||
+
+                    // الواجب
+                    x.HomeworkFromPage != null ||
+                    x.HomeworkToPage != null ||
+                    !string.IsNullOrWhiteSpace(x.HomeworkName) ||
+                    !string.IsNullOrWhiteSpace(x.HomeworkDescription) ||
+
+                    // المرفقات
+                    x.Attachments.Any()
+            })
+            .ToList();
             response.Lessons.AddRange(lessons);
             #region Academic Calendar
             var gradeId = teacher.TeacherAssignments.Select(x => x.GradeId).ToList();
