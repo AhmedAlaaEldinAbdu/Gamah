@@ -1,4 +1,4 @@
-
+﻿
 
 public class GetAllStudentApplicationDto 
 {
@@ -21,6 +21,15 @@ public class GetAllStudentApplicationDto
     public string? GuardianIdentityPath { get; set; }
     public string? VaccinationCertificatePath { get; set; }
     public string? LastEducationCertificatePath { get; set; }
+    // بيانات الأب
+    public string? FatherName { get; set; }
+    public string? FatherIdentityPath { get; set; }
+    public string? FatherEducationalCertificatePath { get; set; }
+
+    // بيانات الأم
+    public string? MotherName { get; set; }
+    public string? MotherIdentityPath { get; set; }
+    public string? MotherEducationalCertificatePath { get; set; }
 
     public DateTime Created { get; set; }
 

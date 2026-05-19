@@ -21,6 +21,7 @@
                               InstallmentPlanId = x.InstallmentPlanId,
                               Classroomid = x.Student.ClassroomId,
                               LKSchoolStageId = x.Student.Grade.LKSchoolStageId,
+                              
                               LKSchoolStageName = x.Grade.LKSchoolStage != null 
                               ? (lang.Localize(x.Grade.LKSchoolStage.ArabicName ?? "", x.Grade.LKSchoolStage.EnglishName ?? "")) 
                               : null,
@@ -85,7 +86,13 @@
                                   BuildingNumber =x.Student.Parent.User.BuildingNumber,
                                   CityId = x.Student.Parent.User.CityId,
                                   CityName = lang.Localize(x.Student.Parent.User.City.ArabicName ?? "", x.Student.Parent.User.City.EnglishName ?? ""),
-                              } : null
+                              } : null,
+                              FatherEducationalCertificatePath =   x.FatherEducationalCertificatePath,
+                              FatherName = x.FatherName,
+                              FatherIdentityPath = x.FatherIdentityPath,
+                              MotherEducationalCertificatePath =x.MotherEducationalCertificatePath,
+                              MotherName = x.MotherName,
+                              MotherIdentityPath = x.MotherIdentityPath,
 
                           })
                             .FirstOrDefaultAsync(cancellationToken);

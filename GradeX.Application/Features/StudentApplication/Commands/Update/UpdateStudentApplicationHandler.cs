@@ -22,6 +22,8 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             entity.Total = request.Dto.Total;
             entity.Status = request.Status;
             entity.IdentityType = request.Dto.IdentityType;
+            entity.FatherName = request.Dto.FatherName;
+            entity.MotherName = request.Dto.MotherName;
 
             if (request.Dto.StudentPhoto != null)
                 entity.StudentPhotoPath = await _uploadService.UploadFileSmartAsync(
@@ -46,7 +48,22 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             if (request.Dto.FamilyCardPath != null)
                 entity.FamilyCardPath = await _uploadService.UploadFileSmartAsync(
                     request.Dto.FamilyCardPath, "StudentApplication/Files");
-            
+
+            if (request.Dto.MotherIdentity != null)
+                entity.MotherIdentityPath = await _uploadService.UploadFileSmartAsync(
+                    request.Dto.MotherIdentity, "StudentApplication/Files");
+            if (request.Dto.FatherIdentity != null)
+            {
+                entity.FatherIdentityPath = await _uploadService.UploadImageAsync(request.Dto.FatherIdentity, "StudentApplication/Files");
+            }
+            if (request.Dto.FatherEducationalCertificate != null)
+            {
+                entity.FatherEducationalCertificatePath = await _uploadService.UploadImageAsync(request.Dto.FatherEducationalCertificate, "StudentApplication/Files");
+            }
+            if (request.Dto.MotherEducationalCertificate != null)
+            {
+                entity.MotherEducationalCertificatePath = await _uploadService.UploadImageAsync(request.Dto.MotherEducationalCertificate, "StudentApplication/Files");
+            }
             await _unitOfWork.Repository<StudentApplicationPaidService>()
                               .DeleteRangeAsync(entity.StudentAspplicationPaidService);
             
