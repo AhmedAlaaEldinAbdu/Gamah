@@ -4725,6 +4725,15 @@ namespace GradeX.Infrastructure.Migrations
                     b.Property<string>("FamilyCardPath")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("FatherEducationalCertificatePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FatherIdentityPath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FatherName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("GradeId")
                         .HasColumnType("uniqueidentifier");
 
@@ -4754,6 +4763,15 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("MotherEducationalCertificatePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MotherIdentityPath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("MotherName")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PreviousSchoolName")
                         .HasColumnType("nvarchar(max)");

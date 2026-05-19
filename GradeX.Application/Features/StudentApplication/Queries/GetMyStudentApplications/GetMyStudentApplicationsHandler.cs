@@ -81,6 +81,12 @@ namespace GradeX.Application.Features.StudentApplications.Queries.GetMyStudentAp
                 VaccinationCertificatePath = x.VaccinationCertificatePath,
                 RelationshipType = x.RelationshipType,
                 LastEducationCertificatePath = x.LastEducationCertificatePath,
+                FatherEducationalCertificatePath = x.FatherEducationalCertificatePath,
+                FatherName = x.FatherName,
+                FatherIdentityPath = x.FatherIdentityPath,
+                MotherEducationalCertificatePath = x.MotherEducationalCertificatePath,
+                MotherName = x.MotherName,
+                MotherIdentityPath = x.MotherIdentityPath,
                 Services = x.TuitionFees.Services.Select(x => lang.Localize(x.NameAr ?? "", x.NameEn ?? "")).ToList(),
                 Offers = x.StudentApplicationOffers.Select(o => new StudentOffer
                 {

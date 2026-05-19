@@ -33,6 +33,15 @@ public class StudentApplicationDto
     public string? GuardianIdentityPath { get; set; }
     public string? VaccinationCertificatePath { get; set; }
     public string? LastEducationCertificatePath { get; set; }
+    // بيانات الأب
+    public string? FatherName { get; set; }
+    public string? FatherIdentityPath { get; set; }
+    public string? FatherEducationalCertificatePath { get; set; }
+
+    // بيانات الأم
+    public string? MotherName { get; set; }
+    public string? MotherIdentityPath { get; set; }
+    public string? MotherEducationalCertificatePath { get; set; }
     public string? FamilyCardPath { get; set; } //كارت العائلة للمواطنين فقط
     public string? EditRequest {  get; set; }
     public DateTime CreatedDate { get; set; }
@@ -75,6 +84,8 @@ public class StudentPaidService
     public Guid Id { get; set; }
     public string Name { get; set; }
     public decimal Amount { get; set; }
+
+
 }
 
 

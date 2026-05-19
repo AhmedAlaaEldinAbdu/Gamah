@@ -20,6 +20,16 @@ public class CreateStudentApplicationDto
     public IFormFile? VaccinationCertificate { get; set; }
     public IFormFile? LastEducationCertificate { get; set; }
     public IFormFile? FamilyCardPath { get; set; } //كارت العائلة للمواطنين فقط
+
+    // بيانات الأب
+    public string? FatherName { get; set; }
+    public IFormFile? FatherIdentity { get; set; }
+    public IFormFile? FatherEducationalCertificate { get; set; }
+
+    // بيانات الأم
+    public string? MotherName { get; set; }
+    public IFormFile? MotherIdentity { get; set; }
+    public IFormFile? MotherEducationalCertificate { get; set; }
 }
 
 
