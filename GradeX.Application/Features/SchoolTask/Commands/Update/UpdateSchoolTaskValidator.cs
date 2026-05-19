@@ -41,11 +41,11 @@ public class UpdateSchoolTaskValidator : AbstractValidator<UpdateSchoolTaskComma
             .WithMessage(_localizer["MATERIAL_NOT_FOUND"]);
 
         RuleFor(x => x.NameAr)
-            .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
+            .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
             .MaximumLength(200);
 
         RuleFor(x => x.NameEn)
-            .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
+            .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
             .MaximumLength(200);
 
         // ===============================

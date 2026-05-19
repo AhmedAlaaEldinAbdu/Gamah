@@ -136,7 +136,7 @@
     <value>رمز التحقق غير صالح أو منتهي الصلاحية</value>
   </data>
   <data name="USER_NOT_FOUND" xml:space="preserve">
-    <value>لم يتم العثور على المستخدم</value>
+    <value>المستخدم غير موجود</value>
   </data>
   <data name="RESET_PASSWORD_FAILED" xml:space="preserve">
     <value>فشلت إعادة تعيين كلمة المرور</value>
@@ -517,34 +517,10 @@
     <value>معرف المرحلة التعليمية مطلوبة</value>
   </data>
   <data name="THE_COMBINATION_OF_NAME-EN_AND_NAME-AR_MUST_BE_UNIQUE" xml:space="preserve">
-    <value>يجب أن يكون الاسم العربي و الاسم الإنجليزي فريدًا</value>
+    <value>يجب أن يكون مجموع اسم اللغة الأولى واسم اللغة الثانية فريدًا</value>
   </data>
   <data name="This material is linked to one or more books. Are you sure you want to delete it?" xml:space="preserve">
     <value>هذه المادة مرتبطة بكتاب واحد أو أكثر. هل أنت متأكد من رغبتك في حذفها؟</value>
-  </data>
-  <data name="ARABIC_NAME_REQUIRED" xml:space="preserve">
-    <value>الاسم العربي مطلوب</value>
-  </data>
-  <data name="ARABIC_NAME_MAX_LENGTH_100" xml:space="preserve">
-    <value>الاسم العربي، الحد الأقصى للطول 100</value>
-  </data>
-  <data name="ARABIC_NAME_MUST_BE_IN_ARABIC" xml:space="preserve">
-    <value>يجب أن يكون الاسم العربي باللغة العربية</value>
-  </data>
-  <data name="ARABIC_NAME_ALREADY_EXISTS" xml:space="preserve">
-    <value>الاسم العربي موجود بالفعل</value>
-  </data>
-  <data name="ENGLISH_NAME_REQUIRED" xml:space="preserve">
-    <value>الاسم باللغة الإنجليزية مطلوب</value>
-  </data>
-  <data name="ENGLISH_NAME_MAX_LENGTH_100" xml:space="preserve">
-    <value>الاسم الإنجليزي، الحد الأقصى للطول 100</value>
-  </data>
-  <data name="ENGLISH_NAME_MUST_BE_IN_ENGLISH" xml:space="preserve">
-    <value>يجب أن يكون الاسم باللغة الإنجليزية</value>
-  </data>
-  <data name="ENGLISH_NAME_ALREADY_EXISTS" xml:space="preserve">
-    <value>الاسم الإنجليزي موجود بالفعل</value>
   </data>
   <data name="MessageRequired" xml:space="preserve">
     <value>مطلوب رسالة</value>
@@ -909,30 +885,6 @@
   <data name="CreateJobAdvertismentDtoRequired" xml:space="preserve">
     <value>إنشاء إعلان وظيفة مطلوب</value>
   </data>
-  <data name="JobResponsibilitiesEn_MUST_BE_ENGLISH" xml:space="preserve">
-    <value>يجب أن تكون مسؤوليات الوظيفية باللغة الإنجليزية</value>
-  </data>
-  <data name="JobResponsibilitiesEn_REQUIRED" xml:space="preserve">
-    <value>المسؤوليات الوظيفية باللغة الإنجليزية مطلوبة</value>
-  </data>
-  <data name="JobResponsibilities_MUST_BE_ARABIC" xml:space="preserve">
-    <value>مسؤوليات الوظيفة يجب أن تكون باللغة العربية</value>
-  </data>
-  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
-    <value>المسؤوليات الوظيفية باللغة العربية مطلوبة</value>
-  </data>
-  <data name="JobDescriptionEn_MUST_BE_ENGLISH" xml:space="preserve">
-    <value>وصف الوظيفة باللغة الإنجليزية يجب أن تكون باللغة الإنجليزية</value>
-  </data>
-  <data name="JobDescriptionEn_REQUIRED" xml:space="preserve">
-    <value>وصف الوظيفة باللغة الإنجليزية مطلوب</value>
-  </data>
-  <data name="JobDescription_MUST_BE_ARABIC" xml:space="preserve">
-    <value>يجب أن يكون وصف الوظيفة باللغة العربية</value>
-  </data>
-  <data name="JobDescription_REQUIRED" xml:space="preserve">
-    <value>وصف الوظيفة باللغة العربية مطلوب</value>
-  </data>
   <data name="NoticePeriodDateCannotBeInThePast" xml:space="preserve">
     <value>لا يمكن أن يكون تاريخ فترة الإشعار في الماضي</value>
   </data>
@@ -1188,5 +1140,32 @@
   </data>
   <data name="ACTION_ALREADY_TAKEN" xml:space="preserve">
     <value>تم اتخاذ إجراء على هذا الطلب بالفعل</value>
+  </data>
+  <data name="NAME_MAX_LENGTH_100" xml:space="preserve">
+    <value>يجب ألا يتجاوز الاسم ١٠٠ حرف</value>
+  </data>
+  <data name="NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>هذا الاسم موجود بالفعل، يرجى اختيار اسم آخر</value>
+  </data>
+  <data name="JobDescription_REQUIRED" xml:space="preserve">
+    <value>وصف الوظيفة مطلوب</value>
+  </data>
+  <data name="JobResponsibilities_REQUIRED" xml:space="preserve">
+    <value>مهام الوظيفة مطلوبة</value>
+  </data>
+  <data name="ROLE_NOT_FOUND" xml:space="preserve">
+    <value>الدور غير موجود</value>
+  </data>
+  <data name="FAILED_TO_ASSIGN_ROLE" xml:space="preserve">
+    <value>فشل تعيين الدور</value>
+  </data>
+  <data name="ROLES_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
+    <value>تم تعيين الأدوار بنجاح</value>
+  </data>
+  <data name="PERMISSION_NOT_FOUND" xml:space="preserve">
+    <value>الصلاحية غير موجودة</value>
+  </data>
+  <data name="PERMISSIONS_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
+    <value>تم تعيين الصلاحيات بنجاح</value>
   </data>
 </root>

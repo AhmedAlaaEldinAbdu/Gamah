@@ -107,15 +107,7 @@ namespace GradeX.Application.Features.School.Invoice.Command.Create
             {
                 // Arabic Name
                 item.RuleFor(i => i.Name)
-                    .NotEmpty().WithMessage("Arabic name is required.")
-                    .Matches(@"^[\u0600-\u06FF0-9\s]+$")
-                    .WithMessage(_localizer["ArabicnamemustcontainonlyArabiclettersandnumbers"]);
-
-                // English Name
-                item.RuleFor(i => i.NameEn)
-                    .Matches(@"^[A-Za-z0-9\s]+$")
-                    .When(i => !string.IsNullOrWhiteSpace(i.NameEn))
-                    .WithMessage(_localizer["EnglishnamemustcontainonlyEnglishlettersandnumbers"]);
+                    .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
             });
         }
     }

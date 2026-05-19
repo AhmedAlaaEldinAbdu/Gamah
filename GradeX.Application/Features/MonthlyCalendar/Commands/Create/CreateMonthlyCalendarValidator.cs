@@ -12,11 +12,11 @@
             // ================= Basic Validation =================
 
             RuleFor(x => x.Dto.NameAr)
-                .NotEmpty().WithMessage(_localizer["ARABIC_NAME_REQUIRED"])
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .MaximumLength(200);
 
             RuleFor(x => x.Dto.NameEn)
-                .NotEmpty().WithMessage(_localizer["ENGLISH_NAME_REQUIRED"])
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
                 .MaximumLength(200);
 
             RuleFor(x => x.Dto.Day)
