@@ -53,7 +53,7 @@ namespace GradeX.Application.Features.School.School.Queries.GetSchoolByStudentId
                         TeacherName=t.User.FullName,
                         MaterialName=t.TeacherMaterials.FirstOrDefault().Material.Name
                     }).ToList(),
-                    Books=x.SchoolBranche.Books.Select(b=> new GetSchoolBookByStudentIdDto
+                    Books=x.SchoolBranche.Books.Where(bg=> bg.BookGrade.GradeId == x.Student.GradeId).Select(b=> new GetSchoolBookByStudentIdDto
                     {
                         BookId=b.Id,
                         BookName=b.Name,
