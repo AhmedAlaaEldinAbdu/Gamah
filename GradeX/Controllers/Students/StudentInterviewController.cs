@@ -52,7 +52,7 @@ public class StudentInterviewController : BaseController
         return Ok(result);
     }
 
-    [HttpPut]
+    [HttpPut("ConfirmInterviews")]
     public async Task<IActionResult> ConfirmInterview(ConfirmInterviewCommand command)
     {
         var result = await _mediator.Send(command);

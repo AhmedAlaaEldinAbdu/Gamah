@@ -27,7 +27,7 @@ namespace GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdver
             await unitOfWork.SaveChangesAsync();
             await unitOfWork.CommitAsync();
 
-            return ResponseResult<bool>.Success(true, _localizer["RETRIEVED_SUCCESSFULY"]);
+            return ResponseResult<bool>.Success(true, _localizer["CONFIRMED_SUCCESSFULY"]);
         }
     }
 }
