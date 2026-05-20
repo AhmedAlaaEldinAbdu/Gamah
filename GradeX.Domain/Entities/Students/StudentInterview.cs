@@ -20,5 +20,8 @@ namespace GradeX.Domain.Entities.Students
         // الوقت
         public DateTime StartTime { get; set; }
         public DateTime? EndTime { get; set; }
+
+        public bool? IsConfirmed { get; set; } = false;
+
     }
 }

@@ -5,6 +5,7 @@ using GradeX.Application.Features.StudentInterviews.Commands.Delete;
 using GradeX.Application.Features.StudentInterviews.Commands.Update;
 using GradeX.Application.Features.StudentInterviews.Queries.GetAll;
 using GradeX.Application.Features.StudentInterviews.Queries.GetById;
+using GradeX.Application.Features.Teachers.JobAdvertisement.ApplyForJobAdvertisment.Command.ConfirmInterview;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -48,6 +49,13 @@ public class StudentInterviewController : BaseController
     public async Task<IActionResult> Update(Guid Id, [FromBody] CreateStudentInterviewDto Dto)
     {
         var result = await _mediator.Send(new UpdateStudentInterviewCommand { Id = Id, Dto = Dto });
+        return Ok(result);
+    }
+
+    [HttpPut]
+    public async Task<IActionResult> ConfirmInterview(ConfirmInterviewCommand command)
+    {
+        var result = await _mediator.Send(command);
         return Ok(result);
     }
 
