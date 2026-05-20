@@ -32,7 +32,8 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 PreviousSchoolName = request.Dto.PreviousSchoolName,
                 GuardianName = request.Dto.GuardianName,
                 RelationshipType = request.Dto.RelationshipType,
-
+                FatherName = request.Dto.FatherName,
+                MotherName = request.Dto.MotherName,
                 StudentAspplicationPaidService = request.Dto.PaidServiceIds
                 .Select(id => new StudentApplicationPaidService { TuitionFeesPaidServiceId = id })
                 .ToList(),
@@ -65,7 +66,22 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 entity.FamilyCardPath = await _uploadService.UploadFileSmartAsync(
                     request.Dto.FamilyCardPath, "StudentApplication/Files");
             }
-
+            if (request.Dto.FatherIdentity != null)
+            {
+                entity.FatherIdentityPath = await _uploadService.UploadImageAsync(request.Dto.FatherIdentity, "StudentApplication/Files");
+            }
+            if (request.Dto.FatherEducationalCertificate != null)
+            {
+                entity.FatherEducationalCertificatePath = await _uploadService.UploadImageAsync(request.Dto.FatherEducationalCertificate, "StudentApplication/Files");
+            }
+            if (request.Dto.MotherIdentity != null)
+            {
+                entity.MotherIdentityPath = await _uploadService.UploadImageAsync(request.Dto.MotherIdentity, "StudentApplication/Files");
+            }
+            if (request.Dto.MotherEducationalCertificate != null)
+            {
+                entity.MotherEducationalCertificatePath = await _uploadService.UploadImageAsync(request.Dto.MotherEducationalCertificate, "StudentApplication/Files");
+            }
             await _unitOfWork.Repository<Domain.Entities.Students.StudentApplication>().AddAsync(entity);
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

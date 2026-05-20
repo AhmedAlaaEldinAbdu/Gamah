@@ -34,5 +34,15 @@
         public string? EditRequest { get; set;  }
 
         public string? FamilyCardPath { get; set; } //كارت العائلة للمواطنين فقط
+
+        // بيانات الأب
+        public string? FatherName { get; set; }
+        public string? FatherIdentityPath { get; set; }
+        public string? FatherEducationalCertificatePath { get; set; }
+
+        // بيانات الأم
+        public string? MotherName { get; set; }
+        public string? MotherIdentityPath { get; set; }
+        public string? MotherEducationalCertificatePath { get; set; }
     }
 }

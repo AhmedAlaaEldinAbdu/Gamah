@@ -20,7 +20,7 @@ public static class Localization
                 new CultureInfo("ar")
             };
 
-            options.DefaultRequestCulture = new RequestCulture("ar");
+            options.DefaultRequestCulture = new RequestCulture("en");
             options.SupportedCultures = supportedCultures;
             options.SupportedUICultures = supportedCultures;
 

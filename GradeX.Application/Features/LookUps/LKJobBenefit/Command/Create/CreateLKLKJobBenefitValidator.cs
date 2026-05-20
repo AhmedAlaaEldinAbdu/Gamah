@@ -9,14 +9,10 @@
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.Dto.NameAr)
-                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
-                .Matches(_localizer[@"^[\u0600-\u06FF\s]+$"])
-                .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.Dto.NameEn)
-                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
-                .Matches(_localizer[@"^[A-Za-z\s]+$"])
-                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x)
                 .Must(IsUniqueNameCombination)

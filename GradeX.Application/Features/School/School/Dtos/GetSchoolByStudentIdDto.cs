@@ -30,7 +30,7 @@
         public string CommunicationOfficer { get; set; }
         public decimal TuitionAmount { get; set; }
         public decimal? Total { get; set; }
-        public List<StudentPaidService> PaidServices { get; set; } = new List<StudentPaidService>();
+        public List<StudentSchoolPaidServiceDto> PaidServices { get; set; } = new List<StudentSchoolPaidServiceDto>();
         public List<GetSchoolBookByStudentIdDto> Books { get; set; } = new List<GetSchoolBookByStudentIdDto>();
 
         public Guid lKPaymentMethodId { get; set; }
@@ -51,6 +51,15 @@
 
 
 
+    }
+    public class StudentSchoolPaidServiceDto
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+        public decimal Amount { get; set; }
+
+        // هل الطالب اشتراها
+        public bool IsSelected { get; set; }
     }
 
     public class GetSchoolTeacherByStudentIdDto

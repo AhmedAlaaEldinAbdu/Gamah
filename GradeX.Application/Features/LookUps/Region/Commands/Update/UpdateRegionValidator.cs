@@ -9,35 +9,28 @@
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.Dto)
-.NotNull().WithMessage("REGION_DATA_REQUIRED");
+            .NotNull().WithMessage("REGION_DATA_REQUIRED");
 
-            // ✅ الاسم العربي
             RuleFor(x => x.Dto.ArabicName)
-                .NotEmpty().WithMessage(_localizer["ARABIC_NAME_REQUIRED"])
-                .MaximumLength(100).WithMessage(_localizer["ARABIC_NAME_MAX_LENGTH_100"])
-                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage(_localizer["ARABIC_NAME_MUST_BE_IN_ARABIC"])
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+                .MaximumLength(100).WithMessage(_localizer["NAME_MAX_LENGTH_100"])
                 .MustAsync(async (command, name, cancellation) =>
                 {
-                    // التحقق من عدم تكرار الاسم العربي
                     var exists = await _unitOfWork.LKRepository<Region>().ExistsAsync(c => c.ArabicName == name && c.Id != command.Id);
                     return !exists;
                 })
-                .WithMessage(_localizer["ARABIC_NAME_ALREADY_EXISTS"]);
+                .WithMessage(_localizer["NAME_ALREADY_EXISTS"]);
 
-            // ✅ الاسم الإنجليزي
             RuleFor(x => x.Dto.EnglishName)
-                .NotEmpty().WithMessage(_localizer["ENGLISH_NAME_REQUIRED"])
-                .MaximumLength(100).WithMessage(_localizer["ENGLISH_NAME_MAX_LENGTH_100"])
-                .Matches(@"^[a-zA-Z\s]+$").WithMessage(_localizer["ENGLISH_NAME_MUST_BE_IN_ENGLISH"])
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"])
+                .MaximumLength(100).WithMessage(_localizer["NAME_MAX_LENGTH_100"])
                 .MustAsync(async (Command, name, cancellation) =>
                 {
-                    // التحقق من عدم تكرار الاسم الإنجليزي
                     var exists = await _unitOfWork.LKRepository<Region>().ExistsAsync(c => c.EnglishName == name && c.Id != Command.Id);
                     return !exists;
                 })
-                .WithMessage(_localizer["ENGLISH_NAME_ALREADY_EXISTS"]);
+                .WithMessage(_localizer["NAME_ALREADY_EXISTS"]);
 
-            // ✅ التحقق من المنطقة
             RuleFor(x => x.Dto.LKCountryId)
                 .NotEmpty().WithMessage(_localizer["COUNTRY_ID_REQUIRED"])
                 .MustAsync(async (CountryId, cancellation) =>

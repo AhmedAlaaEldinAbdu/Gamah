@@ -9,34 +9,22 @@
             _unitOfWork = unitOfWork;
 
             RuleFor(x => x.requestDto.Name)
-               .NotEmpty().WithMessage(_localizer["NAME_AR_REQUIRED"])
-               .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage(_localizer["NAME_MUST_BE_ARABIC"]);
+               .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.requestDto.NameEn)
-                .NotEmpty().WithMessage(_localizer["NAME_EN_REQUIRED"])
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage(_localizer["NAME_MUST_BE_ENGLISH"]);
+                .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.requestDto.JobDescription)
-               .NotEmpty().WithMessage(_localizer["JobDescription_REQUIRED"])
-               .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage(_localizer["JobDescription_MUST_BE_ARABIC"]);
+               .NotEmpty().WithMessage(_localizer["JobDescription_REQUIRED"]);
 
             RuleFor(x => x.requestDto.JobDescriptionEn)
-                .NotEmpty().WithMessage(_localizer["JobDescriptionEn_REQUIRED"])
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage(_localizer["JobDescriptionEn_MUST_BE_ENGLISH"]);
+                .NotEmpty().WithMessage(_localizer["JobDescription_REQUIRED"]);
 
             RuleFor(x => x.requestDto.JobResponsibilities)
-               .NotEmpty().WithMessage(_localizer["JobResponsibilities_REQUIRED"])
-               .Matches(@"^[\u0600-\u06FF\s]+$")
-               .WithMessage(_localizer["JobResponsibilities_MUST_BE_ARABIC"]);
+               .NotEmpty().WithMessage(_localizer["JobResponsibilities_REQUIRED"]);
 
             RuleFor(x => x.requestDto.JobResponsibilitiesEn)
-                .NotEmpty().WithMessage(_localizer["JobResponsibilitiesEn_REQUIRED"])
-                .Matches(@"^[A-Za-z\s]+$")
-                .WithMessage(_localizer["JobResponsibilitiesEn_MUST_BE_ENGLISH"]);
+                .NotEmpty().WithMessage(_localizer["JobResponsibilities_REQUIRED"]);
 
             RuleFor(x => x.requestDto)
                 .NotNull().WithMessage(_localizer["UpdateJobAdvertismentDtoRequired"])

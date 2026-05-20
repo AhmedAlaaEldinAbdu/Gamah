@@ -16,14 +16,12 @@ namespace GradeX.Application.Features.Education.AcademicSubSystem.Validation
 
 
             RuleFor(x => x.NameAr)
-                .NotEmpty().WithMessage("NAME_AR_REQUIRED")
-                .Matches(@"^[\u0600-\u06FF\s]+$").WithMessage("NAME_AR_INVALID_FORMAT")
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
                 .MustAsync(async (command, nameAr, cancellation) => !await IsArabicNameDuplicate(command.Id, nameAr))
                 .WithMessage("NAME_AR_ALREADY_EXISTS");
 
             RuleFor(x => x.NameEn)
-                .NotEmpty().WithMessage("NAME_EN_REQUIRED")
-                .Matches(@"^[A-Za-z\s]+$").WithMessage("NAME_EN_INVALID_FORMAT")
+                .NotEmpty().WithMessage("NAME_IS_REQUIRED")
                 .MustAsync(async (command, nameEn, cancellation) => !await IsEnglishNameDuplicate(command.Id, nameEn))
                 .WithMessage("NAME_EN_ALREADY_EXISTS");
         }
