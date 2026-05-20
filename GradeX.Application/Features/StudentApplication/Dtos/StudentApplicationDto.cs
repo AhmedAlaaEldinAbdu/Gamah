@@ -22,6 +22,7 @@ public class StudentApplicationDto
     public Guid? InstallmentPlanId { get; set; }
     public List<StudentOffer> Offers { get; set; } = new List<StudentOffer>();
     public List<StudentPaidService> PaidServices { get; set; } = new List<StudentPaidService>();
+    public List<StudentBooks> Books { get; set; } = new List<StudentBooks>();
     public decimal? Total { get; set; }
     public StudentApplicationStatus Status { get; set; }
     public string GuardianName { get; set; }
@@ -78,6 +79,16 @@ public class StudentOffer
     public OfferType OfferType { get; set; }
     public decimal? Amount { get; set; }
     public decimal? Percentage { get; set; }
+}
+
+public class StudentBooks
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; }
+    public string Code { get; set; }
+    public double Price { get; set; }
+    public string FileName { get; set; }
+    public string FilePath { get; set; }
 }
 public class StudentPaidService
 {

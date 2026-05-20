@@ -1,4 +1,5 @@
-﻿namespace GradeX.Domain.Entities.Students
+﻿
+namespace GradeX.Domain.Entities.Students
 {
     public class StudentApplication : BaseAuditableEntity
     {
@@ -17,6 +18,7 @@
         public virtual LKPaymentMethod lKPaymentMethod { get; set; }
         public virtual ICollection<StudentApplicationOffer> StudentApplicationOffers { get; set; } = new HashSet<StudentApplicationOffer>();
         public virtual ICollection<StudentApplicationPaidService> StudentAspplicationPaidService { get; set; } = new HashSet<StudentApplicationPaidService>();
+        public virtual ICollection<StudentApplicationBook> StudentApplicationBooks { get; set; } = new HashSet<StudentApplicationBook>();
         public Guid? InstallmentPlanId { get; set; }
         public virtual InstallmentPlan? InstallmentPlan { get; set; }
         public decimal? Total {  get; set; }

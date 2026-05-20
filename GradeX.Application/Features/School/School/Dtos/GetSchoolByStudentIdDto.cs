@@ -82,6 +82,8 @@
         public string BookName { get; set; }
         public string MaterialName { get; set; }
         public double Price { get; set; }
+        public bool IsSelected { get; set; }
+
 
     }
     public class GetSchoolSubSystemByStudentIdDto

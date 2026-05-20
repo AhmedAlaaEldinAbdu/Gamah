@@ -64,9 +64,12 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             {
                 entity.MotherEducationalCertificatePath = await _uploadService.UploadImageAsync(request.Dto.MotherEducationalCertificate, "StudentApplication/Files");
             }
-            await _unitOfWork.Repository<StudentApplicationPaidService>()
-                              .DeleteRangeAsync(entity.StudentAspplicationPaidService);
-            
+            if(entity.StudentAspplicationPaidService.Any())
+                await _unitOfWork.Repository<StudentApplicationPaidService>().DeleteRangeAsync(entity.StudentAspplicationPaidService);
+
+            if (entity.StudentApplicationBooks.Any())
+                await _unitOfWork.Repository<StudentApplicationBook>().DeleteRangeAsync(entity.StudentApplicationBooks);
+
             await  _unitOfWork.Repository<StudentApplicationOffer>()
                 .DeleteRangeAsync(entity.StudentApplicationOffers);
 
@@ -75,6 +78,13 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
                     .Select(id => new StudentApplicationPaidService
                     {
                         TuitionFeesPaidServiceId = id
+                    })
+                    .ToList();
+            entity.StudentApplicationBooks =
+                request.Dto.Books
+                    .Select(id => new StudentApplicationBook
+                    {
+                        BookId = id
                     })
                     .ToList();
 
@@ -86,7 +96,7 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Update
             //        })
             //        .ToList();
 
-            if(entity.Status== StudentApplicationStatus.EditRequest)
+            if (entity.Status== StudentApplicationStatus.EditRequest)
             {
                 entity.Status = StudentApplicationStatus.Edited;
             }
