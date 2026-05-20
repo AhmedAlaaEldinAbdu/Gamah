@@ -37,6 +37,9 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Create
                 StudentAspplicationPaidService = request.Dto.PaidServiceIds
                 .Select(id => new StudentApplicationPaidService { TuitionFeesPaidServiceId = id })
                 .ToList(),
+                StudentApplicationBooks = request.Dto.Books
+                .Select(id => new StudentApplicationBook { BookId = id })
+                .ToList(),
             };
 
             if (request.Dto.StudentPhoto != null)

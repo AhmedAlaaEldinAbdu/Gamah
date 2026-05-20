@@ -17,9 +17,13 @@ namespace GradeX.Application.Features.StudentApplications.Commands.Delete
 
             if (entity.Status != StudentApplicationStatus.Pending)
                 return ResponseResult<Guid>.Error(_localizer["ACTION_ALREADY_TAKEN"]);
-            await _unitOfWork.Repository<StudentApplicationPaidService>()
+            #region remove lists
+            if (entity.StudentAspplicationPaidService.Any())
+                await _unitOfWork.Repository<StudentApplicationPaidService>()
                         .DeleteRangeAsync(entity.StudentAspplicationPaidService);
-
+            if (entity.StudentApplicationBooks.Any())
+                await _unitOfWork.Repository<StudentApplicationBook>().DeleteRangeAsync(entity.StudentApplicationBooks);
+            #endregion
             await _unitOfWork.Repository<StudentApplicationOffer>()
                   .DeleteRangeAsync(entity.StudentApplicationOffers);
 

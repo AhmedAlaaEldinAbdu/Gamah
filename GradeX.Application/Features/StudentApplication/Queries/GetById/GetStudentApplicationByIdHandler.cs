@@ -74,6 +74,16 @@
                                   Amount = s.TuitionFeesPaidService.Amount,
 
                               }).ToList(),
+                              Books = x.StudentApplicationBooks.Select(x => new StudentBooks()
+                              {
+                                  Id = x.BookId,
+                                  Name = x.Book.Name,
+                                  Price = x.Book.Price,
+                                  FilePath = x.Book.FilePath,
+                                  FileName = x.Book.FileName,
+                                  Code = x.Book.Code,
+
+                              }).ToList(),
                               ParentInfo = x.Student.Parent != null ? new StudentParentDto()
                               {
                                   ParentId = x.Student.ParentId,
