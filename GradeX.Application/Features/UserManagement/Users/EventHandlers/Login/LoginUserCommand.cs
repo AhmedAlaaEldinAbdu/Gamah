@@ -73,59 +73,72 @@ public class LoginCommandHandler : IRequestHandler<LoginUserCommand, LoginResult
                 return new LoginResultDto { Message = ex.Message };
             }
             }
-        
+
 
         private async Task<string> GenerateJwtTokenAsync(ApplicationUser user)
         {
             var claims = new List<Claim>
-        {
-            new Claim(ClaimTypes.NameIdentifier, user.Id),
-            new Claim(JwtRegisteredClaimNames.Sub, user.Id),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-            new Claim(ClaimTypes.MobilePhone, user.PhoneNumber ?? string.Empty),
-            new Claim("FullName", user.FullName ?? string.Empty),
-            new Claim("SchoolBrancheId", user.SchoolBrancheId?.ToString() ?? string.Empty),
-            new Claim(ClaimTypes.Email, user.Email ?? string.Empty)
+    {
+        new Claim(ClaimTypes.NameIdentifier, user.Id),
 
-        };
+        new Claim(JwtRegisteredClaimNames.Sub, user.Id),
 
+        new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+
+        new Claim(ClaimTypes.MobilePhone,
+            user.PhoneNumber ?? string.Empty),
+
+        new Claim("full_name",
+            user.FullName ?? string.Empty),
+
+        new Claim("school_branch_id",
+            user.SchoolBrancheId?.ToString() ?? string.Empty),
+
+        new Claim(ClaimTypes.Email,
+            user.Email ?? string.Empty)
+    };
+
+            // Roles
             var roles = await _userManager.GetRolesAsync(user);
-            claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
-            var permissions = new List<string>();
 
-            foreach (var roleName in roles)
-            {
-                var role = await _roleManager.FindByNameAsync(roleName);
-                if (role != null)
-                {
-                    var rolePermissions = await _unitOfWork.Repository<RolePermission>()
-                        .GetAllAsTracking()
-                        .Where(rp => rp.RoleId == role.Id)
-                        .Include(rp => rp.Permission)
-                        .Select(rp => rp.Permission.code)
-                        .ToListAsync();
+            claims.AddRange(
+                roles.Select(role =>
+                    new Claim(ClaimTypes.Role, role)));
 
-                    permissions.AddRange(rolePermissions);
-                }
-            }
+            // Permissions
+            var permissions = await _unitOfWork.Repository<RolePermission>()
+                .GetAllAsNoTracking(rp =>
+                    roles.Contains(rp.Role.Name) &&
+                    !rp.Role.IsDeleted &&
+                    !rp.IsDeleted)
+                .Select(rp => rp.Permission.code)
+                .Distinct()
+                .ToListAsync();
 
-            // إزالة التكرار
-            permissions = permissions.Distinct().ToList();
+            claims.AddRange(
+                permissions.Select(permission =>
+                    new Claim("permission", permission)));
 
-            // إضافتها داخل التوكن
-            claims.AddRange(permissions.Select(p => new Claim("Permission", p)));
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtSettings.Key));
-            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+            // JWT Config
+            var key = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_jwtSettings.Key));
 
+            var creds = new SigningCredentials(
+                key,
+                SecurityAlgorithms.HmacSha256);
+
+            // Create Token
             var token = new JwtSecurityToken(
                 issuer: _jwtSettings.Issuer,
                 audience: _jwtSettings.Audience,
                 claims: claims,
-                expires: DateTime.UtcNow.AddMinutes(_jwtSettings.DurationInMinutes),
+                expires: DateTime.UtcNow.AddMinutes(
+                    _jwtSettings.DurationInMinutes),
                 signingCredentials: creds
             );
 
-            return new JwtSecurityTokenHandler().WriteToken(token);
+            return new JwtSecurityTokenHandler()
+                .WriteToken(token);
         }
     }
 

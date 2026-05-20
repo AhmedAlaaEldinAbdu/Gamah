@@ -6,6 +6,7 @@ using GradeX.Application.Features.Education.Grade.Dtos;
 using GradeX.Application.Features.Education.Grade.Queries.GetAllGrades;
 using GradeX.Application.Features.Education.Grade.Queries.GetGradeById;
 using GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSystemId;
+using GradeX.Domain.Constants;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.API.Controllers.Education
@@ -14,6 +15,8 @@ namespace GradeX.API.Controllers.Education
     {
 
         [HttpGet]
+        [HasPermission(PermissionConstants.Academic.Stages.View)]
+
         public async Task<IActionResult> GetAll([FromQuery] GetAllGradesQuery query)
         {
             var result = await _mediator.Send(query);
@@ -56,6 +59,8 @@ namespace GradeX.API.Controllers.Education
         }
 
         [HttpDelete("{id:guid}")]
+        [HasPermission(PermissionConstants.Academic.Stages.Edit)]
+
         public async Task<IActionResult> Delete(Guid id)
         {
             var success = await _mediator.Send(new DeleteGradeCommand { Id = id });

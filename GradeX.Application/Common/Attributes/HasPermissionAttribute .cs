@@ -1,29 +1,44 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using IAuthorizationFilter = Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter;
 
-
-public class HasPermissionAttribute(string permission) : AuthorizeAttribute, IAuthorizationFilter
+public class HasPermissionAttribute : Attribute, IAuthorizationFilter
 {
-    private readonly string _permission = permission;
+    private readonly string _permission;
+
+    public HasPermissionAttribute(string permission)
+    {
+        _permission = permission;
+    }
 
     public void OnAuthorization(AuthorizationFilterContext context)
     {
-        if (context.HttpContext.RequestServices.GetService(typeof(ICurrentUser)) is not ICurrentUser currentUser)
+        var currentUser = context.HttpContext.RequestServices
+            .GetService(typeof(ICurrentUser)) as ICurrentUser;
+
+        if (currentUser is null)
         {
-            context.Result = new ForbidResult();
-            return;
-        }
-        if (currentUser.Roles.Contains("SuperAdmin"))
-        {
-            // مفيش Forbid => يعني يدخل عادي
+            context.Result = new UnauthorizedResult();
             return;
         }
 
-        if (currentUser.PermissionsList == null || !currentUser.PermissionsList.Contains(_permission))
+        // Super Admin Bypass
+        if (currentUser.Roles?.Contains("SuperAdmin") == true)
         {
-            context.Result = new ForbidResult();
+            return;
+        }
+
+        // Permissions Check
+        if (currentUser.PermissionsList == null ||
+            !currentUser.PermissionsList.Contains(_permission))
+        {
+            context.Result = new ObjectResult(new
+            {
+                Success = false,
+                Message = "Forbidden"
+            })
+            {
+                StatusCode = StatusCodes.Status403Forbidden
+            };
         }
     }
 }
