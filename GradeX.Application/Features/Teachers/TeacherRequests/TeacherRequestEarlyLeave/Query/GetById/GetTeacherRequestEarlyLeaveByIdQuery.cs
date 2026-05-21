@@ -4,6 +4,11 @@ namespace GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestEar
 {
     public class GetTeacherRequestEarlyLeaveByIdQuery : IRequest<ResponseResult<TeacherRequestEarlyLeaveDto>>
     {
+        public GetTeacherRequestEarlyLeaveByIdQuery(Guid id)
+        {
+            Id = id;
+        }
+
         public Guid Id { get; set; }
     }
 }

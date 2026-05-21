@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestsApplyJobAdvertisment.Dto;
 
 namespace GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestsApplyJobAdvertisment.Query.GetById
 {
-    internal class GetTeacherRequestsApplyJobAdvertismentByIdQuery 
+    public class GetTeacherRequestsApplyJobAdvertismentByIdQuery 
+        : IRequest<ResponseResult<GetTeacherRequestsApplyJobAdvertismentByIdDto>>
     {
+        public GetTeacherRequestsApplyJobAdvertismentByIdQuery(Guid applicationJobAdvertismentId)
+        {
+            ApplicationJobAdvertismentId = applicationJobAdvertismentId;
+        }
+
+        public Guid ApplicationJobAdvertismentId { get; set; }
     }
 }
