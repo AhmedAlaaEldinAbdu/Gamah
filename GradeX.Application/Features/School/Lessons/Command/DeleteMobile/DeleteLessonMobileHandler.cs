@@ -16,8 +16,22 @@ namespace GradeX.Application.Features.School.Lessons.Command.DeleteMobile
 
             if (entity == null)
                 throw new NotFoundException(_localizer["NOT_FOUND"]);
+            entity.BookId = null;
+            entity.BookNote = null;
+            entity.ClassworkFromPage =null;
+            entity.ClassworkToPage = null;
+            entity.ClassworkNote = null;
+            entity.HomeworkFromPage = null;
+            entity.HomeworkToPage = null;
+            entity.HomeworkName = null;
+            entity.HomeworkDescription = null;
 
-            await _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>().DeleteAsync(entity);
+            if(entity.Attachments.Any())
+                await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsAttachment>().DeleteRangeAsync(entity.Attachments);
+            if (entity.LessonsStudent.Any())
+                await _unitOfWork.Repository<Domain.Entities.School.Lesson.LessonsStudent>().DeleteRangeAsync(entity.LessonsStudent);
+
+            await _unitOfWork.Repository<Domain.Entities.School.Lesson.Lessons>().UpdateAsync(entity);
 
             await _unitOfWork.SaveChangesAsync();
             await _unitOfWork.CommitAsync();

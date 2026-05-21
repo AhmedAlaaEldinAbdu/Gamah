@@ -97,7 +97,8 @@ namespace GradeX.Application.Features.School.Lessons.Queries.GetByTeacherId
                     !string.IsNullOrWhiteSpace(x.HomeworkDescription) ||
 
                     // المرفقات
-                    x.Attachments.Any()
+                    x.Attachments.Any() ||
+                    x.LessonsStudent.Any()
             })
             .ToList();
             response.Lessons.AddRange(lessons);

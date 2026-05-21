@@ -53,12 +53,15 @@ namespace GradeX.Application.Features.School.School.Queries.GetSchoolByStudentId
                         TeacherName=t.User.FullName,
                         MaterialName=t.TeacherMaterials.FirstOrDefault().Material.Name
                     }).ToList(),
+
                     Books=x.SchoolBranche.Books.Where(bg=> bg.BookGrade.GradeId == x.Student.GradeId).Select(b=> new GetSchoolBookByStudentIdDto
                     {
                         BookId=b.Id,
                         BookName=b.Name,
                         MaterialName=b.BookGrade.Material.Name,
-                        Price=b.Price
+                        Price=b.Price,
+                        IsSelected = x.StudentApplicationBooks
+                             .Any(s => s.BookId == b.Id)
                     }).ToList(),
                     PaidServices = x.TuitionFees.PaidServices
                         .Select(ps => new StudentSchoolPaidServiceDto

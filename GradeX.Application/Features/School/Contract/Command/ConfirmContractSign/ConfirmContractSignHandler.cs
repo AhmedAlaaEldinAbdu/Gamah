@@ -37,6 +37,8 @@ namespace GradeX.Application.Features.School.Contract.Command.ConfirmContractSig
                 .Include(x => x.Student).ThenInclude(s => s.Nationality)
                 .Include(x => x.TuitionFees)
                 .Include(x => x.lKPaymentMethod)
+                .Include(x => x.StudentApplicationBooks)
+                    .ThenInclude(p => p.Book)
                 .Include(x => x.StudentAspplicationPaidService)
                     .ThenInclude(p => p.TuitionFeesPaidService)
                 .Include(x => x.InstallmentPlan).ThenInclude(i => i.Installments)

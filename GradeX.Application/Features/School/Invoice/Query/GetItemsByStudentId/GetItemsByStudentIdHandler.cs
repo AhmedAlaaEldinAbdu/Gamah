@@ -71,6 +71,21 @@ public class GetItemsByStudentIdHandler(
             };
         }).ToList();
 
+        var books = item.StudentApplicationBooks.Select(s =>
+        {
+            var amount =(decimal) s.Book.Price;
+
+            subTotal += amount;
+
+            return new GetPaidServiceByStudentIdDto()
+            {
+                Id = s.Id,
+                NameEn = s.Book.Name,
+                NameAr = s.Book.Name,
+                Amount = amount
+            };
+        }).ToList();
+
         if (paidServices.Any())
             dto.AddRange(paidServices);
 
