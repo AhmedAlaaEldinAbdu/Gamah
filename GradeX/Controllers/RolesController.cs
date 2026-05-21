@@ -19,7 +19,7 @@ public class RolesController : BaseController
         return Ok(await _mediator.Send(new GetAllRolesQuery()));
     }
 
-    [HasPermission(PermissionConstants.Roles.View)]
+//    [HasPermission(PermissionConstants.Roles.View)]
     [HttpGet("getAllList")]
     public async Task<IActionResult> GetAllRolesList([FromQuery] GetAllRolesListQuery command)
     {

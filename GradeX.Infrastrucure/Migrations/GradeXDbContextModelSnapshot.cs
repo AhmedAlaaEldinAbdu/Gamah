@@ -6217,10 +6217,16 @@ namespace GradeX.Infrastructure.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<bool>("IsSystemDefined")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
 
                     b.Property<DateTime?>("LastModified")
                         .HasColumnType("datetime2");
@@ -6236,12 +6242,26 @@ namespace GradeX.Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<Guid?>("SchoolBranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Scope")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("NormalizedName")
                         .IsUnique()
                         .HasDatabaseName("RoleNameIndex")
                         .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.HasIndex("SchoolBranchId")
+                        .HasDatabaseName("IX_AspNetRoles_SchoolBranchId");
+
+                    b.HasIndex("NormalizedName", "SchoolBranchId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_AspNetRoles_NormalizedName_SchoolBranchId")
+                        .HasFilter("[NormalizedName] IS NOT NULL AND [SchoolBranchId] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
                 });
@@ -6498,6 +6518,9 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Property<Guid>("LastModifiedById")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Scope")
+                        .HasColumnType("int");
 
                     b.Property<string>("code")
                         .HasColumnType("nvarchar(max)");
@@ -8853,6 +8876,16 @@ namespace GradeX.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Teacher");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.UserManagement.ApplicationRole", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranch")
+                        .WithMany()
+                        .HasForeignKey("SchoolBranchId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("SchoolBranch");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.UserManagement.ApplicationUser", b =>

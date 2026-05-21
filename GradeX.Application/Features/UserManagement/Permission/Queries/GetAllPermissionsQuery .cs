@@ -9,6 +9,8 @@ public class GetAllPermissionsQuery : IRequest<Result<GetAllPermissionDto>>
     public int PageIndex { get; set; }
     public int PageSize { get; set; }
 
+    public PermissionScope PermissionScope { get; set; }
+
 
 }
 
@@ -22,7 +24,7 @@ public class GetAllPermissionsQueryHandler(IUnitOfWork unitOfWork)
 
         var permission = unitOfWork.Repository<Domain.Entities.UserManagement.Permission>()
             .GetAllAsTracking(
-                        x => string.IsNullOrEmpty(request.SearchName) || x.ArabicName.Contains(request.SearchName) || x.EnglishName.Contains(request.SearchName),
+                        x =>x.Scope == request.PermissionScope && (string.IsNullOrEmpty(request.SearchName) || x.ArabicName.Contains(request.SearchName) || x.EnglishName.Contains(request.SearchName)),
             request.PageIndex, request.PageSize, ref pagination)
             .GroupBy(x => x.Category)
             .Select(g => new PermissionGroupDto

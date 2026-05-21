@@ -4,6 +4,13 @@ namespace GradeX.Domain.Entities.UserManagement;
 
 public class ApplicationRole : IdentityRole
 {
+    public RoleScope Scope { get; set; }
+
+    // null = system role, value = school-specific role
+    public Guid? SchoolBranchId { get; set; }
+    public virtual SchoolBranches? SchoolBranch { get; set; }
+
+    public bool IsSystemDefined { get; set; }
     public string Description { get; set; }
     public DateTime Created { get; set; }
     public Guid CreatedById { get; set; }

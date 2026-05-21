@@ -11,12 +11,15 @@ namespace GradeX.Application.Features.UserManagement.Roles.Queries;
 
 public class GetAllRolesQuery : IRequest<Result<List<RoleDto>>> { }
 
-public class GetAllRolesQueryHandler(RoleManager<ApplicationRole> roleManager,IMapper mapper ,IGradeXDbContext context) : IRequestHandler<GetAllRolesQuery, Result<List<RoleDto>>>
+public class GetAllRolesQueryHandler(ICurrentUser _currentUser, RoleManager<ApplicationRole> roleManager,IMapper mapper ,IGradeXDbContext context) : IRequestHandler<GetAllRolesQuery, Result<List<RoleDto>>>
 {
   
     public async Task<Result<List<RoleDto>>> Handle(GetAllRolesQuery request, CancellationToken cancellationToken)
     {
+
+        var SchoolBranchId = _currentUser.SchoolBranchId;
         var roles = await context.Roles
+            .Where(r => r.SchoolBranchId == SchoolBranchId)
                .Include(r => r.RolePermissions)
                    .ThenInclude(rp => rp.Permission)
                .ToListAsync(cancellationToken);

@@ -1,6 +1,16 @@
 ﻿namespace GradeX.Domain.Enums;
 
+public enum PermissionScope
+{
+    System = 1,   // platform-level: SchoolManagement, Billing, GlobalSettings
+    School = 2    // tenant-level: Students, Teachers, Classes, Reports
+}
 
+public enum RoleScope
+{
+    System = 1,
+    School = 2
+}
 public enum Platform
 {
     Android = 1,
