@@ -15,11 +15,16 @@
                 .NotEmpty().WithMessage(_localizer["NAME_IS_REQUIRED"]);
 
             RuleFor(x => x.CreateJobAdvertismentDto.JobDescription)
-               .NotEmpty().WithMessage(_localizer["JobDescription_REQUIRED"]);
+                .NotEmpty()
+                .WithMessage(_localizer["JobDescription_REQUIRED"])
+                .Matches(@"^[\u0600-\u06FF\s،.]+$")
+                .WithMessage(_localizer["JobDescription_MUST_BE_ARABIC"]);
 
             RuleFor(x => x.CreateJobAdvertismentDto.JobDescriptionEn)
-                .NotEmpty().WithMessage(_localizer["JobDescription_REQUIRED"]);
-
+                .NotEmpty()
+                .WithMessage(_localizer["JobDescription_REQUIRED"])
+                .Matches(@"^[A-Za-z\s,.\-]+$")
+                .WithMessage(_localizer["JobDescriptionEn_MUST_BE_ENGLISH"]);
 
             RuleFor(x => x.CreateJobAdvertismentDto.JobResponsibilities)
                .NotEmpty().WithMessage(_localizer["JobResponsibilities_REQUIRED"]);
