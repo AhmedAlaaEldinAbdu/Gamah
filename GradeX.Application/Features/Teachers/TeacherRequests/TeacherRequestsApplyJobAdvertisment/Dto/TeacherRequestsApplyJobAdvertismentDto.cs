@@ -2,6 +2,7 @@
 {
     public class TeacherRequestsApplyJobAdvertismentDto
     {
+        public Guid ApplicationJobAdvertismentId { get; set; }
         public Guid JobAdvertismentId { get; set; }
         public string JobAdvertismentNameAr { get; set; } 
         public string JobAdvertismentNameEn { get; set; } 

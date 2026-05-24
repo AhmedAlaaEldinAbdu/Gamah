@@ -93,6 +93,7 @@ public enum InterViewType
     online = 1,
     offline = 2
 }
+
 public enum PermissionType
 {
     Users = 1,
@@ -107,8 +108,8 @@ public enum PermissionType
     StudentMangment=10,
     SchoolTransportation=11,
     Staff=12
-
 }
+
 public enum AppLanguage
 {
     English = 1,

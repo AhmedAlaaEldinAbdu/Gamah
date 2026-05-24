@@ -47,6 +47,7 @@ namespace GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestsAp
                 )
                 .Select(a => new TeacherRequestsApplyJobAdvertismentDto
                 {
+                    ApplicationJobAdvertismentId = a.Id,
                     JobAdvertismentId = a.JobAdvertisementId,
                     JobAdvertismentNameAr = a.JobAdvertisement.Name,
                     JobAdvertismentNameEn = a.JobAdvertisement.NameEn,
