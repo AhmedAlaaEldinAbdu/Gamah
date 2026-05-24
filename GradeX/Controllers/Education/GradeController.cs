@@ -1,13 +1,10 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
+﻿using GradeX.Application.Features.Education.Grade.Command.CreateGrade;
 using GradeX.Application.Features.Education.Grade.Command.DeleteGrade;
 using GradeX.Application.Features.Education.Grade.Command.UpdateGrade;
 using GradeX.Application.Features.Education.Grade.Dtos;
 using GradeX.Application.Features.Education.Grade.Queries.GetAllGrades;
 using GradeX.Application.Features.Education.Grade.Queries.GetGradeById;
 using GradeX.Application.Features.Education.Grade.Queries.GetGradeBySubSystemId;
-using GradeX.Domain.Constants;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.API.Controllers.Education
 {
@@ -15,19 +12,19 @@ namespace GradeX.API.Controllers.Education
     {
 
         [HttpGet]
-        [HasPermission(PermissionConstants.Academic.Stages.View)]
-
         public async Task<IActionResult> GetAll([FromQuery] GetAllGradesQuery query)
         {
             var result = await _mediator.Send(query);
             return Ok(result);
         }
+
         [HttpGet("GetGradeBySubSystemId")]
         public async Task<IActionResult> GetGradeBySubSystemId([FromQuery] GetGradeBySubSystemIdQuery query)
         {
             var result = await _mediator.Send(query);
             return Ok(result);
         }
+
         [HttpGet("GetAllTeacherGreade")]
         public async Task<IActionResult> GetAllTeacherGreade()
         {
@@ -46,7 +43,7 @@ namespace GradeX.API.Controllers.Education
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] List<CreateGradeDto> command)
         {
-            var result = await _mediator.Send(new CreateGradeCommand { createGradeDtos =command });
+            var result = await _mediator.Send(new CreateGradeCommand { createGradeDtos = command });
             return Ok(result);
         }
 
@@ -59,8 +56,6 @@ namespace GradeX.API.Controllers.Education
         }
 
         [HttpDelete("{id:guid}")]
-        [HasPermission(PermissionConstants.Academic.Stages.Edit)]
-
         public async Task<IActionResult> Delete(Guid id)
         {
             var success = await _mediator.Send(new DeleteGradeCommand { Id = id });
