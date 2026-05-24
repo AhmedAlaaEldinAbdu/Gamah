@@ -15,7 +15,6 @@ namespace GradeX.API.Controllers.Education
     {
 
         [HttpGet]
-        [HasPermission(PermissionConstants.Academic.Stages.View)]
 
         public async Task<IActionResult> GetAll([FromQuery] GetAllGradesQuery query)
         {
@@ -59,7 +58,6 @@ namespace GradeX.API.Controllers.Education
         }
 
         [HttpDelete("{id:guid}")]
-        [HasPermission(PermissionConstants.Academic.Stages.Edit)]
 
         public async Task<IActionResult> Delete(Guid id)
         {
