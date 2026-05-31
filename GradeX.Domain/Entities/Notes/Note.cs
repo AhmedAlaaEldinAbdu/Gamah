@@ -1,8 +1,6 @@
-﻿using GradeX.Domain.Entities.Students;
-
-namespace GradeX.Domain.Entities.Notes
+﻿namespace GradeX.Domain.Entities.Notes
 {
-    public class Note :BaseAuditableEntity
+    public class Note : BaseAuditableEntity
     {
         public Guid? SchoolBranchesId { get; set; }
         public virtual SchoolBranches? SchoolBranches { get; set; }
@@ -10,7 +8,7 @@ namespace GradeX.Domain.Entities.Notes
         public virtual Student? Student { get; set; }
         public Guid? TeacherId { get; set; }
         public virtual Teachers.Teacher? Teacher { get; set; }
-        public string note {  get; set; }
+        public string note { get; set; }
         public NoteType NoteType { get; set; }
         public Guid? GradeId { get; set; }
         public virtual Grade Grade { get; set; }
