@@ -20,6 +20,9 @@ namespace GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestsAp
                     where: a =>
                         a.JobAdvertisement.SchoolBranchesId == request.SchoolBranchId &&
 
+                        (request.ApplicationStatus == null ||
+                        a.ApplicationStatus == request.ApplicationStatus) &&
+
                         (request.JobAdvertismentId == null ||
                          a.JobAdvertisementId == request.JobAdvertismentId) &&
 

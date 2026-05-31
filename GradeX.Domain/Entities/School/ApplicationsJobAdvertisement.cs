@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Entities.Teachers;
-
-namespace GradeX.Domain.Entities.School
+﻿namespace GradeX.Domain.Entities.School
 {
     public class ApplicationsJobAdvertisement : BaseAuditableEntity
     {
@@ -19,7 +17,5 @@ namespace GradeX.Domain.Entities.School
         public string? ResumeFile { get; set; }
         public string? Note { get; set; }
         public ApplicationStatus ApplicationStatus { get; set; }
-
-   
     }
 }

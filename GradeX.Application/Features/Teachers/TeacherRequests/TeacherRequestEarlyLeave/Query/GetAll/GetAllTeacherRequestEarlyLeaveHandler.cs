@@ -12,7 +12,10 @@ namespace GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestEar
             var pagination = new PaginationResultDto();
             var entity = _unitOfWork.Repository<Domain.Entities.Attendance.RequestEarlyLeave>()
                 .GetAllAsNoTracking(
-                x => x.SchoolBranchId == request.SchoolBranchId,
+                x => x.SchoolBranchId == request.SchoolBranchId
+                  && (request.SearchTeacherName == null || x.Teacher.User.FullName.Contains(request.SearchTeacherName))
+                  && (request.RequestStatus == null || x.Status == request.RequestStatus)
+                  && (request.Date == null || x.Date.Date == request.Date.Value.Date),
                 request.PageNumber, request.PageSize, ref pagination)
                 .Select(r => new TeacherRequestEarlyLeaveDto
                 {
