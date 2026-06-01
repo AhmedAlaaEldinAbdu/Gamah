@@ -33,6 +33,9 @@ namespace GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put
             if (entity == null)
                 throw new NotFoundException(_localizer["REQUEST_NOT_FOUND"]);
 
+            if (entity.Status != RequestStatus.Pending)
+                throw new BadRequestException(_localizer["REQUEST_ALREADY_PROCESSED"]);
+
             entity.TeacherId = request.TeacherId;
             entity.SchoolBranchId = request.SchoolBranchId;
             entity.Date = request.Date;
