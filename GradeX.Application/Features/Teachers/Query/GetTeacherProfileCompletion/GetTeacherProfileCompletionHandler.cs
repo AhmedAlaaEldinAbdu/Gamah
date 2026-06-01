@@ -33,9 +33,9 @@ public class GetTeacherProfileCompletionHandler(
                 x.IdentityNumber,
 
                 // ================= ADDRESS INFO =================
-                x.User.CityId,
-                x.User.RegionId,
                 x.User.LKCountryId,
+                x.User.RegionId,
+                x.User.CityId,
 
                 // ================= OTHER TABS =================
                 x.ResumeFile,
@@ -52,65 +52,103 @@ public class GetTeacherProfileCompletionHandler(
             throw new NotFoundException(_localizer["TEACHER_NOT_FOUND"]);
 
         int percentage = 0;
+
         var missing = new List<string>();
 
         // =====================================================
-        // PERSONAL + ADDRESS INFO = 70%
+        // PERSONAL + ADDRESS = 70%
         // =====================================================
 
-        int requiredFields = 11;
+        int totalRequiredFields = 11;
         int filledFields = 0;
+
+        // ================= PERSONAL INFO =================
+
+        bool personalInfoCompleted = true;
 
         // الاسم
         if (!string.IsNullOrWhiteSpace(entity.FullName))
             filledFields++;
+        else
+            personalInfoCompleted = false;
 
-        // الايميل
+        // البريد الإلكتروني
         if (!string.IsNullOrWhiteSpace(entity.Email))
             filledFields++;
+        else
+            personalInfoCompleted = false;
 
         // رقم الجوال
         if (!string.IsNullOrWhiteSpace(entity.PhoneNumber))
             filledFields++;
+        else
+            personalInfoCompleted = false;
 
         // تاريخ الميلاد
         if (entity.BerthDate != default)
             filledFields++;
+        else
+            personalInfoCompleted = false;
 
         // الجنسية
         if (entity.NationalityId != Guid.Empty)
             filledFields++;
+        else
+            personalInfoCompleted = false;
 
         // الوظيفة
         if (entity.Job != null)
             filledFields++;
+        else
+            personalInfoCompleted = false;
 
         // نوع الهوية
         if (entity.IdentityType != null)
             filledFields++;
+        else
+            personalInfoCompleted = false;
 
         // رقم الهوية
         if (!string.IsNullOrWhiteSpace(entity.IdentityNumber))
             filledFields++;
+        else
+            personalInfoCompleted = false;
+
+        if (!personalInfoCompleted)
+            missing.Add(_localizer["PERSONAL_INFORMATION"]);
+
+        // ================= ADDRESS INFO =================
+
+        bool addressInfoCompleted = true;
 
         // الدولة
         if (entity.LKCountryId != Guid.Empty)
             filledFields++;
+        else
+            addressInfoCompleted = false;
 
         // المحافظة
-        if (entity.RegionId != null && entity.RegionId != Guid.Empty)
+        if (entity.RegionId != null &&
+            entity.RegionId != Guid.Empty)
             filledFields++;
+        else
+            addressInfoCompleted = false;
 
         // المدينة
-        if (entity.CityId != null && entity.CityId != Guid.Empty)
+        if (entity.CityId != null &&
+            entity.CityId != Guid.Empty)
             filledFields++;
+        else
+            addressInfoCompleted = false;
 
-        var basicInfoScore = ((double)filledFields / requiredFields) * 70;
+        if (!addressInfoCompleted)
+            missing.Add(_localizer["ADDRESS_INFORMATION"]);
+
+        // حساب نسبة الـ 70%
+        var basicInfoScore =
+            ((double)filledFields / totalRequiredFields) * 70;
 
         percentage += (int)Math.Round(basicInfoScore);
-
-        if (filledFields < requiredFields)
-            missing.Add(_localizer["PERSONAL_AND_ADDRESS_INFORMATION"]);
 
         // =====================================================
         // RESUME = 5%
@@ -173,7 +211,7 @@ public class GetTeacherProfileCompletionHandler(
         var result = new GetTeacherProfileCompletionDto
         {
             CompletionPercentage = percentage,
-            MissingSections = missing
+            MissingSections = missing.Distinct().ToList()
         };
 
         return TeacherResponseResult<GetTeacherProfileCompletionDto>
