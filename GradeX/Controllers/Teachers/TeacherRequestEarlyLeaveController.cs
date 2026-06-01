@@ -1,11 +1,9 @@
-﻿using GradeX.Api.Controllers;
-using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Delete;
+﻿using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Delete;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Dto;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Post;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Command.Put;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetAll;
 using GradeX.Application.Features.Teachers.Command.RequestLeave.Query.GetById;
-using Microsoft.AspNetCore.Mvc;
 
 namespace GradeX.Controllers.Teachers
 {

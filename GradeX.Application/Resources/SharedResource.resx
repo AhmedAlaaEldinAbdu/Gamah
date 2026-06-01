@@ -1167,4 +1167,7 @@
   <data name="PERMISSIONS_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
     <value />
   </data>
+  <data name="REQUEST_ALREADY_PROCESSED" xml:space="preserve">
+    <value />
+  </data>
 </root>

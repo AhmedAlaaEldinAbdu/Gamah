@@ -1,4 +1,5 @@
-﻿using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestEarlyLeave.Query.GetAll;
+﻿using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestEarlyLeave.Command.UpdateRequestStatus;
+using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestEarlyLeave.Query.GetAll;
 using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestEarlyLeave.Query.GetById;
 using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestMessage.Query.GetAll;
 using GradeX.Application.Features.Teachers.TeacherRequests.TeacherRequestMessage.Query.GetById;
@@ -29,6 +30,10 @@ namespace GradeX.Controllers.Teachers
         [HttpGet("early-leave/{id}")]
         public async Task<IActionResult> GetEarlyLeaveById(Guid id)
             => Ok(await _mediator.Send(new GetTeacherRequestEarlyLeaveByIdQuery(id)));
+
+        [HttpPut("early-leave/update-status")]
+        public async Task<IActionResult> UpdateEarlyLeaveStatus([FromBody] TeacherRequestEarlyLeaveCommand command)
+            => Ok(await _mediator.Send(command));
         #endregion
 
         #region Message

@@ -1168,4 +1168,7 @@
   <data name="PERMISSIONS_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
     <value>تم تعيين الصلاحيات بنجاح</value>
   </data>
+  <data name="REQUEST_ALREADY_PROCESSED" xml:space="preserve">
+    <value>تم معالجة الطلب مسبقاً ولا يمكن تعديله</value>
+  </data>
 </root>
