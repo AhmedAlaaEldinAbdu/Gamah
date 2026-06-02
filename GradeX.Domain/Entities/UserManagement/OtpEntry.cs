@@ -9,5 +9,6 @@
         public string Salt { get; set; }
         public bool IsUsed { get; set; } = false;
         public DateTime ExpiryTime { get; set; }
+        public int FailedAttempts { get; set; }
     }
 }
