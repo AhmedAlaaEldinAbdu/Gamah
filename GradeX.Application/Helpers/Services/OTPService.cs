@@ -2,12 +2,16 @@
 using GradeX.Application.Helpers.OtpHasherHelper;
 using GradeX.Application.Helpers.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using System.Security.Cryptography;
 
 namespace Services.SharedServices.Auth
 {
-    public class OTPService(IEmailService _emailService,
-        IUnitOfWork _unitOfWork, UserManager<ApplicationUser> _userManager)
+    public class OTPService(
+        IEmailService _emailService,
+        IUnitOfWork _unitOfWork, 
+        UserManager<ApplicationUser> _userManager,
+        IConfiguration _configuration)
         : IOTPService
     {
 
@@ -22,6 +26,17 @@ namespace Services.SharedServices.Auth
         {
             //  var otp = GenerateOtp();
             var otp = "1234";
+
+            var oldOtps = _unitOfWork.Repository<OtpEntry>()
+            .GetAllAsTracking(x =>
+                x.phoneNumber == phonenumber &&
+                x.CountryCode == CountryCode &&
+                !x.IsUsed);
+
+            foreach (var oldOtp in oldOtps)
+            {
+                oldOtp.IsUsed = true;
+            }
 
             var salt = Guid.NewGuid().ToString();
             var hashedOtp = OtpHasher.Hash(otp, salt);
@@ -47,6 +62,16 @@ namespace Services.SharedServices.Auth
         {
             var otp = "1234";
 
+            var oldOtps = _unitOfWork.Repository<OtpEntry>()
+            .GetAllAsTracking(x =>
+                x.Email == Email &&
+                !x.IsUsed);
+
+            foreach (var oldOtp in oldOtps)
+            {
+                oldOtp.IsUsed = true;
+            }
+
             var salt = Guid.NewGuid().ToString();
             var hashedOtp = OtpHasher.Hash(otp, salt);
 
@@ -70,26 +95,41 @@ namespace Services.SharedServices.Auth
         {
             var otpEntry = _unitOfWork.Repository<OtpEntry>()
                 .GetAllAsTracking(e =>
-                e.phoneNumber == phone &&
-                e.CountryCode == CountryCode &&
-                !e.IsUsed)
+                    e.phoneNumber == phone &&
+                    e.CountryCode == CountryCode &&
+                    !e.IsUsed)
                 .OrderByDescending(e => e.Created)
-                .FirstOrDefault(); 
+                .FirstOrDefault();
 
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
                 return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
 
+            var maxFailedAttempts =
+                _configuration.GetValue<int>("OtpSettings:MaxFailedAttempts");
+
             var hashedInput = OtpHasher.Hash(otp, otpEntry.Salt);
 
             if (hashedInput != otpEntry.Code)
+            {
+                otpEntry.FailedAttempts++;
+
+                if (otpEntry.FailedAttempts >= maxFailedAttempts)
+                {
+                    otpEntry.IsUsed = true;
+                }
+
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
                 return Result.Error("OTP_INVALID_OR_EXPIRED");
+            }
 
             otpEntry.IsUsed = true;
 
-            var user = _userManager.Users.FirstOrDefault(x
-                => x.PhoneNumber == phone &&
+            var user = _userManager.Users.FirstOrDefault(x =>
+                x.PhoneNumber == phone &&
                 x.CountryCode == CountryCode);
 
             if (user == null)
@@ -105,19 +145,36 @@ namespace Services.SharedServices.Auth
         public async Task<Result<ApplicationUser>> OtpEmailConsumptionAsync(string Email, string otp)
         {
             var otpEntry = _unitOfWork.Repository<OtpEntry>()
-                .GetAllAsTracking(e => e.Email == Email && !e.IsUsed)
+                .GetAllAsTracking(e =>
+                    e.Email == Email &&
+                    !e.IsUsed)
                 .OrderByDescending(e => e.Created)
-                .FirstOrDefault(); 
-                
+                .FirstOrDefault();
+
             if (otpEntry == null || otpEntry.ExpiryTime < DateTime.UtcNow)
             {
                 return Result.Error("OTP_INVALID_OR_EXPIRED");
             }
 
+            var maxFailedAttempts =
+                _configuration.GetValue<int>("OtpSettings:MaxFailedAttempts");
+
             var hashedInput = OtpHasher.Hash(otp, otpEntry.Salt);
 
             if (hashedInput != otpEntry.Code)
+            {
+                otpEntry.FailedAttempts++;
+
+                if (otpEntry.FailedAttempts >= maxFailedAttempts)
+                {
+                    otpEntry.IsUsed = true;
+                }
+
+                await _unitOfWork.SaveChangesAsync();
+                await _unitOfWork.CommitAsync();
+
                 return Result.Error("OTP_INVALID_OR_EXPIRED");
+            }
 
             otpEntry.IsUsed = true;
 
@@ -142,16 +199,19 @@ namespace Services.SharedServices.Auth
                          .OrderByDescending(o => o.Created)
                          .FirstOrDefaultAsync();
 
+            var resendInterval = _configuration.GetValue<int>("OtpSettings:ResendIntervalInSeconds");
+
             if (lastOtp != null)
             {
-                var OtpDuration = _unitOfWork.Repository<SystemSetting>().GetAllNoTracking()
-                         .FirstOrDefaultAsync().Result.OtpDuration;
                 var timeSinceLastOtp = DateTime.UtcNow - lastOtp.Created;
-                //if (timeSinceLastOtp.TotalMinutes < OtpDuration)
-                //{
-                //    var remainingSeconds = (int)((OtpDuration * 60) - timeSinceLastOtp.TotalSeconds);
-                //    return Result.Error($"Otp.WaitBeforeResend ({remainingSeconds} seconds remaining)");
-                //}
+
+                if (timeSinceLastOtp.TotalSeconds < resendInterval)
+                {
+                    var remainingSeconds =
+                        resendInterval - (int)timeSinceLastOtp.TotalSeconds;
+
+                    return Result.Error("PLEASE_WAIT_REMAINING_SECONDS");
+                }
             }
 
             // OTP
@@ -166,17 +226,34 @@ namespace Services.SharedServices.Auth
             if (user == null)
                 return Result.Error("USER_NOT_FOUND");
 
-            var otp = await OtpForEmailAsync(Email);
+            var resendInterval =
+                _configuration.GetValue<int>("OtpSettings:ResendIntervalInSeconds");
 
-            var OtpDuration = _unitOfWork.Repository<SystemSetting>()
-                .GetAllNoTracking()
-                .FirstOrDefaultAsync().Result.OtpDuration;
+            var lastOtp = await _unitOfWork.Repository<OtpEntry>()
+                .GetAllAsNoTracking(o => o.Email == Email)
+                .OrderByDescending(o => o.Created)
+                .FirstOrDefaultAsync();
+
+            if (lastOtp != null)
+            {
+                var timeSinceLastOtp = DateTime.UtcNow - lastOtp.Created;
+
+                if (timeSinceLastOtp.TotalSeconds < resendInterval)
+                {
+                    var remainingSeconds =
+                        resendInterval - (int)timeSinceLastOtp.TotalSeconds;
+
+                    return Result.Error("PLEASE_WAIT_REMAINING_SECONDS");
+                }
+            }
+
+            var otp = await OtpForEmailAsync(Email);
 
             string subject = "Verification Code";
             string body = $@"
             <p>Dear {user.FullName},</p>
             <p>Your verification code is: <strong>{otp}</strong></p>
-            <p>This code will expire in {OtpDuration} minutes.</p>
+            <p>This code will expire in 1 minutes.</p>
             <p>Thank you,<br/>Gradex Team</p>";
 
             await _emailService.SendEmailAsync(user.Email, subject, body);
