@@ -317,7 +317,6 @@ public enum   SendType
     SelectedStudents = 1,
     AllClassroomStudents = 2,
     School = 3
-
 }
 public enum SubmissionStatus
 {

@@ -1,7 +1,4 @@
-﻿
-using GradeX.Application.Common.Response.Exceptions;
-
-namespace GradeX.Application.Features.TeacherMessages.Queries.GetAll
+﻿namespace GradeX.Application.Features.TeacherMessages.Queries.GetAll
 {
     public class GetAllTeacherMessageHandler(
         IUnitOfWork _unitOfWork, ICurrentLanguage _currentLanguage, ICurrentUser currentUser, IStringLocalizer<SharedResource> _localizer)

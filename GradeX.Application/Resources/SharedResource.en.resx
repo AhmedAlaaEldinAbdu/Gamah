@@ -1168,4 +1168,7 @@ This name already exists, please choose a different name</value>
   <data name="PERMISSIONS_ASSIGNED_SUCCESSFULLY" xml:space="preserve">
     <value>Permissions assigned successfully</value>
   </data>
+  <data name="REQUEST_ALREADY_PROCESSED" xml:space="preserve">
+    <value>Request has already been processed and cannot be modified</value>
+  </data>
 </root>

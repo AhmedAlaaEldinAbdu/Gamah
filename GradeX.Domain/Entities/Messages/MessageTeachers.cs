@@ -1,6 +1,4 @@
-﻿using GradeX.Domain.Entities.Teachers;
-
-namespace GradeX.Domain.Entities.Messages
+﻿namespace GradeX.Domain.Entities.Messages
 {
     public class MessageTeachers : BaseAuditableEntity
     {
