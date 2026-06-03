@@ -178,6 +178,102 @@ namespace GradeX.Infrastructure.Migrations
                     b.ToTable("RequestEarlyLeaves", (string)null);
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.StudentEarlyLeaveAttachment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("StudentRequestEarlyLeaveId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentRequestEarlyLeaveId");
+
+                    b.ToTable("StudentEarlyLeaveAttachments");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.StudentRequestEarlyLeave", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AttendanceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<TimeSpan>("FromTime")
+                        .HasColumnType("time");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("LastModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("LastModifiedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Reason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("SchoolBranchId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeSpan>("ToTime")
+                        .HasColumnType("time");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttendanceId");
+
+                    b.HasIndex("SchoolBranchId");
+
+                    b.HasIndex("StudentId", "Date");
+
+                    b.ToTable("StudentRequestEarlyLeaves", (string)null);
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Books.Book", b =>
                 {
                     b.Property<Guid>("Id")
@@ -6752,6 +6848,44 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("Teacher");
                 });
 
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.StudentEarlyLeaveAttachment", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Attendance.StudentRequestEarlyLeave", "StudentRequestEarlyLeave")
+                        .WithMany("Attachments")
+                        .HasForeignKey("StudentRequestEarlyLeaveId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StudentRequestEarlyLeave");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.StudentRequestEarlyLeave", b =>
+                {
+                    b.HasOne("GradeX.Domain.Entities.Attendance.Attendance", "Attendance")
+                        .WithMany("StudentRequestEarlyLeaves")
+                        .HasForeignKey("AttendanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.School.SchoolBranches", "SchoolBranch")
+                        .WithMany("StudentRequestEarlyLeaves")
+                        .HasForeignKey("SchoolBranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("GradeX.Domain.Entities.Students.Student", "Student")
+                        .WithMany("StudentRequestEarlyLeaves")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attendance");
+
+                    b.Navigation("SchoolBranch");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("GradeX.Domain.Entities.Books.Book", b =>
                 {
                     b.HasOne("GradeX.Domain.Entities.Books.BookGrade", "BookGrade")
@@ -9059,9 +9193,16 @@ namespace GradeX.Infrastructure.Migrations
             modelBuilder.Entity("GradeX.Domain.Entities.Attendance.Attendance", b =>
                 {
                     b.Navigation("RequestEarlyLeaves");
+
+                    b.Navigation("StudentRequestEarlyLeaves");
                 });
 
             modelBuilder.Entity("GradeX.Domain.Entities.Attendance.RequestEarlyLeave", b =>
+                {
+                    b.Navigation("Attachments");
+                });
+
+            modelBuilder.Entity("GradeX.Domain.Entities.Attendance.StudentRequestEarlyLeave", b =>
                 {
                     b.Navigation("Attachments");
                 });
@@ -9549,6 +9690,8 @@ namespace GradeX.Infrastructure.Migrations
 
                     b.Navigation("StudentReminders");
 
+                    b.Navigation("StudentRequestEarlyLeaves");
+
                     b.Navigation("Students");
 
                     b.Navigation("TeacherAssignments");
@@ -9611,6 +9754,8 @@ namespace GradeX.Infrastructure.Migrations
                     b.Navigation("StudentInterviews");
 
                     b.Navigation("StudentReminders");
+
+                    b.Navigation("StudentRequestEarlyLeaves");
 
                     b.Navigation("TaskStudents");
                 });

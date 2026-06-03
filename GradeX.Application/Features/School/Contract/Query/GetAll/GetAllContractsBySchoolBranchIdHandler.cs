@@ -15,7 +15,7 @@ namespace GradeX.Application.Features.School.Contract.Query.GetAll
 
                 var items = await _unitOfWork.Repository<Domain.Entities.Parents.ParentContract>()
                 .GetAllAsNoTracking(
-                    where: s => s.Student.SchoolBrancheId == request.SchoolBranchId && s.IsSigned == true,
+                    where: s => s.Student.SchoolBrancheId == request.SchoolBranchId,
                     pageNumber: request.PageNumber,
                     pageSize: request.PageSize,
                     responseDto: ref pagination,
@@ -26,12 +26,13 @@ namespace GradeX.Application.Features.School.Contract.Query.GetAll
                     StudentName = $"{data.Student.FirstName} {data.Student.SecondName} {data.Student.ThirdName} {data.Student.FourthName}".Trim(),
                     ContractNumber = data.ContractNumber ?? "",
                     SignedAt = data.SignedAt!.Value,
-                    PdfUrl = data.ContractPdfUrl ?? ""
+                    PdfUrl = data.ContractPdfUrl ?? "",
+                    IsSigned = data.IsSigned,
                 })
                 .ToListAsync(cancellationToken);
 
                 if (!items.Any())
-                    return ResponseResult<ContractListItemDto>.Success(null, _localizer["RETRIEVED_SUCCESSFULLY"]);
+                    return ResponseResult<ContractListItemDto>.Success(null, _localizer["NOT_FOUND"]);
 
 
                 var result = new ContractListItemDto

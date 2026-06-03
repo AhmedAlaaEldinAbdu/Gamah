@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.Books;
+﻿using GradeX.Domain.Entities.Attendance;
+using GradeX.Domain.Entities.Books;
 using GradeX.Domain.Entities.Customers;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.RegistrationAdvertisements;
@@ -62,6 +63,7 @@ namespace GradeX.Domain.Entities.School
         public virtual ICollection<RequestAppointment> RequestAppointments { get; set; } = new HashSet<RequestAppointment>();
         public virtual ICollection<Note> Notes { get; set; } = new HashSet<Note>();
         public virtual ICollection<Classroom> Classrooms { get; set; } = new List<Classroom>();
+        public virtual ICollection<StudentRequestEarlyLeave> StudentRequestEarlyLeaves { get; set; } = new HashSet<StudentRequestEarlyLeave>();
 
 
 

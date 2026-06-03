@@ -1,4 +1,5 @@
-﻿using GradeX.Domain.Entities.DailyReports;
+﻿using GradeX.Domain.Entities.Attendance;
+using GradeX.Domain.Entities.DailyReports;
 using GradeX.Domain.Entities.Parents;
 using GradeX.Domain.Entities.School.Contracts;
 using GradeX.Domain.Entities.School.Invoice;
@@ -63,5 +64,7 @@ namespace GradeX.Domain.Entities.Students
         public virtual ICollection<Customers.Customer> Customers { get; set; } = new HashSet<Customers.Customer>();
 
         public virtual ICollection<ParentContract> ParentContracts { get; set; } = new HashSet<ParentContract>();
+        public virtual ICollection<StudentRequestEarlyLeave> StudentRequestEarlyLeaves { get; set; } = new HashSet<StudentRequestEarlyLeave>();
+
     }
 }
