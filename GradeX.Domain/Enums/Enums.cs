@@ -541,3 +541,15 @@ public enum Semester
     FirstSemester = 1,
     SecondSemester = 2
 }
+public enum TrainingCourseStatus
+{
+    Draft = 1,
+    Published = 2,
+    Finished = 3,
+    Cancelled = 4
+}
+public enum LectureSourceType
+{
+    Manual = 1,
+    Platform = 2
+}

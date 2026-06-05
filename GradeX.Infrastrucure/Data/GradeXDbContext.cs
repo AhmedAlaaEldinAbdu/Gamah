@@ -13,6 +13,7 @@ using GradeX.Domain.Entities.School.Contracts;
 using GradeX.Domain.Entities.School.Invoice;
 using GradeX.Domain.Entities.School.Lesson;
 using GradeX.Domain.Entities.School.RegistrationAnouncements;
+using GradeX.Domain.Entities.School.SchoolCourse;
 using GradeX.Domain.Entities.SchoolOwners;
 using GradeX.Domain.Entities.Students;
 using GradeX.Domain.Entities.UserManagement;
@@ -100,7 +101,20 @@ public class GradeXDbContext : IdentityDbContext<ApplicationUser, ApplicationRol
     public DbSet<InvoiceItem> InvoiceItems { get; set; }
     #endregion
 
+    #region SchoolCourse
+    public DbSet<SchoolCourse> SchoolCourses { get; set; }
 
+    public DbSet<SchoolCourseClassRoom> SchoolCourseClassRooms { get; set; }
+
+    public DbSet<SchoolCourseStudent> SchoolCourseStudents { get; set; }
+
+    public DbSet<SchoolLecture> SchoolLectures { get; set; }
+
+    public DbSet<SchoolLectureAttachment> SchoolLectureAttachments { get; set; }
+
+    public DbSet<StudentLectureProgress> StudentLectureProgresses { get; set; }
+
+    #endregion
 
     #region TuitionFees
     public DbSet<Domain.Entities.School.TuitionFees> TuitionFees { get; set; }
